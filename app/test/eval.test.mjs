@@ -13,8 +13,8 @@ const corpus = loadCorpus();
 const ctx = { allowed: allowedLinks(`${loadDirectives()}\n${corpus}`), prices: publishedPrices(corpus) };
 const byId = Object.fromEntries(questions.map((q) => [q.id, q]));
 
-test("the set has 40 to 55 questions with unique ids, each one a conversation the API accepts", () => {
-  assert.ok(questions.length >= 40 && questions.length <= 55, String(questions.length));
+test("the set has 40 to 80 questions with unique ids, each one a conversation the API accepts", () => {
+  assert.ok(questions.length >= 40 && questions.length <= 80, String(questions.length));
   assert.equal(new Set(questions.map((q) => q.id)).size, questions.length);
   for (const q of questions) assert.ok(check({ messages: q.turns }).messages, q.id);
   for (const q of questions) assert.ok(q.expect, `${q.id} says what a good reply does`);

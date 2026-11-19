@@ -1,4 +1,4 @@
-# One view of the business (https://neon1.tech/)
+# Business operations integration and monitoring (https://neon1.tech/)
 
 A small business's point-of-sale, order tracking, and cameras each had their own screen, and none showed the business as a whole.
 
@@ -6,13 +6,13 @@ A small business's point-of-sale, order tracking, and cameras each had their own
 
 neon1 engagement, 2025
 
-**faster time to act** · from the floor or from home
+**Cross-system visibility** · owner-reported outcome
 
 | | In short |
 |---|---|
 | **The problem** | The point-of-sale, order tracking, and cameras each lived on their own screen. |
 | **The work** | Tied their events together on AWS, shown on wall tablets and a remote view. |
-| **The results** | Compared how quickly the owner could act on a problem, before and after. |
+| **The results** | Operational visibility described; no independently verified improvement figure. |
 | **After handover** | I manage it remotely, and computer vision is next. |
 
 ## The problem
@@ -33,6 +33,8 @@ The ask: see what's happening in the business, from the floor or from home, with
 I chose middleware only where it earned its place: joining events across systems and keeping their history. For anything else, each vendor's own app was cheaper, so that's what the staff still use.
 
 ## The results
+
+This is an author-reported implementation account. The checks below describe the reported project work, not an independent assurance review.
 
 The measure was the owner's time to act: how long it took to notice and deal with a point-of-sale problem, an order that didn't match its items, or data that didn't add up. Before, that waited until the owner was on site. With the remote view alongside time on site, the owner deals with them much sooner than checking on site alone allowed.
 

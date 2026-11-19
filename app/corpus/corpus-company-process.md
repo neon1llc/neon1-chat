@@ -1,11 +1,11 @@
 # How a project runs (https://neon1.tech/)
 
-Listen, propose, decide, build and hand over.
+Establish the objective, evaluate alternatives, agree scope, implement and validate, then transfer ownership.
 
-1. **Listen.** Show me how the work gets done today. One real example is enough.
-2. **Propose.** Options from quickest fix to fuller build, each with an estimate, the effort, and the result.
-3. **Decide.** You pick. Often it's a setting, a cleanup, or leaving it alone.
-4. **Build.** Small changes, each checked against the agreed measures and shown to you as it lands.
-5. **Hand over.** I check it does what we agreed, then show you and write it down, so you can run it without me. Ongoing care is optional.
+1. **Understand.** Establish the objective, existing systems, constraints, and who will own the result.
+2. **Evaluate.** Compare viable approaches, including existing products and internal execution, with costs and dependencies.
+3. **Agree.** Define deliverables, acceptance criteria, exclusions, responsibilities, schedule, and price before work starts.
+4. **Implement.** Deliver reviewable changes, test the relevant success and failure cases, and manage scope changes explicitly.
+5. **Hand over.** Review the evidence, transfer configuration and documentation, and agree maintenance and access removal.
 
-[See how it works](https://neon1.tech/1NEON/live): a guided walkthrough of a fictional project in 1NEON.
+[Explore a fictional engineering engagement](https://neon1.tech/1NEON/example). 1NEON keeps requirements, decisions, artifacts, and acceptance together. [Discuss a project](contact.md) without an account.

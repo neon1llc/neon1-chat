@@ -1,267 +1,267 @@
 {
-  "digest": "sha256:96586adc279501ba62a9ec6c234d350940330485cba246eab31a82bdbacaa91c",
-  "chars": 131103,
+  "digest": "sha256:b805b3ca8d111b75fe9aed30837e05e2239caec806e3b166796a87de457f2854",
+  "chars": 136195,
   "sources": [
     {
       "file": "corpus-company-about.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#company-about.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "48182656bfb5e380c8c07e7b09dfbe64a2c812969a6485ac0e862ccc66df1487",
-      "chars": 1161
+      "source": "local-export:chat.bundle.json#company-about.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "c6d9100992c3e459a7a4f654d2ba283980354e166432f954d3c8d584370758f4",
+      "chars": 969
     },
     {
       "file": "corpus-company-mission.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#company-mission.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "a420b33756c0cd294ffc9571f68f01fd0541de3b82893c5ed1ae900485b1d701",
-      "chars": 1246
+      "source": "local-export:chat.bundle.json#company-mission.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "148db3f7e60acea74c498652df791b155a706e6c9767e8188dd5b203eb2dd0f4",
+      "chars": 1349
     },
     {
       "file": "corpus-company-names.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#company-names.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#company-names.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "32626948a4e7691bbfebe271985427ee184ab9ac5e198d8877c299c9a0418f87",
       "chars": 1052
     },
     {
       "file": "corpus-company-contact.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#company-contact.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "211011774c7be257a5f66f366ce47e4cb0ae0cdabf6549d67eedd19b000defc4",
-      "chars": 1932
+      "source": "local-export:chat.bundle.json#company-contact.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "899061c8cfedf129302b4cfbd7f368fe820f821dcb5a7b2402babf9fb4391a5e",
+      "chars": 2083
     },
     {
       "file": "corpus-services.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#services.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "90a39fab55467dfb2c538c62de9822de6f695e554a6555fe3e715ce890e2a0c9",
-      "chars": 3801
+      "source": "local-export:chat.bundle.json#services.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "6dd72931dc2042fa9c9e35c189e0b4c008636747d14c2392447d1add20da772a",
+      "chars": 5254
     },
     {
       "file": "corpus-company-pricing.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#company-pricing.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#company-pricing.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "061e3e176ab11fc07797fd3d46c9a85bb1f2ac90d1a35971426f720df2f3e836",
       "chars": 6036
     },
     {
       "file": "corpus-company-process.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#company-process.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "a078506cf01890c2b5cc25f7869d98f52b0d38c244f85fa26ffedbebdb8f6a2f",
-      "chars": 706
+      "source": "local-export:chat.bundle.json#company-process.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "34694255d465bfc6e13b047116cc720ebbfe5c89346215a1b9e2d018ac9a3d48",
+      "chars": 967
     },
     {
       "file": "corpus-company-publishing-client-work.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#company-publishing-client-work.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#company-publishing-client-work.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "8325bffc8f22acfddd1b3b56572aa68d6bab96ca321c95e489422ad176f15a55",
       "chars": 1072
     },
     {
       "file": "corpus-policy-service-agreement.md",
       "url": "https://neon1.tech/1NEON/agreement",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#policy-service-agreement.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#policy-service-agreement.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "39bf76d4e01a9e66f4b37882f9a6d67fd3d48afb39fde8b9fd2a1bd6a10d7b62",
       "chars": 4003
     },
     {
       "file": "corpus-faq-1neon-help.md",
       "url": "https://neon1.tech/1NEON/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#faq-1neon-help.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "eae5ca043adb31b820c677a262c0066bef121756af9e924e2b2a4af8b7bb274b",
-      "chars": 20051
+      "source": "local-export:chat.bundle.json#faq-1neon-help.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "067333e3e3dd3bdd8c4f441d3d7e7f9e7bd5d06615e122d4bb862aca269bc387",
+      "chars": 20443
     },
     {
       "file": "corpus-faq-working-with-neon1.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#faq-working-with-neon1.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "7dcbd3338b552d5e6c2319da42dc213f7201bfdba4da61d173701f3932db9ffd",
-      "chars": 3321
+      "source": "local-export:chat.bundle.json#faq-working-with-neon1.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "4e567e648267e533d7913a08580ebfd62cc6662b729826c77ba19cac3eea34fa",
+      "chars": 3520
     },
     {
       "file": "corpus-case-answers-in-seconds.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#case-answers-in-seconds.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "f77f3e3596b8c9b4873960279cd029c28971efa3f09955f9ac11e9ab8ffd7957",
-      "chars": 3606
+      "source": "local-export:chat.bundle.json#case-answers-in-seconds.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "faaed6e4cb0c5eaf0d0fad4180e1dbcad3f45518e43fbef4643cd91622875dd7",
+      "chars": 3546
     },
     {
       "file": "corpus-case-intake-out-of-the-inbox.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#case-intake-out-of-the-inbox.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "37d58f678162983f5cfdb6efd75d8d9c0389154052f8321b36cb4fbac84d4e31",
-      "chars": 2773
+      "source": "local-export:chat.bundle.json#case-intake-out-of-the-inbox.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "bbdc78f5508a89e1938458d64a9972dab1da46b2f14d32f4917000824a7c2b35",
+      "chars": 3087
     },
     {
       "file": "corpus-case-one-view-of-the-shop.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#case-one-view-of-the-shop.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "ab39134715082e853499e2bcd07accc0e6d4db5b26709ff0ae95007b4f9c3837",
-      "chars": 3058
+      "source": "local-export:chat.bundle.json#case-one-view-of-the-shop.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "62056b09dd4c8ed7a88eed657c2dbbf9ccb839d353a66900ce88c23080b57503",
+      "chars": 3229
     },
     {
       "file": "corpus-case-two-offices-off-local-servers.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#case-two-offices-off-local-servers.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "6e1524780f25d667d3954ba36ccc5403fd1aa41633744122b330bdb8a4d0caac",
-      "chars": 2006
+      "source": "local-export:chat.bundle.json#case-two-offices-off-local-servers.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "12a7ea0e9b388cb554b8d6b95fa0b2d9ce69db9bdd471c9204c36461d82c50c1",
+      "chars": 2189
     },
     {
       "file": "corpus-case-security-for-non-security-people.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#case-security-for-non-security-people.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "1d914807ac3a44b2e27937a2d3b07b7d26344c70f8b51d06eb9c2be7a853ce72",
-      "chars": 1905
+      "source": "local-export:chat.bundle.json#case-security-for-non-security-people.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "2931f8876f4ec24a610a40a276b083a75df59039d67bff848a4de8ad7f03c809",
+      "chars": 2172
     },
     {
       "file": "corpus-case-cameras-to-grandmas-email.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#case-cameras-to-grandmas-email.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "ed9cd9071ba2b23c056c461a43eddca34e6197a5f02cd79e9374f5638c2a4c63",
-      "chars": 1270
+      "source": "local-export:chat.bundle.json#case-cameras-to-grandmas-email.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "947a65aebdd4389f7cceaae2e74b241c5031324dddef3f816b5ba52fa9942a68",
+      "chars": 1420
     },
     {
       "file": "corpus-case-where-neon1-started.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#case-where-neon1-started.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#case-where-neon1-started.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "c3ce407a524e683b9d74e91c9069cca5c2134c03f22a03d3175856bb42a1ab17",
       "chars": 1390
     },
     {
       "file": "corpus-product-1neon.md",
       "url": "https://neon1.tech/1NEON/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#product-1neon.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#product-1neon.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "8f33ae5bc2d91c8f16e6ae990557a01648dd33210f1efc7a57813685aad36073",
       "chars": 2311
     },
     {
       "file": "corpus-product-aws-clip.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#product-aws-clip.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#product-aws-clip.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "86e1935e3e156ccfa07891471d19b10f35c9dac565a95fcfd8e1ae9c831a478c",
       "chars": 2512
     },
     {
       "file": "corpus-product-deploy-ops.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#product-deploy-ops.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#product-deploy-ops.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "3b85fb4e47da846d86e1bc1b6143282dc1db1b47fea3ab589c7475676c0f2f63",
       "chars": 2077
     },
     {
       "file": "corpus-product-ready-secure-go.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#product-ready-secure-go.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#product-ready-secure-go.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "df98c190b077ebd888f4f1ef12f2f003ced7ca438ab8db325ac4e90cd4527a80",
       "chars": 2269
     },
     {
       "file": "corpus-policy-accessibility.md",
       "url": "https://neon1.tech/knowledge/policies/accessibility/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#policy-accessibility.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#policy-accessibility.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "763b015120de67dfc8498ebd795f4c020d19b005b536e0875d637a722f05d3ce",
       "chars": 2401
     },
     {
       "file": "corpus-policy-ai-use.md",
       "url": "https://neon1.tech/knowledge/policies/ai-use/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#policy-ai-use.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#policy-ai-use.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "d9c1f6bb01786396d5c750ca52153c2b2a91aa6b70589a3a769abb5da3be6e6a",
       "chars": 2024
     },
     {
       "file": "corpus-policy-cookies.md",
       "url": "https://neon1.tech/1NEON/cookies",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#policy-cookies.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "341c96a15377a3b776e38bea29d9bd37399c0a87a10a87a798485c0db7791c2a",
-      "chars": 5987
+      "source": "local-export:chat.bundle.json#policy-cookies.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "40b6795ee94854b8377f8763b1a9d1d7ca8c9de53c14e492fcb19d4024edcb9c",
+      "chars": 6457
     },
     {
       "file": "corpus-policy-privacy.md",
       "url": "https://neon1.tech/1NEON/privacy",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#policy-privacy.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#policy-privacy.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "7ab43acbec51503363a827c51877b698b38149c252dcd3d6069c651af04a6acd",
       "chars": 19653
     },
     {
       "file": "corpus-policy-security.md",
       "url": "https://neon1.tech/knowledge/policies/security/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#policy-security.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#policy-security.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "7d49a2af92c94fc66c2182d7a828f03ce9da8922d581b89581b66e3e829dc892",
       "chars": 2030
     },
     {
       "file": "corpus-policy-terms.md",
       "url": "https://neon1.tech/1NEON/terms",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#policy-terms.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
+      "source": "local-export:chat.bundle.json#policy-terms.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
       "sha256": "f3a7ce6bab03278cdaa32017cea7c5b3972ba147d5f359266a1c45dbd6080b55",
       "chars": 7049
     },
     {
       "file": "directive-neo-chat.md",
       "url": "https://neon1.tech/",
-      "source": "https://github.com/neon1llc/neon1-corpus/releases/download/v0.48.0/chat.bundle.json#neo-chat.md",
-      "revision": "neon1-corpus v0.48.0",
-      "fetched": "2026-11-16T22:59:09.165Z",
-      "sha256": "f2f14a4e49a910908fcb128637b66dacf16e65642fb438920d3815a4616d77b6",
-      "chars": 6138
+      "source": "local-export:chat.bundle.json#neo-chat.md",
+      "revision": "neon1-corpus local candidate e67b72d3a0cbc939c83200fa4196d334c1e8588f; bundle sha256:7659ef348ceeedc02225d8c449ca76612db91ac677f801795d792d10e0e04352",
+      "fetched": "2026-11-19T13:00:01.374Z",
+      "sha256": "bd84e27262b3a5a725c8835bcbe76461277b9ea608066f4d0c154350c71d2c7a",
+      "chars": 7368
     },
     {
       "file": "repo-neon1-site.md",

@@ -4,6 +4,8 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 
 ## Unreleased
+- Neo treats businesses, engineering teams, and individuals as capable buyers; compares existing tools and internal execution; and avoids unsupported platform commitments or audit and training credentials. Six new synthetic buyer questions extend the evaluation set.
+- Knowledge and directives follow an explicitly identified local corpus candidate, with case-study attribution and evidence limits preserved. Model and judged runtime evaluation remain required before release.
 
 ## v0.3.1 - 2026-11-17
 

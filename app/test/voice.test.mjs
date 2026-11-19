@@ -90,7 +90,7 @@ test("drops outcome percentages and borrowed client claims, and rewrites more fi
 
 test("guardClaims names a fitting case study once", () => {
   const out = guardClaims("Cloud storage helps.\n\nEmail hello@neon1.tech.", "Should we move our file server to the cloud?");
-  assert.match(out, /Two offices off local servers[^]*hello@neon1\.tech/);
+  assert.match(out, /Two-site infrastructure migration[^]*hello@neon1\.tech/);
   const has = "The two offices case study fits.";
   assert.equal(guardClaims(has, "Should we move our file server to the cloud?"), has);
   assert.match(guardClaims("Use a connector.", "Can orders from Instagram messages go into a sheet?"), /fictional bakery/);

@@ -30,11 +30,11 @@ For anything your business can't go a day without, I take the work only when som
 
 ## How long does a project take?
 
-Small jobs take a week or two, medium ones two to four weeks, and bigger ones four to six. I take a few clients at a time, so each gets my full attention.
+Schedule depends on scope, dependencies, access, review time, and current capacity. A focused assessment and an implementation have different requirements. The proposal states the agreed milestones and dates.
 
 ## How is the cost worked out?
 
-After we talk, I send a short proposal with a few options, each with what it covers, its upkeep, and its cost. You pick, and the cost changes only if you approve a change.
+After we talk, I send a scoped proposal with deliverables, validation, ownership, ongoing costs, and price. Alternatives appear where they help the decision. The cost changes only if you approve a change.
 
 Every option has the same security baseline: multi-factor sign-in, the least access the job needs, encryption that fits the data, a tested restore, and a way back from every big change. A smaller option does less, not worse. See [how I price my work](../engagement/pricing.md).
 
@@ -44,9 +44,9 @@ Invoices come through [1NEON](../products/1neon.md), in the project they belong 
 
 A project usually starts with a deposit, and the rest is billed when you accept the handover. An estimate bills only the hours worked, and never passes its high end without your approval. Anything I buy for you is paid back at cost, with no markup.
 
-## Do you run security training?
+## Do you offer security workshops?
 
-Yes, for groups from parents and teachers to engineers and executives: phishing, fraud, data brokers, passwords, networks, cameras, and physical security. For organizations I add privacy, data handling, and incident response.
+Informational workshops and awareness resources can cover relevant risks, account security, data handling, and incident preparedness. They do not confer a certification or constitute formal assurance. [Security readiness](../engagement/index.md#security-readiness) also includes scoped technical assessment and implementation support.
 
 ## What don't you do?
 

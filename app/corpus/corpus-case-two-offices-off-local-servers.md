@@ -1,4 +1,4 @@
-# Two offices off local servers (https://neon1.tech/)
+# Two-site infrastructure migration (https://neon1.tech/)
 
 The app, database, and files lived on two local servers both offices used.
 
@@ -6,13 +6,13 @@ The app, database, and files lived on two local servers both offices used.
 
 neon1 engagement, 2025
 
-**2 servers · 2 offices** · no app rewrite
+**Phased infrastructure migration** · client technical owner
 
 | | In short |
 |---|---|
 | **The problem** | The app, database, and files lived on two local servers both offices used. |
 | **The work** | Moved them to AWS with their technical lead, linked over a VPN. |
-| **The results** | Re-ran daily tasks from each office and reconciled every record. |
+| **The results** | Migration checks are described by the author; underlying records are not published. |
 | **After handover** | Change more only when the data says so. |
 
 ## The problem
@@ -29,6 +29,8 @@ He led the inventory and dependency discovery. I owned the AWS design, sizing, a
 - Data was seeded ahead, and the cutover kept a fallback until both offices signed off.
 
 ## The results
+
+This is an author-reported implementation account. The checks below describe the reported project work, not an independent assurance review.
 
 | Check                              | Result                           |
 |------------------------------------|----------------------------------|

@@ -1,36 +1,69 @@
 # Services (https://neon1.tech/)
 
-Mostly workflow projects for owner-run businesses, plus cloud engineering, office networks, and security training.
+Workflow automation, cloud and AI engineering, networks and connected systems, and security readiness: buying situations, deliverables, alternatives, and scope limits.
 
-Most of my work is for owner-run businesses: the orders, intake, invoices, and records that get typed into more than one place, or that live in one person's head. A typical first project connects one of those flows end to end in **2 to 4 weeks**, with the steps written down for your staff. I also take three other kinds of work.
+neon1 provides independent engineering and technology consulting for businesses, technical teams, and individuals. I take responsibility for a defined assessment, design, integration, or implementation, within the scope and capacity agreed for the project.
 
-## Which one sounds like you
+## Workflow automation
 
-| If this sounds like you | What I'd do | A first project | Where to start |
-|---|---|---|---|
-| **You run a small business**, and orders, forms, or invoices get typed into more than one place | **Business workflows.** Connect one flow end to end, with the steps written down | 2 to 4 weeks | [How a workflow project goes](../guides/use-case-workflows.md) |
-| **You lead a technical team**, and your cloud setup, deploys, or documents need an engineer for a few weeks | **Cloud and AI engineering.** One service moved to infrastructure as code with checked, reversible deploys, or a document assistant on one approved library | 4 to 6 weeks, in phases for larger builds | [How a cloud project goes](../guides/use-case-cloud.md) |
-| **Your office or home** has Wi-Fi that misses rooms, cameras that don't alert, or devices nobody wrote down | **Networks and devices.** Coverage checked room by room, devices on their own network, everything documented | 1 to 2 weeks for one office | [Getting ready for a first call](../guides/first-call.md) |
-| **Your team or group** needs to spot phishing and fraud, or your company is heading into a SOC 2 audit | **Security training and readiness.** A plain-language session on phishing, fraud, and passwords, or a SOC 2 readiness review that lists what to fix before the audit | 1 to 3 weeks | [How a session goes](../guides/use-case-security-awareness.md) |
+Integrate existing systems, automate business processes, and build software for requirements that standard products do not adequately cover. Projects can address data synchronization, operational visibility, reconciliation, approvals, and exception handling.
 
-Each project is priced in a proposal you can say no to. [How I price my work](pricing.md) explains how.
+### When it fits
 
-## Who does what
+You already use capable systems, but a cross-system requirement needs engineering: incompatible identifiers, incomplete APIs, delayed updates, or a new customer-facing workflow. A native connector or integration platform may be sufficient.
 
-| Service | What you keep doing | What I don't do |
-|---|---|---|
-| Business workflows | Your staff run the new flow day to day, with written steps | Keep your accounts or data. They're yours, with a clean way out at any time |
-| Cloud and AI engineering | Your team runs it after handover, and anything you can't go a day without has someone on your side who runs it | Promise round-the-clock response. Care plans set response times within working hours |
-| Networks and devices | You keep the equipment, its accounts, and the written-down setup | Repair electronics. On-site work is within about 30 miles of Queens, NY |
-| Security training and readiness | Your people change their own settings, with help | Issue a SOC 2 report or give legal advice. The audit opinion belongs to an independent CPA firm |
+### Deliverables and boundaries
 
-## Similar past work
+An integration map, data ownership rules, a working configuration or implementation, exception handling, and acceptance checks. Vendor access, API terms, data quality, recurring costs, and maintenance responsibilities are established before implementation. Manual checks and spreadsheets stay where they serve the work.
 
-| Service | Similar work |
-|---|---|
-| Business workflows | [One view of the business](../case-studies/one-view-of-the-shop.md), a neon1 engagement, and [Intake, out of the shared inbox](../case-studies/intake-out-of-the-inbox.md), a neon1 subcontracted engagement |
-| Cloud and AI engineering | [Two offices off local servers](../case-studies/two-offices-off-local-servers.md), a neon1 engagement, and [Answers in seconds, with sources](../case-studies/answers-in-seconds.md), a neon1 subcontracted engagement |
-| Networks and devices | [From cameras to Grandma's email](../case-studies/cameras-to-grandmas-email.md), founder experience |
-| Security training and readiness | [Security for non-security people](../case-studies/security-for-non-security-people.md), a neon1 engagement |
+[Explore a business systems integration](../guides/use-case-workflows.md).
 
-Start with a [free 1NEON account](https://neon1.tech/1NEON/?signup=1), or [book a call](contact.md) and bring the one problem that costs you the most.
+## Cloud and AI engineering
+
+Assess or improve a defined part of your cloud architecture, software delivery, or AI application. Work can include migrations, infrastructure as code, deployment controls, reliability, cost analysis, permission-aware retrieval, and evaluation.
+
+### When it fits
+
+An engineering team wants an independent architecture review, a scoped migration, a specialist integration, or a proof of concept with explicit acceptance criteria. I work within your repositories, conventions, security requirements, and change process.
+
+### Deliverables and boundaries
+
+Depending on the scope: findings and alternatives, reviewed infrastructure or application changes, test evidence, rollback procedures, and handover to the existing team. AI work compares existing products and deterministic software, checks data permissions and evaluation quality, and defines human responsibility. A demonstration alone does not establish production readiness. No 24/7 operations or team-sized migration commitment.
+
+[Explore a focused cloud modernization](../guides/use-case-cloud.md).
+
+## Networks and connected systems
+
+Design and integrate networks, devices, and local infrastructure for connectivity, security, interoperability, and monitoring. Scope may include segmentation, remote access, storage, connected devices, and resilience.
+
+### When it fits
+
+A business or individual needs a defined capability across an existing environment: isolated device networks, secure remote access, monitoring across systems, or a planned infrastructure change. Basic setup and troubleshooting are also appropriate when that is the need.
+
+### Deliverables and boundaries
+
+A design and equipment recommendation, agreed configuration and integration, a network diagram, access ownership, and recovery and maintenance instructions. Physical installation, electrical work, licensed security-system work, and safety-critical systems require appropriately qualified providers. On-site availability follows the [service area](contact.md).
+
+[Prepare for a project discussion](../guides/first-call.md).
+
+## Security readiness
+
+Assess technical risks, strengthen controls, and prepare evidence for a security review. Work can cover identity and access, system configuration, network and cloud controls, data protection, recovery, and technical remediation.
+
+### When it fits
+
+An organization needs to address a customer security requirement, assess a change, validate recovery, or prepare for a review. The relevant risks and existing controls determine the work. SOC 2 and other frameworks apply only where the engagement requires them.
+
+### Deliverables and boundaries
+
+Prioritized findings, a remediation plan, agreed implementation, and evidence of the checks performed. Informational workshops and awareness resources are available where useful. These are not certified training, a penetration test, legal advice, a compliance guarantee, or an independent audit opinion.
+
+[Explore a security readiness review](../guides/use-case-security-awareness.md).
+
+## Evidence and engagement
+
+The [project accounts](https://neon1.tech/#projects) distinguish neon1 engagements, subcontracted work, and founder experience. They describe technical work and its evidence limits. Independent software and fictional demonstrations are identified separately.
+
+Start with a technical assessment, architecture evaluation, focused implementation, or phased project. A proposal defines the result, assumptions, exclusions, ownership, validation, schedule, and price. Alternatives are included when they offer a meaningful choice. Ongoing support is agreed separately.
+
+[Pricing](pricing.md) gives existing illustrative ranges, not a ceiling on scope or a quote. [Email or book a call](contact.md) to discuss your requirements. A 1NEON account is optional.

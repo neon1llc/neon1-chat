@@ -1,4 +1,4 @@
-# Intake, out of the shared inbox (https://neon1.tech/)
+# Patient intake and EHR integration (https://neon1.tech/)
 
 Intake ran through one inbox, with staff chasing and retyping documents.
 
@@ -6,13 +6,13 @@ Intake ran through one inbox, with staff chasing and retyping documents.
 
 neon1 subcontracted engagement, 2026
 
-**2.6 days → 3.4 hours** · 24 → 8 min staff time
+**Patient intake integration** · subcontracted implementation
 
 | | In short |
 |---|---|
 | **The problem** | Intake ran through one inbox, with staff chasing and retyping documents. |
 | **The work** | An AWS portal where patients upload once and staff see what's complete. |
-| **The results** | Compared four weeks before and after. |
+| **The results** | Before-and-after figures are author-reported, not independently verified. |
 | **After handover** | I maintain it and tune it as the practice grows. |
 
 ## The problem
@@ -21,7 +21,7 @@ A new practice and its sister location ran intake through a shared Microsoft 365
 
 ## The work
 
-I mapped the process with staff, separating patient waiting time from staff handling time, then built a Terraform-managed serverless portal. [Xenoss](https://xenoss.io) held the contract, brought me in as a subcontractor, and helped on design and maintenance.
+I mapped the process with staff, separating patient waiting time from staff handling time, then built a Terraform-managed serverless portal. The contracting consultancy brought me in as a subcontractor and helped on design and maintenance.
 
 - CloudFront, WAF, and a private S3 site serve the portal. API Gateway, Cognito, and Python Lambda run the workflow.
 - Each intake has one state in DynamoDB. Documents upload to an encrypted S3 vault, locked until a malware scan passes.
@@ -29,6 +29,8 @@ I mapped the process with staff, separating patient waiting time from staff hand
 - Emails never include patient details, and access, encryption, and audit logging were set up front.
 
 ## The results
+
+These figures are author-reported from project write-ups. They have not been independently verified, and the original measurement records are not available for review. They describe the reported evaluation, not a guarantee or a prediction for another project.
 
 | Measure                                      | Before             | After      |
 |----------------------------------------------|--------------------|------------|
@@ -41,4 +43,4 @@ Four weeks before and after, same definitions. At about 250 intakes a month, tha
 
 ## After handover
 
-The EHR stays the clinical record. Xenoss and I maintain the portal, watch the measures, and tune it as both locations grow.
+The EHR stays the clinical record. The contracting consultancy and I maintain the portal, watch the measures, and tune it as both locations grow.
