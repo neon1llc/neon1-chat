@@ -2,7 +2,7 @@
 
 A small business's systems each had their own screen, and none showed the business as a whole.
 
-*small local business · workflows*
+*small local business · automation*
 
 neon1 engagement, 2025
 

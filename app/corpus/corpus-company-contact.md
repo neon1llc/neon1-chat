@@ -21,7 +21,7 @@ How to reach neon1, when, and what the first call covers.
 
 ## Availability and urgent issues
 
-I work in planned appointments on weekday evenings and weekends, with no 24/7 or emergency response. If something can't wait, such as a security incident in progress, an outage, or fraud on an account, contact a provider with emergency coverage, and your bank or the service involved, first. Ongoing care after a project, with any response times, is agreed in writing before it starts.
+I work by appointment on weekday evenings and weekends, not around the clock. If something can't wait, such as a security incident in progress, an outage, or fraud on an account, contact a provider with emergency coverage first, and your bank or the service involved. Response times for ongoing care are agreed in writing before it starts.
 
 ## Report a bug
 

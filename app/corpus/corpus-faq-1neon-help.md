@@ -92,8 +92,8 @@ Yes. For a fix of a few hours, I start a **Quick fix** with no proposal. I send 
 ### What is the calendar on Home?
 Due dates, milestones, project targets, and your organization's events, a month at a time. Choose a day to see them. Editors add leave, closures, meetings, or care plan dates, one-off or repeating. [Watch it](https://neon1.tech/1NEON/live?play=calendar).
 
-### What is Insights?
-Charts from your organization's data, such as open and overdue work, on-time finishes, and days to a decision. The page explains each number. [Watch it](https://neon1.tech/1NEON/live?play=observe).
+### Where are the charts?
+On Home, under Visuals in View: finished per week, project health, and delivery (open and overdue work, on-time finishes, days to a decision, measures at target), beside projects at a glance and by layer. Hover a number for how it's counted. [Watch it](https://neon1.tech/1NEON/live?play=observe).
 
 ## Proposals, decisions, and signing
 
@@ -177,6 +177,9 @@ You can still sign in with an emailed code. The second step is only for admin ac
 
 ### My email address changed.
 Your email is how 1NEON knows you, so you can't change it on your profile. Ask an admin to invite the new address and deactivate the old one, or email [hello@neon1.tech](mailto:hello@neon1.tech). Earlier work stays under the old address.
+
+### My account says it's suspended.
+You can still sign in, read everything, and change your profile. Nothing is deleted. Press Ask to recommission on the banner and say why; an admin can ask for the whole organization or a colleague. An organization nobody opens for 60 days is suspended too, after reminders by email.
 
 ### Who do I ask for access?
 An admin of your organization. If you don't know who that is, or neon1's access needs to change, email [hello@neon1.tech](mailto:hello@neon1.tech).
