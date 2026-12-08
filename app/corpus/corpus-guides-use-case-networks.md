@@ -1,6 +1,6 @@
-# Networks and connected systems (https://neon1.tech/)
+# Networks, connected devices, and IoT (https://neon1.tech/)
 
-Designing and integrating networks and connected devices: when it's worth doing, what I deliver, and how I work with installers and licensed trades.
+Designing and integrating networks, devices, and connected environments: when it's worth doing, what I deliver, and how I work with installers and licensed trades.
 
 ## When it's worth doing
 

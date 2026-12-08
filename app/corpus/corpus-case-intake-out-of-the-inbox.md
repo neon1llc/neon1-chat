@@ -2,7 +2,7 @@
 
 Patient intake ran through a shared inbox and a slow EHR, with staff chasing documents by email.
 
-*dermatology practice · software*
+*dermatology practice · workflows*
 
 neon1 subcontracted engagement, 2026
 
