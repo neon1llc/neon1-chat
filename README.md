@@ -69,7 +69,7 @@ The corpus comes as one file, `chat.bundle.json` on the release, and each docume
 
 `app/corpus/manifest.json` records each file's URL, the corpus release or commit read, when it was fetched, and its digest, plus one digest for the whole corpus. The function reads only the files the manifest lists.
 
-`refresh.yml` rebuilds the corpus every Monday from the latest corpus release and opens a pull request for any change. CI runs on it, and merging it deploys. Run `npm run eval` after changing the prompt or the model.
+`refresh.yml` rebuilds the corpus every Monday from the latest corpus release and, for any change, pushes a branch and opens an issue that links to its pull request. CI runs on the branch, and merging deploys. Run `npm run eval` after changing the prompt or the model.
 
 ## Operating it
 

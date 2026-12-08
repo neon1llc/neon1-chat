@@ -11,6 +11,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ### Fixed
 - Booking links go to calendly.com/book-neon1/initial. The old link stopped working.
+- The weekly corpus refresh runs again: it pushes its branch and opens an issue linking to the pull request.
 
 ## v0.5.0 - 2026-11-25
 

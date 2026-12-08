@@ -1,6 +1,7 @@
 # .github/workflows/refresh.yml - Keep the assistant's corpus in step with neon1-corpus's latest release:
-# rebuild it every Monday (or on demand) and open a pull request for any change, so a refreshed
-# corpus ships through the same checks and review as any other change.
+# rebuild it every Monday (or on demand) and, for any change, push a branch and open an issue that links
+# to it, so a refreshed corpus ships through the same checks and review as any other change. The
+# organization keeps Actions from opening pull requests, since that same switch lets them approve.
 
 name: refresh
 
@@ -9,7 +10,7 @@ on:
     - cron: "17 11 * * 1"
   workflow_dispatch:
 
-# Read-only by default; the job adds what it needs to push a branch, open a PR, and start CI
+# Read-only by default; the job adds what it needs to push a branch, open an issue, and start CI
 permissions:
   contents: read
 
@@ -18,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
+      issues: write
       actions: write
 
     steps:
@@ -36,9 +37,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      # git status, not git diff, so new and deleted files count as changes too. Pushes and PRs
+      # git status, not git diff, so new and deleted files count as changes too. Pushes
       # made with this token don't start workflows, so CI is started on the branch explicitly
-      - name: Open a pull request for a changed corpus
+      - name: Offer a changed corpus for review
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -54,7 +55,8 @@ jobs:
           git add -A app/corpus
           git commit -m "chore: refresh the corpus from neon1-corpus"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" \
-            --title "chore: refresh the corpus from neon1-corpus" \
-            --body "Weekly rebuild from the sources in scripts/build-corpus.mjs. app/corpus/manifest.json lists each source's URL, revision, and digest. Merging deploys it."
           gh workflow run ci.yml --ref "$branch"
+          gh issue create --title "Corpus refresh ready to review ($(date -u +%Y-%m-%d))" \
+            --body "The weekly rebuild changed the corpus. app/corpus/manifest.json lists each source's URL, revision, and digest. Merging deploys it.
+
+          [Open the pull request](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1)"
