@@ -247,6 +247,8 @@ resource "aws_budgets_budget" "bedrock" {
     threshold_type             = "PERCENTAGE"
     notification_type          = "FORECASTED"
     subscriber_email_addresses = [var.alert_email]
+    # account/ in neon1-aws-infrastructure owns this topic, which sends the alert through neon1-notify
+    subscriber_sns_topic_arns = ["arn:aws:sns:us-east-1:${local.account}:neon1-cost-alerts"]
   }
 
   notification {
@@ -255,6 +257,8 @@ resource "aws_budgets_budget" "bedrock" {
     threshold_type             = "PERCENTAGE"
     notification_type          = "ACTUAL"
     subscriber_email_addresses = [var.alert_email]
+    # account/ in neon1-aws-infrastructure owns this topic, which sends the alert through neon1-notify
+    subscriber_sns_topic_arns = ["arn:aws:sns:us-east-1:${local.account}:neon1-cost-alerts"]
   }
 }
 
