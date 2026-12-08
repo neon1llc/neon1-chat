@@ -2,14 +2,13 @@
 
 Everything neon1 has done since it was formed in July 2025, dated and linked to its record: filings, accounts, client work, products, releases, and decisions.
 
-Each line links to its record where the record is public: the [state registration](registration.md), a case study, a project's release notes on [GitHub](https://github.com/neon1llc), or the domain registry. "Account record" means a dated confirmation from the service, kept privately. A year without a month means the record gives only the year. Client names stay private, as the case studies explain.
-
-New lines are added as things happen.
+Each line links to its record: the [state registration](registration.md), a case study, release notes on [GitHub](https://github.com/neon1llc), or the domain registry. Client names stay private.
 
 ## Before neon1
 
 | When | What happened | Record |
 |---|---|---|
+| September 2018 | Began my engineering career, in cloud and DevOps | [About](about.md) |
 | Before July 2025 | Technology setup and online safety guidance with a school community in Queens | [Where neon1 started](../case-studies/where-neon1-started.md) |
 | February 2025 | Cameras, a home network, and account security for my family, as personal work | [Home technology and account security](../case-studies/cameras-to-grandmas-email.md) |
 
@@ -23,22 +22,22 @@ New lines are added as things happen.
 | August 13 | neon1's AWS account opened, the home of everything it runs | Account record |
 | August 14 | GitHub organization opened | [github.com/neon1llc](https://github.com/neon1llc) |
 | August 18 | NEON1 registered as the name the company does business under | [Certificate of assumed name](registration.md), assumed name ID 7690257 |
+| August to October | First business client: point-of-sale and order tracking joined into one view for a small local business | [Operations integration and monitoring](../case-studies/one-view-of-the-shop.md) |
 | September 7 | neon1.tech first published | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.0 |
 | October 28 | Site update | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.1 |
+| October to November | Two offices' servers moved to AWS for an automotive business | [Two-site server migration](../case-studies/two-offices-off-local-servers.md) |
 | November 2 | Site update | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.2 |
-| 2025 | First business client: operations integration and monitoring for a small local business | [Case study](../case-studies/one-view-of-the-shop.md) |
-| 2025 | Two-site server migration to AWS for an automotive business | [Case study](../case-studies/two-offices-off-local-servers.md) |
 | 2025 | AWS Certified Cloud Practitioner | Certificate |
 
 ## 2026
 
 | When | What happened | Record |
 |---|---|---|
-| 2026 | Permission-aware document assistant for an accounting firm, as a subcontractor | [Case study](../case-studies/answers-in-seconds.md) |
-| 2026 | Patient intake portal for a dermatology practice, as a subcontractor | [Case study](../case-studies/intake-out-of-the-inbox.md) |
 | 2026 | Postgraduate program in AI and machine learning, University of Texas at Austin | Certificate |
 | July 2 | Registered agent and address for service updated | [Certificate of change](registration.md), filing 260702004758 |
 | August 25 | Upwork profile published | Account record |
+| September to October | Document lookups at an accounting firm cut from about 5 minutes to 14 seconds, as a subcontractor | [Permission-aware document assistant](../case-studies/answers-in-seconds.md) |
+| September to October | Patient intake at a dermatology practice cut from 2.6 days to 3.4 hours, as a subcontractor | [Patient intake portal](../case-studies/intake-out-of-the-inbox.md) |
 | November 6 | Booking page for first calls opened | [Book a call](../engagement/contact.md) |
 | November 6 | Email from neon1.tech set up with signed sending | Account record |
 | November 9 | neon1's writing gathered into one public library, shared by the site, 1NEON, and Neo | [neon1-corpus](https://github.com/neon1llc/neon1-corpus) |
