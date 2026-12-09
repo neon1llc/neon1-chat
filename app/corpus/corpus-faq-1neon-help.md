@@ -40,12 +40,15 @@ No. The assessment and the call are separate ways in. **Next step** has **Book a
 In a new account, yes: while an outline is unfinished and nothing is waiting for me, tips arrive about 3 and 7 days after your last change, then no more. Turn them off under **Outline tips** in your profile's **Notifications**. Clients don't get them unless they turn them on.
 
 ### How do I hide or bring back Get to know 1NEON?
-Choose **Hide** on the card. To bring it back, open your profile and choose **Show Get to know 1NEON on Home** under Tutorial.
+On Home, open **View** and switch it under Shortcuts. Your profile also brings it back, under Help.
 
 ## Projects and the four layers
 
 ### What are Needs, Execute, Observe, and Normalize?
 The four layers of every project. **Needs** is what you want and the options, **Execute** the work, **Observe** the results against the goals, and **Normalize** the handover, training, and care. [Watch it](https://neon1.tech/1NEON/live).
+
+### What are Overview, Page, Updates, Board, Timeline, and NEON?
+Six ways to see one project. Overview says what it is and where it stands. Page is a shared page to write on. Updates is the conversation, emailed to everyone on the project. Board moves its items as cards, Timeline plans them by date, and NEON shows the four layers. Everyone sees the same work, and your pick is remembered.
 
 ### What should I do first on a project?
 Read **Next step** at the top. It says what has to happen now and who it's waiting on. On a new project, **Ready for Execute** says what to write next. [Watch it](https://neon1.tech/1NEON/live?play=propose).
@@ -84,7 +87,7 @@ Every project as a card in its stage. Hold a card to move it, or use its **Move 
 Under **Projects**, **Timeline** draws each project from start to target date, colored by layer. The dashed line is today, the diamond the target, and red stripes time past the target. [Watch it](https://neon1.tech/1NEON/live?play=care).
 
 ### How do I start a project?
-Choose **New project** and answer a few questions. It starts with a checklist you can change later. [Watch it](https://neon1.tech/1NEON/live?play=start).
+Choose **New project**, name it, and pick how you like to see the work. Add the rest now or later. [Watch it](https://neon1.tech/1NEON/live?play=start).
 
 ### Is there a simpler way for a small job?
 Yes. For a fix of a few hours, I start a **Quick fix** with no proposal. I send one quote: an estimate capped at the most hours quoted, or a fixed price when the job is small and well defined. Nothing is paid up front. **Next step** says **Approve the quote**, and you sign once. When it's fixed, you accept that one step with your signature, and I send one invoice. Your organization still signs the service agreement once before its first approval.
@@ -170,7 +173,7 @@ A sign-in with your face, fingerprint, or device PIN instead of a code. It's phi
 Open your profile from the menu to change your name, title, time zone, menu, or notifications. Most changes save by themselves. The theme and dark mode switches are at the bottom of the menu. [Watch it](https://neon1.tech/1NEON/live?play=profile).
 
 ### How do I sign out?
-Open the menu, tap the sign-out icon beside your name, then tap **Sign out**. Or choose **Sign out** on your profile.
+Open the menu, tap the sign-out icon at the top, then tap **Sign out**. Or choose **Sign out** on your profile.
 
 ### I lost my phone or my authenticator app.
 You can still sign in with an emailed code. The second step is only for admin actions. If you have another method, confirm with it, then remove the lost one and add a new one. If you've lost every method, email [hello@neon1.tech](mailto:hello@neon1.tech) from your account's address. Email alone isn't enough, since a stolen mailbox is what the second step guards against, so I confirm who you are by calling a number already on record (never one from the email), plus another admin's written OK if your organization has one. Then I remove the lost methods, record it, and email you. Only admin actions wait meanwhile. There's no self-service reset.
