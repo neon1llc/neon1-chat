@@ -47,6 +47,6 @@ Each setup runs without me, and the people who use it know how it works.
 
 ## After handover
 
-The owners run each setup themselves and reach out when something new comes up. The same habits carry into neon1's paid work: use what's already there, add only what's missing, and explain it in plain words.
+The owners run each setup themselves and call when something new comes up. The same habits carry into neon1's paid work: use what's already there, add only what's missing, and explain it in plain words.
 
 See also [where neon1 started](where-neon1-started.md) and [home technology and account security](cameras-to-grandmas-email.md), and the [history](../company/history.md).

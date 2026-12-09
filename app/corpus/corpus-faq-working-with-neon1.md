@@ -4,7 +4,7 @@ Short answers on where, when, how long, cost, and how data is handled.
 
 ## Do you come on site?
 
-Yes, within about 30 miles of Queens, NY. Otherwise I work remotely across the US, or on your network through a connection I remove when the job's done. Outside the US, ask.
+Yes, within 30 miles of Queens, NY. Otherwise I work remotely across the US, or on your network through a connection I remove when the job's done. Outside the US, ask.
 
 ## When do you work?
 

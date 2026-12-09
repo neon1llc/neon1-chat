@@ -26,6 +26,10 @@ One loop runs through everything. I research and decide, then polish and build w
 
 Neo, the chat on neon1.tech and in 1NEON, is an automated assistant and says so. It answers from neon1's public documents, can't take actions, and doesn't keep your messages. It's run against a fixed set of prospect questions before it changes, and its rules are public in [Neo's directives](../neo/chat.md). When it can't answer, it offers me by email or a call.
 
+## Trin
+
+Trin, the project assistant inside 1NEON, answers questions about your organization's own projects, items, and pages, with a link to where it found each answer. It's an automated assistant too: it suggests, can't change anything, and keeps neither your questions nor its answers. What it sends to its model, and for how long its search index lasts, is in the [privacy policy](privacy.md).
+
 ## AI in what I build for you
 
 AI features inside a system I build for you are a separate matter. They're tested and released under the [AI quality and oversight](../standards/ai-quality.md) standard.

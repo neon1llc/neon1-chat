@@ -1,8 +1,8 @@
 # History (https://neon1.tech/)
 
-Everything neon1 has done, from the first free projects in 2024 to today, dated and linked to its record: community work, filings, client work, products, releases, and decisions.
+What neon1 has done, from the first free projects in 2024 to today, with links to the public records: community work, filings, client work, products, releases, and decisions.
 
-From the first free projects in 2024 to today. Each line links to its record: the [state registration](registration.md), a case study, release notes on [GitHub](https://github.com/neon1llc), or the domain registry. Client and personal names stay private.
+From the first free projects in 2024 to today, with links to the public records: the [state registration](registration.md), case studies, release notes on [GitHub](https://github.com/neon1llc), and the domain registry. Client and personal names stay private.
 
 ## 2024
 
@@ -56,8 +56,8 @@ From the first free projects in 2024 to today. Each line links to its record: th
 | March | Practical security and AI workshops for small businesses | Workshops |
 | July 2 | Registered agent and address for service updated | [Certificate of change](registration.md), filing 260702004758 |
 | August 25 | Upwork profile published | Account record |
-| September to October | Document lookups at an accounting firm cut from about 5 minutes to 14 seconds, as a subcontractor | [Permission-aware document assistant](../case-studies/answers-in-seconds.md) |
-| September to October | Patient intake at a dermatology practice cut from 2.6 days to 3.4 hours, as a subcontractor | [Patient intake portal](../case-studies/intake-out-of-the-inbox.md) |
+| September to October | A permission-aware document assistant for an accounting firm, as a subcontractor | [Permission-aware document assistant](../case-studies/answers-in-seconds.md) |
+| September to October | A patient intake portal for a dermatology practice, as a subcontractor | [Patient intake portal](../case-studies/intake-out-of-the-inbox.md) |
 | November 6 | Booking page for first calls opened | [Book a call](../engagement/contact.md) |
 | November 6 | Email from neon1.tech set up with signed sending | Account record |
 | November 9 | neon1's writing gathered into one public library, shared by the site, 1NEON, and Neo | [neon1-corpus](https://github.com/neon1llc/neon1-corpus) |
