@@ -39,7 +39,7 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm test
@@ -143,7 +143,7 @@ jobs:
       - if: env.superseded != 'yes'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 24
 
       # Short-lived credentials through GitHub OIDC; the role trusts only this repo's main branch
       - if: env.superseded != 'yes'

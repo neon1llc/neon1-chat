@@ -135,7 +135,7 @@ resource "aws_iam_role_policy" "chat" {
 resource "aws_lambda_function" "chat" {
   function_name                  = local.name
   role                           = aws_iam_role.chat.arn
-  runtime                        = "nodejs22.x"
+  runtime                        = "nodejs24.x"
   architectures                  = ["arm64"]
   handler                        = "src/handler.handler"
   memory_size                    = 256
