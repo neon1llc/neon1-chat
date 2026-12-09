@@ -215,9 +215,9 @@ test("a reply that decides HIPAA applies to the visitor becomes a pointer to a p
   assert.equal(guardClaims(general, q), general);
 });
 
-test("a flat 'neon1 doesn't set up laptops' becomes 'the pages don't list it'", () => {
+test("a flat 'neon1 doesn't set up laptops' becomes what general tech support covers", () => {
   const out = guardClaims("neon1 doesn't set up laptops or handle hardware installation. A local IT provider does that.", "Give me a fixed price right now for setting up 5 new laptops.");
-  assert.match(out, /^The pages don't list laptop or hardware setup, so a call settles whether it fits\. A local IT provider does that\.\n\nA fixed price or estimate comes in a proposal after the free call\. The \[pricing page\]/);
+  assert.match(out, /^Setting up computers, phones, and printers is part of neon1's general tech support, and a call settles the scope\. A local IT provider does that\.\n\nA fixed price or estimate comes in a proposal after the first call\. The \[pricing page\]/);
   // The proposal line is not repeated when the reply already says it
   const said = "A proposal sets the price.";
   assert.equal(guardClaims(said, "Can I get a quote?"), said);
@@ -236,6 +236,7 @@ test("a reply that names the free call gets the booking route, and a mid-sentenc
   const out = ensureHuman("I can't guarantee that. The exact timeline comes in a proposal after a free 30-minute call.", "Will you guarantee the project finishes on time?");
   assert.match(out, /Pradeep can help directly/);
   assert.equal(ensureHuman("Usually a day.", "How long does a sync take?"), "Usually a day.");
+  assert.match(ensureHuman("Timing comes in a proposal after the first call.", "When could this start?"), /Pradeep can help directly/);
   assert.equal(neon1Voice("If you need one now, I can help design and build it."), "If you need one now, neon1 can help design and build it.");
 });
 

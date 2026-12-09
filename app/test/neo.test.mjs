@@ -123,7 +123,7 @@ test("the prompt carries the no-unstated-claims, BAA, and human-route rules", ()
   const p = systemPrompt("SRC", "DIR");
   assert.match(p, /certification, credential, or capability/);
   assert.match(p, /Business Associate Agreement \(BAA\)/);
-  assert.match(p, /always end with Pradeep's email or the free call/);
+  assert.match(p, /always end with Pradeep's email or the first call/);
 });
 
 test("reply() adds the human route to an urgent turn's answer", async () => {

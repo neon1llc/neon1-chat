@@ -20,7 +20,7 @@ Help with the computers, phones, accounts, Wi-Fi, and smart-home devices a perso
 
 ## How it works
 
-Remote by default, or on site within about 30 miles of Queens, NY. When you can do it yourself, I show you how. Bigger needs, such as a new network or cameras, become a [networks project](use-case-networks.md).
+Remote by default, or on site within 30 miles of Queens, NY. When you can do it yourself, I show you how. Bigger needs, such as a new network or cameras, become a [networks project](use-case-networks.md).
 
 ## What you keep
 

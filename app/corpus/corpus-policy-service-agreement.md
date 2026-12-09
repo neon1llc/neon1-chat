@@ -1,6 +1,6 @@
 # Service agreement (https://neon1.tech/1NEON/agreement)
 
-neon1's service agreement, as a client organization signs it once in 1NEON: how work is agreed, purchases, paying and disputes, review and acceptance, delays, defects, ownership, confidentiality, case studies, records, limits, ending, and law.
+neon1's service agreement, signed once in 1NEON: how work is agreed, paid for, reviewed, and accepted, who owns it, and how the agreement ends.
 
 **The short version**
 

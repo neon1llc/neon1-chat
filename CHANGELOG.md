@@ -6,7 +6,8 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Changed
-- Neo's sources follow the four services, the reworded case studies, agreements, privacy policy, publication form, and the 1NEON guide.
+- Neo's sources and rules follow the seven services, the reworded case studies, agreements, privacy policy, publication form, the 1NEON guide, and Trin. Asked about setting up a computer, phone, or printer, Neo says general tech support covers it.
+- Neo says "first call" where it said "free call".
 - Neo gives no dollar ranges: they're gone from its instructions and from the pointer to a written quote.
 
 ### Fixed
