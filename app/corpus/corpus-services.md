@@ -1,6 +1,6 @@
 # Services (https://neon1.tech/)
 
-Custom software, workflow automation, cloud, DevOps, and AI, modernization, networks, connected devices, and IoT, security readiness and awareness, and general tech support, from a focused assessment to a complete implementation.
+Seven services, from custom software and automation to networks, security, and tech support, each from a focused assessment to a complete implementation.
 
 neon1 is my independent engineering and technology consulting practice. I assess, design, build, integrate, and improve technology systems for businesses, technical teams, and individuals.
 

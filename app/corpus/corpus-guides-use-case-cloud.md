@@ -1,6 +1,6 @@
 # Cloud, DevOps, and AI (https://neon1.tech/)
 
-Cloud architecture, infrastructure as code, delivery, migrations, and AI applications: when an independent engineer is worth bringing in, what I deliver, and how ownership stays with your team.
+Cloud architecture, infrastructure as code, delivery, migrations, and AI applications: when it's worth doing, what I deliver, and what your team keeps.
 
 ## When it's worth doing
 

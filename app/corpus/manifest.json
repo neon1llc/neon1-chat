@@ -1,13 +1,13 @@
 {
-  "digest": "sha256:eef95574b93c1801adacab6542b087d611cbe5b3fb03d9016b218f43fc4ade19",
-  "chars": 160408,
+  "digest": "sha256:b27c025b6d9f234294cc20fd8a16082234de723ed6cd4d80cb23c8955e587821",
+  "chars": 160125,
   "sources": [
     {
       "file": "corpus-company-about.md",
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#company-about.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "422af8da3e65c9d992871f1f5ad3e0f760ab191b61f103e24dc48de00b4bf849",
       "chars": 2141
     },
@@ -16,16 +16,16 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#company-history.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
-      "sha256": "7d3f4832c72796e0b1a93de442598ca6a6f2bce149ad3f265953c463b5caa826",
-      "chars": 7107
+      "fetched": "2026-12-09T06:11:28.462Z",
+      "sha256": "9aed7c9b3a93b5e03aa2363b82ea947cdc463d85b989c393457598d832251ac9",
+      "chars": 7042
     },
     {
       "file": "corpus-company-mission.md",
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#company-mission.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "8f4860a154b1096f2521385281d4329ef979fc2194dc44fbf289ace182265bea",
       "chars": 1188
     },
@@ -34,7 +34,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#company-names.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "695c1a6dfc96dd1b5161a4e8c3ad3880227d2fe54807eae97ccba046386e2040",
       "chars": 1026
     },
@@ -43,7 +43,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#company-capabilities.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "f8d6099b434be97a99f0972c6845b4a290440030c91d79ba0fecc70d59ebb513",
       "chars": 4663
     },
@@ -52,7 +52,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#company-contact.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "28783b8dd0accbbcdf8979c1efd1b7e9d87c524f347fc6bfd49bcc895f3f5f9d",
       "chars": 2003
     },
@@ -61,16 +61,16 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#services.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
-      "sha256": "5d1d5551f3918fe05ce03d99d9a35eb45baee32781a2a69961454e3fa879310f",
-      "chars": 5878
+      "fetched": "2026-12-09T06:11:28.462Z",
+      "sha256": "92a43f415e77febc83298d1d362a2c1834cea47a4a02e9a25772b8a4ad237536",
+      "chars": 5802
     },
     {
       "file": "corpus-company-pricing.md",
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#company-pricing.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "6ea349c445bc77e28002feb80823a1aaf81134835843219cd004e6c23ef6c962",
       "chars": 3639
     },
@@ -79,7 +79,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#company-process.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "7fcccc82013529ed2ed13966e34a5764aa8e5febf782fbc6476a1aa3559c7783",
       "chars": 940
     },
@@ -88,7 +88,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#company-publishing-client-work.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "abf63405de5ddf0ec9be2776cdab72bd666278950ab798732e9455cd7486e49a",
       "chars": 704
     },
@@ -97,16 +97,16 @@
       "url": "https://neon1.tech/1NEON/agreement",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#policy-service-agreement.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
-      "sha256": "70200c0fbeadfb7e47a3d9bf9119d3c30eef9f1e1bc8c75f7be5c99a1a214928",
-      "chars": 12136
+      "fetched": "2026-12-09T06:11:28.462Z",
+      "sha256": "03a21a0d971a4597b3642c63b8deb3a544c49f7aaa2221d99f18e6652eac0733",
+      "chars": 12036
     },
     {
       "file": "corpus-standards-ai-quality.md",
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#standards-ai-quality.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "43fedc07508d4f2441ec63a4c7f10e3827bbc35ec5b9264dfbb5ed779cbc1932",
       "chars": 4927
     },
@@ -115,16 +115,16 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#guides-use-case-cloud.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
-      "sha256": "e8056a877c3604bb194b0a00c69b17f0a1a4112771cd5f824badc165a22ed960",
-      "chars": 2821
+      "fetched": "2026-12-09T06:11:28.462Z",
+      "sha256": "27fc72836a38878ec7d3d36bc65e4b0a477e5ade157a34ebf7b3edc8180f6a8b",
+      "chars": 2779
     },
     {
       "file": "corpus-guides-use-case-custom-software.md",
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#guides-use-case-custom-software.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "4ec3fc32eedb5016ffc32e53ae17c8486dbf105b92e8c0e6f0571635fd41f0fd",
       "chars": 2415
     },
@@ -133,7 +133,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#guides-use-case-modernization.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "37bd4cd133faff911cd6c0b0b69b6d348cd11fa0f821fe4d97db12bf3ed44726",
       "chars": 2271
     },
@@ -142,7 +142,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#guides-use-case-networks.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "47e3c3ffd3277143181dffce01a15154599f71a9684266dd80fd2bab560ec988",
       "chars": 2445
     },
@@ -151,7 +151,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#guides-use-case-security-readiness.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "106eee313ae39084e308769cfeb7ed33ef85c5e327f79b2fab2c584a227eb035",
       "chars": 2161
     },
@@ -160,7 +160,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#guides-use-case-tech-support.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "18ed04f1b5fdf2541419e49293923c10001e19ae97728ea39580bcf85809420a",
       "chars": 1664
     },
@@ -169,7 +169,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#guides-use-case-workflows.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "806e67c8a6fcfa51cecaf239b3dd8544f4ff93432fd961bcaafd97520f47c8b0",
       "chars": 2579
     },
@@ -178,7 +178,7 @@
       "url": "https://neon1.tech/1NEON/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#faq-1neon-help.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "cf1f303d360d88c8acd6b6229740c4fffd5b92e6b276d83608adcb33a2d478bb",
       "chars": 25482
     },
@@ -187,7 +187,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#faq-working-with-neon1.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "086a840ddb2c2c74e10f57f994c188b6bcb704ddf6c09ddd7b99b4e80a5a3ee7",
       "chars": 3923
     },
@@ -196,7 +196,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#case-answers-in-seconds.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "edb04a6da3053d7a92629b59a98f9410a06c635302b5248fd1e5d9bd75d82b77",
       "chars": 2497
     },
@@ -205,7 +205,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#case-intake-out-of-the-inbox.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "9de05a327004b6ff6547010dde0383d9de786bd95d70944c48ceeef798db44ed",
       "chars": 1755
     },
@@ -214,7 +214,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#case-one-view-of-the-shop.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "22e6eebfa0f39e71e0727bc95fd30b4bbbb31b66c8d31103d516919e21c21097",
       "chars": 1611
     },
@@ -223,7 +223,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#case-two-offices-off-local-servers.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "45c35012ea678ba70c501d588857ebd45fc351db160159d7a22ed3eabec6eb34",
       "chars": 1456
     },
@@ -232,7 +232,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#case-security-for-non-security-people.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "48b4f2a6f3fee6e205f587120f3618cc2862e372ce0cd94945eef7b97f6faaba",
       "chars": 1229
     },
@@ -241,7 +241,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#case-cameras-to-grandmas-email.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "3171f77f3a86b7f635839c912bb4ee8aa1e982bbd4a998be821de3f011bdecec",
       "chars": 1088
     },
@@ -250,7 +250,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#case-where-neon1-started.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "3b0d6ac0b01b1909946dd1838b11b402feb40cb1b1a69a43a5cbe8c3b4d3ad24",
       "chars": 1154
     },
@@ -259,7 +259,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#case-free-work-before-neon1.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "80eb90559caf8ac0f5bdad878991919486d74f5dfa8205d3293a71fc79609c59",
       "chars": 3025
     },
@@ -268,7 +268,7 @@
       "url": "https://neon1.tech/1NEON/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#product-1neon.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "99a06f8209b9575467c2ba086a04affcb845ee361730ee45eea90251fbc87cbc",
       "chars": 2068
     },
@@ -277,7 +277,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#product-aws-clip.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "9b6fd0c472658735ca60e954fe16ebeb2f78b9395d7db5c9b50254d93a7d5fee",
       "chars": 2431
     },
@@ -286,7 +286,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#product-deploy-ops.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "21d72477716d9a5607b3ec6a9bd1e437a82752776459ab4323ecaa0d0d18dc1c",
       "chars": 2010
     },
@@ -295,7 +295,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#product-ready-secure-go.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "efa0f5afb78d9af05338d708c9ec2784cc6c429455c67fa3fedfec72ffbcfebd",
       "chars": 1979
     },
@@ -304,7 +304,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#landscape-where-else-to-get-help.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "15554f64d50eaebeb70d230f02936638f23a374b4bbce14fad3dbc3370b90f79",
       "chars": 3965
     },
@@ -313,7 +313,7 @@
       "url": "https://neon1.tech/knowledge/policies/accessibility/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#policy-accessibility.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "62de76627eaf0b177754b8fd11fa82dfe63139677be077b5f328a002a5969bad",
       "chars": 2330
     },
@@ -322,7 +322,7 @@
       "url": "https://neon1.tech/knowledge/policies/ai-use/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#policy-ai-use.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "bb53de27c0e1f6a4361b379f2d51f9fcbb081d6c28e8083c46fc8d1c479295ef",
       "chars": 4475
     },
@@ -331,7 +331,7 @@
       "url": "https://neon1.tech/knowledge/policies/security/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#policy-security.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "da7ad561437e2bc9c2ff9f33bb26498467c558c3a0bf4a02dfd5e27daaabc03c",
       "chars": 1633
     },
@@ -340,7 +340,7 @@
       "url": "https://neon1.tech/1NEON/terms",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#policy-terms.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "4986117f7603a854444ef26844f2389d023dd326822d08df95352c34c8df53c7",
       "chars": 6725
     },
@@ -349,7 +349,7 @@
       "url": "https://neon1.tech/",
       "source": "https://github.com/neon1llc/neon1-corpus#neon1-corpus content-clean#neo-chat.md",
       "revision": "neon1-corpus neon1-corpus content-clean",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "1a65db3da755f6d687e5cf63c897fd49acd1338667b0b50f244604d0dcf3699d",
       "chars": 8713
     },
@@ -358,7 +358,7 @@
       "url": "https://github.com/neon1llc/neon1-site",
       "source": "https://raw.githubusercontent.com/neon1llc/neon1-site/5e51961ced702c1e7ae13687f7981a7f6ea23d4c/README.md",
       "revision": "5e51961ced702c1e7ae13687f7981a7f6ea23d4c",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "e28595a40fef2f430c0e6c10fe3e0f7fed34ee038a13bf89c9e0c7171dc33dcc",
       "chars": 4934
     },
@@ -367,7 +367,7 @@
       "url": "https://github.com/neon1llc/neon1-1NEON",
       "source": "https://raw.githubusercontent.com/neon1llc/neon1-1NEON/c16ca47db82084ba0b0945f4a3b708baac846027/README.md",
       "revision": "c16ca47db82084ba0b0945f4a3b708baac846027",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "56b6b61294413691c3a5fe02e8103c2d95e8abe393ac478561b23b0d044b579c",
       "chars": 4215
     },
@@ -376,16 +376,16 @@
       "url": "https://github.com/neon1llc/neon1-aws-infrastructure",
       "source": "https://raw.githubusercontent.com/neon1llc/neon1-aws-infrastructure/d742784eb3474d4a0cd1e010e0395189c28fb596/README.md",
       "revision": "d742784eb3474d4a0cd1e010e0395189c28fb596",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "9e45f67df726d331187a1b2fd55fce1eb10b18b6f420a62d2e1a9e7d6988b963",
       "chars": 4690
     },
     {
       "file": "repo-aws-clip.md",
       "url": "https://github.com/neon1llc/aws-clip",
-      "source": "https://raw.githubusercontent.com/neon1llc/aws-clip/a7db1f15ed94ce1b38a260d1f51e75fdf25eb2f3/README.md",
-      "revision": "a7db1f15ed94ce1b38a260d1f51e75fdf25eb2f3",
-      "fetched": "2026-12-09T05:44:00.566Z",
+      "source": "https://raw.githubusercontent.com/neon1llc/aws-clip/54351f114bffe3c7782c0ef88465e9fdce732688/README.md",
+      "revision": "54351f114bffe3c7782c0ef88465e9fdce732688",
+      "fetched": "2026-12-09T06:11:28.462Z",
       "sha256": "14280db0304940d9e0b903d407e910798257fcc6d33d19478b1f26e5dd5f7783",
       "chars": 4312
     }
