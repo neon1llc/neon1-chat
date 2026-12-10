@@ -4,9 +4,11 @@ Patient intake ran through a shared inbox and a slow EHR, with staff chasing doc
 
 *dermatology practice · workflows*
 
-neon1 subcontracted engagement, 2026
+neon1 subcontracted engagement, 2026 · Scoped project
 
 **2.6 days → 3.4 hours** · 24 → 8 min staff time
+
+Two locations · Serverless on AWS, in Terraform · The health record system unchanged · Measured four weeks before and after
 
 | | In short |
 |---|---|
