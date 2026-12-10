@@ -43,7 +43,9 @@ jobs:
       # A mismatch against the bundle's pinned corpus ref blocks CI; today's content drift is advisory
       - name: Check Neo corpus bundle freshness
         run: npm run check:corpus
+      # Keep today's comparison visible even when the manifest-ref gate blocks CI
       - name: Compare Neo corpus with content-clean
+        if: ${{ !cancelled() }}
         run: npm run check:corpus -- --against content-clean
       - run: npm test
       # The prospect question set, assembled into the prompt offline (no model call)
