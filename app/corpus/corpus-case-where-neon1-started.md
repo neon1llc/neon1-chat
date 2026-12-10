@@ -1,6 +1,6 @@
 # Where neon1 started (https://neon1.tech/)
 
-My work with a school community in Queens before I formed neon1.
+Work with a school community, before neon1 was formed.
 
 *local school community · community*
 
@@ -17,7 +17,7 @@ Personal or volunteer work: Before neon1, 2025
 
 ## The problem
 
-Before forming neon1 LLC, I worked with a local school community in Queens, helping teachers and students make better use of technology.
+Before forming neon1 LLC, I worked with a local school community, helping teachers and students make better use of technology.
 
 ## The work
 

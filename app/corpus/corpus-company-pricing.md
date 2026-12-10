@@ -1,6 +1,6 @@
 # How I price my work (https://neon1.tech/)
 
-How a neon1 project is priced: a first call, a written estimate for each piece of work, changes agreed before they are added, approval before work starts, and how paying works.
+How a neon1 project is priced: a first call, a written estimate for each piece of work, changes agreed first, approval before work starts, and payment.
 
 **The short version**
 

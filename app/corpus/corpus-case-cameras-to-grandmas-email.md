@@ -1,6 +1,6 @@
 # Home technology and account security (https://neon1.tech/)
 
-A personal project: home technology and account security for my family.
+A personal project: home technology and account security for the founder's family.
 
 *family & friends · home tech*
 

@@ -264,5 +264,5 @@ test("a reply cut at the limit with its contact line still ends with the route",
   const out = await reply([{ role: "user", content: "Can you help with my orders?" }], { corpus: `${EMAIL} ${BOOKING}`, client });
   assert.ok(out.text.length <= 1200);
   assert.ok(out.text.includes(EMAIL) && out.text.includes(BOOKING));
-  assert.deepEqual(neon1Voice("Sí. Hemos ayudado a otros negocios en Queens. Escríbenos."), "Sí. Escríbenos.");
+  assert.deepEqual(neon1Voice("Sí. Hemos ayudado a otros negocios en la ciudad. Escríbenos."), "Sí. Escríbenos.");
 });

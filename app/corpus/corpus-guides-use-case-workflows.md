@@ -1,6 +1,6 @@
 # Workflow automation (https://neon1.tech/)
 
-Integrating business systems, automating processes, and building the software in between: when it's worth doing, what I deliver, and how I choose the right tool.
+Integrating business systems, automating processes, and building the software in between: when it's worth it, what I deliver, how I pick the tool.
 
 ## When it's worth doing
 

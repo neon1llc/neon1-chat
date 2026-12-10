@@ -1,6 +1,6 @@
 # Custom software (https://neon1.tech/)
 
-Web applications, portals, internal tools, APIs, and services built for a need off-the-shelf software doesn't meet: when it's worth building, what I deliver, and what you keep.
+Web apps, portals, internal tools, APIs, and services for needs off-the-shelf software doesn't meet: when to build, what I deliver, what you keep.
 
 ## When it's worth building
 
