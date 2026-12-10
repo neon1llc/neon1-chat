@@ -4,9 +4,11 @@ A small business's systems each had their own screen, and none showed the busine
 
 *small local business · workflows*
 
-neon1 engagement, 2025
+neon1 engagement, 2025 · Scoped project, then ongoing care
 
 **2 systems → 1 view** · from the floor or from home
+
+Point-of-sale and order tracking joined · Wall tablets and a remote view · Keeps working if one system stops
 
 | | In short |
 |---|---|

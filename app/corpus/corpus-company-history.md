@@ -1,4 +1,4 @@
-# History (https://neon1.tech/)
+# Saga (https://neon1.tech/)
 
 What neon1 has done, from the first free projects in 2024 to today, with links to the public records: community work, filings, client work, products, releases, and decisions.
 
@@ -8,69 +8,53 @@ The records are the [state registration](registration.md), case studies, release
 
 | When | What happened | Record |
 |---|---|---|
-| December 8 | Decision: the site leads with delivered work, and services follow the list first calls are booked with | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md) |
-| November 25 | Releases: site v0.89.0, 1NEON v0.29.0, Neo v0.5.0, infrastructure v0.14.0, and corpus v0.54.1 | [Release notes](https://github.com/neon1llc) |
-| November 19 | Decision: services, engagement types, and case-study kinds settled | [Corpus release notes](https://github.com/neon1llc/neon1-corpus/blob/main/CHANGELOG.md) |
-| November 15 | Second blog post | [Why neon1](https://neon1.tech/blog/why-neon1/) |
-| November 13 | neon1.tech moved to AWS for DNS and renewal | [Domain registry](https://rdap.org/domain/neon1.tech) |
-| November 12 | Card and bank payments on invoices | Account record |
-| November 12 | First blog post | [Tax preparers are financial institutions](https://neon1.tech/blog/tax-preparers-are-financial-institutions/) |
-| November 10 | neon1's AWS infrastructure moved to code, in public | [Infrastructure release notes](https://github.com/neon1llc/neon1-aws-infrastructure/blob/main/CHANGELOG.md), v0.1.0 |
-| November 10 | Neo, the site's assistant, first released | [Neo release notes](https://github.com/neon1llc/neon1-chat/blob/main/CHANGELOG.md), v0.1.0 |
-| November 10 | 1NEON, the client portal, first released | [1NEON release notes](https://github.com/neon1llc/neon1-1NEON/blob/main/CHANGELOG.md), v0.1.0 |
-| November 9 | neon1's writing gathered into one public library, shared by the site, 1NEON, and Neo | [neon1-corpus](https://github.com/neon1llc/neon1-corpus) |
-| November 6 | Email from neon1.tech set up with signed sending | Account record |
-| November 6 | Booking page for first calls opened | [Book a call](../engagement/contact.md) |
-| September to October | A patient intake portal for a dermatology practice, as a subcontractor | [Patient intake portal](../case-studies/intake-out-of-the-inbox.md) |
-| September to October | A permission-aware document assistant for an accounting firm, as a subcontractor | [Permission-aware document assistant](../case-studies/answers-in-seconds.md) |
-| August 25 | Upwork profile published | Account record |
-| July 2 | Registered agent and address for service updated | [Certificate of change](registration.md), filing 260702004758 |
-| March | Practical security and AI workshops for small businesses | Workshops |
+| December 8, 2026 | Decision: the site leads with delivered work, and services follow the list first calls are booked with | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md) |
+| November 25, 2026 | Releases: site v0.89.0, 1NEON v0.29.0, Neo v0.5.0, infrastructure v0.14.0, and corpus v0.54.1 | [Release notes](https://github.com/neon1llc) |
+| November 19, 2026 | Decision: services, engagement types, and case-study kinds settled | [Corpus release notes](https://github.com/neon1llc/neon1-corpus/blob/main/CHANGELOG.md) |
+| November 15, 2026 | Second blog post | [Why neon1](https://neon1.tech/blog/why-neon1/) |
+| November 13, 2026 | neon1.tech moved to AWS for DNS and renewal | [Domain registry](https://rdap.org/domain/neon1.tech) |
+| November 12, 2026 | Card and bank payments on invoices | Account record |
+| November 12, 2026 | First blog post | [Tax preparers are financial institutions](https://neon1.tech/blog/tax-preparers-are-financial-institutions/) |
+| November 10, 2026 | neon1's AWS infrastructure moved to code, in public | [Infrastructure release notes](https://github.com/neon1llc/neon1-aws-infrastructure/blob/main/CHANGELOG.md), v0.1.0 |
+| November 10, 2026 | Neo, the site's assistant, first released | [Neo release notes](https://github.com/neon1llc/neon1-chat/blob/main/CHANGELOG.md), v0.1.0 |
+| November 10, 2026 | 1NEON, the client portal, first released | [1NEON release notes](https://github.com/neon1llc/neon1-1NEON/blob/main/CHANGELOG.md), v0.1.0 |
+| November 9, 2026 | neon1's writing gathered into one public library, shared by the site, 1NEON, and Neo | [neon1-corpus](https://github.com/neon1llc/neon1-corpus) |
+| November 6, 2026 | Email from neon1.tech set up with signed sending | Account record |
+| November 6, 2026 | Booking page for first calls opened | [Book a call](../engagement/contact.md) |
+| September to October, 2026 | A patient intake portal for a dermatology practice, as a subcontractor | [Patient intake portal](../case-studies/intake-out-of-the-inbox.md) |
+| September to October, 2026 | A permission-aware document assistant for an accounting firm, as a subcontractor | [Permission-aware document assistant](../case-studies/answers-in-seconds.md) |
+| August 25, 2026 | Upwork profile published | Account record |
+| July 2, 2026 | Registered agent and address for service updated | [Certificate of change](registration.md), filing 260702004758 |
+| March, 2026 | Practical security and AI workshops for small businesses | Workshops |
 | 2026 | Postgraduate program in AI and machine learning, University of Texas at Austin | Certificate |
 
 ## 2025
 
 | When | What happened | Record |
 |---|---|---|
-| November 2 | Site update | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.2 |
-| October to November | Two offices' servers moved to AWS for an automotive business | [Two-site server migration](../case-studies/two-offices-off-local-servers.md) |
-| October 28 | Site update | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.1 |
-| September | Security awareness sessions for schools, families, and teams begin | [Security awareness sessions](../case-studies/security-for-non-security-people.md) |
-| September 7 | neon1.tech first published | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.0 |
-| August to October | First business client: point-of-sale and order tracking joined into one view for a small local business, managed remotely since | [Operations integration and monitoring](../case-studies/one-view-of-the-shop.md) |
-| August 18 | NEON1 registered as the name the company does business under | [Certificate of assumed name](registration.md), assumed name ID 7690257 |
-| August 14 | GitHub organization opened | [github.com/neon1llc](https://github.com/neon1llc) |
-| August 13 | neon1's AWS account opened, the home of everything it runs | Account record |
-| August 13 | neon1.tech registered | [Domain registry](https://rdap.org/domain/neon1.tech) |
-| August 9 | Google Business Profile opened | Account record |
-| **July 24** | **neon1 LLC formed in New York** | [Articles of organization](registration.md), filing 250724003758 |
-| July | Self-service client portals for small businesses | Free work |
-| July | An independent contractor's weekly bookkeeping reconciliation cut from hours to minutes | Free work |
-| June | Payroll and HR for a family company | Free work |
-| June | A community center's old desktops replaced with cloud-managed devices | Free work |
-| May | A dashboard for a community health clinic | Free work |
-| May | A grade school's STEM classroom tools budgeted and set up, with free security sessions for teachers and parents | [Where neon1 started](../case-studies/where-neon1-started.md) |
-| April | Video and file sharing for a counseling center | Free work |
-| April | A neighborhood grocery moved from handwritten ledgers and an old register to cloud point-of-sale and inventory with restock orders | Free work |
-| March | Backup and recovery for a nonprofit | Free work |
-| March | A high school computer lab rebuilt: dead machines replaced or reimaged, cloud-managed Chromebooks, and a shared GitHub classroom | Free work |
-| February | Remote monitoring for small medical and service providers | Free work |
-| February | Cameras, a home network, and account security for my family | [Home technology and account security](../case-studies/cameras-to-grandmas-email.md) |
-| January | A remittance system for a nonprofit serving migrant workers | Free work |
-| January | A single parent's bills put on a shared calendar with reminders and autopay, and accounts moved into a password manager | Free work |
-| January | Began coordinating a local tech meetup | Community |
+| November 2, 2025 | Site update | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.2 |
+| October to November, 2025 | Two offices' servers moved to AWS for an automotive business | [Two-site server migration](../case-studies/two-offices-off-local-servers.md) |
+| October 28, 2025 | Site update | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.1 |
+| September, 2025 | Security awareness sessions for schools, families, and teams begin | [Security awareness sessions](../case-studies/security-for-non-security-people.md) |
+| September 7, 2025 | neon1.tech first published | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.0 |
+| August to October, 2025 | First business client: point-of-sale and order tracking joined into one view for a small local business, managed remotely since | [Operations integration and monitoring](../case-studies/one-view-of-the-shop.md) |
+| August 18, 2025 | NEON1 registered as the name the company does business under | [Certificate of assumed name](registration.md), assumed name ID 7690257 |
+| August 14, 2025 | GitHub organization opened | [github.com/neon1llc](https://github.com/neon1llc) |
+| August 13, 2025 | neon1's AWS account opened, the home of everything it runs | Account record |
+| August 13, 2025 | neon1.tech registered | [Domain registry](https://rdap.org/domain/neon1.tech) |
+| August 9, 2025 | Google Business Profile opened | Account record |
+| **July 24, 2025** | **neon1 LLC formed in New York** | [Articles of organization](registration.md), filing 250724003758 |
+| August 2024 to July 2025 | Free projects for family, schools, nonprofits, and small businesses | Free work |
+| May, 2025 | A grade school's STEM classroom tools budgeted and set up, with free security sessions for teachers and parents | [Where neon1 started](../case-studies/where-neon1-started.md) |
+| February, 2025 | Cameras, a home network, and account security for my family | [Home technology and account security](../case-studies/cameras-to-grandmas-email.md) |
+| January, 2025 | Began coordinating a local tech meetup | Community |
 | 2025 | AWS Certified Cloud Practitioner | Certificate |
 
 ## 2024
 
 | When | What happened | Record |
 |---|---|---|
-| December | A small nonprofit's paper records moved to cloud storage | Free work |
-| November | A veteran's failing landline alert replaced with a wearable that alerts his family | Free work |
-| October | A family business moved off paper and spreadsheets | Free work |
-| September | Began teaching hands-on physics and computing to students after school, through August 2025 | Teaching |
-| September | A school tutoring program moved online | Free work |
-| August | Soil moisture and pump monitoring across three crops for a farm in a dry season | Free work |
+| September, 2024 | Began teaching hands-on physics and computing to students after school, through August 2025 | Teaching |
 
 ## By the numbers
 

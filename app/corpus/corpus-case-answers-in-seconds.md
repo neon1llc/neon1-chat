@@ -4,9 +4,11 @@ Staff spent minutes searching Microsoft 365, or asked a senior colleague.
 
 *accounting firm · cloud & AI*
 
-neon1 subcontracted engagement, 2026
+neon1 subcontracted engagement, 2026 · Scoped project
 
 **~5 min → 14 s** lookup · recall ~70% → 90%+
+
+Microsoft 365 stays the source · Answers cite their document · Scored on 80 test questions · Deployed with Terraform and GitHub Actions
 
 | | In short |
 |---|---|
