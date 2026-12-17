@@ -1,6 +1,5 @@
 # .github/workflows/refresh.yml - Keep the assistant's corpus in step with neon1-corpus's latest release:
-# rebuild it every Monday (or on demand) and open a pull request for any change, so a refreshed
-# corpus ships through the same checks and review as any other change.
+# rebuild it every Monday (or on demand), push any change to a branch, and link to its comparison.
 
 name: refresh
 
@@ -9,7 +8,7 @@ on:
     - cron: "17 11 * * 1"
   workflow_dispatch:
 
-# Read-only by default; the job adds what it needs to push a branch, open a PR, and start CI
+# Read-only by default; the job adds what it needs to push a branch and start CI
 permissions:
   contents: read
 
@@ -18,7 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
       actions: write
 
     steps:
@@ -36,14 +34,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      # git status, not git diff, so new and deleted files count as changes too. Pushes and PRs
-      # made with this token don't start workflows, so CI is started on the branch explicitly
-      - name: Open a pull request for a changed corpus
+      # git status, not git diff, so new and deleted files count as changes too; CI is started on the branch explicitly
+      - name: Push changed corpus and start CI
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain -- app/corpus)" ]; then
             echo "corpus unchanged"
+            echo "The corpus is unchanged." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git status --short -- app/corpus
@@ -54,7 +52,10 @@ jobs:
           git add -A app/corpus
           git commit -m "chore: refresh the corpus from neon1-corpus"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" \
-            --title "chore: refresh the corpus from neon1-corpus" \
-            --body "Weekly rebuild from the sources in scripts/build-corpus.mjs. app/corpus/manifest.json lists each source's URL, revision, and digest. Merging deploys it."
           gh workflow run ci.yml --ref "$branch"
+          compare="https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}"
+          {
+            echo "## Corpus refresh"
+            echo "Pushed branch \`$branch\` and started CI."
+            echo "[Compare with main]($compare)"
+          } >> "$GITHUB_STEP_SUMMARY"
