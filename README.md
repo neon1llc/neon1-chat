@@ -10,7 +10,7 @@ Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers 
 
 The whole corpus (about 157,000 characters, some 39,000 tokens) goes in the system prompt, so there's no search index to run. Qwen3 Next 80B on Amazon Bedrock writes the reply for about 0.6 cent a question at most (November prices of $0.14 per million input tokens and $1.20 per million output tokens, with no prompt caching). An earlier version of the eval picked it over gpt-oss-120b, Nova 2 Lite, Nemotron Super, DeepSeek V3.2, Kimi K2.5, and Mistral Large 3. It passed every case across repeated runs at about the price of gpt-oss-120b, which once repeated a planted price.
 
-To change models, update `chat_model_id` in the function's permissions boundary in neon1-aws-infrastructure (applied by hand), then `model` here. Replies sample at temperature 0.3: wording varies a little, and facts drift less than at 0.7. The prompt keeps them grounded. This app never logs or stores message text.
+To change models, update `chat_model_id` in the function's permissions boundary in neon1-aws-core (applied by hand), then `model` here. Replies sample at temperature 0.3: wording varies a little, and facts drift less than at 0.7. The prompt keeps them grounded. This app never logs or stores message text.
 
 ## Neo's character
 
@@ -104,7 +104,7 @@ The function runs the exact AWS SDK versions in `package-lock.json`, and the cod
 
 The `release` job sits alone in the `release-prod` concurrency group with cancel-in-progress off, so a running release finishes and a second one waits. A release that waited while main moved on stops before touching AWS, so a queued older commit never rolls production back. The job runs only when `AWS_TERRAFORM_ROLE_ARN` is set. Without it the gates still run and nothing is applied.
 
-The workflow uses the role in the repository variable `AWS_TERRAFORM_ROLE_ARN` (defined in neon1-aws-infrastructure `github/chat.tf`). To apply by hand:
+The workflow uses the role in the repository variable `AWS_TERRAFORM_ROLE_ARN` (defined in neon1-aws-core `github/chat.tf`). To apply by hand:
 
 ```bash
 export AWS_PROFILE=neon1
@@ -114,7 +114,7 @@ terraform -chdir=infra plan -out=tfplan
 terraform -chdir=infra apply tfplan
 ```
 
-The `/chat/api/*` route on neon1.tech belongs to the neon1-aws-infrastructure site stack. It reads `/neon1-chat/prod/api_domain` and `/neon1-chat/prod/origin_secret`, so apply this stack first.
+The `/chat/api/*` route on neon1.tech belongs to the neon1-aws-core site stack. It reads `/neon1-chat/prod/api_domain` and `/neon1-chat/prod/origin_secret`, so apply this stack first.
 
 Changes move through neon1's four [release levels](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md#release-levels): Implemented, Verified, Released, and Qualified. A passing `scripts/verify-release.mjs` and the release tag mark Released. Before a release that changes the prompt, the model, or the corpus, a `bedrock` run of this checkout, judged, must pass `npm run eval -- gate`: the rubric grade is the gate and the keyword grade the floor, so neither may pass fewer questions than the newest judged baseline. Questions that passed before and fail now are listed for review either way. Qualified also needs `npm run eval -- live` against neon1.tech after the release, judged, with every miss reviewed; that run becomes the next baseline.
 
@@ -123,7 +123,7 @@ Changes move through neon1's four [release levels](https://github.com/neon1llc/n
 CloudFront adds `x-origin-verify` to every request, read from `/neon1-chat/prod/origin_secret` when the site stack applies. To change it without refusing a visitor:
 
 1. Read the current value from SSM into `TF_VAR_origin_secret_previous` (don't print it), and apply this stack with `-replace=random_password.origin_secret`. The function now accepts both values, and SSM holds the new one.
-2. Apply the site stack in neon1-aws-infrastructure, so CloudFront sends the new value.
+2. Apply the site stack in neon1-aws-core, so CloudFront sends the new value.
 3. Apply this stack again without `TF_VAR_origin_secret_previous`, so only the new value passes.
 
 ## License

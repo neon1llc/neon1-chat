@@ -5,6 +5,8 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ## Unreleased
 
+### Changed
+- The Neo corpus describes the infrastructure repository under its new name, `neon1-aws-core` (`repo-neon1-aws-core.md`).
 ## v0.5.0 - 2026-11-25
 
 ### Added

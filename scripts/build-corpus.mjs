@@ -55,7 +55,7 @@ export const SOURCES = [
   // Repository READMEs describe the open source work in the owner's own words
   README("neon1-site", "The neon1.tech website"),
   README("neon1-1NEON", "1NEON, the client portal"),
-  README("neon1-aws-infrastructure", "Terraform for neon1.tech on AWS"),
+  README("neon1-aws-core", "Terraform for neon1.tech on AWS"),
   README("aws-clip", "AWS CLIP (AWS CLI Plus)"),
 ];
 
