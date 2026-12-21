@@ -16,6 +16,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Booking links go to calendly.com/book-neon1/initial. The old link stopped working.
 - The weekly corpus refresh runs again: it pushes its branch and opens an issue linking to the pull request.
 
+- The Neo corpus describes the infrastructure repository under its new name, `neon1-aws-core` (`repo-neon1-aws-core.md`).
 ## v0.5.0 - 2026-11-25
 
 ### Added
