@@ -10,6 +10,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Neo's sources and rules follow the seven services, the reworded case studies, agreements, privacy policy, publication form, the 1NEON guide, and Trin. Asked about setting up a computer, phone, or printer, Neo says general tech support covers it.
 - Neo says "first call" where it said "free call".
 - Neo gives no dollar ranges: they're gone from its instructions and from the pointer to a written quote.
+- Chore: a newer push replaces older queued checks on the same branch or pull request; releases and deploys are never cancelled.
 
 ### Fixed
 - Booking links go to calendly.com/book-neon1/initial. The old link stopped working.
