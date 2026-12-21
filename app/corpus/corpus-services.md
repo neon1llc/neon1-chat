@@ -16,11 +16,11 @@ neon1 is my independent engineering and technology consulting practice. I assess
 | **Security readiness and awareness** | Readiness: risk assessment, identity and access, hardening, backup and recovery, and evidence before a review. Awareness: online, physical, and organizational security sessions for any age or audience | A customer security questionnaire, an upcoming SOC 2, HIPAA, or PCI DSS review, recovery that was never tested, or people who need to spot scams |
 | **General tech support** | Computers, phones, accounts, email, Wi-Fi, printers, backups, and smart-home devices, set up, fixed, and explained | Something stopped working, a new device or account to set up, a family member who needs help, or a question nobody nearby can answer |
 
-Pages: [custom software](../guides/use-case-custom-software.md), [workflow automation](../guides/use-case-workflows.md), [cloud, DevOps, and AI](../guides/use-case-cloud.md), [modernization](../guides/use-case-modernization.md), [networks, connected devices, and IoT](../guides/use-case-networks.md), [security readiness](../guides/use-case-security-readiness.md), [security awareness](../guides/use-case-security-awareness.md), and [general tech support](../guides/use-case-tech-support.md).
+Pages: [custom software](../guides/use-case-custom-software.md), [workflow automation](../guides/use-case-workflows.md), [cloud, DevOps, and AI](../guides/use-case-cloud.md), [modernization](../guides/use-case-modernization.md), [networks, connected devices, and IoT](../guides/use-case-networks.md), [security readiness](../guides/use-case-security-readiness.md), [security awareness](../guides/use-case-security-readiness.md#security-awareness), and [general tech support](../guides/use-case-tech-support.md).
 
 ## Ways to engage
 
-An assessment, advisory work, a scoped project, a phased project, or ongoing care. [Ways to engage](ways-to-engage.md) says what each one is, when to choose it, and where to start from wherever you are. Each starts with a [first call](contact.md) and is [priced](pricing.md) in writing before it begins.
+An assessment, advisory work, a scoped project, a multi-part project, or ongoing care. [Ways to engage](ways-to-engage.md) says what each one is, when to choose it, and where to start from wherever you are. Each starts with a [first call](contact.md) and is [priced](pricing.md) in writing before it begins.
 
 ## Who keeps what
 

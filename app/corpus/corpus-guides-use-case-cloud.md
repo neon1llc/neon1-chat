@@ -30,6 +30,6 @@ I work in your repositories, follow your conventions and change process, and agr
 
 ## Right-sized choices
 
-When a managed platform or an existing AI product meets the need at lower cost, I recommend it. When the team needs sustained capacity, I help you weigh a hire against a staffing partner. Larger migrations run in phases you approve one at a time. AI work includes evaluation, access control, and a named human owner before it ships, because an AI demo isn't a production system.
+When a managed platform or an existing AI product meets the need at lower cost, I recommend it. When the team needs sustained capacity, I help you weigh a hire against a staffing partner. Larger migrations run in parts you approve one at a time. AI work includes evaluation, access control, and a named human owner before it ships, because an AI demo isn't a production system.
 
 [Book a call](../engagement/contact.md) with the system, the decision or change ahead, and how your team will judge the result.

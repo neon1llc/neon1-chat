@@ -4,22 +4,13 @@ What neon1 has done since the first free projects in 2024, with links to the pub
 
 The records are the [state registration](registration.md), case studies, release notes on [GitHub](https://github.com/neon1llc), and the domain registry. Client and personal names stay private.
 
-```mermaid
-%% alt: neon1 from August 2024 to today. Free work and teaching from August 2024 to July 2025. neon1 LLC formed July 24, 2025. First clients and the first site, August to November 2025. Two subcontracted AI and cloud engagements, September to October 2026. Since November 2026, the client portal, Neo, the public corpus, and infrastructure as code, released in public.
-flowchart TB
-  a["Aug 2024 to Jul 2025 · free work and teaching"]:::before --> b["Jul 24, 2025 · neon1 LLC formed"]:::mark --> c["Aug to Nov 2025 · first clients, first site"]:::step --> d["Sep to Oct 2026 · two partner engagements"]:::step --> e["Nov 2026 to today · portal, Neo, corpus, public releases"]:::now
-
-  classDef before fill:#ffffff,stroke:#246f38,stroke-dasharray:4 3,color:#123d1b
-  classDef mark fill:#ffffff,stroke:#16201a,stroke-width:1.5px,color:#16201a
-  classDef step fill:#e8f5ea,stroke:#246f38,color:#123d1b
-  classDef now fill:#e8f5ea,stroke:#246f38,stroke-width:2px,color:#123d1b
-```
-
 ## 2026
 
 | When | What happened | Record |
 |---|---|---|
-| December 8, 2026 | Decision: the site leads with delivered work, and services follow the list first calls are booked with | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md) |
+| December 21, 2026 | Bright, free courses and tutoring for any age, started as a work in progress | [Bright](../products/bright.md) |
+| December 21, 2026 | Decision: neon1's design is public on purpose, and only keys, codes, and client data stay secret | [Secure in the open](../policies/security.md#secure-in-the-open) |
+| December 8, 2026 | Decision: the site leads with delivered work, and lists the same services as the booking page | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md) |
 | November 25, 2026 | Releases: site v0.89.0, 1NEON v0.29.0, Neo v0.5.0, infrastructure v0.14.0, and corpus v0.54.1 | [Release notes](https://github.com/neon1llc) |
 | November 19, 2026 | Decision: services, engagement types, and case-study kinds settled | [Corpus release notes](https://github.com/neon1llc/neon1-corpus/blob/main/CHANGELOG.md) |
 | November 15, 2026 | Second blog post | [Why neon1](https://neon1.tech/blog/why-neon1/) |
@@ -49,7 +40,7 @@ flowchart TB
 | October 28, 2025 | Site update | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.1 |
 | September 2025 | Security awareness sessions for schools, families, and teams begin | [Security awareness sessions](../case-studies/security-for-non-security-people.md) |
 | September 7, 2025 | neon1.tech first published | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.0 |
-| August to October 2025 | First business client: point-of-sale and order tracking joined into one view for a small local business, managed remotely since | [Operations integration and monitoring](../case-studies/one-view-of-the-shop.md) |
+| August to October 2025 | First business client: point-of-sale, order tracking, and inventory tagging joined into one view for a small local business, managed remotely since | [Operations integration and monitoring](../case-studies/one-view-of-the-shop.md) |
 | August 18, 2025 | NEON1 registered as the name the company does business under | [Certificate of assumed name](registration.md), assumed name ID 7690257 |
 | August 14, 2025 | GitHub organization opened | [github.com/neon1llc](https://github.com/neon1llc) |
 | August 13, 2025 | neon1's AWS account opened, the home of everything it runs | Account record |
@@ -57,7 +48,7 @@ flowchart TB
 | August 9, 2025 | Google Business Profile opened | Account record |
 | **July 24, 2025** | **neon1 LLC formed in New York** | [Articles of organization](registration.md), filing 250724003758 |
 | August 2024 to July 2025 | Free projects for family, schools, nonprofits, and small businesses | Free work |
-| May 2025 | A grade school's STEM classroom tools budgeted and set up, with security sessions for teachers and parents | [Where neon1 started](../case-studies/where-neon1-started.md) |
+| May 2025 | A grade school's STEM classroom tools budgeted and set up, with security sessions for teachers and parents | [Where neon1 started](#where-neon1-started) |
 | February 2025 | Cameras, a home network, and account security for the founder's family | [Home technology and account security](../case-studies/cameras-to-grandmas-email.md) |
 | January 2025 | Began coordinating a local tech meetup | Community |
 
@@ -70,3 +61,21 @@ flowchart TB
 ## By the numbers
 
 As of December 8, 2026: 208 site releases, 77 corpus releases, 55 of 1NEON, 19 of Neo, and 19 of the infrastructure, all public on [GitHub](https://github.com/neon1llc).
+
+## Where neon1 started
+
+### The problem
+
+Before forming neon1 LLC, I worked with a local school community, helping teachers and students make better use of technology.
+
+### The work
+
+Alongside my work at the school, I helped plan and set up educational technology and shared practical online safety guidance with teachers and families.
+
+### The results
+
+That experience helped shape neon1: technology should be understandable, useful, and accessible to the people who depend on it.
+
+### After handover
+
+This was part of my experience before forming the company, not a commercial neon1 engagement. Schools and community groups can [contact me](../engagement/contact.md).

@@ -4,7 +4,7 @@ How a neon1 project is priced: a first call, a written estimate for each piece o
 
 **The short version**
 
-- Every piece of work is priced in writing before it starts: a first call, a written estimate with the hours behind it, changes agreed before they are added, and your approval to begin. Larger efforts are priced phase by phase. If the work takes fewer hours, you pay for fewer.
+- Every piece of work is priced in writing before it starts: a first call, a written estimate with the hours behind it, changes agreed before they are added, and your approval to begin. Larger efforts are priced part by part. If the work takes fewer hours, you pay for fewer.
 
 Every setup is different, so I price each piece of work on its own, in writing, before it starts. Nothing here is a quote. The figure comes in a proposal, after we've talked.
 
@@ -12,7 +12,7 @@ Every setup is different, so I price each piece of work on its own, in writing, 
 
 1. **A first call.** We talk about what you need and what done looks like.
 2. **A written estimate.** I send a proposal with the work, the hours behind each price, and the schedule. The price is an estimate: a range of hours at the proposal's rate, set after discovery. You pay for the hours I work, each listed in [1NEON](../products/1neon.md), and the total never passes the high end without your approval.
-3. **Phases for larger work.** A bigger build or move is split into phases. Each phase has its own scope, estimate, and handover, and you approve it before it starts.
+3. **Parts for larger work.** A bigger build or move is split into parts. Each part has its own scope, estimate, and handover, and you approve it before it starts.
 4. **Changes agreed first.** Nothing is added to the estimate until you've agreed to it. [More below](#when-the-price-can-change).
 5. **Your approval to begin.** Work starts after you approve an option and sign.
 
