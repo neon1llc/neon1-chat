@@ -6,6 +6,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Changed
+- Neo's sources are rebuilt from the corpus as it stands for the next release: Bright, ways to engage, the fuller service agreement, and Neo's own page. Their total bound rises to 200,000 characters.
 - Neo's rules no longer list the services or case study titles themselves; it names them from its sources, so a change there needs no change here.
 - Neo's sources and rules follow the seven services, the reworded case studies, agreements, privacy policy, publication form, the 1NEON guide, and Trin. Asked about setting up a computer, phone, or printer, Neo says general tech support covers it.
 - Neo says "first call" where it said "free call".
