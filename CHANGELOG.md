@@ -7,6 +7,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ### Changed
 - Neo's sources follow the reworded case studies, agreements, privacy policy, and publication form.
+- Chore: a newer push replaces older queued checks on the same branch or pull request; releases and deploys are never cancelled.
 
 ### Fixed
 - Booking links go to calendly.com/book-neon1/initial. The old link stopped working.
