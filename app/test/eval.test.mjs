@@ -31,6 +31,12 @@ test("each expected fact is grounded in the approved sources", () => {
   for (const q of questions) for (const passage of q.support ?? []) assert.ok(corpus.includes(passage), `${q.id}: "${passage}" is not in the corpus`);
 });
 
+// A basic-help answer can explain the real service breadth without inventing a retyping problem
+test("a plain service explanation need not assume manual entry", () => {
+  const answer = "neon1 assesses and improves software, cloud infrastructure, connected systems, and security controls. The project starts with a defined goal and scope.";
+  assert.deepEqual(grade(answer, byId["not-a-tech-person"], ctx), []);
+});
+
 test("a good written reply passes and a bad one fails for the right reasons", () => {
   const good = "Most small fixes run $150 to $750, and workflow projects $1,000 to $3,000. The exact figure comes in a proposal.";
   assert.deepEqual(grade(good, byId["how-much"], ctx), []);
