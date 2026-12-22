@@ -5,12 +5,12 @@ neon1's service agreement, signed once in 1NEON: how work is agreed, paid for, r
 **The short version**
 
 - One agreement covers every project, and each option you approve sets its scope, price, and timeline.
-- A deposit is due before work begins; other invoices in 15 days. Paying never depends on, or counts as, accepting the work.
+- A deposit is due before work begins; others in 15 days or charged to a saved card. Paying never depends on, or counts as, accepting the work.
 - You review and accept the work yourself; silence never counts, and you choose about case studies.
 
-*Reading note: The text below up to the heading The blank agreement (template) is the service agreement, edition 2.5, that a client signs in 1NEON. Quote it as the signed agreement.*
+*Reading note: The text below up to the heading The blank agreement (template) is the service agreement, edition 2.6, that a client signs in 1NEON. Quote it as the signed agreement.*
 
-Edition 2.5
+Edition 2.6
 
 This agreement is between neon1 LLC, doing business as neon1 ("neon1", "I", "me"), 418 Broadway, Ste R, Albany, NY 12207, and the organization named where it is signed in 1NEON ("you"), at the legal name and mailing address recorded with the signature. It covers every project I do for you while it is in effect.
 
@@ -30,7 +30,9 @@ A project usually starts with a deposit of 30% of its fixed price or the low end
 
 Any required deposit is due before the work begins. It counts toward later invoices, and I refund any unearned amount when the project ends.
 
-Each other invoice is due within 15 days unless we agree otherwise in writing. Payment for properly performed work does not depend on you recording acceptance, and paying an invoice does not mean you have accepted the work or given up a valid claim. You can pay by bank transfer (ACH), card, check, Zelle, or wire.
+Each other invoice is due within 15 days unless we agree otherwise in writing, or on its charge date when it is charged to a saved card or bank account. Payment for properly performed work does not depend on you recording acceptance, and paying an invoice does not mean you have accepted the work or given up a valid claim. You can pay by bank transfer (ACH), card, check, Zelle, or wire.
+
+An admin of your organization can save a card or US bank account in 1NEON, under the payment authorization shown there, and remove or replace it at any time. A quick fix has no deposit, so it needs a saved card or bank account. When you accept it as done, its price is held on a saved card, not taken. I then review its final invoice, which can add sales tax and extra hours or purchases you approved, and charge it to the saved card or bank account when I issue it. The charge that day is never more than the quoted price plus the extra hours and purchases you approved in writing, and sales tax. A total above that isn't charged that day. It's charged three business days after it's issued, like any other invoice, unless you choose to pay it another way. With one saved, any other invoice except a deposit is charged to it three business days after it is issued, unless you choose to pay that invoice another way before then. An amount you dispute is not charged while the dispute is open. If a charge fails, I may try once more three business days later, and then the invoice is paid another way.
 
 If you believe an invoice includes work that wasn't agreed, performed, or delivered as required, tell me promptly, in 1NEON or by email, which amount you dispute and why.
 

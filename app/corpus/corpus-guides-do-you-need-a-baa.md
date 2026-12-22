@@ -1,0 +1,38 @@
+# Do you need a business associate agreement? (https://neon1.tech/)
+
+A plain guide for health practices on when a vendor needs a BAA, and what to check before signing one.
+
+Under HIPAA, a practice can share patient information with a vendor working for it only after the vendor signs a business associate agreement (BAA). The BAA says how the vendor will protect the information and what it will do if something goes wrong.
+
+## Who needs one
+
+You need a BAA with a vendor when **both** are true:
+
+- [ ] Your practice is a covered entity, such as a provider that bills insurance electronically, a health plan, or a clearinghouse
+- [ ] The vendor creates, receives, keeps, or sends patient information for you
+
+Examples: your practice management or health record system, a billing service, a cloud storage or email provider holding patient messages, an IT consultant who works inside those systems, and a transcription service.
+
+## Who usually doesn't
+
+- A vendor that never touches patient information, such as someone fixing your printer with no access to records
+- Your internet provider, if it only carries data
+- Other providers you share information with for treatment, who have their own HIPAA duties
+
+## Before you sign
+
+- **Is patient information needed at all?** Often made-up or de-identified data will do.
+- **What's the smallest amount needed?** Ask the vendor to name it.
+- **How fast will they report a problem?** Look for a number of days.
+- **Who else will see it?** Subcontractors must agree to the same terms.
+- **What happens at the end?** The data is returned or destroyed, confirmed in writing.
+- **Do their tools have BAAs?** If they put your data into another service, such as an AI tool or form builder, that service needs one too.
+
+## Working with neon1
+
+Where possible, projects avoid patient information. When one needs it, the [BAA request](../templates/baa-request.md) comes first and the agreement is signed before any access. See [the example agreement](../templates/business-associate-agreement.md) and a [filled-out request](../examples/baa-request.md) for a fictional practice.
+
+## Sources
+
+- [Business associates](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html), US Department of Health and Human Services: who counts as a business associate, and the sample agreement provisions.
+- [45 CFR 160.103](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-A/section-160.103), Electronic Code of Federal Regulations: the legal definition of a business associate.

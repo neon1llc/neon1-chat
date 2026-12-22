@@ -67,8 +67,10 @@ const HOME = "https://neon1.tech/";
 // for corpus v0.35.1 (about 126,000, with the 1NEON help grown), then from 140,000 for the
 // commercial-positioning corpus, which adds where-else-to-get-help, the capability statement, and four
 // service pages (about 160,000, some 40,000 tokens), then from 170,000 for the fuller service
-// agreement, Bright, and Neo's own page (about 187,000); cached, so cost moves little
-export const TOTAL_MAX = 200000;
+// agreement, Bright, and Neo's own page (about 187,000), then from 200,000 for the corpus as of
+// December 2026 (about 277,000: every guide and blog post, the help pages and the agreement). About
+// 70,000 tokens a question, roughly a cent at Qwen3 Next's price with no prompt cache
+export const TOTAL_MAX = 300000;
 
 // ---- Cutting long READMEs ----
 
