@@ -297,7 +297,7 @@ const inventedPercent = (sentence, known) =>
   NEON1_PERCENT.test(sentence) && [...sentence.matchAll(PERCENT)].some((m) => !known.has(Number(m[1])));
 
 // Rewrites first-person offers (English, Spanish, French, Chinese) to name neon1, and drops
-// sentences that claim client work or percentages the sources do not publish
+// sentences that claim client work or percentages the sources do not publish, unless nothing would be left
 export function neon1Voice(text, percents = new Set()) {
   let out = VOICE_ZH.reduce((t, [re, to]) => t.replace(re, to), text);
   if (!/[a-z]/i.test(out)) return out;
@@ -326,8 +326,8 @@ const NON_ENGLISH = /[\u4e00-\u9fff¿¡ñ]|\b(pueden?|tengo|ayud\w*|bonjour|pouv
 
 // A reply that sends the visitor to "the free call" or a proposal after a call, with no way to book it
 const CALL_NAMED = /\b(the |a )?free (30-minute )?(first )?call\b|\b(the|a) first call\b|\bproposal after (a|the|our) (free |first )?(call|talk)\b/i;
-// A certification question, and a cost question answered with a published range: the exact
-// figure comes from Pradeep, so the route to him is the next step
+// Certification and cost questions: a reply that answers about neon1, or with a dollar figure,
+// also offers the route to a person
 const ASKS_CERT = /\b(certif\w*|credentials?|accredit\w*|SOC ?2|ISO ?27001)\b/i;
 const ASKS_COST = /\b(cost|costs|price|pricing|how much|ballpark|budget|charge)\b|cuánto|combien|多少钱|费用|价格/i;
 
