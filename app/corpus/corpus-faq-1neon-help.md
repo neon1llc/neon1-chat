@@ -31,10 +31,10 @@ What you write about a project before I assess it, in six parts: what it is, how
 The percent on a project's **Overview**, before the work starts. Each outline section is 10, the assessment 10, options 10, and an approved option 20, so 100% needs a decision. Then the outline carries into the work: its measure is tracked in **Observe**, its people and tools shape the handover in **Normalize**, and what done looks like becomes the checks in Verify. [Watch it](https://neon1.tech/1NEON/live?play=free).
 
 ### How do I ask for an assessment?
-Under **Next step** on Home, write the note (required, a sentence or two), choose one to three projects, and choose **Request assessment**, then **Submit request**. It goes to me 30 minutes after your last change, so you can **Edit** or **Withdraw** it until then. An edit after that goes out as an update. I reply by email.
+Under **Next step** on Home, write the note (required, a sentence or two), choose one to three projects, and choose **Request assessment**, then **Submit request**. neon1 gets it 30 minutes after your last change, so you can **Edit** or **Withdraw** it until then. An edit after that goes out as an update. neon1 replies by email.
 
 ### Do I need a call first?
-No. The assessment and the call are separate ways in. **Next step** has **Book a 30-minute call**, or **ask me to email you** (once a week).
+No. The assessment and the call are separate ways in. **Next step** has **Book a 30-minute call**, or **ask for an email** (once a week).
 
 ### Will I get emails about my outline?
 In a new account, yes: while an outline is unfinished and nothing is waiting for me, tips arrive about 3 and 7 days after your last change, then no more. Turn them off under **Outline tips** in your profile's **Notifications**. Clients don't get them unless they turn them on.
@@ -118,7 +118,7 @@ You do, in your organization's name, unless you agree neon1 does. Expected purch
 Add it as a request. If it changes the agreed scope, it waits for the next revision with its own price, so no work or cost is added without a written change.
 
 ### Who can approve?
-The project's named decision maker, or, if none, an admin of your organization. Only an admin can name or change the decision maker, under **People** on the overview. Each change is recorded. neon1 can't be named, except in its own organization. [Watch it](https://neon1.tech/1NEON/live?play=decide).
+The project's named decision maker, or, if none, an admin of your organization. Only an admin can name or change the decision maker, under **People** on the overview. The decision maker can also let someone on the project (a sponsor, stakeholder, or tech contact) approve changes and purchases up to a dollar amount, set beside their name. Options and the handover stay with the decision maker. Each change is recorded. neon1 can't be named, except in its own organization. [Watch it](https://neon1.tech/1NEON/live?play=decide).
 
 ### Can I change my mind after approving an option?
 Yes, until you accept the handover. The decision maker uses **Choose this instead** on another option, says why, and signs again. Nothing is billed twice: what was invoiced for the earlier option counts toward the new one, hours already worked count toward its hours, and any overpayment comes back as a credit at handover. The earlier decision stays on record under the one in force on **Needs**, marked replaced, with your reason on the new one. To return to a replaced option, I confirm it in the next revision with today's prices. If no option fits the change, ask me for a new one. [Watch it](https://neon1.tech/1NEON/live?play=decide).
@@ -191,7 +191,7 @@ In **Hours**, under Execute. Each entry has its date, what it went to, and its l
 The high end is the most you pay for the approved work. Hours past it are listed, not billed. If the work itself must change, neon1 says so before the high end and issues a revision with the new price, and nothing is added until you approve. If the work takes less than the deposit covered, neon1 refunds the difference as a credit.
 
 ### Where are invoices and payments?
-In **Invoices**, under Execute, with what's paid and left on each. Each opens on neon1's letterhead with its number, lines, due date, and how to pay, ready to print or save as a PDF. [Watch it](https://neon1.tech/1NEON/live?play=pay).
+**Files** lists every issued invoice, unpaid first, with its amount and project. A project's **Invoices**, under Execute, shows what's paid and left on each. Each opens on neon1's letterhead with its number, lines, due date, and how to pay, ready to print or save as a PDF. [Watch it](https://neon1.tech/1NEON/live?play=pay).
 
 ### What if my bank payment doesn't go through?
 No money moved. The invoice reopens with the failed payment listed, and 1NEON tells you and neon1 that day. Choose **Pay again** or another way to pay. Nothing is added to what you owe.
@@ -223,7 +223,7 @@ Yes, any time, without asking me. An admin opens **Settings** and chooses **Down
 It's kept as the record of our work unless your organization asks me to delete it. Your organization can stop using 1NEON any time and download everything from Settings first. The [privacy policy](https://neon1.tech/1NEON/privacy) has the details, including how long backups and audit records last.
 
 ### What is Trin?
-One of neon1's two chat assistants. Neo answers from neon1's published pages, and Trin answers from your organization's work in 1NEON. Open the round button at the bottom right, choose **Trin**, and ask about your organization's work: what's stuck, what was decided, what to do next. It answers from your projects, their items, and your pages, leans on the project you have open, and links each answer to where it found it. It doesn't read files, comments, chat, proposals, or invoices, leaves out any project flagged for sensitive data, and can't change anything. Each person can ask 40 questions a day. [Watch it](https://neon1.tech/1NEON/live?play=trin).
+One of neon1's two chat assistants. Neo answers from neon1's published pages, and Trin answers from your organization's work in 1NEON. Open the round button at the bottom right, choose **Trin**, and ask about your organization's work: what's stuck, what was decided, what to do next. It answers from your projects, their items, and your pages, leans on the project you have open, and links each answer to where it found it. It doesn't read files, comments, chat, proposals, or invoices, leaves out any project flagged for sensitive data, and can't change anything. Each person can ask 40 questions a day. Free accounts have it too, with a smaller monthly limit. [Watch it](https://neon1.tech/1NEON/live?play=trin).
 
 ### Does Trin keep what I ask?
 No. Your question and the parts of your work that fit it go to a model on Amazon Bedrock in the United States, and the answer comes back to the open page. 1NEON doesn't store either, and Amazon says Bedrock doesn't train on them. To search quickly, Trin keeps a numeric index of your organization's text for up to 120 days, deleted with your organization's data. The [privacy policy](https://neon1.tech/1NEON/privacy) has the details.

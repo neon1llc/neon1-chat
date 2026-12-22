@@ -2,7 +2,7 @@
 
 The terms for using neon1.tech and the 1NEON portal.
 
-This update lets a free account invite two people (section 3), asks for a fresh confirmation before approvals and signatures (section 2), and lets a client remove neon1's access once the work is done (section 5).
+This update lets a free account approve an option, initial a change, and accept a handover, and add up to five viewers, who only read, beside its two invited editors (section 3).
 
 These terms cover your use of neon1.tech and the 1NEON client portal, which are run by neon1 LLC ("neon1", "I", "me"). Paid work is governed by a separate agreement or signed proposal. If that agreement conflicts with these terms, the agreement wins.
 
@@ -28,7 +28,7 @@ Anyone can make a free account from neon1.tech to describe their projects' needs
 
 - **Who can sign up.** You must be at least 18 and sign up for yourself or an organization you're allowed to act for. Use your own email address, which the emailed code confirms. One account per person.
 - **What it's for.** Describing your needs and sharing files that help me understand them, so I can advise you, suggest options, and propose a conversation. Nothing in it is an offer, a quote, or an agreement to any work until we sign an agreement or proposal.
-- **Limits.** A free account holds you and up to two more editors, up to five viewers, a few projects and items, and a small number of documents and pictures (sizes and kinds are shown when you upload). Some features, such as approvals, proposals, billing, and the assistant, open once we agree to work together. I may change these limits.
+- **Limits.** A free account holds you and up to two more editors, up to five viewers, a few projects and items, and a small number of documents and pictures (sizes and kinds are shown when you upload). Some features, such as proposals, billing, and the assistant, open once we agree to work together. I may change these limits.
 - **Who sees it.** Only you and I see what you put in a free account.
 - **Quiet accounts.** I may email you to check in, and send a final notice, before an account with no changes is deleted along with its projects and files, on the schedule in the [privacy policy](https://neon1.tech/1NEON/privacy). Working together, or my telling you I'm keeping it, stops the deletion. **Keep it** on Home extends the date once. You can sign up again any time.
 - **Becoming a client.** If we agree to work together, I convert your account into a client account. Your content stays, and these terms' client sections apply.

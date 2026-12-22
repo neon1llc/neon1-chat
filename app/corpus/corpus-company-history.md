@@ -40,7 +40,7 @@ The records are the [state registration](registration.md), case studies, release
 | October 28, 2025 | Site update | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.1 |
 | September 2025 | Security awareness sessions for schools, families, and teams begin | [Security awareness sessions](../case-studies/security-for-non-security-people.md) |
 | September 7, 2025 | neon1.tech first published | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md), v0.1.0 |
-| August to October 2025 | First business client: point-of-sale, order tracking, and inventory tagging joined into one view for a small local business, managed remotely since | [Operations integration and monitoring](../case-studies/one-view-of-the-shop.md) |
+| August to October 2025 | First business client: point-of-sale and order tracking joined into one view for a small local business, managed remotely since | [Operations integration and monitoring](../case-studies/one-view-of-the-shop.md) |
 | August 18, 2025 | NEON1 registered as the name the company does business under | [Certificate of assumed name](registration.md), assumed name ID 7690257 |
 | August 14, 2025 | GitHub organization opened | [github.com/neon1llc](https://github.com/neon1llc) |
 | August 13, 2025 | neon1's AWS account opened, the home of everything it runs | Account record |
