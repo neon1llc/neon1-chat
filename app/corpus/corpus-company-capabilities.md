@@ -4,7 +4,7 @@ neon1 on one page for a buyer, partner, or procurement office: what it does, how
 
 neon1 is an independent engineering and technology consulting practice run by Pradeep Tathineni, a cloud and AI engineer with more than eight years in cloud infrastructure, automation, and software delivery, and recent work in AI evaluation and operations. It assesses, designs, builds, integrates, and improves technology systems for businesses, technical teams, and individuals.
 
-## What I do
+## What neon1 does
 
 Seven services: [custom software](../guides/use-case-custom-software.md), [workflow automation](../guides/use-case-workflows.md), [cloud, DevOps, and AI](../guides/use-case-cloud.md), [modernization](../guides/use-case-modernization.md), [networks, connected devices, and IoT](../guides/use-case-networks.md), security [readiness](../guides/use-case-security-readiness.md) and [awareness](../guides/use-case-security-readiness.md#security-awareness) for any age or audience, and [general tech support](../guides/use-case-tech-support.md). Audit opinions come from independent auditors.
 
@@ -13,7 +13,7 @@ Seven services: [custom software](../guides/use-case-custom-software.md), [workf
 - **Partners disclosed.** A partner on your project is named in its proposal, and a case study says when one took part.
 - **Defined scope.** Deliverables, acceptance criteria, and a price are agreed before work starts.
 - **Measured results.** Work is checked against agreed criteria, and a published figure says how it was measured.
-- **My decisions, AI's speed.** AI helps me research, polish, review, and build faster. I decide, approve every release, and answer for the result ([how I work with AI](../policies/ai-use.md)).
+- **A person decides.** AI helps with research, polish, review, and building. Pradeep makes the decisions and approves every release ([how neon1 uses AI](../policies/ai-use.md)).
 - **Open code.** neon1's tools and this site are public on [GitHub](https://github.com/neon1llc). AWS CLIP and 1NEON are MIT and DeployOps is Apache-2.0. The site, Neo, the infrastructure, and the corpus tooling are source-available under FSL-1.1, and neon1's documents are CC BY-ND 4.0.
 
 ## Delivered work and education

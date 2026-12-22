@@ -46,7 +46,7 @@ Write down anything confusing or slow.
 - Keep the instructions somewhere you can reach if your main computer fails.
 - Make sure more than one person knows how to get the data back.
 
-A backup review is one of the smallest projects I take on.
+A backup review is one of the smallest projects neon1 takes on.
 
 ## Sources
 

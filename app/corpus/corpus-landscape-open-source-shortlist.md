@@ -1,6 +1,6 @@
-# Open-source tools on my shortlist (https://neon1.tech/knowledge/landscape/open-source-shortlist/)
+# Open-source tools on neon1's shortlist (https://neon1.tech/knowledge/landscape/open-source-shortlist/)
 
-The open-source projects I'd look at first for common small-business needs, what each is for, and what to check before relying on one.
+The open-source projects neon1 looks at first for common small-business needs, what each is for, and what to check before relying on one.
 
 > [!warning] A shortlist, not a recommendation
 > Repositories, purpose, and licenses reviewed in November 2026. That's discovery, not a production test or security review. Open-source software still costs time to host, update, and back up. The [technology decisions](../standards/technology-decisions.md) standard explains how a tool earns its place.
@@ -11,7 +11,7 @@ The open-source projects I'd look at first for common small-business needs, what
 - **Needs an owner:** can be excellent but needs real technical or domain ownership.
 - **In use here:** neon1's own public repositories use it today.
 
-I left off projects that cost more to run than they save at small-business scale, or had an unresolved concern at review.
+Left off: projects that cost more to run than they save at small-business scale, or had an unresolved concern at review.
 
 ## Automation
 
@@ -103,7 +103,7 @@ I left off projects that cost more to run than they save at small-business scale
 4. Count the hours to run it, not only the price.
 5. Write down who owns it and how you'd leave.
 
-The [tool decision form](../templates/decision-review.md#tool-and-architecture-decision) is the record I keep for each one.
+The [tool decision form](../templates/decision-review.md#tool-and-architecture-decision) is the record kept for each one.
 
 ## Sources
 

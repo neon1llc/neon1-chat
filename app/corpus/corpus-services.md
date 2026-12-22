@@ -2,7 +2,7 @@
 
 Seven services, from custom software and automation to networks, security, and tech support, each from a focused assessment to a complete implementation.
 
-neon1 is my independent engineering and technology consulting practice. I assess, design, build, integrate, and improve technology systems for businesses, technical teams, and individuals.
+neon1 is an independent engineering and technology consulting practice. It assesses, designs, builds, integrates, and improves technology systems for businesses, technical teams, and individuals.
 
 ## Seven services
 
@@ -20,7 +20,7 @@ Pages: [custom software](../guides/use-case-custom-software.md), [workflow autom
 
 ## Ways to engage
 
-An assessment, advisory work, a scoped project, a multi-part project, or ongoing care. [Ways to engage](ways-to-engage.md) says what each one is, when to choose it, and where to start from wherever you are. Each starts with a [first call](contact.md) and is [priced](pricing.md) in writing before it begins.
+A quick fix, an assessment, advisory work, a scoped project, a project in parts, or ongoing care. [Ways to engage](ways-to-engage.md) says what each one is, when to choose it, and where to start from wherever you are. Each starts with a [first call](contact.md) and is [priced](pricing.md) in writing before it begins.
 
 ## Who keeps what
 
@@ -34,7 +34,7 @@ An assessment, advisory work, a scoped project, a multi-part project, or ongoing
 | Security readiness and awareness | Your controls, evidence, and risk decisions |
 | General tech support | Your devices, accounts, passwords, and a note of what changed |
 
-When work calls for a better-suited third party, such as a licensed trade, an auditor, or a penetration tester, I say so, help source and vet the best options, and the proposal defines their role. Where and when I work is on the [contact page](contact.md).
+When work calls for a better-suited third party, such as a licensed trade, an auditor, or a penetration tester, neon1 says so and helps source and vet the best options, and the proposal defines their role. Where and when neon1 works is on the [contact page](contact.md).
 
 ## Past work
 

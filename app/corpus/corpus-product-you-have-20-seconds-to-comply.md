@@ -19,4 +19,4 @@ It explains rules in plain words and points to the official text. It covers fede
 
 ## Next step
 
-For help turning a walkthrough into training, policies, and records, see my [security readiness and awareness](../engagement/index.md) work, or [contact me](../engagement/contact.md).
+For help turning a walkthrough into training, policies, and records, see neon1's [security readiness and awareness](../engagement/index.md) work, or [contact neon1](../engagement/contact.md).

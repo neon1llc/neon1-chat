@@ -1,6 +1,6 @@
 # Workflow automation (https://neon1.tech/knowledge/guides/use-case-workflows/)
 
-Integrating business systems, automating processes, and building the software in between: when it's worth it, what I deliver, how I pick the tool.
+Integrating business systems, automating processes, and building the software in between: when it's worth it, what you get, how the tool is picked.
 
 ## When it's worth doing
 
@@ -11,7 +11,7 @@ Integrating business systems, automating processes, and building the software in
 - Documents arrive in volume and need structured extraction with human review.
 - A customer-facing or internal application is needed beside the existing stack.
 
-## What I do
+## What neon1 does
 
 - **Integration.** APIs, webhooks, and event-driven sync between CRM, ERP, point-of-sale, accounting, scheduling, and document systems, with identifiers mapped and a clear source of truth for each record.
 - **Exception handling.** Retries, idempotency, reconciliation reports, and a queue for anything that needs a person, so failures are visible rather than silent.
@@ -35,10 +35,10 @@ Integrating business systems, automating processes, and building the software in
 
 ## The lightest tool that works
 
-I start with what you already own, then choose the lightest tool that covers the need:
+The work starts with what you already own, then takes the lightest tool that covers the need:
 
 - **Native integration or marketplace app.**
-- **Integration platform,** such as n8n, Zapier, or Make, which I recommend and can set up.
+- **Integration platform,** such as n8n, Zapier, or Make, which neon1 recommends and can set up.
 - **A documented manual step,** where volume is low and it costs less than software.
 - **Custom code** for the rest.
 

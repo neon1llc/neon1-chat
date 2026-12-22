@@ -1,10 +1,10 @@
 # Terms of use (https://neon1.tech/1NEON/terms)
 
-The terms for using neon1.tech and the 1NEON portal.
+The terms for using neon1.tech, the 1NEON portal, and Bright.
 
-This update lets a free account approve an option, initial a change, and accept a handover, and add up to five viewers, who only read, beside its two invited editors (section 3).
+This update adds Bright: who can use it, teens, AI credit, and refunds (section 8). It also says when an organization or a person is suspended automatically, and what a suspension leaves open (section 5).
 
-These terms cover your use of neon1.tech and the 1NEON client portal, which are run by neon1 LLC ("neon1", "I", "me"). Paid work is governed by a separate agreement or signed proposal. If that agreement conflicts with these terms, the agreement wins.
+These terms cover your use of neon1.tech, the 1NEON client portal, and Bright, which are run by neon1 LLC ("neon1", "I", "me"). Paid work is governed by a separate agreement or signed proposal. If that agreement conflicts with these terms, the agreement wins.
 
 ## 1. The website
 
@@ -28,8 +28,8 @@ Anyone can make a free account from neon1.tech to describe their projects' needs
 
 - **Who can sign up.** You must be at least 18 and sign up for yourself or an organization you're allowed to act for. Use your own email address, which the emailed code confirms. One account per person.
 - **What it's for.** Describing your needs and sharing files that help me understand them, so I can advise you, suggest options, and propose a conversation. Nothing in it is an offer, a quote, or an agreement to any work until we sign an agreement or proposal.
-- **Limits.** A free account holds you and up to two more editors, up to five viewers, a few projects and items, and a small number of documents and pictures (sizes and kinds are shown when you upload). Some features, such as proposals, billing, and the assistant, open once we agree to work together. I may change these limits.
-- **Who sees it.** Only you and I see what you put in a free account.
+- **Limits.** A free account holds you and up to two more editors, up to five viewers, a few projects and items, and a small number of documents and pictures (sizes and kinds are shown when you upload). Some features, such as proposals and billing, open once we agree to work together. I may change these limits.
+- **Who sees it.** Only you, the people you add, and I see what you put in a free account.
 - **Quiet accounts.** I may email you to check in, and send a final notice, before an account with no changes is deleted along with its projects and files, on the schedule in the [privacy policy](https://neon1.tech/1NEON/privacy). Working together, or my telling you I'm keeping it, stops the deletion. **Keep it** on Home extends the date once. You can sign up again any time.
 - **Becoming a client.** If we agree to work together, I convert your account into a client account. Your content stays, and these terms' client sections apply.
 - **Suspension.** I may pause, turn off, or delete a free account that breaks these terms, looks automated, or puts the portal or others at risk, without notice where security requires it. A suspended account isn't deleted on that schedule. It waits until I've reviewed it.
@@ -40,7 +40,7 @@ I work to keep the portal available and secure, but it's provided "as is" and ma
 
 ## 5. Ending access
 
-Your organization can stop using 1NEON at any time, and anyone with a free account can ask me to delete it. An admin can download all of its data from Settings (Download everything) at any time, or ask me for it. neon1 keeps access to your organization while work is under way; once every project is closed, an admin can remove that access from People, and give it back later. I may suspend or turn off an account that breaks these terms or puts others at risk, and I'll tell you why unless the law or a security reason prevents it. Data is retained and deleted as described in the [privacy policy](https://neon1.tech/1NEON/privacy).
+Your organization can stop using 1NEON at any time, and anyone with a free account can ask me to delete it. An admin can download all of its data from Settings (Download everything) at any time, or ask me for it. neon1 keeps access to your organization while work is under way; once every project is closed, an admin can remove that access from People, and give it back later. I may suspend or turn off an account that breaks these terms or puts others at risk, and I'll tell you why unless the law or a security reason prevents it. Two suspensions happen automatically. A client organization with no sign-in or change for 60 days is suspended, after reminder emails to its admins at 30, 45, and 53 days. Someone the chat has muted automatically three times in 30 days is suspended. A suspended organization or person can still sign in, read everything, pay invoices, and change their profile, and nothing is deleted. **Ask to recommission** on the banner reaches me, and I review each request. Data is retained and deleted as described in the [privacy policy](https://neon1.tech/1NEON/privacy).
 
 ## 6. Liability
 
@@ -54,6 +54,18 @@ Nothing in these terms limits liability that can't be limited by law.
 ## 7. General
 
 New York law governs these terms, and disputes go to the state or federal courts in New York County, New York. If part of these terms is unenforceable, the rest still applies. I'll post updates here and email portal users about material changes before they take effect.
+
+## 8. Bright
+
+Bright, at neon1.tech/bright, is neon1's place to learn and be tutored. It's in development and isn't open yet. It uses your neon1 account, so these terms apply to it, with what this section adds.
+
+- **Who can use it.** Adults can learn on their own or be tutored. Teens 13 to 17 can make an account and learn on their own, and tutoring starts only once a parent or guardian is linked. A child under 13 joins only through a parent's or guardian's own verified account, after the parent agrees to each use of the child's information. A parent or guardian who links a learner under 18 accepts these terms for that learner and is responsible for how the learner uses Bright.
+- **Teens.** A linked guardian sees a teen's sessions, assignments, messages, recaps, and skill levels, and the tutor sees the teen's practice. A teen's notebook and pages stay private. A guardian's access ends when the learner turns 18. The [privacy policy](https://neon1.tech/1NEON/privacy) says who sees what.
+- **Courses and tutoring.** The courses are free. Tutoring is arranged with me directly, and its price and schedule are agreed before it starts. Live sessions aren't recorded, and you agree not to record one without the consent of everyone in it and, for a learner under 18, of a guardian.
+- **AI tools.** A tutor's AI drafts and the assistant are automated and can be wrong, so check what matters against the lesson or with your tutor. AI drafts about a learner under 18 stay off until a parent or guardian turns them on, or the teen does for a learner 13 to 17. The assistant answers adults only. The [AI use policy](https://neon1.tech/knowledge/policies/ai-use/) says what each tool sends to a model.
+- **AI credit.** AI tools are paid from one balance on your neon1 account, shared with Trin in 1NEON. Each adult account gets $0.75 of free credit a month, and all free credit together is capped at $15 a month, so free credit can run out before the month does. You can add $5 to $500 of credit. It's priced at what the use costs neon1: the model's charge, a server share of a fraction of a cent, and the card or bank fee, shown before you pay. Each answer shows what it cost, and your account lists every use. Accounts for learners under 18 have no AI credit.
+- **Refunds.** Paid credit doesn't expire. Write to [hello@neon1.tech](mailto:hello@neon1.tech) and I'll refund the paid credit you haven't used, to the card or bank account you paid with. The card or bank fee shown when you paid was never credit and isn't refunded. Free credit has no cash value. Credit can't be moved to another account. If Bright closes, or I close your account for a reason other than breaking these terms, unused paid credit is refunded without your asking.
+- **Ending.** Section 5 applies. Erasing a learner's Bright data, or withdrawing a parent's consent, follows the privacy policy and doesn't delete the shared neon1 account.
 
 ## Contact
 

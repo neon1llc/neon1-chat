@@ -20,12 +20,12 @@ neon1.tech aims to meet the [Web Content Accessibility Guidelines (WCAG) 2.2](ht
 
 - The white rabbit scene is a 3D animation. It has keyboard controls and a way back that needs no gesture, but it can't be described to a screen reader.
 - Contrast over the animated rain and the full keyboard path haven't been formally tested against every WCAG criterion yet.
-- Third-party services linked from the site, such as Calendly for booking a call, have their own accessibility. If one doesn't work for you, email or call, and I'll book the call for you.
+- Third-party services linked from the site, such as Calendly for booking a call, have their own accessibility. If one doesn't work for you, email or call, and neon1 will book the call for you.
 
 ## How it's checked
 
 Every page is validated against the HTML standard on each change, and keyboard and reduced-motion behavior is checked by hand during development. A full review with automated accessibility tools and a screen reader is planned, and this statement will be updated with what it finds.
 
-## Tell me about a barrier
+## Tell neon1 about a barrier
 
-If something on neon1.tech or in a neon1 document doesn't work for you, please tell me at [hello@neon1.tech](mailto:hello@neon1.tech) or call [(424) 326-3661](tel:+14243263661). Say which page and what happened, if you can. I'll reply within a few days, and I'll get you the information in a way that works for you while I fix it.
+If something on neon1.tech or in a neon1 document doesn't work for you, write to [hello@neon1.tech](mailto:hello@neon1.tech) or call [(424) 326-3661](tel:+14243263661). Say which page and what happened, if you can. neon1 will reply within a few days and get you the information in a way that works for you while it's fixed.

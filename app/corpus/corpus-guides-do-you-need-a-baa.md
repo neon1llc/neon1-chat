@@ -30,7 +30,7 @@ Examples: your practice management or health record system, a billing service, a
 
 ## Working with neon1
 
-Where I can, projects avoid patient information. When one needs it, we go through the [BAA request](../templates/baa-request.md) and sign the agreement before any access. See [my example agreement](../templates/business-associate-agreement.md) and a [filled-out request](../examples/baa-request.md) for a fictional practice.
+Where possible, projects avoid patient information. When one needs it, the [BAA request](../templates/baa-request.md) comes first and the agreement is signed before any access. See [the example agreement](../templates/business-associate-agreement.md) and a [filled-out request](../examples/baa-request.md) for a fictional practice.
 
 ## Sources
 

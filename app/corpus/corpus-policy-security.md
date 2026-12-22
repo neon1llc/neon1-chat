@@ -2,7 +2,7 @@
 
 How to report a security problem in neon1.tech, the 1NEON portal, or a neon1 repository, and what happens after you do.
 
-If you think you've found a security problem in neon1.tech, the 1NEON portal, Neo, or any [neon1llc repository](https://github.com/neon1llc), thank you. Please tell me privately so it can be fixed first.
+If you think you've found a security problem in neon1.tech, the 1NEON portal, Neo, or any [neon1llc repository](https://github.com/neon1llc), thank you. Report it privately so it can be fixed first.
 
 ## Secure in the open
 
@@ -20,7 +20,7 @@ Email [security@neon1.tech](mailto:security@neon1.tech) privately rather than op
 
 ## What happens next
 
-I'll acknowledge your report within a few days, keep you updated while I investigate and fix it, and credit you publicly if you want. There's no bug bounty.
+neon1 will acknowledge your report within a few days, keep you updated while it investigates and fixes it, and credit you publicly if you want. There's no bug bounty.
 
 ## Please don't
 
@@ -31,7 +31,7 @@ I'll acknowledge your report within a few days, keep you updated while I investi
 
 ## In return
 
-If you act in good faith and follow this policy, I won't pursue legal action over your research, and I'll work with you to fix the problem.
+If you act in good faith and follow this policy, neon1 won't pursue legal action over your research and will work with you to fix the problem.
 
 ## Scope
 

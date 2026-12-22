@@ -46,4 +46,4 @@ Measure one thing before you start, such as time, errors, or missed requests, an
 
 ## A simple decision
 
-If 1, 5, or 6 has a bad answer, wait. If they're fine and 2 and 3 are clear, try it on one small piece of work first. The [tool decision form](../templates/decision-review.md#tool-and-architecture-decision) is the longer version I use.
+If 1, 5, or 6 has a bad answer, wait. If they're fine and 2 and 3 are clear, try it on one small piece of work first. The [tool decision form](../templates/decision-review.md#tool-and-architecture-decision) is the longer version neon1 uses.

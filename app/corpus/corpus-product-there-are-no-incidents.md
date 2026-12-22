@@ -19,4 +19,4 @@ Notification rules cover U.S. federal requirements and New York. Other states ar
 
 ## Next step
 
-To have me run a tabletop exercise with your team, [contact me](../engagement/contact.md). For SOC 2 evidence built on the same records, see [SOC 2 readiness, step by step](soc-it-2-me.md).
+For a tabletop exercise run with your team, [contact neon1](../engagement/contact.md). For SOC 2 evidence built on the same records, see [SOC 2 readiness, step by step](soc-it-2-me.md).
