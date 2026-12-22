@@ -100,6 +100,9 @@ Under **Projects**, **Timeline** draws each project from start to target date. T
 ### Is there a simpler way for a small job?
 Yes. For a fix of a few hours, I start a **Quick fix** with no proposal. I send one quote: an estimate capped at the most hours quoted, or a fixed price when the job is small and well defined. Nothing is paid up front. **Next step** says **Approve the quote**, and you sign once. When it's fixed, you accept that one step with your signature, and I send one invoice. Your organization still signs the service agreement once before its first approval.
 
+### What if a quick fix turns out bigger?
+neon1 grows it into a project. It keeps its key, the quote you signed, the hours worked, and every comment. The signed quote holds until you approve revised terms, issued as the next revision, and the hours already worked count toward them. Once you've accepted the fix, more work is a new project.
+
 ## Proposals, decisions, and signing
 
 ### What is a proposal revision?
