@@ -54,7 +54,7 @@ A deliverable is something you're getting, with a due date and how much of its w
 Open an item. Labels group work, and one can sit under another. Relations say what an item blocks, what blocks it, what it relates to, or what it repeats. Sub-items are its steps. Editors change them; everyone reads them.
 
 ### What happens to a request?
-neon1 accepts it, snoozes it to a day, marks it a duplicate, or declines it with a reason. You see the answer on the request.
+neon1, or your decision maker (your admins when none is named), accepts it, snoozes it to a day, marks it a duplicate, or declines it with a reason. You see the answer on the request.
 ### What can search find?
 Projects, work items such as tasks and risks by title or details, people, and files in your organization, and any page of 1NEON. Choose search in the top bar, or press **Ctrl K** or **⌘K**, and type two letters or more.
 
@@ -71,10 +71,10 @@ They're the project's health, as the team sets it. A new project is **Not assess
 **Waiting on** is whose move it is. A project waits on your decision maker while it sits in a lane that stands for a decision, or once neon1 has recorded that it needs something from you. Otherwise it waits on neon1. **Owner** is the project's sponsor, or its decision maker, or its engineer when it has neither.
 
 ### What is a workflow?
-The lanes a project moves through, each under one of the four NEON phases. 1NEON comes with three: **Core** (one lane per phase), **Established** (nine lanes), and **Full** (seventeen). Pick Core for small work, Established for most, and Full when more people follow each step. They can't be changed. Duplicate one in **Settings** to make your own, then choose a default, a workflow per project type, or one for a single project on its Overview. Once its work has started, only neon1 changes a project's workflow. Lanes you changed before there were several workflows became a workflow called **Custom**. Rename it in Settings.
+The lanes a project moves through, each under one of the four NEON phases. 1NEON comes with four: **Core** (one lane per phase), **Established** (nine lanes), **Full** (seventeen), and **Quick list** (To do, then Done). Pick Quick list for a checklist or a small job with nothing to approve, Core for other small work, Established for most, and Full when more people follow each step. They can't be changed. Duplicate one in **Settings** to make your own, then choose a default, a workflow per project type, or one for a single project on its Overview. Once its work has started, only neon1 changes a project's workflow. Lanes you changed before there were several workflows became a workflow called **Custom**. Rename it in Settings.
 
 ### What is a blueprint?
-What a project of one type starts with in a workflow: what each lane asks before the project moves on, and its first questions and checks. 1NEON has one for each of its eight project types in each of its three workflows. Duplicate one to change its starters, add people with their roles, and set a target date in days after the start. A copy stays **unlinked** until you link it to a workflow of your own and a project type. From then on, a new project of that type starts with all of it.
+What a project of one type starts with in a workflow: what each lane asks before the project moves on, and its first questions and checks. 1NEON has one for each of its eight project types in each of Core, Established, and Full. Duplicate one to change its starters, add people with their roles, and set a target date in days after the start. A copy stays **unlinked** until you link it to a workflow of your own and a project type. From then on, a new project of that type starts with all of it.
 
 ### What if we rename, reorder, or remove lanes?
 Projects follow the new names and order. A hidden lane still shows while a project is in it, and a project in a removed lane moves to the nearest lane in the same phase. The lane you mark as Decide still asks for an approved option, and Closed still ends a project.
@@ -174,7 +174,7 @@ You can still sign in with an emailed code. The second step is only for admin ac
 Your email is how 1NEON knows you, so you can't change it on your profile. Ask an admin to invite the new address and deactivate the old one, or email [hello@neon1.tech](mailto:hello@neon1.tech). Earlier work stays under the old address.
 
 ### My account says it's suspended.
-You can still sign in, read everything, and change your profile. Nothing is deleted. Press Ask to recommission on the banner and say why. An admin can ask for the whole organization or a colleague. An organization nobody opens for 60 days is suspended too, after reminders by email.
+You can still sign in, read everything, and change your profile. Nothing is deleted. Press Ask to recommission on the banner and say why. An admin can ask for the whole organization or a colleague. A client organization with no sign-in or change for 60 days is suspended too, after reminders by email.
 
 ### Who do I ask for access?
 An admin of your organization. If you don't know who that is, email [hello@neon1.tech](mailto:hello@neon1.tech). An admin can remove neon1's access once every project is closed.
