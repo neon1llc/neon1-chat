@@ -16,10 +16,6 @@ Every setup is different, so I price each piece of work on its own, in writing, 
 4. **Changes agreed first.** Nothing is added to the estimate until you've agreed to it. [More below](#when-the-price-can-change).
 5. **Your approval to begin.** Work starts after you approve an option and sign.
 
-## Quick fixes
-
-A fix of a few hours gets one quote instead of a proposal: a capped estimate or a fixed price. Nothing is paid up front, and one invoice follows once you accept the fix.
-
 ## What moves a price
 
 A proposal names which of these drive the estimate:
