@@ -6,6 +6,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Changed
+- Each question sends only the rules and pages it needs: a fixed core, the rules for the kinds of question it raises, and the best-matching sections of neon1's pages. A typical question drops from about 52,000 input tokens to about 4,400, and its estimated cost from about 0.8 cent to about 0.08 cent. The offline eval checks that each question's sources hold the facts its answer needs, and reports the cost.
 - Neo points questions about your own 1NEON work to Trin or neon1, and knows Trin leaves flagged projects out. The README's prompt size and cost match the corpus.
 - Neo's sources are rebuilt from the corpus as it stands for the next release: Bright, ways to engage, the fuller service agreement, and Neo's own page. Their total bound rises to 200,000 characters.
 - Neo's rules no longer list the services or case study titles themselves; it names them from its sources, so a change there needs no change here.

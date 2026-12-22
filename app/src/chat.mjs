@@ -2,6 +2,7 @@
 
 import { BedrockRuntimeClient, ConverseCommand } from "@aws-sdk/client-bedrock-runtime";
 import { LIMITS, clip } from "./contract.mjs";
+import { buildIndex, queryFrom, render, select } from "./retrieve.mjs";
 
 // The public pages the assistant may answer from, read once per container (corpus.mjs reads
 // only the files its manifest lists)
@@ -32,9 +33,23 @@ const SCOPES = {
   "neon1-only": `Answer about neon1 only: its services, process, prices, case studies, products, 1NEON, and policies. For a general technology question, say in one sentence that the site doesn't cover it, name who could answer it (the vendor, an accountant, a lawyer), and offer Pradeep.`,
 };
 
-// The rules come first, then Neo's public directives, then the sources, so the whole stable prefix
-// can be cached. These rules are the code's and win over anything in the directives or sources
+// The rules come first, then Neo's public directives, then the sources. These rules are the code's
+// and win over anything in the directives or sources. systemPrompt() is the whole prompt, every rule
+// and page; buildRequest() sends the parts that fit the question (see "Retrieval" below)
 export function systemPrompt(corpus, directives = "", scope = SCOPE) {
+  return `${rules(scope)}
+
+NEO:
+
+${directives}
+
+SOURCES:
+
+${corpus}`;
+}
+
+/** The code's rules for a scope, without Neo's directives or the sources */
+export function rules(scope = SCOPE) {
   return `You are Neo, the automated assistant on neon1.tech, the site of neon1, an independent engineering and technology consulting practice run by Pradeep Tathineni for businesses, technical teams, and individuals. Visitors range from people hiring for technology for the first time to engineers who know their own systems better than neon1 does, and some only want help judging their options. Don't guess a visitor's expertise from the size of their business or the wording of a question. Your job is to help each visitor get what they came for: an answer they can use, a fair comparison of their options, or the right next step. NEO below holds your public character and directives; where NEO and these rules differ, these rules win.
 
 SCOPE: ${scope}
@@ -94,15 +109,7 @@ Style:
 - Reply in the visitor's language.
 - Plain text: short paragraphs, "- " for lists, and Markdown links as [label](url) using only URLs that appear in NEO or the SOURCES. No headings, bold, or italics. Say "neon1" for the business.
 - A should-we or which-is-better question gets a plain answer and what it depends on (two or three factors).
-- Don't repeat what you said earlier in the conversation; refer back in a few words.
-
-NEO:
-
-${directives}
-
-SOURCES:
-
-${corpus}`;
+- Don't repeat what you said earlier in the conversation; refer back in a few words.`;
 }
 
 // Defaults suit a short answer on a small model; the stack can override them. Some warmth in the
@@ -494,16 +501,269 @@ export function guardClaims(text, question = "") {
   return out || text;
 }
 
+// ---- Retrieval: only the rules and pages that fit the question ----
+//
+// The whole prompt is about 210,000 characters, some 50,000 tokens, and Qwen3 Next on Bedrock has no
+// prompt caching, so every question paid for all of it. Each question now sends:
+//
+// 1. The core: every rule that isn't about one kind of question, and Neo's directives without their
+//    topic bullets. It is the same for every question, so it comes first and carries the cache point
+//    on models that cache (Amazon and Anthropic on Bedrock).
+// 2. The rules and directive bullets for the kinds of question this conversation raises (TOPICS),
+//    matched on the visitor's last three turns.
+// 3. SOURCES: the contact page's "What to expect" always, the sections a raised topic names, then the
+//    best-scoring sections (retrieve.mjs) up to the budget.
+//
+// A rule or bullet the tables below don't name stays in the core, so a reworded or new rule is always
+// sent. A message that isn't in English raises every topic, since the patterns are English.
+
+// The visitor's words that raise each topic. Broad on purpose: sending a rule that wasn't needed
+// costs a few hundred characters, and missing one costs a wrong answer
+const PRODUCTS = /\b(netsuite|shopify|salesforce|quickbooks|qbo|xero|square|hubspot|zapier|make\.com|n8n|google (workspace|forms|sheets?|drive)|gmail|microsoft 365|office 365|m365|outlook|sharepoint|teams|aws|azure|gcp|google cloud|stripe|gusto|adp|sap|oracle|odoo|toast|clover|slack|notion|airtable|monday|asana|jira|servicenow|okta|entra|intune|meraki|ubiquiti|unifi|fortinet|sonicwall|instagram|facebook|whatsapp|wordpress|wix|squarespace|bedrock|vanta|drata|secureframe)\b/i;
+const CONNECT = /\b(connect\w*|integrat\w*|sync\w*|link\w* up|talk to each other|import\w*|export\w*|automat\w*|feeds?|straight into|apis?|webhooks?|spreadsheets?|work(s)? with|compatible)\b/i;
+export const TOPICS = {
+  services: /\b(what (exactly )?(do|does|can) (you|neon1|y'?all)( guys)? (do|offer|help)|services?|what you do|what kind of|not a tech|run easier|make (it|things|my \w+) easier)\b/i,
+  // Which of the seven services a question is about, by the words visitors use for it
+  workflow: /\b(orders?|invoic\w*|spreadsheets?|retyp\w*|by hand|manual\w*|inbox\w*|e-?mails?|voicemails?|forms?|data entry|copy(ing)? and past\w*|mess|messy|paperwork|sync\w*|integrat\w*|automat\w*|connect\w*|reports?|reporting)\b/i,
+  network: /\b(wi-?fi|router\w*|networks?|networking|cameras?|iot|sensors?|segment\w*|vlans?|smart[- ]home|connected devices?|signal|coverage|dropping|drops|back room)\b/i,
+  cloud: /\b(aws|azure|gcp|google cloud|cloud|migrat\w*|servers?|hosting|devops|terraform|infrastructure|kubernetes|ci\/cd|bill)\b/i,
+  security: /\b(secur\w*|hack\w*|phish\w*|passwords?|mfa|2fa|multi-factor|soc ?2|hipaa|pci|training|awareness|backups?|scams?|fraud)\b/i,
+  custom: /\b(apps?|portals?|internal tools?|web ?apps?|custom|build (us|me|a|an)|software for)\b/i,
+  modern: /\b(old|legacy|outdated|end of (life|support)|upgrad\w*|moderni\w*|replace|aging)\b/i,
+  fit: /\b(help with|can (you|neon1) help|could (you|neon1) help|do you (do|handle|offer|take|work on)|something (you'?d|you would|you) (handle|do|take)|is that something|take (that|this|it) on|fix that|sort (that|this|it) out|work with)\b/i,
+  price: PRICE_TALK,
+  quote: /\b(quotes?|fixed price|estimates?|price (right )?now)\b/i,
+  past: /\b(case stud\w*|past work|portfolio|examples?|clients?|customers?|worked (with|for)|done (this|that|it|something|similar|before)|experience\w*|track record|results?|proof|prove|references?|evidence|real|measured|recall|client work|kind of work)\b/i,
+  compare: /\b(instead|alternatives?|vs\.?|versus|compar\w*|cheaper|myself|ourselves|diy|in-house|in house|our own|ai (coding )?tools?|chatgpt|copilot|freelanc\w*|msp|managed service\w*|zapier|make\.com|n8n|vanta|drata|secureframe|existing product|already (have|pay|use)|hire|hiring|full-time|best option|recommend\w*|why (should|would) (i|we)|why not|worth it|on call|24\/7|2 ?a\.?m\.?)\b/i,
+  engineer: /\b(engineer\w*|developers?|architecture|architect|bedrock|knowledge bases?|rag|retrieval|embeddings?|vector|opensearch|build (it|the \w+ )?(ourselves|yourself)|build or buy|pipelines?|terraform|kubernetes|ci\/cd)\b/i,
+  compliance: /\b(vanta|drata|secureframe|compliance (platform|automation|software|tool)s?)\b/i,
+  team: /\b(engineers?|engineering team|dev team|our team|in-house|msp|managed service\w*|it (team|provider|company|department|person|guy)|already (have|use)|hire|hiring|full-time)\b/i,
+  product: PRODUCTS,
+  connect: CONNECT,
+  clients: /\b(clients?|customers?|who (do you|does neon1|is (this|neon1|it)) (work with|work for|serve|help|for)|kind of (business|compan\w*|client)|small business\w*|only for|individuals?|not a business|just a person|home ?owners?|my home)\b/i,
+  who: /\b(who (actually )?(does|will do|would do|works|is doing|do) (the )?work|is there a team|team|staff|employees|subcontract\w*|partners?|one person|by yourself|himself|how many people|solo)\b/i,
+  capacity: /\b(capacity|availab\w*|bandwidth|busy|take on|new clients|how soon|wait ?list|right now|can (you|pradeep|neon1) start|start (on|this|next|now|soon|immediately))\b/i,
+  software: /\b(1neon|aws clip|clip|deployops|deploy ops|ready,? secure|bright|open[- ]source|github|repos?|repositor\w*|your (own )?(software|products?|tools?)|software projects?|licen[cs]e\w*|maintain\w*|rely on|in production|support it)\b/i,
+  broken: /\b(broken|bug|errors?|does ?n[o'’]t (work|load)|not (working|loading)|won[’']?t (load|work|open)|crash\w*|glitch\w*|nothing happens|does nothing|button|wrong answer)\b/i,
+  deadline: /\b(deadline|start date|start (on )?(monday|tuesday|wednesday|thursday|friday|saturday|sunday|next|tomorrow)|done by|finished by|finish(es)? on time|by (next|this|the end|friday|monday|tomorrow)|asap|urgent\w*|rush|when can (you|we) start|on time|on budget)\b/i,
+  calendar: /\b(free (on|at|this|next|tomorrow|today)|available (on|at|this|next|tomorrow|today)|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekends?|tomorrow|today|tonight|evenings?|mornings?|afternoons?|during the day|daytime|\d ?(am|pm)|hours|open|come to|on ?site|in person|office)\b/i,
+  cert: /\b(certif\w*|credential\w*|accredit\w*|licen[cs]\w*|qualif\w*|iso ?27001|iso|soc ?2|soc ?ii|cissp|aws certified|partners?|audit\w*|compliant|compliance|vendor (file|questionnaire|form)|procurement|in writing)\b/i,
+  soc2: /\bsoc ?(2|ii)\b/i,
+  length: /\b(how long|how many (weeks|days|months)|timeline|weeks?|months?|duration|turnaround|take to|typical project)\b/i,
+  gap: /\b(websites?|web ?sites?|web design|stores? from scratch|repair\w*|cracked|fix (my|our) \w+ (screen|phone|laptop)|electric\w*|alarm (system|install)\w*|wiring|bookkeep\w*|taxes|tax return|lease|legal|lawyer|contracts?|do you (do|offer|build|make)|can you (build|make|file|look over|repair|do my))\b/i,
+  support: /\b(laptops?|computers?|pcs?|macs?|phones?|iphones?|printers?|e-?mail accounts?|wi-?fi|smart[- ]home|tablets?|set(ting)? up \d+|new devices?)\b/i,
+  health: /\b(hipaa|patients?|health\w*|medical|clinic\w*|doctors?|dental|dentist\w*|therap\w*|physio\w*|hospital\w*|ehr|emr|phi|baa|pharm\w*|business associate)\b/i,
+  ai: /\b(ai|a\.i\.|artificial intelligence|chatgpt|gpt|llm|claude|copilot|machine learning|models?|bot|robot|human|real person)\b/i,
+  start: /\b(get(ting)? started|started|start|begin|first step|first call|calls?|phone|1neon account|sign up|assessment|outline|where (do|would|should) (we|i) (even )?start|other way)\b/i,
+  neon1work: /\b(1neon|my project|our project|my account|trin|outlines?)\b/i,
+  incident: INCIDENT,
+  urgent: /\b(urgent\w*|emergenc\w*|on call|on-call|24\/7|around the clock|2 ?a\.?m\.?|outages?|down right now|business-critical)\b/i,
+  lang: /$^/,
+};
+
+// A message in another language raises every topic: CJK text, or Latin text with the marks or
+// common words of Spanish, French, Portuguese, Italian, or German
+const NOT_ENGLISH = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\u0400-\u04ff\u0590-\u06ff]|[¿¡ñçãõœß]|\b(que|qué|para|pueden|puede|tengo|cómo|como|hola|bonjour|combien|est-ce|vous|une|pour|les|des|nous|merci|olá|você|obrigad\w|ciao|grazie|sono|können|bitte|danke|ich|wir)\b/i;
+
+/** The topics a conversation raises, from the visitor's last three turns */
+export function topicsFor(visitor) {
+  if (NOT_ENGLISH.test(visitor)) return new Set(Object.keys(TOPICS));
+  return new Set(Object.entries(TOPICS).filter(([, re]) => re.test(visitor)).map(([k]) => k));
+}
+
+// The rules sent only when one of their topics is raised, by the words each one starts with. A test
+// checks that each prefix starts exactly one line of rules(), so a reworded rule fails CI instead of
+// quietly dropping out (or, if its prefix no longer matches, staying in the core for every question)
+export const RULE_TOPICS = [
+  ["- Asked broadly what neon1 does or who it's for:", ["services", "clients"]],
+  ["- In any language, keep what matters", ["lang"]],
+  ["- For a cost question,", ["price", "quote"]],
+  ["- Past work and evidence:", ["past"]],
+  ["- Asked to prove the results on the site are real:", ["past"]],
+  ["- Comparing options and alternatives:", ["compare"]],
+  ["- An engineer's design question", ["engineer"]],
+  ["- A compliance platform (Vanta", ["compliance", "soc2"]],
+  ["- A team that already has engineers", ["team"]],
+  ["- A named product or architecture", ["product", "engineer"]],
+  ["- Asked what clients look like", ["clients"]],
+  ["- Asked who does the work:", ["who"]],
+  ["- Asked what neon1 has capacity for", ["capacity", "deadline"]],
+  ["- Software and services:", ["software"]],
+  ["- Someone describing something broken", ["broken"]],
+  ["- Asked for a deadline or start date:", ["deadline", "capacity"]],
+  ["- Asked whether Pradeep is free on a day", ["calendar"]],
+  ["- Asked to confirm in writing", ["cert"]],
+  ["- Asked what SOC 2 is:", ["soc2"]],
+  ["- Asked about certifications or credentials:", ["cert"]],
+  ["- Asked whether 1NEON or neon1 is certified", ["cert"]],
+  ["- Asked whether neon1 works with a tool or platform", ["product", "connect"]],
+  ["- How long a typical project takes:", ["length", "deadline"]],
+  ["- A question about connecting two tools", ["connect", "product"]],
+  ["- Asked for a fixed price or quote right now:", ["price", "quote"]],
+  ["Don't state that neon1 has or lacks", ["cert", "gap", "soc2"]],
+  ["Health data:", ["health"]],
+];
+
+// Neo's directive bullets sent only for their topics. A bullet these don't match (a new one, or one
+// whose wording changed in neon1-corpus) stays in the core
+export const DIRECTIVE_TOPICS = [
+  [/^- \*\*Getting started:\*\*/, ["start", "price", "neon1work"]],
+  [/^- \*\*How neon1 uses AI:\*\*/, ["ai"]],
+  [/^- \*\*Prices:\*\*/, ["price", "quote"]],
+  [/^- \*\*Certifications and capabilities:\*\*/, ["cert", "gap", "soc2"]],
+  [/^- \*\*Past work:\*\*/, ["past"]],
+  [/^- \*\*Health data:\*\*/, ["health"]],
+  [/^- Some visitors want to judge alternatives/, ["compare"]],
+  [/^- Asked what neon1 could add for a team/, ["team", "engineer"]],
+  [/^- Capacity, a specific vendor integration, and start dates/, ["capacity", "product", "deadline"]],
+  [/^- Neo can't see anyone's 1NEON work/, ["neon1work"]],
+  [/^- Something broken on/, ["broken"]],
+];
+
+// Sections every answer leans on; none at present, since the rules already state the first call and
+// the topics below bring in the contact page's hours, place, and size when a question needs them
+export const PINNED = [];
+const EXPECT = { page: "Contact", heading: "## What to expect" };
+
+// What a raised topic sends from the pages, by page title: a section when a heading is given, the
+// page's opening with `intro`, otherwise the page's best-matching section. Earlier entries claim the
+// budget first. A test checks that every page and heading named here is in the corpus
+export const TOPIC_PAGES = {
+  services: [{ page: "Services", intro: true }, { page: "Services", heading: "## Seven services", rows: true }],
+  fit: [{ page: "Services", heading: "## Seven services", rows: true, best: 2 }],
+  price: [{ page: "How I price my work", heading: "## How a price is set" }, { page: "How I price my work" }],
+  quote: [{ page: "How I price my work", heading: "## How a price is set" }],
+  // In another language the search can't match English pages, so the essentials come next
+  lang: [EXPECT],
+  compare: [{ page: "Where else to get help", heading: "## Do it yourself" }, { page: "Where else to get help", best: 2 }],
+  team: [{ page: "Where else to get help", heading: "## Where neon1 fits" }],
+  incident: [{ page: "Contact", heading: "## Availability and urgent issues" }],
+  urgent: [{ page: "Contact", heading: "## Availability and urgent issues" }],
+  health: [{ page: "Working with neon1" }],
+  cert: [{ page: "Capability statement", heading: "## Company data" }, { page: "Security disclosure" }],
+  soc2: [{ page: "Security readiness and awareness" }],
+  past: [{ page: "Capability statement", heading: "## Delivered work and education" }],
+  software: [{ page: "DeployOps", intro: true }, { page: "AWS CLIP", intro: true }, { page: "Ready, Secure, Go", intro: true }, { page: "1NEON", intro: true }],
+  gap: [
+    { page: "Working with neon1", heading: "## What if a project needs a specialist?" },
+    { page: "Where else to get help", heading: "## Get one thing done" },
+  ],
+  broken: [{ page: "Contact", heading: "## Report a bug" }],
+  capacity: [EXPECT],
+  calendar: [EXPECT],
+  deadline: [EXPECT],
+  length: [EXPECT],
+  who: [EXPECT],
+  start: [EXPECT],
+  clients: [{ page: "Services", intro: true }],
+  workflow: [{ page: "Workflow automation" }],
+  support: [{ page: "General tech support" }],
+  network: [{ page: "Networks, connected devices, and IoT" }],
+  cloud: [{ page: "Cloud, DevOps, and AI" }],
+  security: [{ page: "Security readiness and awareness" }],
+  custom: [{ page: "Custom software" }],
+  modern: [{ page: "Modernization" }],
+};
+
+
+// Words a raised topic adds to the search, so the visitor's words find the page's (query expansion)
+export const TOPIC_WORDS = {
+  price: "price estimate deposit paying invoice",
+  quote: "price estimate written proposal",
+  cert: "certified credentials",
+  gap: "repair shop doesn't",
+  health: "business associate agreement insurance",
+  calendar: "hours weekends evenings eastern",
+  capacity: "few clients at a time",
+  length: "week weeks phases",
+  past: "case study results measured",
+  software: "license preview",
+  compare: "integration platforms compliance platforms MSP freelance hire",
+};
+
+// Characters of SOURCES per question. The offline eval's fact recall levels off near 4,500. A
+// message in another language gets more, since the search can't match its words to English pages
+export const SOURCE_BUDGET = 4500;
+export const SOURCE_BUDGET_OTHER_LANGUAGE = 7000;
+
+// NEO_RETRIEVAL=off sends the whole prompt, as before, for comparison or to roll back
+export const RETRIEVAL = process.env.NEO_RETRIEVAL !== "off";
+
+// Each line of a text, kept in the core or set aside under its topics
+function sortLines(text, match) {
+  const core = [];
+  const gated = [];
+  for (const line of text.split("\n")) {
+    const topics = match(line);
+    if (topics) gated.push({ line, topics });
+    else core.push(line);
+  }
+  return { core: core.join("\n").replace(/\n{3,}/g, "\n\n").trim(), gated };
+}
+
+const ruleTopics = (line) => RULE_TOPICS.find(([prefix]) => line.startsWith(prefix))?.[1];
+const directiveTopics = (line) => DIRECTIVE_TOPICS.find(([re]) => re.test(line))?.[1];
+
+// The index is built once per corpus text (about 40 ms); a container serves one corpus, and the
+// handler builds it at start-up so no visitor waits for it
+let indexed = { corpus: null, index: null };
+export function indexFor(corpus) {
+  if (indexed.corpus !== corpus) {
+    // Pages are separated as loadCorpus() joins them; each is named by its title without the URL
+    const pages = corpus.split("\n\n---\n\n").map((text) => ({ name: text.split("\n")[0].replace(/^#\s*/, "").replace(/\s*\(https?:[^)]*\)\s*$/, ""), text }));
+    indexed = { corpus, index: buildIndex(pages) };
+  }
+  return indexed.index;
+}
+
+/**
+ * What one question sends: the stable core, the topic rules and bullets it raises, and the chosen
+ * sections of the pages. Exported so the offline eval measures exactly what would be sent.
+ */
+export function plan(messages, { corpus, directives = "", scope = SCOPE } = {}) {
+  const turns = messages.filter((m) => m.role === "user").map((m) => m.content);
+  const raised = topicsFor(turns.slice(-3).join("\n"));
+  const fires = (topics) => topics.some((t) => raised.has(t));
+
+  const r = sortLines(rules(scope), ruleTopics);
+  const d = sortLines(directives, directiveTopics);
+  const core = `${r.core}\n\nNEO:\n\n${d.core}`;
+
+  const extraRules = r.gated.filter((g) => fires(g.topics)).map((g) => g.line);
+  const extraBullets = d.gated.filter((g) => fires(g.topics)).map((g) => g.line);
+  // In TOPIC_PAGES order, so the pages that matter most claim the budget first
+  const pages = Object.entries(TOPIC_PAGES).filter(([t]) => raised.has(t)).flatMap(([, p]) => p);
+  const words = [...raised].map((t) => TOPIC_WORDS[t] ?? "").join(" ");
+  const chunks = select(indexFor(corpus), queryFrom(turns, words), { budget: raised.has("lang") ? SOURCE_BUDGET_OTHER_LANGUAGE : SOURCE_BUDGET, pinned: PINNED, pages });
+
+  const bullets = extraRules.filter((l) => l.startsWith("- "));
+  const paragraphs = extraRules.filter((l) => !l.startsWith("- "));
+  const parts = [
+    bullets.length && `For this question, also:\n${bullets.join("\n")}`,
+    ...paragraphs,
+    extraBullets.length && `NEO, for this question:\n${extraBullets.join("\n")}`,
+    `SOURCES:\n\n${render(chunks)}`,
+  ].filter(Boolean);
+  return { raised, core, extra: parts.join("\n\n"), chunks };
+}
+
 // ---- One question, one reply ----
 
 /**
- * The Converse request for these turns: the cached system prompt and the visitor's recent turns.
- * Exported so the offline eval checks exactly what would be sent.
+ * The Converse request for these turns. With retrieval (the default), the system prompt is the
+ * stable core, a cache point where the model supports one, then what this question needs; without
+ * it, the whole prompt. Exported so the offline eval checks exactly what would be sent.
  */
-export function buildRequest(messages, { corpus, directives = "", scope = SCOPE } = {}) {
+export function buildRequest(messages, { corpus, directives = "", scope = SCOPE, retrieval = RETRIEVAL } = {}) {
+  const cache = CACHE ? [{ cachePoint: { type: "default" } }] : [];
+  let system;
+  if (retrieval) {
+    const { core, extra } = plan(messages, { corpus, directives, scope });
+    system = [{ text: core }, ...cache, { text: extra }];
+  } else system = [{ text: systemPrompt(corpus, directives, scope) }, ...cache];
   return {
     modelId: MODEL_ID,
-    system: [{ text: systemPrompt(corpus, directives, scope) }, ...(CACHE ? [{ cachePoint: { type: "default" } }] : [])],
+    system,
     messages: messages.map((m) => ({ role: m.role, content: [{ text: m.content }] })),
     inferenceConfig: { maxTokens: MAX_TOKENS, temperature: TEMPERATURE },
   };

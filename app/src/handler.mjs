@@ -5,7 +5,7 @@
 // error message, since a provider's message can echo part of the question.
 
 import { timingSafeEqual } from "node:crypto";
-import { BOOKING, HUMAN, loadCorpus, loadDirectives, reply } from "./chat.mjs";
+import { BOOKING, HUMAN, indexFor, loadCorpus, loadDirectives, reply } from "./chat.mjs";
 import { CODES, LIMITS, check } from "./contract.mjs";
 import { readCorpus } from "./corpus.mjs";
 import { allow, misuse } from "./limits.mjs";
@@ -16,6 +16,8 @@ export { LIMITS };
 
 const corpus = loadCorpus();
 const directives = loadDirectives();
+// The search index over the corpus, built while the container starts rather than on its first question
+indexFor(corpus);
 const identity = release(readCorpus().digest);
 
 // One deadline for the whole request (caps and model call), safely inside the function's

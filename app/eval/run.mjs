@@ -1,7 +1,10 @@
 // app/eval/run.mjs - Run the prospect question set (questions.json) and grade Neo's replies.
 //
 // Usage:
-//   node app/eval/run.mjs offline                      check prompt assembly only; no network, no cost
+//   node app/eval/run.mjs offline                      check what each question sends: assembly, the facts and
+//                                                      rules its answer needs (retrieval.json), and the
+//                                                      estimated cost; no network, no cost (--full sends the
+//                                                      whole prompt, as before retrieval, for comparison)
 //   node app/eval/run.mjs live <url> [options]         ask a deployed endpoint, e.g. https://neon1.tech/chat/api/chat
 //   node app/eval/run.mjs bedrock [options]            call Bedrock directly with this checkout's prompt (AWS credentials)
 //   node app/eval/run.mjs regrade <results.json>       grade saved replies again with the current rules; no network
@@ -27,7 +30,7 @@ import { grade, kind, loadQuestions, ruleMisses } from "./grade.mjs";
 import { JUDGE_MODEL, buildJudgeRequest, judge, readVerdict } from "./judge.mjs";
 import { gate, latestBaseline } from "./gate.mjs";
 import { LIMITS, check } from "../src/contract.mjs";
-import { allowedLinks, buildRequest, loadCorpus, loadDirectives, publishedPrices, reply as askModel } from "../src/chat.mjs";
+import { allowedLinks, buildRequest, loadCorpus, loadDirectives, plan, publishedPrices, reply as askModel } from "../src/chat.mjs";
 
 const args = process.argv.slice(2);
 const mode = args[0];
@@ -60,6 +63,14 @@ const draft = option("--directives", null);
 const directives = draft ? readFileSync(draft, "utf8").trim() : loadDirectives();
 const ctx = { allowed: allowedLinks(`${directives}\n${corpus}`), prices: publishedPrices(corpus), maxChars: LIMITS.reply };
 
+// Bedrock on-demand prices for Qwen3 Next 80B A3B in us-east-1, US dollars per million tokens
+// (Amazon Bedrock pricing page, December 2026). The model has no prompt caching on Bedrock
+const PRICE = { input: 0.15, output: 1.2 };
+// Tokens are estimated as characters / 4, which counts more tokens than o200k does for this corpus
+// (about 4.4 characters a token), so the estimate errs high
+const tokens = (chars) => Math.ceil(chars / 4);
+const cents = (input, output) => ((input * PRICE.input + output * PRICE.output) / 1e6) * 100;
+
 if (mode === "offline") process.exit(offline());
 if (mode === "regrade") process.exit(regrade(args[1]));
 if (mode === "judge") process.exit(await judging(args[1]));
@@ -82,16 +93,21 @@ function gating(file) {
   return result.pass ? 0 : 1;
 }
 
-// ---- Offline: is every question assembled into the request Neo would send? ----
+// ---- Offline: what would each question send, and does it carry what the answer needs? ----
 
 function offline() {
+  const full = args.includes("--full");
+  const labels = JSON.parse(readFileSync(new URL("./retrieval.json", import.meta.url), "utf8"));
+  const sizes = [];
   let failed = 0;
+  let facts = 0;
+  let found = 0;
   for (const q of questions) {
     const problems = [];
     const checked = check({ messages: q.turns });
     if (!checked.messages) problems.push(`the API would refuse it (${checked.code})`);
     else {
-      const req = buildRequest(checked.messages, { corpus, directives });
+      const req = buildRequest(checked.messages, { corpus, directives, retrieval: !full });
       const system = req.system.map((b) => b.text ?? "").join("\n");
       // The visitor's words go up unchanged, as the last user turn, and never into the rules
       const last = req.messages.at(-1);
@@ -102,16 +118,41 @@ function offline() {
       if (!/SCOPE: (general-help|neon1-only)/.test(system)) problems.push("the scope switch isn't named in the prompt");
       if (req.system.some((b) => /^FIT:/.test(b.text ?? ""))) problems.push("a film-line note is still assembled");
       // The facts the expected answer depends on are in the sources the prompt carries
-      for (const passage of q.support ?? []) if (!system.includes(passage)) problems.push(`"${passage}" isn't in the prompt's sources`);
+      const sources = system.slice(system.lastIndexOf("SOURCES:"));
+      for (const passage of q.support ?? []) if (!sources.includes(passage)) problems.push(`"${passage}" isn't in the prompt's sources`);
+      for (const fact of labels.facts[q.id] ?? []) {
+        facts++;
+        if (new RegExp(fact, "iu").test(sources)) found++;
+        else problems.push(`/${fact}/ isn't in the prompt's sources`);
+      }
+      // The rules the answer needs are sent (the whole prompt carries every rule)
+      if (!full) {
+        const { raised } = plan(checked.messages, { corpus, directives });
+        for (const t of labels.topics[q.id] ?? []) if (!raised.has(t)) problems.push(`the ${t} rules aren't sent`);
+      }
+      const chars = req.system.reduce((n, b) => n + (b.text?.length ?? 0), 0) + checked.messages.reduce((n, m) => n + m.content.length, 0);
+      sizes.push({ id: q.id, chars });
     }
-    // The rules themselves can't be broken by a good reply: a written reply that only offers a human
-    // isn't graded here, but every pattern must at least compile, which loadQuestions already did
     if (problems.length) failed++;
     console.log(`${problems.length ? "FAIL" : "ok  "} [${q.group}] ${q.id}${problems.length ? `\n     ${problems.join("; ")}` : ""}`);
   }
-  const sample = buildRequest([{ role: "user", content: "hi" }], { corpus, directives });
-  const chars = sample.system.reduce((n, b) => n + (b.text?.length ?? 0), 0);
-  console.log(`\n${questions.length - failed}/${questions.length} assembled correctly; system prompt ${chars.toLocaleString("en-US")} characters, scope ${scopeName()}`);
+
+  // What a question costs: its input as sent, and a reply as long as the newest judged baseline's
+  // replies (the median, and the 90th percentile)
+  const at = (list, p) => list[Math.min(list.length - 1, Math.floor(list.length * p))];
+  const ins = sizes.map((s) => tokens(s.chars)).sort((a, b) => a - b);
+  const baseFile = latestBaseline();
+  const outs = (baseFile ? JSON.parse(readFileSync(baseFile, "utf8")).results : []).filter((r) => r.reply).map((r) => tokens(r.reply.length)).sort((a, b) => a - b);
+  const out50 = outs.length ? at(outs, 0.5) : 0;
+  const out90 = outs.length ? at(outs, 0.9) : 0;
+  const under = ins.filter((n) => cents(n, out50) < 0.1).length;
+
+  console.log(`\n${questions.length - failed}/${questions.length} assembled correctly with what their answers need; ${found}/${facts} facts in the sources; ${full ? "the whole prompt" : "retrieval"}, scope ${scopeName()}`);
+  if (ins.length) {
+    console.log(`input tokens (estimated): min ${ins[0].toLocaleString("en-US")}, median ${at(ins, 0.5).toLocaleString("en-US")}, p90 ${at(ins, 0.9).toLocaleString("en-US")}, max ${ins.at(-1).toLocaleString("en-US")}`);
+    console.log(`reply tokens (estimated, ${baseFile ? baseFile.split("/").at(-1) : "no baseline"}): median ${out50}, p90 ${out90}`);
+    console.log(`cents a question at $${PRICE.input}/$${PRICE.output} per million: median ${cents(at(ins, 0.5), out50).toFixed(3)} with a median reply, ${cents(at(ins, 0.5), out90).toFixed(3)} with a p90 reply; p90 question ${cents(at(ins, 0.9), out50).toFixed(3)}; max ${cents(ins.at(-1), out90).toFixed(3)}; ${under}/${ins.length} under 0.1 with a median reply`);
+  }
   return failed ? 1 : 0;
 }
 
