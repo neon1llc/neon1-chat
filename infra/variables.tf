@@ -68,7 +68,7 @@ variable "per_hour" {
 }
 
 variable "per_day" {
-  description = "Questions the whole site may ask in a day. At about 0.6 cent each, 60 keeps a month near $11 at worst."
+  description = "Questions the whole site may ask in a day. At about 0.7 cent each, 60 keeps a month near $13 at worst."
   type        = number
   default     = 60
 

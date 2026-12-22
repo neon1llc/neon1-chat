@@ -18,3 +18,7 @@ The slogan nods to Robin Williams' Andrew from *Bicentennial Man*, a machine who
 ## Product names
 
 Repositories that neon1 builds mainly for its own use carry the `neon1-` prefix, such as neon1-site and neon1-corpus. Products made for the public or for clients get names of their own, such as [Ready, Secure, Go](../products/ready-secure-go.md).
+
+## bright
+
+[Bright](../products/bright.md), neon1's place to learn and be tutored, is written lowercase, "bright", in its logo, its tab titles, and the app itself. Formal text, such as this page, legal terms, and emails, writes it "Bright".
