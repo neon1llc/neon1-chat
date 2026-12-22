@@ -175,7 +175,7 @@ export function dollarFigures(text) {
 // Every figure on the pricing page (corpus/company/pricing.md), which is the only place Neo may
 // take a price from. Empty when the page is missing, so then no figure passes
 export function publishedPrices(corpus) {
-  const page = corpus.split(/\n---\n/).find((doc) => /^# How I price my work/m.test(doc)) ?? "";
+  const page = corpus.split(/\n---\n/).find((doc) => /^# How (?:neon1 prices its work|I price my work)/m.test(doc)) ?? "";
   return new Set(dollarFigures(page));
 }
 
