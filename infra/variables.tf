@@ -124,3 +124,17 @@ variable "origin_secret_previous" {
   default     = ""
   sensitive   = true
 }
+
+# Neo's own spend, metered into the shared credits ledger: one zero-charge line per answered
+# question, never billed. Empty keeps it off. Create or name the table first (neon1-app-core's
+# credits ledger: pk/sk, index gsi1 on gsi1pk/gsi1sk), then set it here
+variable "credits_table" {
+  description = "Name of the credits ledger table Neo meters its use into; empty turns metering off."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = var.credits_table == "" || can(regex("^[A-Za-z0-9_.-]{3,255}$", var.credits_table))
+    error_message = "credits_table must be empty or a DynamoDB table name."
+  }
+}

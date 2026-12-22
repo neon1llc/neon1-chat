@@ -45,6 +45,32 @@ run "paused" {
   }
 }
 
+# The ledger table is optional: off by default, and a named table gets the one write permission
+run "metering_off" {
+  command = plan
+
+  assert {
+    condition     = aws_lambda_function.chat.environment[0].variables["CREDITS_TABLE"] == ""
+    error_message = "metering is off unless a table is named"
+  }
+}
+
+run "metering_on" {
+  command = plan
+  variables { credits_table = "neon1-credits-prod" }
+
+  assert {
+    condition     = aws_lambda_function.chat.environment[0].variables["CREDITS_TABLE"] == "neon1-credits-prod"
+    error_message = "the function is told which table to meter into"
+  }
+}
+
+run "malformed_credits_table" {
+  command = plan
+  variables { credits_table = "bad table!" }
+  expect_failures = [var.credits_table]
+}
+
 # Each out-of-range input must fail its own validation
 run "zero_per_minute" {
   command = plan

@@ -126,6 +126,16 @@ data "aws_iam_policy_document" "chat" {
     actions   = ["dynamodb:UpdateItem"]
     resources = [aws_dynamodb_table.counters.arn]
   }
+
+  # Append one metered line per answered question to the shared credits ledger: write-only, one table
+  dynamic "statement" {
+    for_each = var.credits_table == "" ? [] : [var.credits_table]
+    content {
+      sid       = "Ledger"
+      actions   = ["dynamodb:PutItem"]
+      resources = ["arn:aws:dynamodb:${local.region}:${local.account}:table/${statement.value}"]
+    }
+  }
 }
 
 # Attaches the policy above to the role
@@ -161,6 +171,7 @@ resource "aws_lambda_function" "chat" {
       # Set only while rotating (README): the value CloudFront still sends until the site applies
       ORIGIN_SECRET_PREVIOUS = var.origin_secret_previous
       HASH_SALT              = random_password.hash_salt.result
+      CREDITS_TABLE          = var.credits_table
     }
   }
 

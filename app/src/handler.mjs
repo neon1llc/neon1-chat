@@ -9,6 +9,9 @@ import { BOOKING, HUMAN, loadCorpus, loadDirectives, reply } from "./chat.mjs";
 import { CODES, LIMITS, check } from "./contract.mjs";
 import { readCorpus } from "./corpus.mjs";
 import { allow, misuse } from "./limits.mjs";
+import { recordUse } from "./meter.mjs";
+import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
+import { randomUUID } from "node:crypto";
 import { release } from "./release.mjs";
 
 // The contract's bounds, kept under their old name for callers that read them from here
@@ -32,6 +35,8 @@ const config = () => ({
   perMinute: whole(process.env.PER_MINUTE, 6),
   perHour: whole(process.env.PER_HOUR, 15),
   perDay: whole(process.env.PER_DAY, 60),
+  // Where each answered question's cost is metered, never billed; unset, nothing is written
+  creditsTable: process.env.CREDITS_TABLE || null,
 });
 
 // JSON responses that are never cached; `extra` adds headers such as retry-after
@@ -96,6 +101,8 @@ export function cooldownText({ retry, reason }) {
   // Volume limits count a whole network, so on shared Wi-Fi someone else may have used them up
   return withHuman(`Neo has had too many messages from your network and will be back ${wait}. On shared Wi-Fi, other people's messages count too.`);
 }
+
+let defaultLedger;
 
 class Timeout extends Error {
   name = "Timeout";
@@ -181,6 +188,22 @@ async function route(event, deps) {
   try {
     const out = await before(deadline, (signal) => reply(messages, { corpus, directives, client: deps.bedrock, signal }));
     console.log(JSON.stringify({ event: "chat", turns: messages.length, ms: Date.now() - started, stop: out.stopReason, flagged: out.flagged, attempts: out.attempts, usage: out.usage }));
+    // The model call is paid for whatever the reply turns out to be, so it is metered first. Best
+    // effort and under the same deadline: a ledger that hangs or fails never costs the visitor the answer
+    if (settings.creditsTable) {
+      try {
+        await before(deadline, (signal) =>
+          recordUse(deps.dynamo ?? (defaultLedger ??= new DynamoDBClient({ maxAttempts: 2 })), settings.creditsTable, {
+            id: event.requestContext?.requestId ?? randomUUID(),
+            model: process.env.MODEL_ID ?? "qwen.qwen3-next-80b-a3b",
+            usage: out.usage,
+            signal,
+          }),
+        );
+      } catch (err) {
+        logError("meter_error", err);
+      }
+    }
     if (!out.text) throw Object.assign(new Error("empty reply"), { name: "EmptyReply" });
     // A flagged message still gets its calm answer; enough of them start a cooldown from the next one.
     // Counting it is best effort and runs under what is left of the request deadline, with the same
