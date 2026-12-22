@@ -188,6 +188,11 @@ export async function allow(ip, { table, perMinute, perHour, perDay, question, c
   if (!(await bump(client, table, visitorKey(ip, now, undefined, 16), perMinute, epoch + 300, signal))) return cool("burst")();
   if (!(await bump(client, table, visitorKey(ip, now), perHour, epoch + 2 * 3600, signal))) return cool("hourly")();
 
+  // One network gets at most a quarter of the site's day, so a single visitor can't use up everyone's;
+  // like the site's cap, reaching it is not a strike
+  if (!(await bump(client, table, visitorKey(ip, now, undefined, 10), Math.ceil(perDay / 4), epoch + 2 * 86400, signal))) {
+    return { blocked: "daily", retry: 86400 - (epoch % 86400) };
+  }
   // The site-wide daily cap bounds spend; it's nobody's fault, so it's not a strike
   if (!(await bump(client, table, `day#${now.toISOString().slice(0, 10)}`, perDay, epoch + 3 * 86400, signal))) {
     return { blocked: "daily", retry: 86400 - (epoch % 86400) };

@@ -32,14 +32,14 @@ test("health answers without touching AWS", async () => {
   assert.equal(res.statusCode, 200);
 });
 
-test("a valid question gets a reply after one strike-record read and three counter writes", async () => {
+test("a valid question gets a reply after one strike-record read and four counter writes", async () => {
   const dynamo = fake(() => ({}));
   const model = bedrock();
   const res = await handler(event({ messages: [{ role: "user", content: "What do you do?" }] }), { dynamo, bedrock: model });
   assert.equal(res.statusCode, 200);
   assert.equal(JSON.parse(res.body).reply, "neon1 can help with that.");
-  // "What do you do?" is too short for the repeat check, so: strike record, minute, hour, site day
-  assert.equal(dynamo.calls.length, 4);
+  // "What do you do?" is too short for the repeat check, so: strike record, minute, hour, visitor day, site day
+  assert.equal(dynamo.calls.length, 5);
   assert.equal(model.calls[0].messages[0].content[0].text, "What do you do?");
 });
 
@@ -54,6 +54,7 @@ test("the handler defaults to 15 questions per visitor per hour and 60 per site 
     const maximumFor = (key) => dynamo.calls.find((call) => key(call.Key.pk.S))?.ExpressionAttributeValues?.[":max"]?.N;
     assert.equal(maximumFor((key) => /^ip#.+#\d{4}-\d{2}-\d{2}T\d{2}$/.test(key)), "15");
     assert.equal(maximumFor((key) => key.startsWith("day#")), "60");
+    assert.equal(maximumFor((key) => /^ip#.+#\d{4}-\d{2}-\d{2}$/.test(key)), "15");
   } finally {
     if (oldHour === undefined) delete process.env.PER_HOUR;
     else process.env.PER_HOUR = oldHour;

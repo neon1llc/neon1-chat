@@ -79,8 +79,8 @@ test("every cap answers 429 before the model: a cooldown for the visitor's own c
   const capped = () => {
     throw Object.assign(new Error("cap"), { name: "ConditionalCheckFailedException" });
   };
-  // Call 1 reads the strike record; then the repeat, minute, hour, and site-day counters
-  for (const [failAt, code] of [[2, "cooldown"], [3, "cooldown"], [4, "cooldown"], [5, "daily"]]) {
+  // Call 1 reads the strike record; then the repeat, minute, hour, visitor-day, and site-day counters
+  for (const [failAt, code] of [[2, "cooldown"], [3, "cooldown"], [4, "cooldown"], [5, "daily"], [6, "daily"]]) {
     const m = model();
     const res = await handler(event(), { dynamo: store(failAt, capped), bedrock: m });
     assert.equal(safe(res, 429).code, code);

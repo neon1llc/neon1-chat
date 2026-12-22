@@ -121,6 +121,19 @@ test("15 questions per visitor per hour and 60 questions per site per day are en
   assert.deepEqual([dailyBlock.blocked, dailyBlock.retry], ["daily", 50_400]);
 });
 
+test("one network gets a quarter of the site's day, and reaching it is not a strike", async () => {
+  const db = table();
+  const settings = { table: "t", perMinute: 6, perHour: 15, perDay: 60, client: db };
+  const start = at("2026-11-09T10:00:00Z");
+  // 15 an hour for three hours would have been 45 of the site's 60; the network stops at 15
+  for (let i = 0; i < 15; i++) assert.equal(await allow(IP, { ...settings, now: new Date(start.getTime() + i * 61_000), question: q(`v-${i}`) }), null);
+  const out = await allow(IP, { ...settings, now: new Date(start.getTime() + 2 * 3600_000), question: q("v-16") });
+  assert.deepEqual([out.blocked, out.retry], ["daily", 50_400 - 7200]);
+  assert.ok(![...db.items.keys()].some((k) => k.startsWith("pen#") && db.items.get(k).until));
+  // Everyone else still gets the rest of the site's day
+  assert.equal(await allow("203.0.113.9", { ...settings, now: new Date(start.getTime() + 2 * 3600_000), question: q("other") }), null);
+});
+
 test("every third flagged message in an hour starts a cooldown from the next message", async () => {
   const db = table();
   const now = at("2026-11-09T10:00:00Z");
