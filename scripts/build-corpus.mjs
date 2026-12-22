@@ -119,6 +119,7 @@ export async function build({ fetch = globalThis.fetch, now = new Date(), log = 
   const files = [];
   const sources = [];
   const fetched = now.toISOString();
+  // Records each document with its source, revision, and digest for the manifest
   const add = (file, url, from, revision, text) => {
     files.push({ name: file, text });
     sources.push({ file, url, source: from, revision, fetched, sha256: sha256(text), chars: text.length });

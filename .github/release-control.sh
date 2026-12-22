@@ -18,6 +18,7 @@ SOURCE_BRANCH="${SOURCE_BRANCH:-dev}"
 VERSIONED="${VERSIONED:-}"
 POLL="${POLL:-10}"
 
+# Stop with a workflow error annotation; summary also writes to the run page
 fail() { echo "::error::$*"; exit 1; }
 summary() { echo "$*" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"; }
 

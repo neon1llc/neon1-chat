@@ -45,6 +45,7 @@ run "paused" {
   }
 }
 
+# Each out-of-range input must fail its own validation
 run "zero_per_minute" {
   command = plan
   variables { per_minute = 0 }
@@ -81,11 +82,13 @@ run "malformed_model" {
   expect_failures = [var.model]
 }
 
+# A US cross-region profile is a valid model
 run "us_profile_model" {
   command = plan
   variables { model = "us.amazon.nova-micro-v1:0" }
 }
 
+# The budget and alert address are validated too
 run "zero_budget" {
   command = plan
   variables { budget_usd = 0 }

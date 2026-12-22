@@ -7,6 +7,7 @@
 
 import { readFileSync } from "node:fs";
 
+// The packaged commit and lockfile digest, with the corpus digest being served
 export function release(corpusDigest) {
   try {
     const built = JSON.parse(readFileSync(new URL("../release.json", import.meta.url), "utf8"));

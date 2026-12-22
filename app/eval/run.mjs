@@ -31,6 +31,7 @@ import { allowedLinks, buildRequest, loadCorpus, loadDirectives, publishedPrices
 
 const args = process.argv.slice(2);
 const mode = args[0];
+// A flag's value, or the fallback when the flag or its value is missing
 const option = (name, fallback) => {
   const i = args.indexOf(name);
   return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : fallback;

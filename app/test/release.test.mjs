@@ -10,6 +10,7 @@ process.env.EDGE_CHECK = "off";
 const { handler } = await import("../src/handler.mjs");
 
 const want = { commit: "c".repeat(40), corpus: "sha256:" + "d".repeat(64), lock: "sha256:" + "e".repeat(64) };
+// A fetch stub that returns this health body and status
 const answer = (body, status = 200) => async () => new Response(JSON.stringify(body), { status });
 
 test("health reports the corpus being served and makes no AWS call", async () => {

@@ -16,6 +16,7 @@ import { readCorpus } from "../app/src/corpus.mjs";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const OUT = new URL("../infra/.build/app/", import.meta.url);
 
+// Digest and command helpers; run returns trimmed stdout and fails on a nonzero exit
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 const run = (cmd, args, cwd = ROOT) => execFileSync(cmd, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim();
 

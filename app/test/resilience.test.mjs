@@ -1,4 +1,4 @@
-// Offline handler checks for throttling, deadlines, incomplete model output, and private-text logging.
+// app/test/resilience.test.mjs - Offline handler checks for throttling, deadlines, incomplete model output, and private-text logging.
 
 
 import { test } from "node:test";
@@ -10,6 +10,7 @@ const { handler, DEADLINE_MS } = await import("../src/handler.mjs");
 
 const QUESTION = "Synthetic private detail 9073";
 const PARTIAL = "Synthetic unfinished answer 6284";
+// A chat request whose question must never appear in a log line
 const event = () => ({
   rawPath: "/chat/api/chat",
   requestContext: { http: { method: "POST", sourceIp: "203.0.113.3" } },
@@ -18,6 +19,7 @@ const event = () => ({
 });
 const limits = { send: async () => ({}) };
 
+// Runs the handler with console output captured, so tests can check what was logged
 async function logged(run) {
   const lines = [];
   const restore = [console.log, console.error];
@@ -29,6 +31,7 @@ async function logged(run) {
   }
 }
 
+// A failure answer: the given status and code, uncached JSON, and no private text
 function expectSafe(result, status, code) {
   assert.equal(result.statusCode, status);
   assert.equal(result.headers["cache-control"], "no-store");

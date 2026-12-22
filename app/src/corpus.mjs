@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 
 export const CORPUS_DIR = new URL("../corpus/", import.meta.url);
 
+// Hex digest, matching the per-file digests in the manifest
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 
 // neon1-corpus leads, then repository READMEs: most to least authoritative. Within each, files

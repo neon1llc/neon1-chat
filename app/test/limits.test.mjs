@@ -32,6 +32,7 @@ function table() {
 
 const IP = "198.51.100.20";
 const caps = { table: "t", perMinute: 6, perHour: 60, perDay: 500 };
+// One visitor and fixed caps; at and ask pin the clock and question per call
 const at = (iso) => new Date(iso);
 const ask = (client, now, question = "What does a first project look like?", ip = IP) => allow(ip, { ...caps, client, now, question });
 

@@ -5,10 +5,12 @@
 # site and 1NEON keep connect-src 'self'. CloudFront proves itself with a secret header.
 
 
+# The account and region this applies in, for ARNs
 data "aws_caller_identity" "current" {}
 data "aws_region" "current" {}
 
 
+# Names, and the model ARNs the role may call
 locals {
   name       = "neon1-chat-prod"
   account    = data.aws_caller_identity.current.account_id
@@ -85,6 +87,7 @@ resource "aws_cloudwatch_log_group" "chat" {
   retention_in_days = 14
 }
 
+# The function's own role, assumable only by Lambda
 resource "aws_iam_role" "chat" {
   name = local.name
 
@@ -125,6 +128,7 @@ data "aws_iam_policy_document" "chat" {
   }
 }
 
+# Attaches the policy above to the role
 resource "aws_iam_role_policy" "chat" {
   name   = "chat"
   role   = aws_iam_role.chat.id
@@ -172,6 +176,7 @@ resource "aws_apigatewayv2_api" "chat" {
   protocol_type = "HTTP"
 }
 
+# Hands each request to the function; 25 seconds outlasts its 20-second timeout
 resource "aws_apigatewayv2_integration" "chat" {
   api_id                 = aws_apigatewayv2_api.chat.id
   integration_type       = "AWS_PROXY"
@@ -201,6 +206,7 @@ resource "aws_apigatewayv2_stage" "default" {
   }
 }
 
+# Lets only this API invoke the function
 resource "aws_lambda_permission" "api" {
   statement_id  = "AllowHttpApi"
   action        = "lambda:InvokeFunction"
@@ -219,6 +225,7 @@ resource "aws_ssm_parameter" "api_domain" {
   value = local.api_domain
 }
 
+# Encrypted, since anyone holding it could reach the API without CloudFront
 resource "aws_ssm_parameter" "origin_secret" {
   name  = "/neon1-chat/prod/origin_secret"
   type  = "SecureString"
@@ -247,7 +254,7 @@ resource "aws_budgets_budget" "bedrock" {
     threshold_type             = "PERCENTAGE"
     notification_type          = "FORECASTED"
     subscriber_email_addresses = [var.alert_email]
-    # account/ in neon1-aws-infrastructure owns this topic, which sends the alert through neon1-notify
+    # account/ in neon1-aws-core owns this topic, which sends the alert through neon1-notify
     subscriber_sns_topic_arns = ["arn:aws:sns:us-east-1:${local.account}:neon1-cost-alerts"]
   }
 
@@ -257,7 +264,7 @@ resource "aws_budgets_budget" "bedrock" {
     threshold_type             = "PERCENTAGE"
     notification_type          = "ACTUAL"
     subscriber_email_addresses = [var.alert_email]
-    # account/ in neon1-aws-infrastructure owns this topic, which sends the alert through neon1-notify
+    # account/ in neon1-aws-core owns this topic, which sends the alert through neon1-notify
     subscriber_sns_topic_arns = ["arn:aws:sns:us-east-1:${local.account}:neon1-cost-alerts"]
   }
 }
@@ -275,6 +282,7 @@ resource "aws_sns_topic" "alerts" {
   name = "${local.name}-alerts"
 }
 
+# Needs a one-time confirmation from the inbox
 resource "aws_sns_topic_subscription" "alerts" {
   topic_arn = aws_sns_topic.alerts.arn
   protocol  = "email"
@@ -306,6 +314,7 @@ locals {
   }
 }
 
+# One alarm per entry above; p95 needs extended_statistic, the counts a plain statistic
 resource "aws_cloudwatch_metric_alarm" "chat" {
   for_each = local.alarms
 
