@@ -52,6 +52,7 @@ test("the published prices are the pricing page's figures, and the real page has
   for (const n of [150, 750, 1000, 3000]) assert.ok(prices.has(n), String(n));
   assert.ok(!prices.has(95));
   assert.equal(publishedPrices("no pricing page here").size, 0);
+  assert.ok(publishedPrices(pricedCorpus.replace("How I price my work", "How neon1 prices its work")).has(750));
   assert.deepEqual(dollarFigures("From $1,000 to $3k, or 750 USD, or 1 500 $."), [1000, 3000, 750, 1500]);
 });
 
