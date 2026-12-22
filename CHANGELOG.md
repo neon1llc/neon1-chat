@@ -5,6 +5,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ## Unreleased
 
+### Fixed
 - One network can use at most a quarter of the site's daily questions (15 of 60), so a single visitor can no longer take Neo offline for everyone until midnight UTC. Reaching it isn't a strike.
 
 ### Changed
