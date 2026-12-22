@@ -1,12 +1,12 @@
-# Capability statement (https://neon1.tech/)
+# Capability statement (https://neon1.tech/knowledge/engagement/capabilities/)
 
 neon1 on one page for a buyer, partner, or procurement office: what it does, how it differs, work it has delivered, and the company's details.
 
-neon1 is an independent engineering and technology consulting practice run by Pradeep Tathineni, its lead engineer, with more than eight years in cloud infrastructure, automation, and software delivery, and recent work in AI evaluation and operations. It assesses, designs, builds, integrates, and improves technology systems for businesses, technical teams, and individuals.
+neon1 is an independent engineering and technology consulting practice run by Pradeep Tathineni, a cloud and AI engineer with more than eight years in cloud infrastructure, automation, and software delivery, and recent work in AI evaluation and operations. It assesses, designs, builds, integrates, and improves technology systems for businesses, technical teams, and individuals.
 
 ## What I do
 
-Six services: [custom software](../guides/use-case-custom-software.md), [workflow automation](../guides/use-case-workflows.md), [cloud and AI engineering](../guides/use-case-cloud.md), [modernization](../guides/use-case-modernization.md), [networks, devices, and connected systems](../guides/use-case-networks.md), and security [readiness](../guides/use-case-security-readiness.md) and [awareness](../guides/use-case-security-awareness.md). Audit opinions come from independent auditors.
+Seven services: [custom software](../guides/use-case-custom-software.md), [workflow automation](../guides/use-case-workflows.md), [cloud, DevOps, and AI](../guides/use-case-cloud.md), [modernization](../guides/use-case-modernization.md), [networks, connected devices, and IoT](../guides/use-case-networks.md), security [readiness](../guides/use-case-security-readiness.md) and [awareness](../guides/use-case-security-readiness.md#security-awareness) for any age or audience, and [general tech support](../guides/use-case-tech-support.md). Audit opinions come from independent auditors.
 
 ## How engagements work
 
@@ -23,7 +23,7 @@ Six services: [custom software](../guides/use-case-custom-software.md), [workflo
 | Accounting firm | neon1 subcontracted engagement | [Permission-aware document assistant](../case-studies/answers-in-seconds.md) over the firm's Microsoft 365 documents, on Amazon Bedrock | Median lookup from about 5 minutes to 14 seconds, and recall from about 70% to over 90%, on an 80-question test set |
 | Dermatology practice | neon1 subcontracted engagement | [Patient intake portal](../case-studies/intake-out-of-the-inbox.md), serverless on AWS | Median intake from 2.6 days to 3.4 hours, and staff time from 24 to 8 minutes each |
 | Automotive business | neon1 engagement | [Two-site server migration](../case-studies/two-offices-off-local-servers.md) to AWS, with the client's technical lead | Both offices moved with no application rewrite |
-| Small local business | neon1 engagement | [Operations integration and monitoring](../case-studies/one-view-of-the-shop.md) on AWS | The owner can act on problems without being on site |
+| Small local business | neon1 engagement | [Operations integration and monitoring](../case-studies/one-view-of-the-shop.md) on AWS | Point-of-sale and order tracking joined into one view, so the owner can act on problems without being on site |
 | Schools, families, and teams | Community education | [Security awareness sessions](../case-studies/security-for-non-security-people.md) | Practical online safety steps |
 
 ## Company data
@@ -35,9 +35,9 @@ Six services: [custom software](../guides/use-case-custom-software.md), [workflo
 | **Formed** | July 24, 2025, in New York |
 | **New York DOS ID** | 7668765, active ([state registration](../company/registration.md)) |
 | **Business address** | 418 Broadway, Ste R, Albany, NY 12207 |
-| **Service area** | Remote across the US, or on site within about 30 miles of Queens, NY. Outside the US, ask |
+| **Service area** | Remote across the US, or on site by arrangement. Outside the US, ask |
 | **Owner** | Pradeep Tathineni |
-| **Credentials** | AWS Certified Cloud Practitioner (2025), and a postgraduate program in AI and machine learning, University of Texas at Austin (2026) |
+| **Credentials** | AWS Certified Cloud Practitioner (renewed November 2025), and a postgraduate program in AI and machine learning, University of Texas at Austin (completed October 2026) |
 | **Email** | hello@neon1.tech |
 | **Phone** | [(424) 32-neon1](tel:+14243263661), that's (424) 326-3661 |
 | **Website** | [neon1.tech](https://neon1.tech) |

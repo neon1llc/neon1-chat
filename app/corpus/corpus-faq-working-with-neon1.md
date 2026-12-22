@@ -1,10 +1,10 @@
-# Working with neon1 (https://neon1.tech/)
+# Working with neon1 (https://neon1.tech/knowledge/faq/working-with-neon1/)
 
 Short answers on where, when, how long, cost, and how data is handled.
 
 ## Do you come on site?
 
-Yes, within about 30 miles of Queens, NY. Otherwise I work remotely across the US, or on your network through a connection I remove when the job's done. Outside the US, ask.
+Yes, by arrangement. Otherwise I work remotely across the US, or on your network through a connection I remove when the job's done. Outside the US, ask.
 
 ## When do you work?
 
@@ -22,9 +22,13 @@ I use only the access the job needs, keep your information confidential, and rem
 
 What you approve in a [proposal](../examples/proposal.md) is what we both agree to. Personal or health data needs the right agreement first, such as a Business Associate Agreement.
 
+## Isn't publishing how you work a security risk?
+
+No. Security here rests on what stays secret: keys, passwords, sign-in codes, and your data. The design is public on purpose, so anyone can check it, and a flaw gets fixed rather than hidden. [Secure in the open](../policies/security.md#secure-in-the-open) has the principle behind it.
+
 ## Do you use AI?
 
-Yes. It helps me research, polish my writing, review, and build faster, and I direct it. I make the decisions, approve every release, and answer for the result. [How I work with AI](../policies/ai-use.md) has the detail.
+Yes. It helps me research, polish my writing, review, and build faster, and I direct it. I make the decisions, approve every release, and answer for the result. Where Bright's AI tools write something for you, you get a small free amount each month, and past it you pay what it costs me, nothing more. [How I work with AI](../policies/ai-use.md) has the detail.
 
 ## What if something urgent comes up?
 
@@ -36,7 +40,7 @@ For anything your business can't go a day without, someone on your side runs it 
 
 After we talk, I send a short proposal: one recommendation, or options when there's a real choice, each with what it covers, its upkeep, and an estimate. Discovery sets the estimate. Unforeseen work or purchases are agreed with you before I add them.
 
-Every option has the same security baseline, and a smaller option does less, not worse. The proposal also gives the schedule, and larger projects split into phases, each with its own scope and price, approved before it starts. How a price is set, invoices, and payment methods are in [pricing](../engagement/pricing.md).
+Every option has the same security baseline, and a smaller option does less, not worse. The proposal also gives the schedule, and larger projects split into parts, each with its own scope and price, approved before it starts. How a price is set, invoices, and payment methods are in [pricing](../engagement/pricing.md).
 
 ## Do you run security training?
 
@@ -44,6 +48,16 @@ Yes, informational awareness sessions for groups, from parents and teachers to e
 
 ## What if a project needs a specialist?
 
-When a project needs a licensed installer, an independent auditor, or a penetration tester, I bring in a vetted one and write their role into the proposal.
+When work calls for a better-suited third party, such as a licensed installer, an independent auditor, or a penetration tester, I say so and help source and vet the best options. Their role goes into the proposal.
 
-I cover workflow automation, cloud and AI engineering, networks, devices, and connected systems, and security readiness. I get you ready for a review, and the reviewer makes the call. I work with your lawyer, accountant, or auditor on the technical side, and I take on personal or health data once the right agreements and insurance are in place. What I publish is general information, and a professional decides what applies to you.
+I cover custom software, workflow automation, cloud, DevOps, and AI, modernization, networks, connected devices, and IoT, security readiness and awareness, and general tech support. I get you ready for a review, and the reviewer makes the call. I work with your lawyer, accountant, or auditor on the technical side, and I take on personal or health data once the right agreements and insurance are in place. What I publish is general information, and a professional decides what applies to you.
+
+## Publishing client work
+
+I publish client work only with appropriate permission and evidence supporting what I say. Information about the industry, year, project, and results is included only when it does not identify the client without permission.
+
+Named references, quotations, and identifying material require separate approval. Results are described according to the evidence available, including any relevant limitations.
+
+Your choices are in the [service agreement](../engagement/service-agreement.md#case-studies).
+
+Back to [About neon1](../company/about.md), or [contact me](../engagement/contact.md).

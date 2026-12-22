@@ -1,4 +1,4 @@
-# Modernization (https://neon1.tech/)
+# Modernization (https://neon1.tech/knowledge/guides/use-case-modernization/)
 
 Greenfield, migrate, retrofit, upgrade, or repair: from a full redesign to a targeted fix, one approach or several.
 
@@ -12,13 +12,13 @@ Greenfield, migrate, retrofit, upgrade, or repair: from a full redesign to a tar
 
 ## Five ways to modernize
 
-From the most change to the least. Most projects use one, and some combine several.
+From most to least involved. Most projects use one, and some combine several.
 
-- **Greenfield.** Redesign the system and build it new, on a new platform where that fits, with its data and integrations carried over.
-- **Migrate.** Move a system to a new home, such as from on-premises servers to the cloud, or from one platform or provider to another, with data reconciled and a rollback plan.
-- **Retrofit.** Add what the system lacks without replacing it: sign-in and access control, backups, monitoring, an API, or automated releases.
-- **Upgrade.** Improve what's there: supported versions, better performance, lower cost, and cleaner code or configuration.
-- **Repair.** Restore what's broken or failing: find the cause, fix it, and test that it stays fixed.
+- **Greenfield: redesign as a new system.** Build it new, on a new platform where that fits, with its data and integrations carried over.
+- **Migrate: move workloads to a new home,** such as from on-premises servers to the cloud, or from one platform or provider to another, with data reconciled and a rollback plan.
+- **Retrofit: add new components.** Give the system what it lacks without replacing it: sign-in and access control, backups, monitoring, an API, or automated releases.
+- **Upgrade: improve what's there.** Supported versions, better performance, lower cost, and cleaner code or configuration.
+- **Repair: restore what's failing.** Find the cause, fix it, and test that it stays fixed.
 
 ## What you get
 

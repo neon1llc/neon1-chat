@@ -1,12 +1,14 @@
-# Two-site server migration (https://neon1.tech/)
+# Two-site server migration (https://neon1.tech/knowledge/case-studies/two-offices-off-local-servers/)
 
 The app, database, and files lived on two local servers both offices used.
 
 *automotive business · migration*
 
-neon1 engagement, 2025
+neon1 engagement, 2025 · Scoped project
 
 **2 servers · 2 offices** · no app rewrite
+
+Two offices, two servers · Site-to-site VPN · Sized from measured use · A way back until sign-off
 
 | | In short |
 |---|---|

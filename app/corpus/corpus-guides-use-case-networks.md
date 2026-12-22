@@ -1,6 +1,6 @@
-# Networks, devices, and connected systems (https://neon1.tech/)
+# Networks, connected devices, and IoT (https://neon1.tech/knowledge/guides/use-case-networks/)
 
-Designing and integrating networks, devices, and connected environments: when it's worth doing, what I deliver, and how I work with installers and licensed trades.
+Designing and integrating networks, devices, and connected spaces: when it's worth doing, what I deliver, and how I work with installers and trades.
 
 ## When it's worth doing
 
@@ -29,6 +29,6 @@ Access to the current equipment and accounts, the ISP details, and a decision on
 
 ## Who does what
 
-I design and configure the network. A qualified installer handles cabling and physical installation, and a licensed installer handles electrical or alarm-system work, arranged per project, with the design and configuration built around their side. For a help desk or on-call device management, a managed service provider pairs well with the design I hand over. On-site work is within about 30 miles of Queens, NY.
+I design and configure the network. A qualified installer handles cabling and physical installation, and a licensed installer handles electrical or alarm-system work, arranged per project, with the design and configuration built around their side. For a help desk or on-call device management, a managed service provider pairs well with the design I hand over. On-site work is by arrangement.
 
 [Book a call](../engagement/contact.md) with the sites, devices, and what has to stay running.

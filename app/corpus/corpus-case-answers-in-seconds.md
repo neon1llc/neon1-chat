@@ -1,12 +1,14 @@
-# Permission-aware document assistant (https://neon1.tech/)
+# Permission-aware document assistant (https://neon1.tech/knowledge/case-studies/answers-in-seconds/)
 
 Staff spent minutes searching Microsoft 365, or asked a senior colleague.
 
 *accounting firm · cloud & AI*
 
-neon1 subcontracted engagement, 2026
+neon1 subcontracted engagement, 2026 · Scoped project
 
 **~5 min → 14 s** lookup · recall ~70% → 90%+
+
+Microsoft 365 stays the source · Answers cite their document · Scored on 80 test questions · Deployed with Terraform and GitHub Actions
 
 | | In short |
 |---|---|
@@ -40,6 +42,10 @@ I was the lead engineer, subcontracted to the firm that held the contract. We de
 | Interruptions of senior staff per week | ~18 | ~7 |
 
 Measured on 80 representative questions, including ones it should refuse. A fast answer from the wrong document counted as a failure. Interruptions come from a staff survey. These results describe that test set, so each answer carries citations to check.
+
+> "The work helped quicken the direction that we were moving on for some time, working toward a completely centralized single cloud for our org, assets and products used. And using AI safely and intentionally. The knowledge base project was a push forward for us on both fronts."
+>
+> Boris M., Boris M Tax
 
 ## After handover
 

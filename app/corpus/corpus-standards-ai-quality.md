@@ -1,4 +1,4 @@
-# AI quality and oversight (https://neon1.tech/)
+# AI quality and oversight (https://neon1.tech/knowledge/standards/ai-quality/)
 
 When neon1 uses AI, how it's tested before anyone relies on it, and where a person stays in charge.
 

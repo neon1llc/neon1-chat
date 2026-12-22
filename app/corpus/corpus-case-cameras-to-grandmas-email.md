@@ -1,6 +1,6 @@
-# Home technology and account security (https://neon1.tech/)
+# Home technology and account security (https://neon1.tech/knowledge/case-studies/cameras-to-grandmas-email/)
 
-A personal project: home technology and account security for my family.
+A personal project: home technology and account security for the founder's family.
 
 *family & friends · home tech*
 

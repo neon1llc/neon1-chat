@@ -1,4 +1,4 @@
-# DeployOps (https://neon1.tech/)
+# DeployOps (https://neon1.tech/knowledge/products/deploy-ops/)
 
 Deploy pipelines with checks, approvals, and rollback: a local developer preview, not production-supported.
 
@@ -31,4 +31,4 @@ Commands and settings may change before a stable release.
 
 ## Next step
 
-For production deploy pipelines now, I do that as [cloud and AI engineering](../engagement/index.md) work with the tools you already use. [Contact me](../engagement/contact.md).
+For production deploy pipelines now, I do that as [cloud, DevOps, and AI](../engagement/index.md) work with the tools you already use. [Contact me](../engagement/contact.md).
