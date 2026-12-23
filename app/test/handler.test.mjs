@@ -22,7 +22,7 @@ const bedrock = () =>
 const event = (body, extra = {}) => ({
   rawPath: "/chat/api/chat",
   requestContext: { http: { method: "POST", sourceIp: "203.0.113.9" } },
-  headers: { "cloudfront-viewer-address": "198.51.100.7:51234" },
+  headers: { "content-type": "application/json", "cloudfront-viewer-address": "198.51.100.7:51234" },
   body: JSON.stringify(body),
   ...extra,
 });
@@ -81,6 +81,13 @@ test("malformed or oversized conversations are rejected", () => {
   assert.deepEqual(validate({ messages: [{ role: "user", content: " hi " }] }), [{ role: "user", content: "hi" }]);
 });
 
+test("only JSON is read, so another site can't spend a visitor's messages", async () => {
+  for (const type of [undefined, "text/plain;charset=UTF-8", "application/x-www-form-urlencoded"]) {
+    const res = await handler(event({ messages: [{ role: "user", content: "hi" }] }, { headers: { ...(type ? { "content-type": type } : {}) } }), { dynamo: { send: () => assert.fail("no AWS") } });
+    assert.equal(res.statusCode, 415);
+  }
+});
+
 test("without a configured secret, the edge check fails closed", async () => {
   delete process.env.EDGE_CHECK;
   try {
@@ -103,7 +110,7 @@ test("requests without the edge secret are refused when one is set", async () =>
 
 test("during a rotation both the new and the previous edge secret pass, and nothing else", async () => {
   // An empty conversation fails validation right after the edge check, so no AWS call is made
-  const withHeader = (v) => event({ messages: [] }, { headers: { "cloudfront-viewer-address": "198.51.100.7:1", "x-origin-verify": v } });
+  const withHeader = (v) => event({ messages: [] }, { headers: { "content-type": "application/json", "cloudfront-viewer-address": "198.51.100.7:1", "x-origin-verify": v } });
   process.env.ORIGIN_SECRET = "new-secret-value";
   try {
     assert.equal((await handler(withHeader("old-secret-value"))).statusCode, 403);
@@ -118,7 +125,7 @@ test("during a rotation both the new and the previous edge secret pass, and noth
 });
 
 test("viewer address drops the port, IPv4 and IPv6 alike", () => {
-  assert.equal(viewerIp({ headers: { "cloudfront-viewer-address": "198.51.100.7:443" } }), "198.51.100.7");
+  assert.equal(viewerIp({ headers: { "content-type": "application/json", "cloudfront-viewer-address": "198.51.100.7:443" } }), "198.51.100.7");
   assert.equal(viewerIp({ headers: { "cloudfront-viewer-address": "2001:db8::1:443" } }), "2001:db8::1");
 });
 

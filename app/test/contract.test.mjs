@@ -55,7 +55,7 @@ test("bounds apply after trimming, as the window counts them", () => {
 // ---- The API words each refusal so the window can tell them apart ----
 
 test("a long question and a long history get different codes and words", async () => {
-  const ask = (body) => handler({ rawPath: "/chat/api/chat", requestContext: { http: { method: "POST" } }, headers: {}, body: JSON.stringify(body) });
+  const ask = (body) => handler({ rawPath: "/chat/api/chat", requestContext: { http: { method: "POST" } }, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const long = await ask(convo(1201));
   assert.equal(long.statusCode, 400);
   assert.equal(JSON.parse(long.body).code, "question_too_long");

@@ -143,6 +143,10 @@ async function route(event, deps) {
   if (method === "GET" && path.endsWith("/health")) return json(200, { ok: true, ...identity });
   if (method !== "POST" || !path.endsWith("/chat")) return json(404, { error: "not found" });
 
+  // JSON only. Another site can send plain text from a visitor's browser without asking, but not JSON, so it can't use
+  // up that visitor's messages
+  if (!/^application\/json\b/i.test(event.headers?.["content-type"] ?? "")) return failure(415, CODES.invalid, REFUSED[CODES.invalid]);
+
   // Parse and check the conversation before spending anything on it
   let body;
   try {
