@@ -67,8 +67,9 @@ const HOME = "https://neon1.tech/";
 // for corpus v0.35.1 (about 126,000, with the 1NEON help grown), then from 140,000 for the
 // commercial-positioning corpus, which adds where-else-to-get-help, the capability statement, and four
 // service pages (about 160,000, some 40,000 tokens), then from 170,000 for the fuller service
-// agreement, Bright, and Neo's own page (about 187,000); cached, so cost moves little
-export const TOTAL_MAX = 200000;
+// agreement, Bright, and Neo's own page (about 187,000), then to 400,000 once each question sent only
+// the rules and pages it needs (about 278,000 with the blog and guides), so cost no longer follows size
+export const TOTAL_MAX = 400000;
 
 // ---- Cutting long READMEs ----
 

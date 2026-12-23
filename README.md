@@ -2,13 +2,23 @@
 
 Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers questions about neon1 from neon1's public pages and general technology questions as general information. When it can't answer, it offers Pradeep by email or a first call.
 
-- `app/` is the function: `src/handler.mjs` (HTTP API), `src/chat.mjs` (prompt and model call), `src/limits.mjs` (caps and cooldowns), and `corpus/` (the public text Neo answers from, plus its directives). `app/eval/` is the prospect question set and its runner. It never ships.
+- `app/` is the function: `src/handler.mjs` (HTTP API), `src/chat.mjs` (prompt and model call), `src/retrieve.mjs` (which pages a question sends), `src/limits.mjs` (caps and cooldowns), and `corpus/` (the public text Neo answers from, plus its directives). `app/eval/` is the prospect question set and its runner. It never ships.
 - `infra/` is the Terraform: a Lambda behind an HTTP API, a DynamoDB table of short-lived counters, a Bedrock budget alert, and two SSM parameters the neon1.tech distribution reads.
 - The chat window is in [neon1-site](https://github.com/neon1llc/neon1-site) under `shared/`. The site and 1NEON load the same file.
 
 ## How it stays grounded and cheap
 
-The whole corpus (about 190,000 characters, some 47,000 tokens) goes in the system prompt, so there's no search index to run. Qwen3 Next 80B on Amazon Bedrock writes the reply for about 0.7 cent a question at most (November prices of $0.14 per million input tokens and $1.20 per million output tokens, with no prompt caching). An earlier version of the eval picked it over gpt-oss-120b, Nova 2 Lite, Nemotron Super, DeepSeek V3.2, Kimi K2.5, and Mistral Large 3. It passed every case across repeated runs at about the price of gpt-oss-120b, which once repeated a planted price.
+Each question sends only the rules and pages it needs. The whole prompt (about 210,000 characters, some 52,000 tokens) cost about 0.8 cent a question on Qwen3 Next 80B, which has no prompt caching on Amazon Bedrock. Retrieval brings a typical question to about 4,400 tokens, or about 0.08 cent with a typical reply (December prices of $0.15 per million input tokens and $1.20 per million output tokens). An earlier version of the eval picked the model over gpt-oss-120b, Nova 2 Lite, Nemotron Super, DeepSeek V3.2, Kimi K2.5, and Mistral Large 3. It passed every case across repeated runs at about the price of gpt-oss-120b, which once repeated a planted price.
+
+What a question sends, built by `plan()` in `app/src/chat.mjs`:
+
+- **The core**, the same every time: every rule that isn't about one kind of question, and Neo's directives without their topic bullets (about 11,000 characters). It comes first, and on a model that caches (Amazon or Anthropic on Bedrock) the cache point follows it.
+- **Topic rules.** `TOPICS` matches the visitor's last three turns for kinds of question, such as cost, certifications, health data, alternatives, or a named product. `RULE_TOPICS` and `DIRECTIVE_TOPICS` name the rules and directive bullets each one sends. A rule the tables don't name stays in the core, and a test fails if a named rule is reworded. A message in another language raises every topic, since the patterns are English.
+- **Sources**, up to 4,800 characters (7,000 for another language): the sections a raised topic names in `TOPIC_PAGES` (the pricing page's "How a price is set" for a cost question, the services table for "what do you do"), then the best-matching sections by search.
+
+The search is `app/src/retrieve.mjs`: pages split at their headings with the page title and heading path kept on each chunk (as LangChain's MarkdownHeaderTextSplitter does), long tables split by row, and Okapi BM25 ranking with Lucene's defaults, plural stemming, six-character truncation, and CJK bigrams. It needs no index service, embeddings, or network, builds in about 40 ms when a container starts, and answers in under a millisecond. Its known limit is a question whose words share nothing with the page that answers it ("our stock never matches the shelf" for workflow automation). `NEO_RETRIEVAL=off` sends the whole prompt, as before.
+
+`npm run eval:offline` checks what each question sends: that the facts its expected answer rests on are in the sources (`app/eval/retrieval.json`), that the topic rules it needs are sent, and the estimated cost. `--full` measures the whole prompt for comparison.
 
 To change models, update `chat_model_id` in the function's permissions boundary in neon1-aws-core (applied by hand), then `model` here. Replies sample at temperature 0.3: wording varies a little, and facts drift less than at 0.7. The prompt keeps them grounded. This app never logs or stores message text.
 
@@ -54,7 +64,8 @@ Browsers call `https://neon1.tech/chat/api/chat`, which is same-origin for the s
 npm ci
 npm test                                   # handler, caps and cooldowns, contract, corpus, and release checks, with AWS faked out
 npm run corpus                             # refresh app/corpus from the latest neon1-corpus release and public READMEs
-npm run eval:offline                       # the prospect question set, assembled into the prompt (no model call)
+npm run eval:offline                       # what each question sends: facts, rules, and estimated cost (no model call)
+npm run eval:offline -- --full             # the same, sending the whole prompt as before retrieval
 npm run eval -- live https://neon1.tech/chat/api/chat --out results.json  # ask a deployed Neo, one question every 20 seconds
 AWS_PROFILE=neon1 AWS_REGION=us-east-1 npm run eval -- bedrock  # this checkout's prompt against the model (a few cents)
 AWS_PROFILE=neon1 AWS_REGION=us-east-1 npm run eval -- judge results.json  # grade saved replies for meaning (under a dollar)

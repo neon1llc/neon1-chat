@@ -36,11 +36,15 @@ test("the scope switch defaults to general help and narrows to neon1 only", () =
   }
 });
 
-test("the request carries the visitor's turns unchanged and the same prompt every time", () => {
+test("the request carries the visitor's turns unchanged and the same core every time", () => {
   const turns = [{ role: "user", content: "Does QuickBooks work with Square?" }];
   const req = buildRequest(turns, { corpus, directives: "D" });
   assert.equal(req.messages.at(-1).content[0].text, turns[0].content);
-  assert.deepEqual(req.system, buildRequest([{ role: "user", content: "hi" }], { corpus, directives: "D" }).system);
+  assert.deepEqual(req.system[0], buildRequest([{ role: "user", content: "hi" }], { corpus, directives: "D" }).system[0]);
+  // Without retrieval, the whole prompt, as before
+  const whole = buildRequest(turns, { corpus, directives: "D", retrieval: false });
+  assert.deepEqual(whole.system, buildRequest([{ role: "user", content: "hi" }], { corpus, directives: "D", retrieval: false }).system);
+  assert.equal(whole.system[0].text, systemPrompt(corpus, "D"));
 });
 
 // A pricing page that publishes figures, for the guard's behavior; the real page publishes none

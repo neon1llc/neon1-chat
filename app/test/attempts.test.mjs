@@ -20,10 +20,10 @@ test("a normal answer is one attempt and one Converse call", async () => {
   assert.deepEqual(out.usage, { inputTokens: 100, outputTokens: 8 });
 });
 
-test("the system prompt is the same for every question, so the cache always holds", async () => {
+test("the system prompt opens with the same core for every question, so a cache can hold it", async () => {
   const m = model("neon1 can help with that.");
   await ask(m, "We retype the same numbers by hand all week, can neon1 help?");
   await ask(m, "What is SOC 2?");
-  assert.deepEqual(m.calls[0].system, m.calls[1].system);
+  assert.deepEqual(m.calls[0].system[0], m.calls[1].system[0]);
   assert.ok(m.calls[0].system.every((b) => !/^FIT:/.test(b.text ?? "")), "no per-question note after the prompt");
 });

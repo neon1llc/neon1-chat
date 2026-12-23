@@ -2,13 +2,13 @@
 
 When neon1 uses AI, how it's tested before anyone relies on it, and where a person stays in charge.
 
-I use AI when it makes a defined task better after counting errors, review time, privacy, cost, and upkeep. A smooth demo doesn't show dependability, so I start with AI a person can check and correct, and earn autonomy with evidence. How AI is used in my own work is in [How I work with AI](../policies/ai-use.md).
+neon1 uses AI when it makes a defined task better after counting errors, review time, privacy, cost, and upkeep. A smooth demo doesn't show dependability, so neon1 starts with AI a person can check and correct, and earns autonomy with evidence. How AI is used in neon1's own work is in [How neon1 uses AI](../policies/ai-use.md).
 
 ## Whether AI belongs in the solution
 
-I compare the current process, a simple rule or search, an existing product, and a narrow AI approach. Ordinary software wins when rules are clear and mistakes costly. AI tends to help with drafting, sorting messy text, summarizing shareable documents, and finding the right passage, with a clear sense of when to double-check.
+neon1 compares the current process, a simple rule or search, an existing product, and a narrow AI approach. Ordinary software wins when rules are clear and mistakes costly. AI tends to help with drafting, sorting messy text, summarizing shareable documents, and finding the right passage, with a clear sense of when to double-check.
 
-I use the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and its [generative AI profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) as prompts for who's responsible, what the task is, how it's tested, and what risk is left. They don't certify anything.
+neon1 uses the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and its [generative AI profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) as prompts for who's responsible, what the task is, how it's tested, and what risk is left. They don't certify anything.
 
 ## One page on intended use
 
@@ -24,7 +24,7 @@ Twenty or thirty cases find early problems but can't support a broad reliability
 
 ## Testing the whole task
 
-Correctness, evidence, access boundaries, refusals, actions, speed, cost, and human effort are checked separately, with the same cases run the old way. For search assistants I compare what was retrieved with what was claimed, since a plausible citation isn't proof. Extraction is checked field by field against rules, and classification per category, since an overall score can hide failure on rare ones that matter.
+Correctness, evidence, access boundaries, refusals, actions, speed, cost, and human effort are checked separately, with the same cases run the old way. For search assistants neon1 compares what was retrieved with what was claimed, since a plausible citation isn't proof. Extraction is checked field by field against rules, and classification per category, since an overall score can hide failure on rare ones that matter.
 
 A model used as judge is checked against a small person-graded set.
 
@@ -51,7 +51,7 @@ Release is blocked by a serious unauthorized disclosure or action in testing, un
 
 We track task success, corrections, review minutes, cost per success, and speed, and look for groups it might be failing. Any change to the model, prompt, documents, or permissions reruns the test set. A provider's benchmark says nothing about your documents.
 
-## What I'll say publicly
+## What neon1 will say publicly
 
 Only scoped statements with their conditions: "In a twenty-case test using made-up records, it completed eighteen without correction," if that's what happened. Never "reliable AI for every business."
 

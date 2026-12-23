@@ -31,4 +31,4 @@ Commands and settings may change before a stable release.
 
 ## Next step
 
-For production deploy pipelines now, I do that as [cloud, DevOps, and AI](../engagement/index.md) work with the tools you already use. [Contact me](../engagement/contact.md).
+Production deploy pipelines today are [cloud, DevOps, and AI](../engagement/index.md) work with the tools you already use. [Contact neon1](../engagement/contact.md).
