@@ -12,13 +12,14 @@ neon1's place to learn and be tutored, for any age: free courses, and tutoring w
 - **Messages and progress in one place.** You, your tutor, and for anyone under 18, your parent see the same messages, sessions, and assignments. Each goal shows your tutor's level, with the reason, beside your own rating.
 - **Children under 13** join only through a parent's own account. The parent agrees to each use of their child's information and can withdraw at any time. The parent gives the child a sign-in code, so the child needs no email or password. If a parent withdraws without asking to erase, the child's data is erased 30 days later, and the parent is reminded 7 days before.
 - **Teens 13 to 17** can learn on their own. Tutoring starts once a parent is linked. Your tutor sees your practice, meaning levels, checks, and practice history, and you can't hide it. Your notebook and pages stay private.
+- **Turning 13.** A parent can give a child their own account from **Family**. The child signs in with their own email, and their lessons, notes, and tutoring come with them. The parent still sees sessions, messages, and skill levels until 18. At 18 the learner can also start this from **Account**.
 
 ## Who sees what
 
 - **A colleague** who helps with a learner under 18 sees nothing until that learner's guardian approves. For adults nothing changes.
 - **A supporter**, someone an adult learner chooses, sees only what the learner grants, subject by subject. Nothing is shared by default, and the learner can take a grant back.
 - **A teacher or onlooker** sees only the subjects a guardian or an adult learner picks.
-- **A guardian** of anyone under 18 sees sessions, assignments, messages, recaps, and skill levels until the learner turns 18.
+- **A guardian** of anyone under 18 sees sessions, assignments, messages, recaps, and skill levels until the learner turns 18. A guardian can download a teen's data, but a teen with their own account is the one who can delete it.
 - **An assistant** answers adults only, from public course content. Names, email addresses, and phone numbers are removed before a tutor's notes go to an AI model for a draft. For anyone under 18, those drafts stay off until a parent turns them on, or the teen does.
 
 ## If you stop studying

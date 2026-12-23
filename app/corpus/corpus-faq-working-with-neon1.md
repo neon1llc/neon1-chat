@@ -38,9 +38,9 @@ For anything your business can't go a day without, someone on your side runs it 
 
 ## How is the cost worked out?
 
-After the first call, you get a short proposal: one recommendation, or options when there's a real choice, each with what it covers, its upkeep, and an estimate. Discovery sets the estimate. Unforeseen work or purchases are agreed with you before they're added.
+After the first call, you get a short proposal: one recommendation, or options when there's a real choice, each with what it covers, its upkeep, and an estimate. A fix of a few hours gets one quote instead: a capped estimate or a fixed price.
 
-Every option has the same security baseline, and a smaller option does less, not worse. The proposal also gives the schedule, and larger projects split into parts, each with its own scope and price, approved before it starts. How a price is set, invoices, and payment methods are in [pricing](../engagement/pricing.md).
+Discovery sets the estimate. Unforeseen work or purchases are agreed with you before they're added. Every option has the same security baseline, and a smaller option does less, not worse. The proposal also gives the schedule, and larger projects split into parts, each with its own scope and price, approved before it starts. How a price is set, invoices, and payment methods are in [pricing](../engagement/pricing.md).
 
 ## Do you run security training?
 

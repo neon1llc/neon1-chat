@@ -18,7 +18,7 @@ Every setup is different, so each piece of work is priced on its own, in writing
 
 ## Quick fixes
 
-A fix of a few hours gets one quote instead of a proposal: a capped estimate or a fixed price. Nothing is paid up front. You save a card or bank account when you approve it. Accepting the fix holds the price on the card, and the final invoice is charged once neon1 has reviewed it.
+A fix of a few hours gets one quote instead of a proposal: a capped estimate or a fixed price. Nothing is paid up front. You save a card or bank account before you approve the quote. When you accept the finished fix, its price is held on a saved card, not taken, and the final invoice is charged once neon1 has reviewed it. A saved bank account can't be held, so it's charged when that invoice is issued.
 
 ## What moves a price
 
