@@ -5,7 +5,7 @@ Why neon1 exists, how I work, and how a 1NEON account lets you start whenever yo
 **The short version**
 
 - The hard part is usually where systems meet. I started neon1 to work there.
-- Every project runs through five steps, and you choose from a few options.
+- Every project runs through four phases, and you choose from a few options.
 - You can now open a free 1NEON account and write down what you need, whenever you have the time. [Start one](#starting-is-now-free).
 
 The hard part of most technology work is rarely one system. It's the place where two or three of them meet: a point of sale that disagrees with a web store, a model that needs the right documents and the right permissions, a network that has to be segmented without breaking the equipment on it. Each piece usually has an owner. Few have one person looking at how they fit together.
@@ -14,7 +14,7 @@ I'm Pradeep. For more than eight years I've built and run cloud systems as an en
 
 My seven [services](../engagement/index.md) run from custom software and workflow automation to security and general tech support. I work remotely across the US, and on site by arrangement. Outside the US, ask.
 
-Every project runs through [five steps](../engagement/process.md): listen, propose, decide, build, and hand over. I learn how the work gets done today, including what your own team already knows better than I do, before I suggest anything. Then you get one recommendation, or options when there's a real choice, and you decide. Sometimes the right option is a setting, a cleanup, or leaving something alone. When we're done, you have the documentation and the accounts, and everything stays yours.
+Every project runs through [four phases](../engagement/process.md): Needs, Execute, Observe, and Normalize. I learn how the work gets done today, including what your own team already knows better than I do, before I suggest anything. Then you get one recommendation, or options when there's a real choice, and you decide. Sometimes the right option is a setting, a cleanup, or leaving something alone. When we're done, you have the documentation and the accounts, and everything stays yours.
 
 This blog carries answers to questions clients ask, like [what a federal security rule means for a tax office](tax-preparers-are-financial-institutions.md), why I run neon1 the way I do, and what building neon1 in the open has taught me.
 
@@ -27,5 +27,5 @@ The account holds up to 3 projects. You can invite two more editors and five vie
 ## Sources
 
 - [How 1NEON accounts work](../guides/free-accounts.md), neon1: what a free 1NEON account holds and how it becomes a client account.
-- [How a project runs](../engagement/process.md), neon1: the five steps.
+- [How a project runs](../engagement/process.md), neon1: the four phases.
 - [Services](../engagement/index.md), neon1: the seven services and the ways to engage.
