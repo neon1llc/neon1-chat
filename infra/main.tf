@@ -12,7 +12,8 @@ data "aws_region" "current" {}
 
 # Names, and the model ARNs the role may call
 locals {
-  name       = "neon1-chat-prod"
+  name       = "neon1-chat-${var.env}"
+  prod       = var.env == "prod"
   account    = data.aws_caller_identity.current.account_id
   region     = data.aws_region.current.region
   api_domain = replace(aws_apigatewayv2_api.chat.api_endpoint, "https://", "")
@@ -231,14 +232,14 @@ resource "aws_lambda_permission" "api" {
 
 
 resource "aws_ssm_parameter" "api_domain" {
-  name  = "/neon1-chat/prod/api_domain"
+  name  = "/neon1-chat/${var.env}/api_domain"
   type  = "String"
   value = local.api_domain
 }
 
 # Encrypted, since anyone holding it could reach the API without CloudFront
 resource "aws_ssm_parameter" "origin_secret" {
-  name  = "/neon1-chat/prod/origin_secret"
+  name  = "/neon1-chat/${var.env}/origin_secret"
   type  = "SecureString"
   value = random_password.origin_secret.result
 }
@@ -248,6 +249,7 @@ resource "aws_ssm_parameter" "origin_secret" {
 
 
 resource "aws_budgets_budget" "bedrock" {
+  count        = local.prod ? 1 : 0
   name         = local.name
   budget_type  = "COST"
   limit_amount = tostring(var.budget_usd)
@@ -290,12 +292,14 @@ resource "aws_budgets_budget" "bedrock" {
 
 
 resource "aws_sns_topic" "alerts" {
-  name = "${local.name}-alerts"
+  count = local.prod ? 1 : 0
+  name  = "${local.name}-alerts"
 }
 
 # Needs a one-time confirmation from the inbox
 resource "aws_sns_topic_subscription" "alerts" {
-  topic_arn = aws_sns_topic.alerts.arn
+  count     = local.prod ? 1 : 0
+  topic_arn = aws_sns_topic.alerts[0].arn
   protocol  = "email"
   endpoint  = var.alert_email
 }
@@ -303,6 +307,7 @@ resource "aws_sns_topic_subscription" "alerts" {
 # The handler logs each failed answer as one line naming its event (never the question), so a
 # count of those lines is the failure rate visitors see
 resource "aws_cloudwatch_log_metric_filter" "failures" {
+  count          = local.prod ? 1 : 0
   name           = "${local.name}-failures"
   log_group_name = aws_cloudwatch_log_group.chat.name
   pattern        = "?chat_error ?limit_error ?handler_error ?config_error"
@@ -327,7 +332,7 @@ locals {
 
 # One alarm per entry above; p95 needs extended_statistic, the counts a plain statistic
 resource "aws_cloudwatch_metric_alarm" "chat" {
-  for_each = local.alarms
+  for_each = local.prod ? local.alarms : {}
 
   alarm_name          = "${local.name}-${each.key}"
   alarm_description   = each.value.about
@@ -342,6 +347,6 @@ resource "aws_cloudwatch_metric_alarm" "chat" {
   evaluation_periods  = each.value.periods
   datapoints_to_alarm = each.value.periods
   treat_missing_data  = "notBreaching"
-  alarm_actions       = [aws_sns_topic.alerts.arn]
-  ok_actions          = [aws_sns_topic.alerts.arn]
+  alarm_actions       = [aws_sns_topic.alerts[0].arn]
+  ok_actions          = [aws_sns_topic.alerts[0].arn]
 }

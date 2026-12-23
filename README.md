@@ -115,6 +115,17 @@ terraform -chdir=infra plan -out=tfplan
 terraform -chdir=infra apply tfplan
 ```
 
+Dev has its own copy, `neon1-chat-dev`, behind dev.neon1.tech, with its own state and no budget or alarms. From a checkout of the branch you want to try:
+
+```bash
+export AWS_PROFILE=neon1 TF_DATA_DIR=.terraform-dev
+node scripts/package.mjs
+terraform -chdir=infra init -reconfigure -backend-config="key=neon1-chat/dev/terraform.tfstate"
+terraform -chdir=infra apply -var env=dev
+```
+
+The dev site reads `/neon1-chat/dev/api_domain` and `/neon1-chat/dev/origin_secret` (neon1-aws-core `edge-dev`). Prod is untouched: it keeps the default `env = "prod"` and its own state.
+
 The `/chat/api/*` route on neon1.tech belongs to the neon1-aws-core site stack. It reads `/neon1-chat/prod/api_domain` and `/neon1-chat/prod/origin_secret`, so apply this stack first.
 
 Changes move through neon1's four [release levels](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md#release-levels): Implemented, Verified, Released, and Qualified. A passing `scripts/verify-release.mjs` and the release tag mark Released. Before a release that changes the prompt, the model, or the corpus, a `bedrock` run of this checkout, judged, must pass `npm run eval -- gate`: the rubric grade is the gate and the keyword grade the floor, so neither may pass fewer questions than the newest judged baseline. Questions that passed before and fail now are listed for review either way. Qualified also needs `npm run eval -- live` against neon1.tech after the release, judged, with every miss reviewed; that run becomes the next baseline.

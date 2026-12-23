@@ -10,3 +10,5 @@ tfplan
 
 # A corpus refresh stages its swap beside app/corpus; a failed run may leave these
 app/.corpus-*/
+.terraform-dev/
+tfdev

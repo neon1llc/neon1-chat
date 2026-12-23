@@ -38,7 +38,7 @@ provider "aws" {
   default_tags {
     tags = {
       Project     = "neon1-chat"
-      Environment = "prod"
+      Environment = var.env
       ManagedBy   = "terraform"
     }
   }

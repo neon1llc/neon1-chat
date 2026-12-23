@@ -126,3 +126,20 @@ run "bad_email" {
   variables { alert_email = "not an address" }
   expect_failures = [var.alert_email]
 }
+
+# The dev copy has its own names and no budget or alarms
+run "dev_copy" {
+  command = plan
+  variables { env = "dev" }
+
+  assert {
+    condition     = aws_lambda_function.chat.function_name == "neon1-chat-dev" && length(aws_cloudwatch_metric_alarm.chat) == 0 && length(aws_budgets_budget.bedrock) == 0
+    error_message = "dev is named neon1-chat-dev with no alarms or budget"
+  }
+}
+
+run "unknown_env" {
+  command = plan
+  variables { env = "staging" }
+  expect_failures = [var.env]
+}

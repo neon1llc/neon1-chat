@@ -5,6 +5,19 @@
 # exception is concurrency = 0, which is the switch that pauses the assistant (see README).
 
 
+# Which copy this is. prod is the live assistant; dev (its own state, see README) sits behind the dev site, with no
+# budget or alarms. Only these two names are allowed, so a typo can't create a third copy
+variable "env" {
+  description = "prod or dev."
+  type        = string
+  default     = "prod"
+
+  validation {
+    condition     = contains(["prod", "dev"], var.env)
+    error_message = "env must be prod or dev."
+  }
+}
+
 # The Bedrock model the function calls: a model ID, or a "us." cross-region inference profile
 variable "model" {
   description = "Bedrock model ID or US inference profile ID."
