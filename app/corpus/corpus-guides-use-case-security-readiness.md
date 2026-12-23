@@ -1,6 +1,6 @@
 # Security readiness and awareness (https://neon1.tech/)
 
-Assessing technical risk, strengthening controls, preparing for a security review or audit, and awareness sessions for teams and families: what I deliver and how I work.
+Assessing technical risk, strengthening controls, preparing for a security review or audit, and awareness sessions for teams and families: what you get and how the work runs.
 
 ## When it's worth doing
 
@@ -11,7 +11,7 @@ Assessing technical risk, strengthening controls, preparing for a security revie
 - A cloud account or network has never had an independent configuration review.
 - A new system or vendor is about to handle sensitive data.
 
-## What I do
+## What neon1 does
 
 - **Technical risk assessment.** What's exposed, what matters most, and what to fix first, using the [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) functions as a shared vocabulary.
 - **Identity and access.** MFA, least privilege, named accounts, access reviews, and offboarding.
@@ -26,7 +26,7 @@ Prioritized findings, a remediation plan, the changes made and verified, and evi
 
 ## Around the review
 
-I get you ready, and an independent auditor, such as a CPA firm for SOC 2, gives the opinion. A compliance platform such as Vanta, Drata, or Secureframe can carry ongoing evidence collection across many controls, and I help set it up. For a penetration test I bring in a specialist and turn the findings into fixes. On a legal question about an obligation, I work with your lawyer on the technical side. Work with health information starts once a [business associate agreement](../templates/business-associate-agreement.md) is signed.
+neon1 gets you ready, and an independent auditor, such as a CPA firm for SOC 2, gives the opinion. A compliance platform such as Vanta, Drata, or Secureframe can carry ongoing evidence collection across many controls, and neon1 helps set it up. For a penetration test neon1 brings in a specialist and turns the findings into fixes. On a legal question about an obligation, neon1 works with your lawyer on the technical side. Work with health information starts once a [business associate agreement](../templates/business-associate-agreement.md) is signed.
 
 ## Security awareness
 
@@ -45,7 +45,7 @@ The sessions are informational and hands-on, not certified training.
 3. **Hands-on time.** Everyone turns on two-step sign-in for their most important account and checks their recovery details.
 4. **A one-page takeaway** with what to do when something looks wrong and who to tell.
 
-To change controls as well as habits, pair a session with [security readiness](#what-i-do) work.
+To change controls as well as habits, pair a session with [security readiness](#what-neon1-does) work.
 
 ### What people leave able to do
 
@@ -54,4 +54,4 @@ To change controls as well as habits, pair a session with [security readiness](#
 - Recover an account, or know who to call
 - Report something suspicious without feeling foolish
 
-See also [a password manager for your family](password-manager-for-family.md).
+To start on your own, see [a security baseline for a small office](security-baseline.md) and [a password manager for your family](password-manager-for-family.md).

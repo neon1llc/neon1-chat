@@ -25,7 +25,7 @@ Check spam or promotions, wait a minute, then choose **Send a new code**. A code
 Outline up to three projects, then ask for an assessment under **Next step** on Home. **Get to know 1NEON** links to a sample project, a walkthrough, the demo, and these FAQs. [Watch it](https://neon1.tech/1NEON/live?play=free).
 
 ### What is an outline?
-What you write about a project before I assess it, in six parts: what it is, how it works today, what done looks like, who and what it touches, a measure, and timing and limits. Every part is optional, and a short answer is enough. **Next step** on Home and the project's **Overview** show what's written, with a tip for each missing part. [What to write](https://neon1.tech/knowledge/guides/free-accounts/#what-to-write) has examples.
+What you write about a project before neon1 assesses it, in six parts: what it is, how it works today, what done looks like, who and what it touches, a measure, and timing and limits. Every part is optional, and a short answer is enough. **Next step** on Home and the project's **Overview** show what's written, with a tip for each missing part. [What to write](https://neon1.tech/knowledge/guides/free-accounts/#what-to-write) has examples.
 
 ### What is Ready for Execute?
 The percent on a project's **Overview**, before the work starts. Each outline section is 10, the assessment 10, options 10, and an approved option 20, so 100% needs a decision. Then the outline carries into the work: its measure is tracked in **Observe**, its people and tools shape the handover in **Normalize**, and what done looks like becomes the checks in Verify. [Watch it](https://neon1.tech/1NEON/live?play=free).
@@ -37,7 +37,7 @@ Under **Next step** on Home, write the note (required, a sentence or two), choos
 No. The assessment and the call are separate ways in. **Next step** has **Book a 30-minute call**, or **ask for an email** (once a week).
 
 ### Will I get emails about my outline?
-In a new account, yes: while an outline is unfinished and nothing is waiting for me, tips arrive about 3 and 7 days after your last change, then no more. Turn them off under **Outline tips** in your profile's **Notifications**. Clients don't get them unless they turn them on.
+In a new account, yes: while an outline is unfinished and nothing is waiting on neon1, tips arrive about 3 and 7 days after your last change, then no more. Turn them off under **Outline tips** in your profile's **Notifications**. Clients don't get them unless they turn them on.
 
 ## Projects and the four phases
 
@@ -98,7 +98,7 @@ Open it, choose **Delete** from its More menu (•••), and confirm. Approved
 Under **Projects**, **Timeline** draws each project from start to target date. The line is today, the diamond the target, and the red stretch time past it. In a project, **Work** has a Timeline of its items. [Watch it](https://neon1.tech/1NEON/live?play=care).
 
 ### Is there a simpler way for a small job?
-Yes. For a fix of a few hours, I start a **Quick fix** with no proposal. I send one quote: an estimate capped at the most hours quoted, or a fixed price when the job is small and well defined. Nothing is paid up front. **Next step** says **Approve the quote**, and you sign once. When it's fixed, you accept that one step with your signature, and I send one invoice. Your organization still signs the service agreement once before its first approval.
+Yes. For a fix of a few hours, neon1 starts a **Quick fix** with no proposal. You get one quote: an estimate capped at the most hours quoted, or a fixed price when the job is small and well defined. Nothing is paid up front. **Next step** says **Approve the quote**: an admin saves a card or bank account if none is saved, and you sign once. When it's fixed, you accept that one step with your signature, and the price is held on the saved card, not taken. neon1 reviews the final invoice, adding any sales tax and extra hours you approved, and it's charged when it's issued. A total above the quote and what you approved in writing isn't charged that day. It waits three business days, and you can pay it another way. Your organization still signs the service agreement once before its first approval.
 
 ### What if a quick fix turns out bigger?
 neon1 grows it into a project. It keeps its key, the quote you signed, the hours worked, and every comment. The signed quote holds until you approve revised terms, issued as the next revision, and the hours already worked count toward them. Once you've accepted the fix, more work is a new project.
@@ -106,7 +106,7 @@ neon1 grows it into a project. It keeps its key, the quote you signed, the hours
 ## Proposals, decisions, and signing
 
 ### What is a proposal revision?
-My options are issued together as a numbered proposal, such as 0039-r1, each option with its own ID, such as 0039-r1-B. Issuing freezes a copy, so what you approve is what you read. Changed options come in the next revision (0039-r2), and earlier ones stay readable, marked as replaced. Past a revision's price recheck date, approval waits for a refresh. [Watch it](https://neon1.tech/1NEON/live?play=propose).
+Options are issued together as a numbered proposal, such as 0039-r1, each option with its own ID, such as 0039-r1-B. Issuing freezes a copy, so what you approve is what you read. Changed options come in the next revision (0039-r2), and earlier ones stay readable, marked as replaced. Past a revision's price recheck date, approval waits for a refresh. [Watch it](https://neon1.tech/1NEON/live?play=propose).
 
 ### How do I approve an option?
 On **Needs**, compare the options and choose **Approve this option**. Add any conditions, type your full name, and tick the box. Your typed name is your signature. The approval records the option's terms as shown (ID, description, price and whether it's fixed or an estimate, hours, rate, timeline, outside costs, and purchases) with your name and the time. To ask for a change, comment on the option or send a marked-up proposal. [Watch it](https://neon1.tech/1NEON/live?play=decide).
@@ -169,15 +169,15 @@ A sign-in with your face, fingerprint, or device PIN instead of a code. It's phi
 ## Your account
 
 ### How do I change my name or the look?
-Open your profile from the menu, under **Account**, to change your name, title, time zone, menu, or notifications. Most changes save by themselves. The theme and dark mode switches are at the bottom of the menu. [Watch it](https://neon1.tech/1NEON/live?play=profile).
+Open your profile from the menu, under **Account**, to change your name, title, time zone, menu, or notifications. Most changes save by themselves. Settings, at the top of the menu, sets theme, light or dark, size, and motion. [Watch it](https://neon1.tech/1NEON/live?play=profile).
 ### I lost my phone or my authenticator app.
-You can still sign in with an emailed code. The second step is only for admin actions. If you have another method, confirm with it, then remove the lost one and add a new one. If you've lost every method, email [hello@neon1.tech](mailto:hello@neon1.tech) from your account's address. Email alone isn't enough, since a stolen mailbox is what the second step guards against, so I confirm who you are by calling a number already on record (never one from the email), plus another admin's written OK if your organization has one. Then I remove the lost methods, record it, and email you. Only admin actions wait meanwhile. There's no self-service reset.
+You can still sign in with an emailed code. The second step is only for admin actions. If you have another method, confirm with it, then remove the lost one and add a new one. If you've lost every method, email [hello@neon1.tech](mailto:hello@neon1.tech) from your account's address. Email alone isn't enough, since a stolen mailbox is what the second step guards against, so neon1 confirms who you are by calling a number already on record (never one from the email), plus another admin's written OK if your organization has one. Then I remove the lost methods, record it, and email you. Only admin actions wait meanwhile. There's no self-service reset.
 
 ### My email address changed.
 Your email is how 1NEON knows you, so you can't change it on your profile. Ask an admin to invite the new address and deactivate the old one, or email [hello@neon1.tech](mailto:hello@neon1.tech). Earlier work stays under the old address.
 
 ### My account says it's suspended.
-You can still sign in, read everything, and change your profile. Nothing is deleted. Press Ask to recommission on the banner and say why. An admin can ask for the whole organization or a colleague. A client organization with no sign-in or change for 60 days is suspended too, after reminders by email.
+You can still sign in, read everything, and change your profile. Nothing is deleted. Press Ask to recommission on the banner and say why. An admin can ask for the whole organization or a colleague. A client organization with no sign-in or change for 60 days is suspended too, after reminders by email at 30, 45, and 53 days. So is someone the chat has muted automatically three times in 30 days. The [terms of use](../policies/terms.md) say the same.
 
 ### Who do I ask for access?
 An admin of your organization. If you don't know who that is, email [hello@neon1.tech](mailto:hello@neon1.tech). An admin can remove neon1's access once every project is closed.
@@ -185,7 +185,7 @@ An admin of your organization. If you don't know who that is, email [hello@neon1
 ## Invoices and paying
 
 ### Is a price fixed or an estimate?
-Usually an estimate, and the option says which. **How this adds up** shows the work behind it. An estimate is a range of hours at the option's hourly rate, set after discovery. You pay for hours worked, each listed as logged, never past the high end without your approval. Unforeseen work or purchases are agreed before I add them. A small, well-defined job may carry a fixed price instead: the whole price for the work described, changed only by a change you approve. [Watch it](https://neon1.tech/1NEON/live?play=decide).
+Usually an estimate, and the option says which. **How this adds up** shows the work behind it. An estimate is a range of hours at the option's hourly rate, set after discovery. You pay for hours worked, each listed as logged, never past the high end without your approval. Unforeseen work or purchases are agreed before they're added. A small, well-defined job may carry a fixed price instead: the whole price for the work described, changed only by a change you approve. [Watch it](https://neon1.tech/1NEON/live?play=decide).
 
 ### Where do I see the hours worked?
 In **Hours**, under Execute. Each entry has its date, what it went to, and its length in quarter hours. Billed hours carry the invoice's number. On a fixed price, hours are a record, not a bill. [Watch it](https://neon1.tech/1NEON/live?play=build).
@@ -195,6 +195,9 @@ The high end is the most you pay for the approved work. Hours past it are listed
 
 ### Where are invoices and payments?
 **Files** lists every issued invoice, unpaid first, with its amount and project. A project's **Invoices**, under Execute, shows what's paid and left on each. Each opens on neon1's letterhead with its number, lines, due date, and how to pay, ready to print or save as a PDF. [Watch it](https://neon1.tech/1NEON/live?play=pay).
+
+### Can we save a card or bank account?
+Yes. An admin saves one under **Settings**, through Stripe, and can replace or remove it there. A quick fix needs one: accepting it holds the price on the card, and the reviewed invoice is charged when neon1 issues it, up to the quote plus what you approved in writing. Other invoices, except deposits, are charged three business days after they're issued. The invoice and its email show the day, and **Pay another way** before then lets you pay it differently, and it's then due 15 days after it was issued. A disputed amount isn't charged. If a charge fails, it's tried once more three business days later, and then you pay the invoice another way. 1NEON never sees your card or bank details.
 
 ### What if my bank payment doesn't go through?
 No money moved. The invoice reopens with the failed payment listed, and 1NEON tells you and neon1 that day. Choose **Pay again** or another way to pay. Nothing is added to what you owe.
@@ -220,19 +223,22 @@ neon1's terms for all work with your organization: how work is agreed, paying, o
 Email [hello@neon1.tech](mailto:hello@neon1.tech) with what happened and when. neon1 works planned hours with no emergency response, so for something that can't wait, such as bank fraud or an outage, contact the provider responsible first. Report a security problem in the portal itself to [security@neon1.tech](mailto:security@neon1.tech).
 
 ### Can we get a copy of our data?
-Yes, any time, without asking me. An admin opens **Settings** and chooses **Download everything** under Your data. The zip holds every project's records, decisions and signatures, proposals, invoices, payments, and handover steps as JSON and CSV, plus every comment, the activity history, every uploaded file as uploaded, and projects in Trash. README.txt says what each file holds, and manifest.json lists every file with a SHA-256 checksum. Not included: unissued invoice drafts, files still uploading, and each person's notifications, sign-in methods, and display preferences. If anything is missing, the file ends in -partial.zip instead of -complete.zip, and the README and Settings say what and why.
+Yes, any time, without asking. An admin opens **Settings** and chooses **Download everything** under Your data. The zip holds every project's records, decisions and signatures, proposals, invoices, payments, and handover steps as JSON and CSV, plus every comment, the activity history, every uploaded file as uploaded, and projects in Trash. README.txt says what each file holds, and manifest.json lists every file with a SHA-256 checksum. Not included: unissued invoice drafts, files still uploading, and each person's notifications, sign-in methods, and display preferences. If anything is missing, the file ends in -partial.zip instead of -complete.zip, and the README and Settings say what and why.
 
 ### What happens to our data when the work ends?
-It's kept as the record of our work unless your organization asks me to delete it. Your organization can stop using 1NEON any time and download everything from Settings first. The [privacy policy](https://neon1.tech/1NEON/privacy) has the details, including how long backups and audit records last.
+It's kept as the record of the work unless your organization asks neon1 to delete it. Your organization can stop using 1NEON any time and download everything from Settings first. The [privacy policy](https://neon1.tech/1NEON/privacy) has the details, including how long backups and audit records last.
 
 ### What is Trin?
-One of neon1's two chat assistants. Neo answers from neon1's published pages, and Trin answers from your organization's work in 1NEON. Open the round button at the bottom right, choose **Trin**, and ask about your organization's work: what's stuck, what was decided, what to do next. It answers from your projects, their items, and your pages, leans on the project you have open, and links each answer to where it found it. It doesn't read files, comments, chat, proposals, or invoices, leaves out any project flagged for sensitive data, and can't change anything. Each person can ask 40 questions a day. Free accounts have it too, with a smaller monthly limit. [Watch it](https://neon1.tech/1NEON/live?play=trin).
+One of neon1's two chat assistants. Neo answers about neon1 from its published pages, and Trin works inside your organization in 1NEON. Open the round button at the bottom right, choose **Trin**, and ask about your organization's work (what's stuck, what was decided, what to do next) or how to do something in 1NEON. It answers from your projects, their items, and your pages, and from this FAQ and the 1NEON guide, leans on the project you have open, and links each answer to where it found it. It doesn't read files, comments, chat, proposals, or invoices, leaves out any project flagged for sensitive data, and can't change anything. Each person can ask 40 questions a day. Each answer is paid from your AI credit and shows what it cost and what's left. [Watch it](https://neon1.tech/1NEON/live?play=trin).
 
 ### Does Trin keep what I ask?
 No. Your question and the parts of your work that fit it go to a model on Amazon Bedrock in the United States, and the answer comes back to the open page. 1NEON doesn't store either, and Amazon says Bedrock doesn't train on them. To search quickly, Trin keeps a numeric index of your organization's text for up to 120 days, deleted with your organization's data. The [privacy policy](https://neon1.tech/1NEON/privacy) has the details.
 
+### How does AI credit work?
+Every account gets $0.75 of free credit each month, which Trin and Bright's AI tools share. When it's gone, add credit on your profile, under **AI credit**, by bank or card. You pay what the AI costs plus the bank or card fee, nothing more, and unused credit never expires and is refundable. [How neon1 uses AI](https://neon1.tech/knowledge/policies/ai-use/) has the details.
+
 ### Can I message you directly?
-Yes. Open the round Neo button at the bottom of any page and choose **neon1**. Everyone in your organization sees the conversation, with names, and **private** keeps one message between you and me. You can edit your own messages, and a reply also comes to your email. I pause chat for anyone who spams or abuses it.
+Yes. Open the round Neo button at the bottom of any page and choose **neon1**. Everyone in your organization sees the conversation, with names, and **private** keeps one message between you and neon1. You can edit your own messages, and a reply also comes to your email. Chat is paused for anyone who spams or abuses it.
 
 ### Who can I contact?
-Message me in the chat, email [hello@neon1.tech](mailto:hello@neon1.tech), or see [Contact](https://neon1.tech/1NEON/contact).
+Message neon1 in the chat, email [hello@neon1.tech](mailto:hello@neon1.tech), or see [Contact](https://neon1.tech/1NEON/contact).

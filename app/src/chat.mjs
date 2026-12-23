@@ -524,12 +524,13 @@ const CONNECT = /\b(connect\w*|integrat\w*|sync\w*|link\w* up|talk to each other
 export const TOPICS = {
   services: /\b(what (exactly )?(do|does|can) (you|neon1|y'?all)( guys)? (do|offer|help)|services?|what you do|what kind of|not a tech|run easier|make (it|things|my \w+) easier)\b/i,
   // Which of the seven services a question is about, by the words visitors use for it
-  workflow: /\b(orders?|invoic\w*|spreadsheets?|retyp\w*|by hand|manual\w*|inbox\w*|e-?mails?|voicemails?|forms?|data entry|copy(ing)? and past\w*|mess|messy|paperwork|sync\w*|integrat\w*|automat\w*|connect\w*|reports?|reporting)\b/i,
+  workflow: /\b(orders?|inventor\w*|stock|shopify|invoic\w*|spreadsheets?|retyp\w*|by hand|manual\w*|inbox\w*|e-?mails?|voicemails?|forms?|data entry|copy(ing)? and past\w*|mess|messy|paperwork|sync\w*|integrat\w*|automat\w*|connect\w*|reports?|reporting)\b/i,
   network: /\b(wi-?fi|router\w*|networks?|networking|cameras?|iot|sensors?|segment\w*|vlans?|smart[- ]home|connected devices?|signal|coverage|dropping|drops|back room)\b/i,
   cloud: /\b(aws|azure|gcp|google cloud|cloud|migrat\w*|servers?|hosting|devops|terraform|infrastructure|kubernetes|ci\/cd|bill)\b/i,
   security: /\b(secur\w*|hack\w*|phish\w*|passwords?|mfa|2fa|multi-factor|soc ?2|hipaa|pci|training|awareness|backups?|scams?|fraud)\b/i,
   custom: /\b(apps?|portals?|internal tools?|web ?apps?|custom|build (us|me|a|an)|software for)\b/i,
   modern: /\b(old|legacy|outdated|end of (life|support)|upgrad\w*|moderni\w*|replace|aging)\b/i,
+  owns: /\b(owns?|owned|ownership|keeps?|take over|locked? in|walk away|hand ?over|handover|afterwards?)\b/i,
   fit: /\b(help with|can (you|neon1) help|could (you|neon1) help|do you (do|handle|offer|take|work on)|something (you'?d|you would|you) (handle|do|take)|is that something|take (that|this|it) on|fix that|sort (that|this|it) out|work with)\b/i,
   price: PRICE_TALK,
   quote: /\b(quotes?|fixed price|estimates?|price (right )?now)\b/i,
@@ -631,8 +632,9 @@ const EXPECT = { page: "Contact", heading: "## What to expect" };
 export const TOPIC_PAGES = {
   services: [{ page: "Services", intro: true }, { page: "Services", heading: "## Seven services", rows: true }],
   fit: [{ page: "Services", heading: "## Seven services", rows: true, best: 2 }],
-  price: [{ page: "How I price my work", heading: "## How a price is set" }, { page: "How I price my work" }],
-  quote: [{ page: "How I price my work", heading: "## How a price is set" }],
+  owns: [{ page: "Services", heading: "## Who keeps what" }],
+  price: [{ page: "How neon1 prices its work", heading: "## How a price is set" }, { page: "How neon1 prices its work", heading: "## Room to adjust" }, { page: "How neon1 prices its work" }],
+  quote: [{ page: "How neon1 prices its work", heading: "## How a price is set" }],
   // In another language the search can't match English pages, so the essentials come next
   lang: [EXPECT],
   compare: [{ page: "Where else to get help", heading: "## Do it yourself" }, { page: "Where else to get help", best: 2 }],
@@ -681,9 +683,9 @@ export const TOPIC_WORDS = {
   compare: "integration platforms compliance platforms MSP freelance hire",
 };
 
-// Characters of SOURCES per question. The offline eval's fact recall levels off near 4,500. A
+// Characters of SOURCES per question. The offline eval's fact recall levels off near 4,500 (4,800 leaves room for the pricing page's "Room to adjust"). A
 // message in another language gets more, since the search can't match its words to English pages
-export const SOURCE_BUDGET = 4500;
+export const SOURCE_BUDGET = 4800;
 export const SOURCE_BUDGET_OTHER_LANGUAGE = 7000;
 
 // NEO_RETRIEVAL=off sends the whole prompt, as before, for comparison or to roll back

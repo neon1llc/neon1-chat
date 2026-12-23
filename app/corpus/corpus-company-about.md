@@ -10,7 +10,7 @@ Through neon1 I've [migrated a two-site business to AWS](../case-studies/two-off
 
 I was consulting independently before I formed the LLC to give the practice a name. neon1 began with [work with a local school community](../company/history.md#where-neon1-started) and free help for people I already knew.
 
-What I publish builds on years of my own work, and AI now helps me research, polish, and review it. I make the decisions and approve every release. [How I work with AI](../policies/ai-use.md) has the detail.
+What I publish builds on years of my own work, and AI now helps me research, polish, and review it. I make the decisions and approve every release. [How neon1 uses AI](../policies/ai-use.md) has the detail.
 
 I take a few clients at a time. When work calls for a better-suited third party, such as a contractor or specialist, I say so and can help source and vet the best options. See [when I work and what I cover](../faq/working-with-neon1.md), then [contact me](../engagement/contact.md).
 
@@ -19,5 +19,5 @@ I take a few clients at a time. When work calls for a better-suited third party,
 - [Saga](history.md): what neon1 has done since 2024, with its records
 - [Capability statement](../engagement/capabilities.md): services, experience, and credentials on one page
 - [How neon1 is built](architecture.md): the systems behind this site and 1NEON
-- [How I work with AI](../policies/ai-use.md): where AI helps and what stays my decision
+- [How neon1 uses AI](../policies/ai-use.md): where AI helps and what stays a person's decision
 - [State registration](registration.md): the LLC's New York record
