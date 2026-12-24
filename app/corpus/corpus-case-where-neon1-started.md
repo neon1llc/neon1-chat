@@ -29,4 +29,4 @@ That experience helped shape neon1: technology should be understandable, useful,
 
 ## After handover
 
-This was part of my experience before forming the company, not a commercial neon1 engagement. Schools and community groups can [contact me](../engagement/contact.md).
+This was part of my experience before forming the company, not a commercial neon1 engagement. Schools and community groups can [contact neon1](../engagement/contact.md).

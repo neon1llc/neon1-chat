@@ -9,10 +9,10 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Spend metering: with `credits_table` set, each answered question appends a zero-charge `meter` line (tokens and cost, no visitor) to the shared credits ledger, so the admin's AI spend card shows Neo's exact share. Off by default; the function's role gets write-only access to that one table.
 
 ### Changed
-- Neo points questions about your own 1NEON work to Trin or neon1, and knows Trin leaves flagged projects out. The README's prompt size and cost match the corpus.
-- Neo's sources are rebuilt from the corpus as it stands for the next release: Bright, ways to engage, the fuller service agreement, and Neo's own page. Their total bound rises to 330,000 characters (the corpus is about 299,500, some 75,000 tokens a question, roughly a cent at the model's price; at the bound, 82,500 tokens and about 1.2 cents), and the project-length check follows the corpus's current words: a quick fix of a few hours up to about six weeks.
+- Neo is the assistant's one name. Questions about your own 1NEON work go to its Project tab there, or to neon1. The README's prompt size and cost match the corpus.
+- Neo's sources are rebuilt from the corpus as it stands for the next release: Bright, ways to engage, the fuller service agreement, and Neo's own page. Their total bound rises to 330,000 characters (the corpus is about 280,000, some 70,000 tokens a question, about a cent at the model's price; at the bound, 82,500 tokens and about 1.2 cents), and the project-length check follows the corpus's current words: a quick fix of a few hours up to about six weeks.
 - Neo's rules no longer list the services or case study titles themselves; it names them from its sources, so a change there needs no change here.
-- Neo's sources and rules follow the seven services, the reworded case studies, agreements, privacy policy, publication form, the 1NEON guide, and Trin. Asked about setting up a computer, phone, or printer, Neo says general tech support covers it.
+- Neo's sources and rules follow the seven services, the reworded case studies, agreements, privacy policy, publication form, and the 1NEON guide. Asked about setting up a computer, phone, or printer, Neo says general tech support covers it.
 - Neo says "first call" where it said "free call".
 - Neo gives no dollar ranges: they're gone from its instructions and from the pointer to a written quote.
 - Chore: a newer push replaces older queued checks on the same branch or pull request; releases and deploys are never cancelled.

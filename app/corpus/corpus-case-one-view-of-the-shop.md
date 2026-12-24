@@ -15,7 +15,7 @@ Point-of-sale and order tracking joined · Wall tablets and a remote view · Kee
 | **The problem** | Point-of-sale and order tracking each lived on their own screen. |
 | **The work** | Tied them together on AWS, shown on wall tablets and a remote view. |
 | **The results** | The owner can act on problems from anywhere. |
-| **After handover** | I manage it remotely, and computer vision is in progress. |
+| **After handover** | neon1 manages it remotely, and computer vision is in progress. |
 
 ## The problem
 
@@ -37,4 +37,4 @@ The owner can see and act on problems without being on site.
 
 ## After handover
 
-I manage the setup remotely, and the owner and staff use it day to day. Computer vision is in progress, and it gets tested before anyone relies on it.
+neon1 manages the setup remotely, and the owner and staff use it day to day. Computer vision is in progress, and it gets tested before anyone relies on it.

@@ -1,12 +1,12 @@
 // scripts/build-corpus.mjs - Rebuild app/corpus from neon1's public sources only.
 // Usage: node scripts/build-corpus.mjs     (GITHUB_TOKEN, if set, is used for GitHub API lookups)
-//        node scripts/build-corpus.mjs --bundle <chat.bundle.json> --label <name>
+//        node scripts/build-corpus.mjs --bundle <chat.bundle.json> --label <commit>
 //
 // --bundle reads the neon1-corpus chat bundle from a file instead of the latest release, so a
 // corpus branch can be tried here before it is released (export it with `node tools/export.mjs
-// --target chat` in neon1-corpus). --label names where it came from in the manifest. Everything
-// else is fetched and checked as usual, and a bundle with the same documents builds the same digest
-// as the release that carries them.
+// --target chat` in neon1-corpus). --label is the full commit the bundle was exported from: check-corpus.mjs
+// fetches it by that name, and a branch name moves on. Everything else is fetched and checked as
+// usual, and a bundle with the same documents builds the same digest as the release that carries them.
 //
 // Every source is already public: the latest release of neon1-corpus, where neon1's public words
 // are written once (the site's copy, services, case studies, policies, and 1NEON help), and the

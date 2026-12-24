@@ -31,4 +31,4 @@ These are educational sessions, not certified training or a formal security asse
 
 ## After handover
 
-Controls and audit preparation are [security readiness](../guides/use-case-security-readiness.md) work. [Contact me](../engagement/contact.md) about a session for your group.
+Controls and audit preparation are [security readiness](../guides/use-case-security-readiness.md) work. [Contact neon1](../engagement/contact.md) about a session for your group.

@@ -19,7 +19,7 @@ const bedrock = (usage = { inputTokens: 70_000, outputTokens: 150 }) =>
 const event = (body) => ({
   rawPath: "/chat/api/chat",
   requestContext: { requestId: "req-1", http: { method: "POST", sourceIp: "203.0.113.9" } },
-  headers: { "cloudfront-viewer-address": "198.51.100.7:51234" },
+  headers: { "content-type": "application/json", "cloudfront-viewer-address": "198.51.100.7:51234" },
   body: JSON.stringify(body),
 });
 const ask = { messages: [{ role: "user", content: "What do you do?" }] };
