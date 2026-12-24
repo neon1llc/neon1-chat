@@ -45,13 +45,13 @@ jobs:
           [ "$top" = "$pkg" ] || { echo "::error::CHANGELOG.md says v$top but package.json says $pkg"; exit 1; }
           echo "release v$top"
       - run: npm ci
-      # A mismatch against the bundle's pinned corpus ref blocks CI; today's content drift is advisory
+      # A mismatch against the bundle's pinned corpus ref blocks CI; today's content drift is advisory. A rollback to a release without the check (v0.5.0) skips it
       - name: Check Neo corpus bundle freshness
-        run: npm run check:corpus
+        run: npm run --if-present check:corpus
       # Keep today's comparison visible even when the manifest-ref gate blocks CI
       - name: Compare Neo corpus with content-clean
         if: ${{ !cancelled() }}
-        run: npm run check:corpus -- --against content-clean
+        run: npm run --if-present check:corpus -- --against content-clean
       - run: npm test
       # The prospect question set, assembled into the prompt offline (no model call)
       - run: npm run eval:offline
