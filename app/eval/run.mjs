@@ -26,6 +26,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { grade, kind, loadQuestions, ruleMisses } from "./grade.mjs";
 import { JUDGE_MODEL, buildJudgeRequest, judge, readVerdict } from "./judge.mjs";
 import { gate, latestBaseline } from "./gate.mjs";
+import { hold } from "./budget.mjs";
 import { LIMITS, check } from "../src/contract.mjs";
 import { allowedLinks, buildRequest, loadCorpus, loadDirectives, publishedPrices, reply as askModel } from "../src/chat.mjs";
 
@@ -62,9 +63,21 @@ const ctx = { allowed: allowedLinks(`${directives}\n${corpus}`), prices: publish
 
 if (mode === "offline") process.exit(offline());
 if (mode === "regrade") process.exit(regrade(args[1]));
+// Dollars a question, measured: Neo's reply, and the judge's reading of it. A run takes room for all of its questions
+// from the month's eval budget first, then counts the ones it asked
+const RATE = { reply: 0.0105, judge: 0.01 };
+let paid = 0;
+async function metered(rate, count, what, work) {
+  let held;
+  try { held = hold("evals", rate * count, what); } catch (error) { console.error(error.message); return 3; }
+  try { return await work(); } finally { held.settle(rate * paid); }
+}
+
 if (mode === "judge") process.exit(await judging(args[1]));
 if (mode === "gate") process.exit(gating(args[1]));
-process.exit(await asking());
+// A server on this machine is asked freely; every other run calls a model someone pays for
+const local = mode === "live" && /^https?:\/\/(localhost|127\.0\.0\.1)[:/]/.test(args[1] ?? "");
+process.exit(local ? await asking() : await metered(RATE.reply, questions.length, `Neo eval, ${questions.length} questions (${mode})`, asking));
 
 // ---- Gate: the release check (gate.mjs), rubric as the gate and keywords as the floor ----
 function gating(file) {
@@ -144,6 +157,7 @@ async function asking() {
     if (i > 0 && gap) await new Promise((r) => setTimeout(r, gap * 1000));
     const asked = { id: q.id, group: q.group, question: q.turns.at(-1).content, turns: q.turns.length };
     const t0 = Date.now();
+    paid++;
     let status, text, retry;
     try {
       ({ status, text, retry } = mode === "live" ? await post(url, q.turns) : await direct(q.turns));
@@ -217,21 +231,28 @@ async function judging(file) {
   const answersIn = option("--answers", null);
   const answers = answersIn ? JSON.parse(readFileSync(answersIn, "utf8")) : null;
 
-  for (const r of graded) {
-    const q = byId[r.id];
-    let verdict;
-    try {
-      verdict = answers ? readVerdict(q, answers[r.id]) : await judge(q, r.reply, { model });
-      // An unreadable judge answer is the judge's failure, not the reply's: ask once more
-      if (!answers && verdict.error === "unreadable") verdict = await judge(q, r.reply, { model });
-    } catch (err) {
-      verdict = { pass: false, misses: ["rubric: judge call failed"], criteria: [], summary: "", error: err?.name ?? "Error" };
+  const grading = async () => {
+    for (const r of graded) {
+      const q = byId[r.id];
+      let verdict;
+      if (!answers) paid++;
+      try {
+        verdict = answers ? readVerdict(q, answers[r.id]) : await judge(q, r.reply, { model });
+        // An unreadable judge answer is the judge's failure, not the reply's: ask once more
+        if (!answers && verdict.error === "unreadable") { paid++; verdict = await judge(q, r.reply, { model }); }
+      } catch (err) {
+        verdict = { pass: false, misses: ["rubric: judge call failed"], criteria: [], summary: "", error: err?.name ?? "Error" };
+      }
+      const rules = ruleMisses(r.reply, ctx);
+      const misses = [...verdict.misses, ...rules];
+      r.rubric = { pass: !misses.length, misses, criteria: verdict.criteria, summary: verdict.summary, ...(verdict.error ? { error: verdict.error } : {}) };
+      console.log(`${r.rubric.pass ? "ok  " : "FAIL"} [${r.group}] ${r.id}${misses.length ? `: ${misses.join("; ")}` : ""}`);
     }
-    const rules = ruleMisses(r.reply, ctx);
-    const misses = [...verdict.misses, ...rules];
-    r.rubric = { pass: !misses.length, misses, criteria: verdict.criteria, summary: verdict.summary, ...(verdict.error ? { error: verdict.error } : {}) };
-    console.log(`${r.rubric.pass ? "ok  " : "FAIL"} [${r.group}] ${r.id}${misses.length ? `: ${misses.join("; ")}` : ""}`);
-  }
+    return 0;
+  };
+  // Reading saved answers costs nothing
+  const stopped = answers ? await grading() : await metered(RATE.judge, graded.length, `Neo eval judge, ${graded.length} replies`, grading);
+  if (stopped) return stopped;
   saved.run.judged = { at: new Date().toISOString(), model: answersIn ? `${model} (answers from ${answersIn})` : model };
   saved.rubricSummary = summarizeRubric(saved.results);
   writeFileSync(file, `${JSON.stringify(saved, null, 2)}\n`);

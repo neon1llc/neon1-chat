@@ -7,6 +7,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ### Added
 - Spend metering: with `credits_table` set, each answered question appends a zero-charge `meter` line (tokens and cost, no visitor) to the shared credits ledger, so the admin's AI spend card shows Neo's exact share. Off by default; the function's role gets write-only access to that one table.
+- Eval: a run that calls a model takes room from the month's eval budget first, and doesn't start without it
 
 ### Changed
 - Neo is the assistant's one name. Questions about your own 1NEON work go to its Project tab there, or to neon1. The README's prompt size and cost match the corpus.
