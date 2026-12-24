@@ -8,6 +8,10 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ### Changed
 - Chore: a newer push replaces older queued checks on the same branch or pull request; releases and deploys are never cancelled.
 
+### Fixed
+
+- The monthly Neo budget alert counts what prod Neo itself spends, including models billed through AWS Marketplace.
+
 ## v0.5.0 - 2026-11-25
 
 ### Added

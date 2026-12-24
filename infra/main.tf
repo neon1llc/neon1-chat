@@ -236,9 +236,21 @@ resource "aws_budgets_budget" "bedrock" {
   limit_unit   = "USD"
   time_unit    = "MONTHLY"
 
-  cost_filter {
-    name   = "Service"
-    values = ["Amazon Bedrock"]
+  # Prod Neo's own spend, by its role's tags: models billed through Marketplace fall outside the Amazon Bedrock service
+  metrics = ["UnblendedCost"]
+  filter_expression {
+    and {
+      tags {
+        key    = "iamPrincipal/Project"
+        values = ["neon1-chat"]
+      }
+    }
+    and {
+      tags {
+        key    = "iamPrincipal/Environment"
+        values = ["prod"]
+      }
+    }
   }
 
   notification {
