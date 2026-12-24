@@ -51,7 +51,12 @@ Only with your approval. If the work turns out bigger, or something unforeseen o
 
 ## Paying
 
-A project usually starts with a deposit of 30% of its fixed price or the estimate's low end, due before the work begins. A proposal may set a different amount, or none. After that, the hours worked are billed every two weeks, or a fixed price by its milestones or on delivery. Invoices come through 1NEON, due within 15 days, by bank transfer, card, check, Zelle, or wire, with no surcharge. With a card or bank account saved, an invoice other than a deposit is charged three business days after it's issued, unless you pay it another way first. The [service agreement](service-agreement.md) sets this out.
+- **Deposit.** A project usually starts with 30% of its fixed price, or of the estimate's low end, due before the work begins. A proposal may set a different amount, or none.
+- **Billing.** The hours worked are billed every two weeks. A fixed price is billed by its milestones or on delivery.
+- **Invoices.** They come through 1NEON, due within 15 days, by bank transfer, card, check, Zelle, or wire, with no surcharge.
+- **Saved card or bank account.** An invoice other than a deposit is charged three business days after it's issued, unless you pay it another way first.
+
+The [service agreement](service-agreement.md) sets this out.
 
 ## Room to adjust
 

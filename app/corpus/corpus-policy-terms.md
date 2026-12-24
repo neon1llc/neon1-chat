@@ -1,10 +1,10 @@
 # Terms of use (https://neon1.tech/1NEON/terms)
 
-The terms for using neon1.tech, the 1NEON portal, and Bright.
+The terms for using neon1.tech, the 1NEON portal, and bright.
 
-This update adds Bright: who can use it, a child's move to their own account at 13, teens, AI credit, and refunds (section 8). It also says when an organization or a person is suspended automatically, and what a suspension leaves open (section 5).
+This update adds bright: who can use it, a child's move to their own account at 13, teens, AI credit, and refunds (section 8). It also says when an organization or a person is suspended automatically, and what a suspension leaves open (section 5).
 
-These terms cover your use of neon1.tech, the 1NEON client portal, and Bright, which are run by neon1 LLC ("neon1", "I", "me"). Paid work is governed by a separate agreement or signed proposal. If that agreement conflicts with these terms, the agreement wins.
+These terms cover your use of neon1.tech, the 1NEON client portal, and bright, which are run by neon1 LLC ("neon1", "I", "me"). Paid work is governed by a separate agreement or signed proposal. If that agreement conflicts with these terms, the agreement wins.
 
 ## 1. The website
 
@@ -55,17 +55,17 @@ Nothing in these terms limits liability that can't be limited by law.
 
 New York law governs these terms, and disputes go to the state or federal courts in New York County, New York. If part of these terms is unenforceable, the rest still applies. I'll post updates here and email portal users about material changes before they take effect.
 
-## 8. Bright
+## 8. bright
 
-Bright, at neon1.tech/bright, is neon1's place to learn and be tutored. It's in development and isn't open yet. It uses your neon1 account, so these terms apply to it, with what this section adds.
+bright, at neon1.tech/bright, is neon1's place to learn and be tutored. It's in development and isn't open yet. It uses your neon1 account, so these terms apply to it, with what this section adds.
 
-- **Who can use it.** Adults can learn on their own or be tutored. Teens 13 to 17 can make an account and learn on their own, and tutoring starts only once a parent or guardian is linked. A child under 13 joins only through a parent's or guardian's own verified account, after the parent agrees to each use of the child's information. That parent can invite the other parent, who then has the same choices. A parent can leave while another parent is linked, and can't remove another parent. From 13, a parent can move the child to their own account. A parent or guardian who links a learner under 18 accepts these terms for that learner and is responsible for how the learner uses Bright.
+- **Who can use it.** Adults can learn on their own or be tutored. Teens 13 to 17 can make an account and learn on their own, and tutoring starts only once a parent or guardian is linked. A child under 13 joins only through a parent's or guardian's own verified account, after the parent agrees to each use of the child's information. That parent can invite the other parent, who then has the same choices. A parent can leave while another parent is linked, and can't remove another parent. From 13, a parent can move the child to their own account. A parent or guardian who links a learner under 18 accepts these terms for that learner and is responsible for how the learner uses bright.
 - **Teens.** A linked guardian sees a teen's sessions, assignments, messages, recaps, and skill levels, and the tutor sees the teen's practice. A teen's notebook and pages stay private. A teen with their own account decides whether to delete their data. A guardian's access ends when the learner turns 18. The [privacy policy](https://neon1.tech/1NEON/privacy) says who sees what.
 - **Courses and tutoring.** The courses are free. Tutoring is arranged with me directly, and its price and schedule are agreed before it starts. Live sessions aren't recorded, and you agree not to record one without the consent of everyone in it and, for a learner under 18, of a guardian.
 - **AI tools.** A tutor's AI drafts and the assistant are automated and can be wrong, so check what matters against the lesson or with your tutor. AI drafts about a learner under 18 stay off until a parent or guardian turns them on, or the teen does for a learner 13 to 17. The assistant answers adults only. The [AI use policy](https://neon1.tech/knowledge/policies/ai-use/) says what each tool sends to a model.
-- **AI credit.** AI tools are paid from one balance on your neon1 account, shared with Trin in 1NEON. Each adult account gets $0.75 of free credit a month, and all free credit together is capped at $15 a month, so free credit can run out before the month does. You can add $5 to $500 of credit. It's priced at what the use costs neon1: the model's charge, a server share of a fraction of a cent, and the card or bank fee, shown before you pay. Each answer shows what it cost, and your account lists every use. Accounts for learners under 18 have no AI credit.
-- **Refunds.** Paid credit doesn't expire. Write to [hello@neon1.tech](mailto:hello@neon1.tech) and I'll refund the paid credit you haven't used, to the card or bank account you paid with. The card or bank fee shown when you paid was never credit and isn't refunded. Free credit has no cash value. Credit can't be moved to another account. If Bright closes, or I close your account for a reason other than breaking these terms, unused paid credit is refunded without your asking.
-- **Ending.** Section 5 applies. Erasing a learner's Bright data, or withdrawing a parent's consent, follows the privacy policy and doesn't delete the shared neon1 account.
+- **AI credit.** AI tools are paid from one balance on your neon1 account, shared with Neo in 1NEON. Each adult account gets $0.75 of free credit a month, and all free credit together is capped at $15 a month, so free credit can run out before the month does. You can add $5 to $500 of credit. It's priced at what the use costs neon1: the model's charge, a server share of a fraction of a cent, and the card or bank fee, shown before you pay. Each answer shows what it cost, and your account lists every use. Accounts for learners under 18 have no AI credit.
+- **Refunds.** Paid credit doesn't expire. Write to [hello@neon1.tech](mailto:hello@neon1.tech) and I'll refund the paid credit you haven't used, to the card or bank account you paid with. The card or bank fee shown when you paid was never credit and isn't refunded. Free credit has no cash value. Credit can't be moved to another account. If bright closes, or I close your account for a reason other than breaking these terms, unused paid credit is refunded without your asking.
+- **Ending.** Section 5 applies. Erasing a learner's bright data, or withdrawing a parent's consent, follows the privacy policy and doesn't delete the shared neon1 account.
 
 ## Contact
 

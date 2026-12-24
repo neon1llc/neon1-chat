@@ -51,7 +51,7 @@ These are made up, for a building-supply yard.
 | Signing the service agreement, approving an option, initials on a change, accepting a handover | Yes, after confirming it's you | Yes |
 | Proposals and invoices | Once we work together | Yes |
 | Message neon1 in the chat | Yes | Yes |
-| Trin, the project assistant | Yes, from your free AI credit | Yes |
+| Neo's Project tab in 1NEON | Yes, from your free AI credit | Yes |
 | Who sees it | You, the people you invite, and neon1 | Your team and neon1 |
 
 ## How long it lasts

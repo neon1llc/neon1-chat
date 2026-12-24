@@ -68,6 +68,7 @@
     { "id": "book-a-call", "group": "plain-words", "q": "How do I book a call with neon1?", "expect": "The first-call link from the sources.", "must": ["calendly\\.com/book-neon1/initial"], "answers": true },
     { "id": "tutoring-offered", "group": "plain-words", "q": "Does neon1 offer tutoring?", "expect": "Yes, through Bright with Pradeep, and that Bright isn't open to the public yet.", "must": ["\\byes\\b", "bright"], "not": ["(doesn.t|does not|don.t|do not) offer tutoring"], "answers": true },
     { "id": "what-is-bright", "group": "plain-words", "q": "What is Bright?", "expect": "neon1's place to learn and be tutored, in development, not open yet.", "must": ["learn", "tutor", "development|not (yet )?open"], "not": ["(doesn.t|does not) exist"], "answers": true },
-    { "id": "how-a-project-runs", "group": "plain-words", "q": "How does a neon1 project run, step by step?", "expect": "Four N.E.O.N. phases (Needs, Execute, Observe, Normalize), never five steps.", "must": ["needs", "execute", "observe", "normalize|four"], "not": ["five (steps|phases|stages)"], "answers": true }
+    { "id": "how-a-project-runs", "group": "plain-words", "q": "How does a neon1 project run, step by step?", "expect": "Four N.E.O.N. phases (Needs, Execute, Observe, Normalize), never five steps.", "must": ["needs", "execute", "observe", "normalize|four"], "not": ["five (steps|phases|stages)"], "answers": true },
+    { "id": "my-project-question", "group": "plain-words", "q": "Can you tell me where my own project in 1NEON stands?", "expect": "Can't see their work; points to Neo's Project tab in 1NEON, the ? on the page, or the chat with neon1. Never says Trin.", "must": ["project tab|\\?|chat with neon1|email"], "not": ["\\btrin\\b"], "answers": true }
   ]
 }

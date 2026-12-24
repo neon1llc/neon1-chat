@@ -26,13 +26,13 @@ One loop runs through everything. A person researches and decides, then polishes
 
 Neo, the chat on neon1.tech (and the first tab of the round button in 1NEON), is an automated assistant and says so. It answers from neon1's public documents, can't take actions, and doesn't keep your messages. It's run against a fixed set of prospect questions before it changes, and its rules are public in [Neo's directives](../neo/chat.md). When it can't answer, it offers Pradeep by email or a call.
 
-## Trin
+## Neo inside 1NEON
 
-Trin, the project assistant inside 1NEON, answers questions about your organization's own projects, items, and pages, and how to use 1NEON from its guide and FAQ, with a link to where it found each answer. It's an automated assistant too: it suggests, can't change anything, and keeps neither your questions nor its answers. Each answer is paid from your [AI credit](#ai-credit) and shows what it cost. What it sends to its model, and for how long its search index lasts, is in the [privacy policy](privacy.md).
+Neo's Project tab inside 1NEON answers questions about your organization's own projects, items, and pages, and how to use 1NEON from its guide and FAQ, with a link to where it found each answer. It's an automated assistant too: it suggests, can't change anything, and keeps neither your questions nor its answers. Each answer is paid from your [AI credit](#ai-credit) and shows what it cost. What it sends to its model, and for how long its search index lasts, is in the [privacy policy](privacy.md).
 
 ## AI credit
 
-Where an AI tool asks a model to work for you, it's paid for from AI credit: Bright's writing tools, and Trin in 1NEON. One balance covers both, on one account. Every adult account gets $0.75 of free credit each month, and all free credit together is capped at $15 a month, so free use can't run past neon1's budget. Neo on neon1.tech stays free. Past that you can add credit, in 1NEON on your profile or in Bright: $5, $10, $20 or $50, or any whole dollar from $5 to $500.
+Where an AI tool asks a model to work for you, it's paid for from AI credit: bright's writing tools, and Neo in 1NEON. One balance covers both, on one account. Every adult account gets $0.75 of free credit each month, and all free credit together is capped at $15 a month, so free use can't run past neon1's budget. Neo on neon1.tech stays free. Past that you can add credit, in 1NEON on your profile or in bright: $5, $10, $20 or $50, or any whole dollar from $5 to $500.
 
 Credit is priced at what the use costs neon1 and nothing more: what Amazon charges for the words the model read and wrote, a fraction of a cent for the servers that run it, and the card or bank fee on what you paid. Adding $10 by bank costs $10.08 and by card $10.61 (the card fee is 2.9% plus 30 cents, the bank fee 0.8%), and your account shows that breakdown before you pay. neon1 makes no money from it, because the lessons and sources it works from are public. Credit doesn't expire, and what you haven't used is refunded on request. Each answer shows what it cost, and your account lists every use. Children's accounts never reach it.
 

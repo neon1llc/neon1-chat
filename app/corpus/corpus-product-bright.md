@@ -1,10 +1,10 @@
-# Bright (https://neon1.tech/)
+# bright (https://neon1.tech/)
 
 neon1's place to learn and be tutored, for any age: free courses, and tutoring with sessions, assignments, messages, and progress in one place.
 
 *In development, not open yet*
 
-**A place to learn and be tutored, for any age.** Bright will live at neon1.tech/bright and uses the same neon1 account as [1NEON](1neon.md).
+**A place to learn and be tutored, for any age.** bright will live at neon1.tech/bright and uses the same neon1 account as [1NEON](1neon.md).
 
 - **Learning, free.** Anyone 13 and up signs up; children under 13 join through a parent's account. Every course, with guided lessons, a notebook for trying ideas, and self-checks. Nothing is timed, and there are no streaks, points, or leaderboards.
 - **Tutoring for any age, with Pradeep Tathineni.** Children, teens, adults, and older learners, one-on-one or in a small group, such as a family or a team. Your tutor plans each session and closes it with a short recap, what you did on your own, and one next step. Assignments link to a lesson when there is one, and your tutor answers each one with feedback. Tutoring turns on for an adult only when the adult accepts an invitation.
@@ -24,7 +24,7 @@ neon1's place to learn and be tutored, for any age: free courses, and tutoring w
 
 ## If you stop studying
 
-Bright emails a nudge to continue or to ask your tutor for help. You can switch each kind on or off. After 12 months without study your Bright data is deleted, with a warning at 11 months.
+bright emails a nudge to continue or to ask your tutor for help. You can switch each kind on or off. After 12 months without study your bright data is deleted, with a warning at 11 months.
 
 ## Levels
 
@@ -32,4 +32,4 @@ Each goal has a goal level, one of five: 0 At rest, 1 Nudge, 2 Rolling, 3 Accele
 
 ## Next step
 
-To ask about tutoring before Bright opens, [book a first call](../engagement/contact.md).
+To ask about tutoring before bright opens, [book a first call](../engagement/contact.md).

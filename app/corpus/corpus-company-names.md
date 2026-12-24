@@ -21,4 +21,4 @@ Repositories that neon1 builds mainly for its own use carry the `neon1-` prefix,
 
 ## bright
 
-[Bright](../products/bright.md), neon1's place to learn and be tutored, is written lowercase, "bright", in its logo, its tab titles, and the app itself. Formal text, such as this page, legal terms, and emails, writes it "Bright".
+[bright](../products/bright.md), neon1's place to learn and be tutored, is written lowercase, "bright", everywhere: its logo, its tab titles, the app, the site, legal terms, and emails, even at the start of a sentence, like neon1.

@@ -8,7 +8,7 @@ The records are the [state registration](registration.md), case studies, release
 
 | When | What happened | Record |
 |---|---|---|
-| December 21, 2026 | Bright, free courses and tutoring for any age, started as a work in progress | [Bright](../products/bright.md) |
+| December 21, 2026 | bright, free courses and tutoring for any age, started as a work in progress | [bright](../products/bright.md) |
 | December 21, 2026 | Decision: neon1's design is public on purpose, and only keys, codes, and client data stay secret | [Secure in the open](../policies/security.md#secure-in-the-open) |
 | December 8, 2026 | Decision: the site leads with delivered work, and lists the same services as the booking page | [Site release notes](https://github.com/neon1llc/neon1-site/blob/main/CHANGELOG.md) |
 | November 25, 2026 | Releases: site v0.89.0, 1NEON v0.29.0, Neo v0.5.0, infrastructure v0.14.0, and corpus v0.54.1 | [Release notes](https://github.com/neon1llc) |
