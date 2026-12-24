@@ -1,4 +1,4 @@
-# Tax preparers are financial institutions to the FTC (https://neon1.tech/)
+# Tax preparers are financial institutions to the FTC (https://neon1.tech/blog/tax-preparers-are-financial-institutions/)
 
 What the FTC Safeguards Rule asks of a small tax or accounting office, and what to get done before tax season.
 

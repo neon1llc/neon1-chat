@@ -1,4 +1,4 @@
-# Operations integration and monitoring (https://neon1.tech/)
+# Operations integration and monitoring (https://neon1.tech/knowledge/case-studies/one-view-of-the-shop/)
 
 A small business's systems each had their own screen, and none showed the business as a whole.
 

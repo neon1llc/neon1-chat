@@ -1,4 +1,4 @@
-# Before you buy a new tool (https://neon1.tech/)
+# Before you buy a new tool (https://neon1.tech/knowledge/guides/before-you-buy/)
 
 Ten questions to ask before adding software to your business, so it fits, lasts, and lets you leave.
 

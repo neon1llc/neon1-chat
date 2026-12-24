@@ -1,4 +1,4 @@
-# Own your domain, accounts, and records (https://neon1.tech/)
+# Own your domain, accounts, and records (https://neon1.tech/knowledge/guides/own-your-accounts/)
 
 Make sure the business, not a former employee or vendor, controls its domain, admin accounts, and the list of what it runs.
 

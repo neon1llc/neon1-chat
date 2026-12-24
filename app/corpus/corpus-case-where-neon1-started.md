@@ -1,4 +1,4 @@
-# Where neon1 started (https://neon1.tech/)
+# Where neon1 started (https://neon1.tech/knowledge/case-studies/where-neon1-started/)
 
 Work with a school community, before neon1 was formed.
 

@@ -1,4 +1,4 @@
-# Household tech handbook (https://neon1.tech/)
+# Household tech handbook (https://neon1.tech/knowledge/products/home-is-where-the-smart-is/)
 
 A household tech handbook for the person who looks after a family's devices and accounts.
 

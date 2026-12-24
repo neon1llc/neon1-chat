@@ -81,9 +81,9 @@ variable "per_hour" {
 }
 
 variable "per_day" {
-  description = "Questions the whole site may ask in a day. At about 0.7 cent each, 60 keeps a month near $13 at worst."
+  description = "Questions the whole site may ask in a day. At about 1.1 cents each with the full corpus, 70 keeps a month under $25 at worst."
   type        = number
-  default     = 60
+  default     = 70
 
   validation {
     condition     = floor(var.per_day) == var.per_day && var.per_day >= 1 && var.per_day <= 10000
@@ -107,9 +107,9 @@ variable "concurrency" {
 
 # Monthly Bedrock budget and who hears about it
 variable "budget_usd" {
-  description = "Monthly Bedrock spend that triggers an email."
+  description = "Monthly Bedrock spend that triggers an email: the $25 ceiling the daily cap is set against."
   type        = number
-  default     = 5
+  default     = 25
 
   validation {
     condition     = var.budget_usd > 0 && var.budget_usd <= 1000

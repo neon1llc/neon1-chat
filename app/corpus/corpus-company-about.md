@@ -1,4 +1,4 @@
-# About neon1 (https://neon1.tech/)
+# About neon1 (https://neon1.tech/knowledge/company/about/)
 
 neon1 is Pradeep's independent engineering and technology consulting practice: the experience behind it, the work so far, and how to start.
 

@@ -1,4 +1,4 @@
-# Cloud, DevOps, and AI (https://neon1.tech/)
+# Cloud, DevOps, and AI (https://neon1.tech/knowledge/guides/use-case-cloud/)
 
 Cloud architecture, infrastructure as code, delivery, migrations, and AI applications: when it's worth doing, what you get, and what your team keeps.
 

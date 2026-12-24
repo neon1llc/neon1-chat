@@ -1,4 +1,4 @@
-# A password manager for your family (https://neon1.tech/)
+# A password manager for your family (https://neon1.tech/knowledge/guides/password-manager-for-family/)
 
 How to move a household onto a password manager, step by step, without locking anyone out.
 

@@ -1,4 +1,4 @@
-# Backups you can trust (https://neon1.tech/)
+# Backups you can trust (https://neon1.tech/knowledge/guides/backups-you-can-trust/)
 
 How a small office or household checks that its backups would restore what it needs.
 

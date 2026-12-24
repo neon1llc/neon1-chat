@@ -1,4 +1,4 @@
-# Networks, connected devices, and IoT (https://neon1.tech/)
+# Networks, connected devices, and IoT (https://neon1.tech/knowledge/guides/use-case-networks/)
 
 Designing and integrating networks, devices, and connected spaces: when it's worth doing, what you get, and how installers and trades fit in.
 

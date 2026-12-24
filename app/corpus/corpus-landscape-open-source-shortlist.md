@@ -1,4 +1,4 @@
-# Open-source tools on neon1's shortlist (https://neon1.tech/)
+# Open-source tools on neon1's shortlist (https://neon1.tech/knowledge/landscape/open-source-shortlist/)
 
 The open-source projects neon1 looks at first for common small-business needs, what each is for, and what to check before relying on one.
 

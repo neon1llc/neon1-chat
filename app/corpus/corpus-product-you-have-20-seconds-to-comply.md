@@ -1,4 +1,4 @@
-# Compliance basics for small businesses (https://neon1.tech/)
+# Compliance basics for small businesses (https://neon1.tech/knowledge/products/you-have-20-seconds-to-comply/)
 
 Plain-language compliance guides and training for small businesses, from HIPAA and GxP to PCI DSS, privacy, and accessibility.
 

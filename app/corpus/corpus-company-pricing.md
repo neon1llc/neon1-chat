@@ -1,4 +1,4 @@
-# How neon1 prices its work (https://neon1.tech/)
+# How neon1 prices its work (https://neon1.tech/knowledge/engagement/pricing/)
 
 How a neon1 project is priced: a first call, a written estimate for each piece of work, changes agreed first, approval before work starts, and payment.
 

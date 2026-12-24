@@ -1,4 +1,4 @@
-# Phishing awareness session kit (https://neon1.tech/)
+# Phishing awareness session kit (https://neon1.tech/knowledge/products/phish-out-of-water/)
 
 A security awareness session kit: slides, hands-on exercises, and a one-page takeaway.
 

@@ -1,4 +1,4 @@
-# The names (https://neon1.tech/)
+# The names (https://neon1.tech/knowledge/company/names/)
 
 Where neon1, its slogan and its products get their names.
 

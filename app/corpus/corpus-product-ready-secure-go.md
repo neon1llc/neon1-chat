@@ -1,4 +1,4 @@
-# Ready, Secure, Go (https://neon1.tech/)
+# Ready, Secure, Go (https://neon1.tech/knowledge/products/ready-secure-go/)
 
 Security readiness for every space, in plain language.
 

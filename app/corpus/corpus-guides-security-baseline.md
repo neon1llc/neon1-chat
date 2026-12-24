@@ -1,4 +1,4 @@
-# A security baseline for a small office (https://neon1.tech/)
+# A security baseline for a small office (https://neon1.tech/knowledge/guides/security-baseline/)
 
 The ten steps that stop most attacks on a small office, in the order to take them, with a link to the how-to for each.
 

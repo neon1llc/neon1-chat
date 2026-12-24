@@ -1,4 +1,4 @@
-# Permission-aware document assistant (https://neon1.tech/)
+# Permission-aware document assistant (https://neon1.tech/knowledge/case-studies/answers-in-seconds/)
 
 Staff spent minutes searching Microsoft 365, or asked a senior colleague.
 

@@ -1,4 +1,4 @@
-# Keep cloud bills from surprising you (https://neon1.tech/)
+# Keep cloud bills from surprising you (https://neon1.tech/knowledge/guides/cloud-bills/)
 
 Budgets, alerts, and a monthly check that catch runaway cloud and AI spend before the invoice does, on AWS, Azure, or Google Cloud.
 

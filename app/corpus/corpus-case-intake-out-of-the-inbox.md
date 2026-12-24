@@ -1,4 +1,4 @@
-# Patient intake portal (https://neon1.tech/)
+# Patient intake portal (https://neon1.tech/knowledge/case-studies/intake-out-of-the-inbox/)
 
 Patient intake ran through a shared inbox and a slow EHR, with staff chasing documents by email.
 

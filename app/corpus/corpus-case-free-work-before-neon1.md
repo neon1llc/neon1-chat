@@ -1,4 +1,4 @@
-# Free work for neighbors, schools, and small businesses (https://neon1.tech/)
+# Free work for neighbors, schools, and small businesses (https://neon1.tech/knowledge/case-studies/free-work-before-neon1/)
 
 Free technology work for neighbors, schools, nonprofits, clinics, and small businesses, before neon1 was formed.
 

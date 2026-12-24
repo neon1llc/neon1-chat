@@ -1,4 +1,4 @@
-# Do you need a business associate agreement? (https://neon1.tech/)
+# Do you need a business associate agreement? (https://neon1.tech/knowledge/guides/do-you-need-a-baa/)
 
 A plain guide for health practices on when a vendor needs a BAA, and what to check before signing one.
 

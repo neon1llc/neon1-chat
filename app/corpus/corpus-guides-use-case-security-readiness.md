@@ -1,4 +1,4 @@
-# Security readiness and awareness (https://neon1.tech/)
+# Security readiness and awareness (https://neon1.tech/knowledge/guides/use-case-security-readiness/)
 
 Assessing technical risk, strengthening controls, preparing for a security review or audit, and awareness sessions for teams and families: what you get and how the work runs.
 

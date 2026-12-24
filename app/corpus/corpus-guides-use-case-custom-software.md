@@ -1,4 +1,4 @@
-# Custom software (https://neon1.tech/)
+# Custom software (https://neon1.tech/knowledge/guides/use-case-custom-software/)
 
 Web apps, portals, internal tools, APIs, and services for needs off-the-shelf software doesn't meet: when to build, what you get, what you keep.
 

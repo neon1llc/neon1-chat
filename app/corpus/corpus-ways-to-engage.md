@@ -1,4 +1,4 @@
-# Ways to engage (https://neon1.tech/)
+# Ways to engage (https://neon1.tech/knowledge/engagement/ways-to-engage/)
 
 Six ways to work with neon1, from a quick fix to ongoing care, with when each fits and where to start from wherever you are.
 

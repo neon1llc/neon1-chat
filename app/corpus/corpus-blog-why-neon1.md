@@ -1,4 +1,4 @@
-# Why I started neon1 (https://neon1.tech/)
+# Why I started neon1 (https://neon1.tech/blog/why-neon1/)
 
 Why neon1 exists, how I work, and how a 1NEON account lets you start whenever you have the time.
 

@@ -1,4 +1,4 @@
-# Mission and promise (https://neon1.tech/)
+# Mission and promise (https://neon1.tech/knowledge/company/mission/)
 
 What neon1 is for and the five things every client can count on.
 

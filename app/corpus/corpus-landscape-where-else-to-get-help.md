@@ -1,4 +1,4 @@
-# Where else to get help (https://neon1.tech/)
+# Where else to get help (https://neon1.tech/knowledge/landscape/where-else-to-get-help/)
 
 The other ways a business, technical team, or household can get technology work done, who each suits, and when they'd serve you better than neon1.
 

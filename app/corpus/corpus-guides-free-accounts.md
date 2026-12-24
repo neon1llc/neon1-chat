@@ -1,4 +1,4 @@
-# How 1NEON accounts work (https://neon1.tech/)
+# How 1NEON accounts work (https://neon1.tech/knowledge/guides/free-accounts/)
 
 Start before we talk: make a 1NEON account, outline up to three projects, then ask for an assessment. The 30-minute call is the other way in.
 

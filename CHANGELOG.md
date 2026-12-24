@@ -16,6 +16,9 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Neo's sources and rules follow the seven services, the reworded case studies, agreements, privacy policy, publication form, and the 1NEON guide. Asked about setting up a computer, phone, or printer, Neo says general tech support covers it.
 - Neo says "first call" where it said "free call".
 - Neo gives no dollar ranges: they're gone from its instructions and from the pointer to a written quote.
+- Neo reads every guide, blog post, and education product in full and links each document's own page (Knowledge Center or blog) on its title line. The total bound doubles to 340,000 characters (about 272,000 now, some 1.1 cents a question at most), the daily cap rises to 70 questions and the Bedrock budget alert to $25, so a month stays under $25 at worst. [Full context or retrieval](docs/retrieval.md) says when a retrieval design would serve better.
+- Eval facts follow the corpus: services, the renewed certification, and on-site work by arrangement.
+- Neo's sources follow the reworded case studies, agreements, privacy policy, and publication form.
 - Chore: a newer push replaces older queued checks on the same branch or pull request; releases and deploys are never cancelled.
 
 ### Fixed

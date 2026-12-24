@@ -1,4 +1,4 @@
-# Modernization (https://neon1.tech/)
+# Modernization (https://neon1.tech/knowledge/guides/use-case-modernization/)
 
 Greenfield, migrate, retrofit, upgrade, or repair: from a full redesign to a targeted fix, one approach or several.
 

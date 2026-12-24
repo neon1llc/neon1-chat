@@ -1,4 +1,4 @@
-# Two-site server migration (https://neon1.tech/)
+# Two-site server migration (https://neon1.tech/knowledge/case-studies/two-offices-off-local-servers/)
 
 The app, database, and files lived on two local servers both offices used.
 

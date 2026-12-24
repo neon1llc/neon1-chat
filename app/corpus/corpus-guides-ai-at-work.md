@@ -1,4 +1,4 @@
-# Using AI tools at work (https://neon1.tech/)
+# Using AI tools at work (https://neon1.tech/knowledge/guides/ai-at-work/)
 
 A one-page rule set for a small team using ChatGPT, Claude, Copilot, Gemini, and similar tools: what can go in, what must be checked, and which accounts to use.
 

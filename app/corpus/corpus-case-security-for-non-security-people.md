@@ -1,4 +1,4 @@
-# Security awareness sessions (https://neon1.tech/)
+# Security awareness sessions (https://neon1.tech/knowledge/case-studies/security-for-non-security-people/)
 
 People knew they were exposed online, but not where to start.
 

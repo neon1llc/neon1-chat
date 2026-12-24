@@ -1,4 +1,4 @@
-# Contact (https://neon1.tech/)
+# Contact (https://neon1.tech/knowledge/engagement/contact/)
 
 How to reach neon1, when, and what the first call covers.
 

@@ -1,4 +1,4 @@
-# Saga (https://neon1.tech/)
+# Saga (https://neon1.tech/knowledge/company/history/)
 
 What neon1 has done since the first free projects in 2024, with links to the public records: filings, client work, products, releases, and decisions.
 

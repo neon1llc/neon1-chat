@@ -1,4 +1,4 @@
-# DeployOps (https://neon1.tech/)
+# DeployOps (https://neon1.tech/knowledge/products/deploy-ops/)
 
 Deploy pipelines with checks, approvals, and rollback: a local developer preview, not production-supported.
 

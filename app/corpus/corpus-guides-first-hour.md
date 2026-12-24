@@ -1,4 +1,4 @@
-# The first hour after something goes wrong (https://neon1.tech/)
+# The first hour after something goes wrong (https://neon1.tech/knowledge/guides/first-hour/)
 
 What to do, and not do, in the first hour after a hacked account, ransomware, a lost laptop, or money sent to a scammer.
 

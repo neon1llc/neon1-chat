@@ -1,4 +1,4 @@
-# How a project runs (https://neon1.tech/)
+# How a project runs (https://neon1.tech/knowledge/engagement/process/)
 
 How a neon1 project runs, in four phases: Needs, Execute, Observe, and Normalize.
 

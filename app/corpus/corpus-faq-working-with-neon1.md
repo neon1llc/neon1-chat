@@ -1,4 +1,4 @@
-# Working with neon1 (https://neon1.tech/)
+# Working with neon1 (https://neon1.tech/knowledge/faq/working-with-neon1/)
 
 Short answers on where, when, how long, cost, and how data is handled.
 

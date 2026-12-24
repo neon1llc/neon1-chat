@@ -1,4 +1,4 @@
-# Stop fake invoices and payment changes (https://neon1.tech/)
+# Stop fake invoices and payment changes (https://neon1.tech/knowledge/guides/payment-fraud/)
 
 How business email compromise works, the one rule that stops most of it, and what to do in the first hour if money was sent.
 

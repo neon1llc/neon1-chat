@@ -1,4 +1,4 @@
-# AWS CLIP (https://neon1.tech/)
+# AWS CLIP (https://neon1.tech/knowledge/products/aws-clip/)
 
 AWS CLI Plus: account guards and approval checks around the AWS CLI, for people who juggle several AWS profiles.
 

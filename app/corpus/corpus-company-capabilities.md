@@ -1,4 +1,4 @@
-# Capability statement (https://neon1.tech/)
+# Capability statement (https://neon1.tech/knowledge/engagement/capabilities/)
 
 neon1 on one page for a buyer, partner, or procurement office: what it does, how it differs, work it has delivered, and the company's details.
 

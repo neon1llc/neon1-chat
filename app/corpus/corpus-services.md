@@ -1,4 +1,4 @@
-# Services (https://neon1.tech/)
+# Services (https://neon1.tech/knowledge/engagement/services/)
 
 Seven services, from custom software and automation to networks, security, and tech support, each from a focused assessment to a complete implementation.
 

@@ -1,4 +1,4 @@
-# SOC 2 readiness, step by step (https://neon1.tech/)
+# SOC 2 readiness, step by step (https://neon1.tech/knowledge/products/soc-it-2-me/)
 
 Hands-on SOC 2 readiness training for small and growing companies.
 

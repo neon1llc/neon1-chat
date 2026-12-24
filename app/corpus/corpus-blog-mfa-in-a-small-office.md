@@ -1,4 +1,4 @@
-# Turning on multi-factor authentication in a small office (https://neon1.tech/)
+# Turning on multi-factor authentication in a small office (https://neon1.tech/blog/mfa-in-a-small-office/)
 
 What the FBI's newest numbers on email compromise mean for a small office, which accounts to protect first, and how to roll out MFA without locking anyone out.
 

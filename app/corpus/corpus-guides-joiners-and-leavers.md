@@ -1,4 +1,4 @@
-# When someone joins or leaves (https://neon1.tech/)
+# When someone joins or leaves (https://neon1.tech/knowledge/guides/joiners-and-leavers/)
 
 Two short checklists that give new people what they need on day one and close every door the day someone leaves.
 

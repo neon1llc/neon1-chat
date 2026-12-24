@@ -1,4 +1,4 @@
-# General tech support (https://neon1.tech/)
+# General tech support (https://neon1.tech/knowledge/guides/use-case-tech-support/)
 
 Help with the computers, phones, accounts, Wi-Fi, and smart-home devices a person, family, or small office runs on: what's covered and what you keep.
 

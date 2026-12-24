@@ -1,4 +1,4 @@
-# Workflow automation (https://neon1.tech/)
+# Workflow automation (https://neon1.tech/knowledge/guides/use-case-workflows/)
 
 Integrating business systems, automating processes, and building the software in between: when it's worth it, what you get, how the tool is picked.
 

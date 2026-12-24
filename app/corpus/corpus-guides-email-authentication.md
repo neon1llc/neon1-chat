@@ -1,4 +1,4 @@
-# Stop others sending email as you (https://neon1.tech/)
+# Stop others sending email as you (https://neon1.tech/knowledge/guides/email-authentication/)
 
 What SPF, DKIM, and DMARC do, why Gmail and Outlook now expect them, and how to turn them on without losing your own mail.
 

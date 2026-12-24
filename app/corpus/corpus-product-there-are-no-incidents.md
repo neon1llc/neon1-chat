@@ -1,4 +1,4 @@
-# Incident response for small teams (https://neon1.tech/)
+# Incident response for small teams (https://neon1.tech/knowledge/products/there-are-no-incidents/)
 
 Incident response training for small businesses: a runbook, playbooks, tabletop exercises, and templates.
 

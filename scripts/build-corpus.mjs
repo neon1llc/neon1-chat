@@ -62,16 +62,30 @@ export const SOURCES = [
 // A corpus document links to its live page when it has one, and to the site otherwise
 const HOME = "https://neon1.tech/";
 
+// A corpus document's own page, as neon1-site names it (scripts/knowledge-lib.mjs slugOf): the id less its
+// shelf's prefix, so "policy-security" on the policies shelf is /knowledge/policies/security/ and a blog
+// post is /blog/<name>/. Neo links it
+const PREFIXES = {
+  policies: ["policies-", "policy-"],
+  products: ["products-", "product-"],
+  "case-studies": ["case-studies-", "case-"],
+  engagement: ["engagement-", "company-", "policy-"],
+};
+export function pageOf({ id = "", section = "" } = {}) {
+  if (!/^[a-z0-9-]+$/.test(id) || !/^[a-z0-9-]+$/.test(section)) return null;
+  const prefix = (PREFIXES[section] ?? [`${section}-`]).find((p) => id.startsWith(p) && id.length > p.length);
+  const slug = prefix ? id.slice(prefix.length) : id;
+  return section === "blog" ? `${HOME}blog/${slug}/` : `${HOME}knowledge/${section}/${slug}/`;
+}
+
 // All sources together, so the prompt (and its cost per question) stays bounded. Raised from 100,000
 // for corpus v0.23.0 (operational FAQ answers and fuller policies, about 110,000), then from 120,000
 // for corpus v0.35.1 (about 126,000, with the 1NEON help grown), then from 140,000 for the
 // commercial-positioning corpus, which adds where-else-to-get-help, the capability statement, and four
-// service pages (about 160,000, some 40,000 tokens), then from 170,000 for the fuller service
-// agreement, Bright, and Neo's own page (about 187,000), then from 200,000 for the corpus as of
-// December 2026 (about 277,000: every guide and blog post, the help pages and the agreement), then from
-// 300,000 when the corpus reached 299,500 (December 23, 2026). Up to 82,500 tokens a question, about 1.2 cents
-// at Qwen3 Next's price with no prompt cache
-export const TOTAL_MAX = 330000;
+// service pages (about 160,000, some 40,000 tokens); cached, so cost moves little. Doubled to 340,000
+// (December 2026) so Neo reads every guide and blog post in full and links it: about 290,000 characters
+// with the rules, some 73,000 tokens, about 1.1 cents a question at most at Qwen3 Next's price
+export const TOTAL_MAX = 340000;
 
 // ---- Cutting long READMEs ----
 
@@ -178,7 +192,7 @@ export async function build({ fetch = globalThis.fetch, now = new Date(), log = 
       if (body.length < src.min) throw new Error(`${label}: ${body.length} characters, expected at least ${src.min}`);
       if (body.length > src.max) throw new Error(`${label}: ${body.length} characters, over its bound of ${src.max}`);
       // The document's own title line names its live page, so the assistant can link to it
-      const url = doc.published ?? HOME;
+      const url = doc.published ?? (doc.type === "directive" ? null : pageOf(doc)) ?? HOME;
       // A directive (Neo's character and rules) is kept apart from the facts by its file name, and has
       // no page of its own, so its title names none
       const directive = doc.type === "directive";
