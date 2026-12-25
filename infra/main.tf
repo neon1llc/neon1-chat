@@ -4,10 +4,9 @@
 # The browser reaches the API through https://neon1.tech/chat/api/*, never directly, so the
 # site and 1NEON keep connect-src 'self'. CloudFront proves itself with a secret header.
 
-
 data "aws_caller_identity" "current" {}
-data "aws_region" "current" {}
 
+data "aws_region" "current" {}
 
 locals {
   name       = "neon1-chat-prod"
@@ -85,52 +84,6 @@ resource "aws_cloudwatch_log_group" "chat" {
   retention_in_days = 14
 }
 
-resource "aws_iam_role" "chat" {
-  name = local.name
-
-  # The ceiling neon1-aws-infrastructure sets for this role; the deploy role can only create or
-  # change this role with it attached, so nothing granted here can exceed it
-  permissions_boundary = "arn:aws:iam::${local.account}:policy/neon1-boundary-chat"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Effect    = "Allow"
-      Action    = "sts:AssumeRole"
-      Principal = { Service = "lambda.amazonaws.com" }
-    }]
-  })
-}
-
-# Write its own logs, call one model, and count in one table
-data "aws_iam_policy_document" "chat" {
-  statement {
-    sid       = "Logs"
-    actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
-    resources = ["${aws_cloudwatch_log_group.chat.arn}:*"]
-  }
-
-  # The one model the assistant uses (and, for a US profile, its copies in each US region)
-  statement {
-    sid       = "Model"
-    actions   = ["bedrock:InvokeModel"]
-    resources = local.model_arns
-  }
-
-  statement {
-    sid = "Counters"
-    # Count, and read a visitor's strike record (an UpdateItem that returns it)
-    actions   = ["dynamodb:UpdateItem"]
-    resources = [aws_dynamodb_table.counters.arn]
-  }
-}
-
-resource "aws_iam_role_policy" "chat" {
-  name   = "chat"
-  role   = aws_iam_role.chat.id
-  policy = data.aws_iam_policy_document.chat.json
-}
-
 # Small and arm64: replies take a second or two, and reserved concurrency caps a flood
 resource "aws_lambda_function" "chat" {
   function_name                  = local.name
@@ -163,134 +116,6 @@ resource "aws_lambda_function" "chat" {
   depends_on = [aws_cloudwatch_log_group.chat, aws_iam_role_policy.chat]
 }
 
-
-# --- HTTP API: two routes, throttled at the stage ---
-
-
-resource "aws_apigatewayv2_api" "chat" {
-  name          = local.name
-  protocol_type = "HTTP"
-}
-
-resource "aws_apigatewayv2_integration" "chat" {
-  api_id                 = aws_apigatewayv2_api.chat.id
-  integration_type       = "AWS_PROXY"
-  integration_uri        = aws_lambda_function.chat.invoke_arn
-  payload_format_version = "2.0"
-  timeout_milliseconds   = 25000
-}
-
-# The paths match what CloudFront forwards, so no rewriting is needed at the edge
-resource "aws_apigatewayv2_route" "chat" {
-  for_each = toset(["GET /chat/api/health", "POST /chat/api/chat"])
-
-  api_id    = aws_apigatewayv2_api.chat.id
-  route_key = each.key
-  target    = "integrations/${aws_apigatewayv2_integration.chat.id}"
-}
-
-# A low ceiling for the whole API; per-visitor caps live in the function
-resource "aws_apigatewayv2_stage" "default" {
-  api_id      = aws_apigatewayv2_api.chat.id
-  name        = "$default"
-  auto_deploy = true
-
-  default_route_settings {
-    throttling_rate_limit  = 5
-    throttling_burst_limit = 10
-  }
-}
-
-resource "aws_lambda_permission" "api" {
-  statement_id  = "AllowHttpApi"
-  action        = "lambda:InvokeFunction"
-  function_name = aws_lambda_function.chat.function_name
-  principal     = "apigateway.amazonaws.com"
-  source_arn    = "${aws_apigatewayv2_api.chat.execution_arn}/*/*"
-}
-
-
-# --- What the site stack reads to route /chat/api/* ---
-
-
-resource "aws_ssm_parameter" "api_domain" {
-  name  = "/neon1-chat/prod/api_domain"
-  type  = "String"
-  value = local.api_domain
-}
-
-resource "aws_ssm_parameter" "origin_secret" {
-  name  = "/neon1-chat/prod/origin_secret"
-  type  = "SecureString"
-  value = random_password.origin_secret.result
-}
-
-
-# --- An email if Bedrock spend passes the monthly budget ---
-
-
-resource "aws_budgets_budget" "bedrock" {
-  name         = local.name
-  budget_type  = "COST"
-  limit_amount = tostring(var.budget_usd)
-  limit_unit   = "USD"
-  time_unit    = "MONTHLY"
-
-  cost_filter {
-    name   = "Service"
-    values = ["Amazon Bedrock"]
-  }
-
-  notification {
-    comparison_operator        = "GREATER_THAN"
-    threshold                  = 80
-    threshold_type             = "PERCENTAGE"
-    notification_type          = "FORECASTED"
-    subscriber_email_addresses = [var.alert_email]
-  }
-
-  notification {
-    comparison_operator        = "GREATER_THAN"
-    threshold                  = 100
-    threshold_type             = "PERCENTAGE"
-    notification_type          = "ACTUAL"
-    subscriber_email_addresses = [var.alert_email]
-  }
-}
-
-
-# --- A few service alarms, emailed to the same address ---
-#
-# Four signals cover the ways the assistant goes wrong for visitors: answers that fail (store,
-# model, or deadline), crashes or timeouts, throttling, and slowness. Missing data counts as fine,
-# so a quiet day with no questions never alarms. Metrics carry counts and times only, never text.
-# The email subscription must be confirmed once from the inbox before alerts arrive.
-
-
-resource "aws_sns_topic" "alerts" {
-  name = "${local.name}-alerts"
-}
-
-resource "aws_sns_topic_subscription" "alerts" {
-  topic_arn = aws_sns_topic.alerts.arn
-  protocol  = "email"
-  endpoint  = var.alert_email
-}
-
-# The handler logs each failed answer as one line naming its event (never the question), so a
-# count of those lines is the failure rate visitors see
-resource "aws_cloudwatch_log_metric_filter" "failures" {
-  name           = "${local.name}-failures"
-  log_group_name = aws_cloudwatch_log_group.chat.name
-  pattern        = "?chat_error ?limit_error ?handler_error ?config_error"
-
-  metric_transformation {
-    name      = "Failures"
-    namespace = "neon1-chat"
-    value     = "1"
-  }
-}
-
 locals {
   # Each alarm: its metric, statistic, threshold, and window. A short burst is noise; these ask
   # for a sustained problem before sending an email
@@ -300,24 +125,4 @@ locals {
     throttle = { namespace = "AWS/Lambda", metric = "Throttles", stat = "Sum", threshold = 5, period = 900, periods = 1, about = "Five or more requests were throttled within 15 minutes; expected while paused with concurrency = 0." }
     slow     = { namespace = "AWS/Lambda", metric = "Duration", stat = "p95", threshold = 12000, period = 300, periods = 3, about = "The slowest 5% of requests took over 12 seconds for 15 minutes, close to the 15-second deadline." }
   }
-}
-
-resource "aws_cloudwatch_metric_alarm" "chat" {
-  for_each = local.alarms
-
-  alarm_name          = "${local.name}-${each.key}"
-  alarm_description   = each.value.about
-  namespace           = each.value.namespace
-  metric_name         = each.value.metric
-  dimensions          = each.value.namespace == "AWS/Lambda" ? { FunctionName = aws_lambda_function.chat.function_name } : null
-  statistic           = each.value.stat == "p95" ? null : each.value.stat
-  extended_statistic  = each.value.stat == "p95" ? "p95" : null
-  comparison_operator = "GreaterThanOrEqualToThreshold"
-  threshold           = each.value.threshold
-  period              = each.value.period
-  evaluation_periods  = each.value.periods
-  datapoints_to_alarm = each.value.periods
-  treat_missing_data  = "notBreaching"
-  alarm_actions       = [aws_sns_topic.alerts.arn]
-  ok_actions          = [aws_sns_topic.alerts.arn]
 }

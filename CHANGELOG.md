@@ -5,6 +5,8 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ## Unreleased
 
+- Terraform files are grouped by purpose. Resource addresses and state are unchanged.
+
 ### Changed
 - Chore: a newer push replaces older queued checks on the same branch or pull request; releases and deploys are never cancelled.
 
