@@ -5,6 +5,11 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ## Unreleased
 
+## v0.5.1 - 2026-12-25
+
+### Fixed
+- Neo gives the current booking link.
+
 ### Changed
 - Chore: a newer push replaces older queued checks on the same branch or pull request; releases and deploys are never cancelled.
 
