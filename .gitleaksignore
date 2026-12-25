@@ -1,0 +1,2 @@
+# A tag key, not a secret (infra/main.tf on fix/neo-budget-filter; the scan reads every branch)
+69a772978868c8b7c7c1fcf970a09cdde4a399f8:infra/main.tf:generic-api-key:250

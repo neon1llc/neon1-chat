@@ -62,7 +62,7 @@ jobs:
           CHECKS_WORKFLOW: ci.yml
           REQUIRED_CHECKS: ci-secrets ci-app ci-terraform
           DEPLOY_WORKFLOW: deploy.yml
-          KEEP_PATHS: "infra"
+          KEEP_PATHS: "infra .gitleaksignore"
         run: |
           cp .github/release-control.sh "$RUNNER_TEMP/release-control.sh"
           bash "$RUNNER_TEMP/release-control.sh"
