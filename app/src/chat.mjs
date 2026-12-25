@@ -179,21 +179,59 @@ export function publishedPrices(corpus) {
   return new Set(dollarFigures(page));
 }
 
+// Sentence breaks when removing prices; an abbreviation's period isn't one
+const SENTENCE = /(?<=[.?!])(?<!\b(?:U\.S|approx|est|e\.g|i\.e)\.)\s+/;
+const LIST_ITEM = /^\s*- /;
+const LEAD_IN = /[:：]\s*$/;
+
+// The line without its last sentence, the one that introduces what follows
+const cutLeadIn = (line) =>
+  line.trimEnd().split(/((?<=[.?!])(?<!\b(?:U\.S|approx|est|e\.g|i\.e)\.)\s+|(?<=[。？！]))/).slice(0, -2).join("").trimEnd();
+
+// Removes the sentences `bad` picks, then any lead-in ("Typical ranges are:") whose list or
+// paragraph went with them
+function dropSentences(text, bad) {
+  const lines = text.split("\n").map((line) =>
+    bad(line) ? { text: line.split(SENTENCE).filter((s) => !bad(s)).join(" "), cut: true } : { text: line, cut: false },
+  );
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (!LEAD_IN.test(lines[i].text)) continue;
+    let j = i + 1;
+    let lost = false;
+    for (; j < lines.length && !lines[j].text.trim(); j++) lost ||= lines[j].cut;
+    if (lost && !LIST_ITEM.test(lines[j]?.text ?? "")) lines[i] = { text: cutLeadIn(lines[i].text), cut: true };
+  }
+  return lines
+    .filter((l) => !l.cut || l.text.trim())
+    .map((l) => l.text)
+    .filter((line, i, all) => line.trim() || (i > 0 && all[i - 1].trim()))
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+// A reply never ends on a lead-in or an empty bullet, whatever removed the rest
+export function dropTrailingLeadIn(text) {
+  const lines = text.split("\n").filter((line) => !/^\s*-\s*$/.test(line));
+  while (lines.length) {
+    const last = lines.at(-1);
+    if (!last.trim()) lines.pop();
+    else if (LEAD_IN.test(last)) lines[lines.length - 1] = cutLeadIn(last);
+    else break;
+  }
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
 /**
  * Drop any sentence that names a dollar figure the pricing page doesn't publish, such as an
  * hourly rate, a made-up quote, or a vendor's price the model remembers. If nothing would be left,
  * the reply says where prices come from instead.
  */
-export function onlyPublishedPrices(text, prices) {
+export function onlyPublishedPrices(text, prices, question = "") {
   const bad = (t) => dollarFigures(t).some((n) => !prices.has(n));
   if (!bad(text)) return text;
-  const kept = text
-    .split("\n")
-    .map((line) => (bad(line) ? line.split(/(?<=[.?!])\s+/).filter((s) => !bad(s)).join(" ") : line))
-    .filter((line, i, all) => line.trim() || (i > 0 && all[i - 1].trim()))
-    .join("\n")
-    .trim();
-  return kept || `The price for your work comes in a written estimate after a free call. You can ${HUMAN}.`;
+  const say = priceSay(question);
+  return dropSentences(text, bad) || (say === PRICE_SAY ? `${say} You can ${HUMAN}.` : `${say} ${humanTail(question)}`);
 }
 
 // The directives give a price range only when the visitor asks about cost, and a model that
@@ -204,14 +242,7 @@ const PRICE_TALK = /\b(cost\w*|price\w*|pricing|how much|ballpark|budget\w*|char
 
 export function unaskedPrices(text, visitor = "") {
   if (PRICE_TALK.test(visitor) || !dollarFigures(text).length) return text;
-  const kept = text
-    .split("\n")
-    .map((line) => (dollarFigures(line).length ? line.split(/(?<=[.?!])(?<!\bU\.S\.)\s+/).filter((s) => !dollarFigures(s).length).join(" ") : line))
-    .filter((line, i, all) => line.trim() || (i > 0 && all[i - 1].trim()))
-    .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-  return kept || text;
+  return dropSentences(text, (t) => dollarFigures(t).length > 0) || text;
 }
 
 // ---- neon1's voice: neon1 or Pradeep for the work, and no invented clients ----
@@ -328,6 +359,36 @@ const NON_ENGLISH = /[\u4e00-\u9fff¿¡ñ]|\b(pueden?|tengo|ayud\w*|bonjour|pouv
 const CALL_NAMED = /\b(the |a )?free (30-minute )?(first )?call\b|\bproposal after (a|the|our) (free )?(call|talk)\b/i;
 const ASKS_CERT = /\b(certif\w*|credentials?|accredit\w*|SOC ?2|ISO ?27001)\b/i;
 const ASKS_COST = /\b(cost|costs|price|pricing|how much|ballpark|budget|charge)\b|cuánto|combien|多少钱|费用|价格/i;
+
+// How a price is reached, for a cost answer that lost its figures
+const PRICE_SAY = "The price for your work comes in a written estimate after a free call.";
+const SAYS_HOW = /\b(estimate|proposal)\b|presupuesto|propuesta|devis|proposition|估价|报价|方案/i;
+
+function priceSay(question) {
+  if (/[\u4e00-\u9fff]/.test(question)) return "具体价格会在免费通话后以书面估价给出。";
+  if (/[¿¡ñ]|\b(cuánto|precio|hola|negocio)\b/i.test(question)) return "El precio de su trabajo se da en un presupuesto por escrito después de una llamada gratuita.";
+  if (/\b(bonjour|combien|vous|est-ce)\b/i.test(question)) return "Le prix de votre projet figure dans un devis écrit après un appel gratuit.";
+  return PRICE_SAY;
+}
+
+/**
+ * Finishes a reply that filtering or the model left open: no trailing lead-in or empty bullet, and
+ * a cost question that lost its figures is told how a price is reached and whom to ask.
+ */
+export function completeAnswer(text, question = "", removed = false) {
+  // An empty model reply stays empty, so the handler reports the failure
+  if (!text.trim()) return text;
+  let out = dropTrailingLeadIn(text);
+  const lost = removed || out !== text.trim();
+  const asksCost = ASKS_COST.test(question);
+  if (!out && !asksCost) return humanTail(question);
+  if (!out || (lost && asksCost && !dollarFigures(out).length && !SAYS_HOW.test(out))) {
+    const routed = out.includes(EMAIL) || out.includes(BOOKING);
+    const say = routed ? priceSay(question) : `${priceSay(question)} ${humanTail(question)}`;
+    out = out ? `${clip(out, LIMITS.reply - say.length - 2)}\n\n${say}` : say;
+  }
+  return out;
+}
 
 // The closing line in the visitor's language, read from the question's words or script
 function humanTail(question) {
@@ -536,9 +597,11 @@ export async function reply(messages, { corpus, directives = "", client, signal 
   const voiced = neon1Voice(finish(plain, res.stopReason), publishedPercents(sources));
   const asked = messages.filter((m) => m.role === "user").at(-1)?.content ?? "";
   const visitor = messages.filter((m) => m.role === "user").slice(-3).map((m) => m.content).join("\n");
-  const priced = onlyPublishedPrices(unaskedPrices(guardClaims(voiced, asked), visitor), publishedPrices(corpus));
+  const guarded = guardClaims(voiced, asked);
+  const priced = onlyPublishedPrices(unaskedPrices(guarded, visitor), publishedPrices(corpus), asked);
+  const complete = completeAnswer(cleanLinks(priced, allowedLinks(sources)), asked, priced !== guarded);
   // Clipped first: a long reply whose own closing contact line is cut off at the limit gets the route again
-  const out = clip(ensureHuman(clip(cleanLinks(priced, allowedLinks(sources)), LIMITS.reply), asked, LIMITS.reply), LIMITS.reply);
+  const out = clip(ensureHuman(clip(complete, LIMITS.reply), asked, LIMITS.reply), LIMITS.reply);
 
   return { text: out, flagged, attempts: 1, usage: res.usage ?? {}, stopReason: res.stopReason };
 }

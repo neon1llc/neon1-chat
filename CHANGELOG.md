@@ -5,6 +5,9 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ## Unreleased
 
+### Fixed
+- A cost answer no longer stops at a lead-in when unpublished figures are removed; it says how a price is reached and how to talk to Pradeep.
+
 ## v0.5.1 - 2026-12-25
 
 ### Fixed

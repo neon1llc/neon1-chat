@@ -167,3 +167,61 @@ test("the corpus Neo reads carries the alternatives page and the capability stat
   assert.match(corpus, /# Capability statement/);
   assert.match(corpus, /Permission-aware document assistant/);
 });
+
+// ---- A filtered price never leaves half an answer ----
+
+const answer = async (question, said) => {
+  const client = { send: async () => ({ output: { message: { content: [{ text: said }] } }, stopReason: "end_turn" }) };
+  return (await reply([{ role: "user", content: question }], { corpus, client })).text;
+};
+const whole = (text) => {
+  assert.doesNotMatch(text, /[:：][ \t]*(\n|$)/, text);
+  assert.doesNotMatch(text, /^\s*-\s*$/m, text);
+};
+
+test("a cost answer whose figures are all dropped still says how a price is reached", async () => {
+  const lead = "Typical project ranges for backup and recovery work are:";
+  for (const said of [
+    `${lead}\n- Small fix: $150 to $750\n- Focused project: $1,000 to $3,000`,
+    `${lead}\n\n- Small fix: approx. $500\n\n- Larger build: $3,000 or more`,
+    `It depends on how much data there is. ${lead}\n- $150 to $750`,
+    lead,
+  ]) {
+    const text = await answer("What would that cost?", said);
+    whole(text);
+    assert.ok(!text.includes("$") && !text.includes("ranges"), text);
+    assert.match(text, /written estimate after a free call/, said);
+    assert.ok(text.includes(EMAIL) && text.includes(BOOKING), text);
+  }
+});
+
+test("a lead-in goes with its list in the middle of an answer too", async () => {
+  const text = await answer("What would that cost?", `Typical ranges are:\n- $150 to $750\n\nThe amount of data drives it. Pradeep can help: hello@neon1.tech.`);
+  whole(text);
+  assert.ok(!text.includes("ranges"), text);
+  assert.match(text, /^The amount of data drives it\..*\n\nThe price for your work comes in a written estimate/s);
+});
+
+test("a list that keeps an item keeps its lead-in", async () => {
+  const text = await answer("What would that cost?", "What drives it:\n- A rate of $95 an hour\n- How much data there is");
+  assert.match(text, /^What drives it:\n- How much data there is/);
+});
+
+test("a volunteered price leaves no lead-in behind", async () => {
+  const text = await answer("Can you set up backups?", "Yes, neon1 can help. Typical ranges are:\n- $150 to $750");
+  whole(text);
+  assert.match(text, /^Yes, neon1 can help\./);
+  assert.ok(!text.includes("$") && !text.includes("ranges"), text);
+});
+
+test("no answer ends on a lead-in, a colon, or an empty bullet", async () => {
+  for (const said of ["Restores need testing. Here is what matters:", "Restores need testing.\n- \n-", "Restores need testing.\n\nThe steps are:\n\n"]) {
+    assert.equal(await answer("How do backups work?", said), "Restores need testing.", said);
+  }
+});
+
+test("a dropped price is explained in the visitor's language", async () => {
+  const text = await answer("¿Cuánto cuesta?", "Los precios típicos son:\n- $150 a $750");
+  whole(text);
+  assert.match(text, /presupuesto por escrito.*hello@neon1\.tech/s);
+});
