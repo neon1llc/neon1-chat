@@ -22,6 +22,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Chore: a newer push replaces older queued checks on the same branch or pull request; releases and deploys are never cancelled.
 
 ### Fixed
+- A cost answer no longer stops at a lead-in when unpublished figures are removed; it says how a price is reached and how to talk to Pradeep.
 - Booking links go to calendly.com/book-neon1/initial. The old link stopped working.
 - The weekly corpus refresh runs again: it pushes its branch and opens an issue linking to the pull request.
 
