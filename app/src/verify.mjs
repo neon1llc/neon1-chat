@@ -7,7 +7,14 @@ export function lambdaVerifier(fn) {
   return async (op, input, signal) => {
     const { InvokeCommand, LambdaClient } = await import("@aws-sdk/client-lambda");
     client ??= new LambdaClient({ maxAttempts: 1 });
-    const out = await client.send(new InvokeCommand({ FunctionName: fn, Payload: Buffer.from(JSON.stringify({ ...input, op })) }), { abortSignal: signal });
+    let out;
+    try {
+      out = await client.send(new InvokeCommand({ FunctionName: fn, Payload: Buffer.from(JSON.stringify({ ...input, op })) }), { abortSignal: signal });
+    } catch (err) {
+      // Every copy of the function is taken, as in a flood: "busy", never an outage that goes unchecked
+      if (err?.name === "TooManyRequestsException") return { ok: false, reason: "busy" };
+      throw err;
+    }
     if (out.FunctionError) throw Object.assign(new Error("verify failed"), { name: "VerifyError" });
     return JSON.parse(Buffer.from(out.Payload).toString());
   };
