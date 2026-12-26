@@ -114,6 +114,11 @@ resource "aws_iam_role" "chat" {
 }
 
 # Write its own logs, call one model, and count in one table
+# neon1-verify in place of Turnstile, on dev only for now (var.human_check)
+locals {
+  verify_function_arn = var.human_check && var.env == "dev" ? "arn:aws:lambda:us-east-1:${local.account}:function:neon1-verify-dev" : ""
+}
+
 data "aws_iam_policy_document" "chat" {
   statement {
     sid       = "Logs"
@@ -133,6 +138,16 @@ data "aws_iam_policy_document" "chat" {
     # Count, and read a visitor's strike record (an UpdateItem that returns it)
     actions   = ["dynamodb:UpdateItem"]
     resources = [aws_dynamodb_table.counters.arn]
+  }
+
+  # The human check (neon1-verify): this one function, nothing else
+  dynamic "statement" {
+    for_each = local.verify_function_arn == "" ? [] : [local.verify_function_arn]
+    content {
+      sid       = "VerifyInvoke"
+      actions   = ["lambda:InvokeFunction"]
+      resources = [statement.value]
+    }
   }
 
   # Append one metered line per answered question to the shared credits ledger: write-only, one table
@@ -184,6 +199,7 @@ resource "aws_lambda_function" "chat" {
       TURNSTILE_SECRET       = one(data.aws_ssm_parameter.turnstile[*].value)
       TURNSTILE_HOSTS        = var.turnstile_hosts
       PER_DAY_UNCHECKED      = tostring(var.per_day_unchecked)
+      VERIFY_FUNCTION        = local.verify_function_arn
     }
   }
 
@@ -210,7 +226,7 @@ resource "aws_apigatewayv2_integration" "chat" {
 
 # The paths match what CloudFront forwards, so no rewriting is needed at the edge
 resource "aws_apigatewayv2_route" "chat" {
-  for_each = toset(["GET /chat/api/health", "POST /chat/api/chat"])
+  for_each = toset(concat(["GET /chat/api/health", "POST /chat/api/chat"], var.human_check ? ["GET /chat/api/challenge"] : []))
 
   api_id    = aws_apigatewayv2_api.chat.id
   route_key = each.key

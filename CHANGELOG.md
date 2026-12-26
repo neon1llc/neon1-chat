@@ -6,6 +6,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Added
+- Neo can use neon1-verify in place of Turnstile (dev only, off until `human_check` is set).
 - An invisible bot check (Cloudflare Turnstile) on the chat, off until its keys are set. Questions that skip it share a small daily allowance.
 
 ### Added

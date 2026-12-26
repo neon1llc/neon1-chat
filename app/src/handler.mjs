@@ -14,6 +14,7 @@ import { recordUse } from "./meter.mjs";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { randomUUID } from "node:crypto";
 import { release } from "./release.mjs";
+import { answerFields, lambdaVerifier } from "./verify.mjs";
 
 // The contract's bounds, kept under their old name for callers that read them from here
 export { LIMITS };
@@ -21,6 +22,7 @@ export { LIMITS };
 const corpus = loadCorpus();
 const directives = loadDirectives();
 const identity = release(readCorpus().digest);
+const defaultVerifier = process.env.VERIFY_FUNCTION ? lambdaVerifier(process.env.VERIFY_FUNCTION) : undefined;
 
 // One deadline for the whole request (caps and model call), safely inside the function's
 // 20-second timeout, so a slow dependency ends in a clear answer instead of a gateway error
@@ -83,6 +85,9 @@ export function viewerIp(event) {
   if (raw) return raw.slice(0, raw.lastIndexOf(":"));
   return event.requestContext?.http?.sourceIp ?? "unknown";
 }
+
+// The viewer's address, as neon1-verify takes it
+const known = (event) => (viewerIp(event) === "unknown" ? {} : { ip: viewerIp(event) });
 
 // The contract check, as the trimmed turns or null; contract.mjs says why one fails
 export function validate(body) {
@@ -151,8 +156,14 @@ async function route(event, deps) {
   // Which code and corpus are serving, so a deploy can check it shipped what it built. Routing
   // only: it makes no AWS or model call, so it stays green when Bedrock is unavailable
   // `check` is the public Turnstile site key, present only while the bot check is on
-  const human = humanConfig();
-  if (method === "GET" && path.endsWith("/health")) return json(200, { ok: true, ...identity, ...(human && { check: human.siteKey }) });
+  // neon1-verify, where set, takes Turnstile's place
+  const verifier = deps.verify ?? defaultVerifier;
+  const human = verifier ? null : humanConfig();
+  if (method === "GET" && path.endsWith("/health")) return json(200, { ok: true, ...identity, ...(human && { check: human.siteKey }), ...(verifier && { verify: true }) });
+  if (verifier && method === "GET" && path.endsWith("/challenge")) {
+    const r = await before(deadline, (signal) => verifier("gate.issue", { action: "neo", ...known(event) }, signal));
+    return r.ok ? json(200, { challenge: r.challenge }) : failure(429, "cooldown", withHuman("Neo has had too many messages from your network. Try again later."), 3600);
+  }
   if (method !== "POST" || !path.endsWith("/chat")) return json(404, { error: "not found" });
 
   // JSON only. Another site can send plain text from a visitor's browser without asking, but not JSON, so it can't use
@@ -190,10 +201,28 @@ async function route(event, deps) {
       if (verified) pass = issuePass(ip);
       return verified;
     });
+  // Its own limits hold a flood, so it goes first and a puzzle never spends one of the visitor's questions.
+  // No answer sent, or the service down, leaves the small unchecked allowance
+  if (verifier) {
+    verified = false;
+    const given = answerFields(body.verify);
+    if (given) {
+      try {
+        const r = await before(deadline, (signal) => verifier("gate.verify", { ...given, action: "neo", ...known(event) }, signal));
+        if (r.challenge) return json(409, { error: "One quick check.", code: "check_again", challenge: r.challenge });
+        if (r.reason === "email") return failure(403, "check_email", "Verify your email to keep asking.");
+        if (r.reason === "too_many") return failure(429, "cooldown", withHuman("Neo has had too many messages from your network. Try again later."), 3600);
+        if (!r.ok) return failure(403, "refused", withHuman("Neo can't answer from here."));
+        verified = !r.degraded;
+      } catch (err) {
+        logError("verify_error", err);
+      }
+    }
+  }
   const asked = new Date();
   let blocked;
   try {
-    blocked = await before(deadline, (signal) => allow(ip, { ...settings, question, human: isHuman && (() => isHuman(signal)), client: deps.dynamo, signal, now: asked }));
+    blocked = await before(deadline, (signal) => allow(ip, { ...settings, question, human: verifier ? () => verified : isHuman && (() => isHuman(signal)), client: deps.dynamo, signal, now: asked }));
   } catch (err) {
     logError("limit_error", err);
     return failure(503, "unavailable", withHuman("Neo is busy. Try again in a minute."), 60);

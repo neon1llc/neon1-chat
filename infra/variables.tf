@@ -176,3 +176,9 @@ variable "per_day_unchecked" {
     error_message = "per_day_unchecked must be a whole number of at least 1."
   }
 }
+
+variable "human_check" {
+  description = "Use neon1-verify for the bot check (dev only). Apply only once its dev stack is."
+  type        = bool
+  default     = false
+}
