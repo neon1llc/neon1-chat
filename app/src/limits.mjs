@@ -160,12 +160,12 @@ async function strike(client, table, pk, prior, epoch, signal, why) {
  * Whether this visitor may ask now. Returns null when the question may go to the model, or
  * { blocked, retry, level, reason, waiting } where blocked is "cooldown" (retry seconds left; reason
  * says what earned it, and waiting is true when the strike came earlier rather than with this message)
- * or "daily" (the whole site's cap).
+ * or "daily" (the whole site's cap), or "unchecked" (the allowance for questions without the bot check).
  *
  * The writes are separate, not one transaction: a later refusal still spends the earlier counts,
  * which errs on the strict side.
  */
-export async function allow(ip, { table, perMinute, perHour, perDay, question, client, signal, now = new Date() }) {
+export async function allow(ip, { table, perMinute, perHour, perDay, perDayUnchecked, question, human, client, signal, now = new Date() }) {
   client ??= defaultClient ??= new DynamoDBClient(CLIENT);
   const epoch = Math.floor(now.getTime() / 1000);
   const pen = penaltyKey(ip);
@@ -187,6 +187,11 @@ export async function allow(ip, { table, perMinute, perHour, perDay, question, c
   // A burst limit per minute keeps one visitor from flooding, and a generous hourly ceiling stops scripts
   if (!(await bump(client, table, visitorKey(ip, now, undefined, 16), perMinute, epoch + 300, signal))) return cool("burst")();
   if (!(await bump(client, table, visitorKey(ip, now), perHour, epoch + 2 * 3600, signal))) return cool("hourly")();
+
+  // Questions that fail the bot check share a small allowance of the day's, so they can't use it up
+  if (human && !(await human()) && !(await bump(client, table, `anon#${now.toISOString().slice(0, 10)}`, perDayUnchecked, epoch + 3 * 86400, signal))) {
+    return { blocked: "unchecked", retry: 86400 - (epoch % 86400) };
+  }
 
   // The site-wide daily cap bounds spend; it's nobody's fault, so it's not a strike
   if (!(await bump(client, table, `day#${now.toISOString().slice(0, 10)}`, perDay, epoch + 3 * 86400, signal))) {

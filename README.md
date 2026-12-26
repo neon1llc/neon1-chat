@@ -131,6 +131,10 @@ The `/chat/api/*` route on neon1.tech belongs to the neon1-aws-core site stack. 
 
 Changes move through neon1's four [release levels](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md#release-levels): Implemented, Verified, Released, and Qualified. A passing `scripts/verify-release.mjs` and the release tag mark Released. Before a release that changes the prompt, the model, or the corpus, a `bedrock` run of this checkout, judged, must pass `npm run eval -- gate`: the rubric grade is the gate and the keyword grade the floor, so neither may pass fewer questions than the newest judged baseline. Questions that passed before and fail now are listed for review either way. Qualified also needs `npm run eval -- live` against neon1.tech after the release, judged, with every miss reviewed; that run becomes the next baseline.
 
+## Bot check
+
+Neo's chat can require Cloudflare Turnstile, invisibly. The window gets a token when the chat opens, and a good one earns a one-hour pass for that network. Questions without it (a blocked script, Cloudflare down, a bot) are still answered, but only `per_day_unchecked` of them a day. To turn it on, in this order: ship the site's `chat.js` and a content policy that allows `https://challenges.cloudflare.com`; put the secret in SSM at `/neon1-chat/<env>/turnstile_secret`; apply with `turnstile_site_key`. Dev uses Cloudflare's test keys (site key `1x00000000000000000000BB`, secret `1x0000000000000000000000000000000AA`). A `live` eval sends no token, so it gets only the unchecked allowance.
+
 ## Rotating the origin secret
 
 CloudFront adds `x-origin-verify` to every request, read from `/neon1-chat/prod/origin_secret` when the site stack applies. To change it without refusing a visitor:

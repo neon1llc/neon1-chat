@@ -7,6 +7,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { BOOKING, HUMAN, loadCorpus, loadDirectives, reply } from "./chat.mjs";
 import { CODES, LIMITS, check } from "./contract.mjs";
+import { humanConfig, issuePass, validPass, verifyToken } from "./human.mjs";
 import { readCorpus } from "./corpus.mjs";
 import { allow, misuse } from "./limits.mjs";
 import { recordUse } from "./meter.mjs";
@@ -35,6 +36,8 @@ const config = () => ({
   perMinute: whole(process.env.PER_MINUTE, 6),
   perHour: whole(process.env.PER_HOUR, 15),
   perDay: whole(process.env.PER_DAY, 60),
+  // Of the day's questions, how many may come without the bot check
+  perDayUnchecked: whole(process.env.PER_DAY_UNCHECKED, 10),
   // Where each answered question's cost is metered, never billed; unset, nothing is written
   creditsTable: process.env.CREDITS_TABLE || null,
 });
@@ -147,7 +150,9 @@ async function route(event, deps) {
 
   // Which code and corpus are serving, so a deploy can check it shipped what it built. Routing
   // only: it makes no AWS or model call, so it stays green when Bedrock is unavailable
-  if (method === "GET" && path.endsWith("/health")) return json(200, { ok: true, ...identity });
+  // `check` is the public Turnstile site key, present only while the bot check is on
+  const human = humanConfig();
+  if (method === "GET" && path.endsWith("/health")) return json(200, { ok: true, ...identity, ...(human && { check: human.siteKey }) });
   if (method !== "POST" || !path.endsWith("/chat")) return json(404, { error: "not found" });
 
   // JSON only. Another site can send plain text from a visitor's browser without asking, but not JSON, so it can't use
@@ -168,15 +173,26 @@ async function route(event, deps) {
   // Caps before the model call, so a flood costs DynamoDB writes, not tokens. If the caps
   // can't be counted (bad settings, a store outage, the deadline), nothing goes to the model
   const settings = config();
-  if (!settings.perMinute || !settings.perHour || !settings.perDay) {
+  if (!settings.perMinute || !settings.perHour || !settings.perDay || !settings.perDayUnchecked) {
     logError("config_error", { name: "InvalidCaps" });
     return failure(503, "unavailable", withHuman("Neo is unavailable. Try again later."), 300);
   }
   const ip = viewerIp(event);
   const question = messages.at(-1).content;
+  // The bot check runs after the per-visitor caps, so a flood never reaches Cloudflare
+  let verified = true;
+  let pass;
+  const isHuman =
+    human &&
+    (async (signal) => {
+      if (validPass(body.pass, ip)) return true;
+      verified = await verifyToken(body.check, ip, human, { fetch: deps.fetch, signal });
+      if (verified) pass = issuePass(ip);
+      return verified;
+    });
   let blocked;
   try {
-    blocked = await before(deadline, (signal) => allow(ip, { ...settings, question, client: deps.dynamo, signal }));
+    blocked = await before(deadline, (signal) => allow(ip, { ...settings, question, human: isHuman && (() => isHuman(signal)), client: deps.dynamo, signal }));
   } catch (err) {
     logError("limit_error", err);
     return failure(503, "unavailable", withHuman("Neo is busy. Try again in a minute."), 60);
@@ -185,6 +201,7 @@ async function route(event, deps) {
     // Strikes are logged by level and reason only, so alarms and reviews can see abuse without an address
     if (blocked.reason && !blocked.waiting) console.log(JSON.stringify({ event: "strike", reason: blocked.reason, level: blocked.level }));
     if (blocked.blocked === "daily") return failure(429, "daily", `Neo has answered all it can for today. Try again tomorrow, or [book a call](${BOOKING}).`, blocked.retry);
+    if (blocked.blocked === "unchecked") return failure(429, "unchecked", withHuman("Neo couldn't run its bot check and has no unchecked answers left today. Send it again, or reload the page."), blocked.retry);
     return failure(429, "cooldown", cooldownText(blocked), blocked.retry);
   }
   // One model call; only sizes and timing go to the logs
@@ -222,7 +239,8 @@ async function route(event, deps) {
         logError(err instanceof Timeout ? "misuse_timeout" : "limit_error", err);
       }
     }
-    return json(200, { reply: out.text });
+    // A new pass for the window to keep, or word that this answer went out unchecked
+    return json(200, { reply: out.text, ...(pass && { pass }), ...(!verified && { unchecked: true }) });
   } catch (err) {
     logError("chat_error", err);
     if (err instanceof Timeout || err?.name === "AbortError" || err?.name === "TimeoutError") {

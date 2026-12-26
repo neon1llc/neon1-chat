@@ -6,6 +6,9 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Added
+- An invisible bot check (Cloudflare Turnstile) on the chat, off until its keys are set. Questions that skip it share a small daily allowance.
+
+### Added
 - Spend metering: with `credits_table` set, each answered question appends a zero-charge `meter` line (tokens and cost, no visitor) to the shared credits ledger, so the admin's AI spend card shows Neo's exact share. Off by default; the function's role gets write-only access to that one table.
 - Eval: a run that calls a model takes room from the month's eval budget first, and doesn't start without it
 

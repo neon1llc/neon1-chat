@@ -151,3 +151,28 @@ variable "credits_table" {
     error_message = "credits_table must be empty or a DynamoDB table name."
   }
 }
+
+# The invisible bot check on Neo's chat (Cloudflare Turnstile). Set the public site key to turn it
+# on, after the secret is in SSM and the site allows Turnstile (README, "Bot check"). Empty keeps it off
+variable "turnstile_site_key" {
+  description = "Turnstile site key for Neo's chat; empty turns the bot check off."
+  type        = string
+  default     = ""
+}
+
+variable "turnstile_hosts" {
+  description = "Comma-separated hostnames whose Turnstile tokens are accepted."
+  type        = string
+  default     = "neon1.tech,www.neon1.tech"
+}
+
+variable "per_day_unchecked" {
+  description = "Of the daily cap, how many questions may come without passing the bot check."
+  type        = number
+  default     = 10
+
+  validation {
+    condition     = floor(var.per_day_unchecked) == var.per_day_unchecked && var.per_day_unchecked >= 1
+    error_message = "per_day_unchecked must be a whole number of at least 1."
+  }
+}

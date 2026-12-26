@@ -70,6 +70,13 @@ resource "aws_dynamodb_table" "counters" {
 }
 
 
+# Turnstile's secret, put in by hand. Read only when the bot check is on
+data "aws_ssm_parameter" "turnstile" {
+  count = var.turnstile_site_key == "" ? 0 : 1
+  name  = "/neon1-chat/${var.env}/turnstile_secret"
+}
+
+
 # --- The function: the release folder scripts/package.mjs stages ---
 
 
@@ -173,6 +180,10 @@ resource "aws_lambda_function" "chat" {
       ORIGIN_SECRET_PREVIOUS = var.origin_secret_previous
       HASH_SALT              = random_password.hash_salt.result
       CREDITS_TABLE          = var.credits_table
+      TURNSTILE_SITE_KEY     = var.turnstile_site_key
+      TURNSTILE_SECRET       = one(data.aws_ssm_parameter.turnstile[*].value)
+      TURNSTILE_HOSTS        = var.turnstile_hosts
+      PER_DAY_UNCHECKED      = tostring(var.per_day_unchecked)
     }
   }
 
