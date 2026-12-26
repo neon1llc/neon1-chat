@@ -212,6 +212,8 @@ async function route(event, deps) {
         if (r.challenge) return json(409, { error: "One quick check.", code: "check_again", challenge: r.challenge });
         // A network flagged for abuse: Neo has no email step, so it rests
         if (r.reason === "email") return failure(403, "refused", withHuman("Neo is paused for your network for now."));
+        // The check's table is turning requests away for load; nothing goes unchecked because of it
+        if (r.reason === "busy") return failure(429, "cooldown", withHuman("Neo is busy. Try again in a moment."), 60);
         if (r.reason === "too_many") return failure(429, "cooldown", withHuman("Neo has had too many messages from your network. Try again later."), 3600);
         if (!r.ok) return failure(403, "refused", withHuman("Neo can't answer from here."));
         verified = !r.degraded;
