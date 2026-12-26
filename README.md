@@ -116,14 +116,13 @@ terraform -chdir=infra plan -out=tfplan
 terraform -chdir=infra apply tfplan
 ```
 
-Dev has its own copy, `neon1-chat-dev`, behind dev.neon1.tech, with its own state and no budget or alarms. From a checkout of the branch you want to try:
+Dev has its own copy, `neon1-chat-dev`, behind dev.neon1.tech, with its own state and no budget or alarms. From a pushed checkout of the branch you want to try:
 
 ```bash
-export AWS_PROFILE=neon1 TF_DATA_DIR=.terraform-dev
-node scripts/package.mjs
-terraform -chdir=infra init -reconfigure -backend-config="key=neon1-chat/dev/terraform.tfstate"
-terraform -chdir=infra apply -var env=dev
+scripts/deploy-dev.sh
 ```
+
+It refuses a checkout that doesn't contain what dev Neo runs (`scripts/dev-live.sh`); `--rollback` replaces it on purpose.
 
 The dev site reads `/neon1-chat/dev/api_domain` and `/neon1-chat/dev/origin_secret` (neon1-aws-core `edge-dev`). Prod is untouched: it keeps the default `env = "prod"` and its own state.
 
