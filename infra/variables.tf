@@ -178,7 +178,7 @@ variable "per_day_unchecked" {
 }
 
 variable "human_check" {
-  description = "Use neon1-verify for the bot check (dev only). Apply only once its dev stack is."
+  description = "Use neon1-verify for the bot check. Unset means on in dev and off in production."
   type        = bool
-  default     = false
+  default     = null
 }
