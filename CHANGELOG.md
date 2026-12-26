@@ -12,6 +12,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Spend metering: with `credits_table` set, each answered question appends a zero-charge `meter` line (tokens and cost, no visitor) to the shared credits ledger, so the admin's AI spend card shows Neo's exact share. Off by default; the function's role gets write-only access to that one table.
 - Eval: a run that calls a model takes room from the month's eval budget first, and doesn't start without it
 
+
 ### Changed
 - Neo is the assistant's one name. Questions about your own 1NEON work go to its Project tab there, or to neon1. The README's prompt size and cost match the corpus.
 - Neo's sources are rebuilt from the corpus as it stands for the next release: Bright, ways to engage, the fuller service agreement, and Neo's own page. Their total bound rises to 330,000 characters (the corpus is about 280,000, some 70,000 tokens a question, about a cent at the model's price; at the bound, 82,500 tokens and about 1.2 cents), and the project-length check follows the corpus's current words: a quick fix of a few hours up to about six weeks.
@@ -26,11 +27,18 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ### Fixed
 - Neo no longer says neon1 doesn't set up backups.
+- Asking again after Neo failed to answer is no longer treated as repeating a question.
 - A cost answer no longer stops at a lead-in when unpublished figures are removed; it says how a price is reached and how to talk to Pradeep.
 - Booking links go to calendly.com/book-neon1/initial. The old link stopped working.
 - The weekly corpus refresh runs again: it pushes its branch and opens an issue linking to the pull request.
 
 - The Neo corpus describes the infrastructure repository under its new name, `neon1-aws-core` (`repo-neon1-aws-core.md`).
+
+## v0.5.1 - 2026-12-25
+
+### Fixed
+- Neo gives the current booking link.
+
 ## v0.5.0 - 2026-11-25
 
 ### Added
