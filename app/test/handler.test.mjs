@@ -196,3 +196,18 @@ test("italics lose their marks, and plain asterisks and underscores stay", async
   const client = { send: async () => ({ output: { message: { content: [{ text: "Named after *The Matrix*. A_b and 2 * 3 stay, _this_ goes." }] } }, stopReason: "end_turn" }) };
   assert.equal((await reply([{ role: "user", content: "x" }], { corpus: "c", client })).text, "Named after The Matrix. A_b and 2 * 3 stay, this goes.");
 });
+
+test("a question Neo failed to answer can be asked again without counting as a repeat", async () => {
+  const seen = new Map();
+  const dynamo = fake((input) => {
+    const key = input.Key.pk.S, by = Number(input.ExpressionAttributeValues?.[":one"]?.N ?? 0), max = input.ExpressionAttributeValues?.[":max"]?.N;
+    if (max && (seen.get(key) ?? 0) >= Number(max)) throw Object.assign(new Error("full"), { name: "ConditionalCheckFailedException" });
+    seen.set(key, (seen.get(key) ?? 0) + by);
+    return {};
+  });
+  const down = fake(() => { throw Object.assign(new Error("busy"), { name: "ThrottlingException" }); });
+  const ask = event({ messages: [{ role: "user", content: "What does a care plan include each month?" }] });
+  await handler(ask, { dynamo, bedrock: down });
+  await handler(ask, { dynamo, bedrock: down });
+  assert.equal((await handler(ask, { dynamo, bedrock: bedrock() })).statusCode, 200);
+});

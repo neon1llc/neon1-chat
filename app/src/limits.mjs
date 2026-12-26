@@ -92,15 +92,15 @@ async function bump(client, table, pk, max, ttl, signal) {
   }
 }
 
-// Add one to a counter with no ceiling and return its new value
-async function count(client, table, pk, ttl, signal) {
+// Add to a counter with no ceiling and return its new value
+async function count(client, table, pk, ttl, signal, by = 1) {
   const res = await client.send(
     new UpdateItemCommand({
       TableName: table,
       Key: { pk: { S: pk } },
       UpdateExpression: "ADD n :one SET #ttl = if_not_exists(#ttl, :ttl)",
       ExpressionAttributeNames: { "#ttl": "ttl" },
-      ExpressionAttributeValues: { ":one": { N: "1" }, ":ttl": { N: String(ttl) } },
+      ExpressionAttributeValues: { ":one": { N: String(by) }, ":ttl": { N: String(ttl) } },
       ReturnValues: "UPDATED_NEW",
     }),
     { abortSignal: signal },
@@ -193,6 +193,14 @@ export async function allow(ip, { table, perMinute, perHour, perDay, question, c
     return { blocked: "daily", retry: 86400 - (epoch % 86400) };
   }
   return null;
+}
+
+/** Take back one repeat count when Neo gave no answer, so asking again as told is not a strike */
+export async function unrepeat(ip, question, { table, client, signal, now }) {
+  const rep = repeatKey(ip, question, now);
+  if (!rep) return;
+  client ??= defaultClient ??= new DynamoDBClient(CLIENT);
+  await count(client, table, rep, Math.floor(now.getTime() / 1000) + 900, signal, -1);
 }
 
 /**

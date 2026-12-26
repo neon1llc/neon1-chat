@@ -5,6 +5,9 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ## Unreleased
 
+### Fixed
+- Asking again after Neo failed to answer is no longer treated as repeating a question.
+
 ## v0.5.1 - 2026-12-25
 
 ### Fixed

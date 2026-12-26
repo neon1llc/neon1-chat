@@ -8,7 +8,7 @@ import { timingSafeEqual } from "node:crypto";
 import { BOOKING, HUMAN, loadCorpus, loadDirectives, reply } from "./chat.mjs";
 import { CODES, LIMITS, check } from "./contract.mjs";
 import { readCorpus } from "./corpus.mjs";
-import { allow, misuse } from "./limits.mjs";
+import { allow, misuse, unrepeat } from "./limits.mjs";
 import { release } from "./release.mjs";
 
 // The contract's bounds, kept under their old name for callers that read them from here
@@ -163,9 +163,10 @@ async function route(event, deps) {
   }
   const ip = viewerIp(event);
   const question = messages.at(-1).content;
+  const asked = new Date();
   let blocked;
   try {
-    blocked = await before(deadline, (signal) => allow(ip, { ...settings, question, client: deps.dynamo, signal }));
+    blocked = await before(deadline, (signal) => allow(ip, { ...settings, question, client: deps.dynamo, signal, now: asked }));
   } catch (err) {
     logError("limit_error", err);
     return failure(503, "unavailable", withHuman("Neo is busy. Try again in a minute."), 60);
@@ -198,6 +199,12 @@ async function route(event, deps) {
     return json(200, { reply: out.text });
   } catch (err) {
     logError("chat_error", err);
+    // Best effort, with a second of its own since the request's deadline may be spent
+    try {
+      await before(Date.now() + 1000, (signal) => unrepeat(ip, question, { table: settings.table, client: deps.dynamo, signal, now: asked }));
+    } catch (e) {
+      logError("limit_error", e);
+    }
     if (err instanceof Timeout || err?.name === "AbortError" || err?.name === "TimeoutError") {
       return failure(504, "timeout", withHuman("Neo took too long. Try again in a moment."), 10);
     }
