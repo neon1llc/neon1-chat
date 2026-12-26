@@ -28,7 +28,7 @@ test("a passed check answers; a puzzle or refusal asks no model and counts no qu
   const ok = await run(async () => ({ ok: true }), { verify: { ...answer, op: "email.unblock", action: "contact" } });
   assert.equal(ok.status, 200);
   assert.equal(ok.out.unchecked, undefined);
-  for (const [said, status, code] of [[{ ok: false, reason: "ask", challenge: { id: "x" } }, 409, "check_again"], [{ ok: false, reason: "email" }, 403, "refused"], [{ ok: false, reason: "too_many" }, 429, "cooldown"], [{ ok: false, reason: "busy" }, 429, "cooldown"], [{ ok: false, reason: "refused" }, 403, "refused"]]) {
+  for (const [said, status, code] of [[{ ok: false, reason: "ask", challenge: { id: "x" } }, 409, "check_again"], [{ ok: false, reason: "email" }, 403, "refused"], [{ ok: false, reason: "too_many" }, 429, "cooldown"], [{ ok: false, reason: "busy" }, 429, "busy"], [{ ok: false, reason: "refused" }, 403, "refused"]]) {
     const r = await run(async () => said, { verify: answer });
     assert.deepEqual([r.status, r.out.code, r.models, r.counted.length], [status, code, 0, 0]);
   }

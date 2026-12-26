@@ -162,6 +162,7 @@ async function route(event, deps) {
   if (method === "GET" && path.endsWith("/health")) return json(200, { ok: true, ...identity, ...(human && { check: human.siteKey }), ...(verifier && { verify: true }) });
   if (verifier && method === "GET" && path.endsWith("/challenge")) {
     const r = await before(deadline, (signal) => verifier("gate.issue", { action: "neo", ...known(event) }, signal));
+    if (r.reason === "busy") return failure(429, "busy", withHuman("Neo is busy. Try again in a moment."), 2);
     return r.ok ? json(200, { challenge: r.challenge }) : failure(429, "cooldown", withHuman("Neo has had too many messages from your network. Try again later."), 3600);
   }
   if (method !== "POST" || !path.endsWith("/chat")) return json(404, { error: "not found" });
@@ -213,7 +214,7 @@ async function route(event, deps) {
         // A network flagged for abuse: Neo has no email step, so it rests
         if (r.reason === "email") return failure(403, "refused", withHuman("Neo is paused for your network for now."));
         // The check's table is turning requests away for load; nothing goes unchecked because of it
-        if (r.reason === "busy") return failure(429, "cooldown", withHuman("Neo is busy. Try again in a moment."), 60);
+        if (r.reason === "busy") return failure(429, "busy", withHuman("Neo is busy. Try again in a moment."), 2);
         if (r.reason === "too_many") return failure(429, "cooldown", withHuman("Neo has had too many messages from your network. Try again later."), 3600);
         if (!r.ok) return failure(403, "refused", withHuman("Neo can't answer from here."));
         verified = !r.degraded;
