@@ -449,6 +449,12 @@ const NO_CERT_SAY = "The pages don't state any certification.";
 const NO_HARDWARE =
   /\bneon1 (does not|doesn['’]t) (set up|install|configure|handle|provide|do|offer)\b[^.!?\n]*\b(laptops?|computers?|hardware|devices?|point-of-sale|POS|printers?)\b[^.!?\n]*[.!?]?/i;
 const NO_HARDWARE_SAY = "Setting up computers, phones, and printers is part of neon1's general tech support, and a call settles the scope.";
+// The pages list backups under general tech support and security readiness, so a flat "neon1 doesn't
+// set up backups" is wrong and becomes what they say. Hosting, storage, and round-the-clock watching
+// are left alone, since neon1 doesn't sell those
+const NO_BACKUP =
+  /\bneon1 (does not|doesn['’]t) (set up|offer|provide|do|handle|configure)\b(?![^.!?\n]*\b(hosting|storage|monitoring|round-the-clock|24)\b)[^.!?\n]*\bback[- ]?ups?\b(?![^.!?\n]*\b(hosting|storage|monitoring|round-the-clock|24)\b)[^.!?\n]*[.!?]?/i;
+const NO_BACKUP_SAY = "neon1 sets up backups as part of general tech support, and covers backup and recovery in security readiness work.";
 // A story about a client ("one client had...") that no case study tells is dropped, with the outcome
 // it reports ("their audit passed on the first try")
 const CLIENT_STORY = /\b(one|a|another|a recent|an earlier|a typical) (neon1 )?(client|customer)\b[^.!?\n]*\b(had|needed|came|used|passed|saw|wanted|asked|was|were|got|found|cut)\b|\b(their|the) (audit|review|assessment)\b[^.!?\n]*\b(passed|cleared)\b/i;
@@ -499,12 +505,13 @@ export function guardClaims(text, question = "") {
   let out = text
     .split("\n")
     .map((line) => {
-      if (!PRACTICE_CLAIM.test(line) && !LAW_DECIDED.test(line) && !(LAW_YES.test(line.trim()) && LAW_QUESTION.test(question)) && !inventedPast(line) && !certClaim(line) && !COMMITMENT.test(line) && !NO_CERT.test(line) && !NO_HARDWARE.test(line) && !CLIENT_STORY.test(line)) return line;
+      if (!PRACTICE_CLAIM.test(line) && !LAW_DECIDED.test(line) && !(LAW_YES.test(line.trim()) && LAW_QUESTION.test(question)) && !inventedPast(line) && !certClaim(line) && !COMMITMENT.test(line) && !NO_CERT.test(line) && !NO_HARDWARE.test(line) && !NO_BACKUP.test(line) && !CLIENT_STORY.test(line)) return line;
       return line
         .split(/(?<=[.?!])(?<!\bU\.S\.)\s+/)
         .map((sentence) => {
           if (PRACTICE_CLAIM.test(sentence) || inventedPast(sentence) || certClaim(sentence) || COMMITMENT.test(sentence) || CLIENT_STORY.test(sentence)) return "";
           if (NO_CERT.test(sentence)) return said++ ? "" : NO_CERT_SAY;
+          if (NO_BACKUP.test(sentence)) return NO_BACKUP_SAY;
           if (NO_HARDWARE.test(sentence) && !/\b(network|connect)/i.test(sentence)) return said++ ? "" : NO_HARDWARE_SAY;
           if (LAW_DECIDED.test(sentence) || (LAW_YES.test(sentence.trim()) && LAW_QUESTION.test(question))) {
             if (decided) return "";

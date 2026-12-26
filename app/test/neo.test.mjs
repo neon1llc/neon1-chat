@@ -226,3 +226,14 @@ test("a dropped price is explained in the visitor's language", async () => {
   whole(text);
   assert.match(text, /presupuesto por escrito.*hello@neon1\.tech/s);
 });
+
+test("a flat claim that neon1 doesn't set up backups becomes what the pages say", async () => {
+  for (const said of ["neon1 doesn't set up backups as a standalone service.", "neon1 does not offer backup setup on its own."]) {
+    const text = await answer("Do you set up backups?", `${said} It can be part of a larger project.`);
+    assert.match(text, /^neon1 sets up backups as part of general tech support/, said);
+    assert.match(text, /larger project/);
+  }
+  for (const kept of ["neon1 doesn't offer backup hosting.", "neon1 doesn't provide round-the-clock backup monitoring."]) {
+    assert.ok((await answer("Do you host backups?", kept)).startsWith(kept), kept);
+  }
+});
