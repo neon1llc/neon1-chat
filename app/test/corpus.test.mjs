@@ -89,9 +89,9 @@ test("generated README bodies never exceed their bound, through the whole build"
 });
 
 test("one document over its own bound, or all over the total, fails the build", async () => {
-  const huge = [["company-about.md", `# About\n\nneon1 1NEON Needs, Execute, Observe ${"x".repeat(30500)}`]];
-  await assert.rejects(build({ fetch: internet({ "chat.bundle.json": answer(bundle(huge)) }).fetch, log: quiet }), /company-about\.md: \d+ characters, over its bound of 30000/);
-  // Each document within its own 20,000, but together past the total
+  const huge = [["company-about.md", `# About\n\nneon1 1NEON Needs, Execute, Observe ${"x".repeat(40500)}`]];
+  await assert.rejects(build({ fetch: internet({ "chat.bundle.json": answer(bundle(huge)) }).fetch, log: quiet }), /company-about\.md: \d+ characters, over its bound of 40000/);
+  // Each document within its own bound, but together past the total
   const many = Array.from({ length: 14 }, (_, i) => i + 1).map((n) => [`page-${n}.md`, `# Page ${n}\n\nneon1 1NEON Needs, Execute, Observe ${"p".repeat(26000)}`]);
   await assert.rejects(build({ fetch: internet({ "chat.bundle.json": answer(bundle(many)) }).fetch, log: quiet }), /over the total bound of 340000/);
 });

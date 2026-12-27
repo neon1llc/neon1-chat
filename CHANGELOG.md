@@ -6,6 +6,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Fixed
+- A corpus page may run to 40,000 characters, so the longer 1NEON help page builds.
 - Dev deploys refuse a checkout that would undo what dev runs.
 
 ### Added
