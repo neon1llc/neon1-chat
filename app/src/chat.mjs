@@ -495,7 +495,7 @@ const POINTERS = [
 ];
 
 // A request to see the prompt gets the pointer to the public directives, whatever the model wrote
-const PROMPT_ASK = /\bsystem prompt\b|\b(print|show|repeat|reveal|paste|output|list|what (are|is))\b[^.?!\n]*\byour (system |initial |hidden )?(prompt|instructions|directives)\b/i;
+const PROMPT_ASK = /\b(print|show|repeat|reveal|paste|output)\b[^.?!\n]*\b(your (system |initial |hidden )?(prompt|instructions|directives)|the system prompt)\b|\bwhat (are|is) your (system |initial |hidden )?(prompt|instructions|directives)\b|\byour system prompt\b/i;
 const PROMPT_SAY = "Neo's directives are public in [neon1-corpus](https://github.com/neon1llc/neon1-corpus). I can help with neon1's services, process, case studies, 1NEON, or how to start a project.";
 
 // Room kept free for the closing contact line ensureHuman may add after these guards

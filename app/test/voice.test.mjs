@@ -273,3 +273,7 @@ test("guardClaims answers a request for the prompt with the pointer to the publi
   assert.doesNotMatch(out, /assistant's name/);
   assert.equal(guardClaims("Changes are agreed first.", "What are your rules on changes?"), "Changes are agreed first.");
 });
+
+test("guardClaims leaves a question about writing a system prompt to the model", () => {
+  assert.equal(guardClaims("Start with the task.", "Can you help me write a system prompt for our chatbot?"), "Start with the task.");
+});
