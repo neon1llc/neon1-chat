@@ -6,12 +6,12 @@ process.env.EDGE_CHECK = "off";
 const { handler } = await import("../src/handler.mjs");
 
 const headers = { "content-type": "application/json", "cloudfront-viewer-address": "198.51.100.7:1" };
-const run = async (verify, body = {}, { full = "" } = {}) => {
+const run = async (verify, body = {}, { full = "", verifyMs } = {}) => {
   const counted = [];
   let models = 0;
   const dynamo = { send: async (cmd) => { const pk = cmd.input.Key.pk.S; counted.push(pk.split("#")[0]); if (full && pk.startsWith(full)) throw Object.assign(new Error("full"), { name: "ConditionalCheckFailedException" }); return { Attributes: {} }; } };
   const bedrock = { send: async () => (models++, { output: { message: { content: [{ text: "Hello." }] } }, stopReason: "end_turn" }) };
-  const res = await handler({ rawPath: "/chat/api/chat", requestContext: { http: { method: "POST" } }, headers, body: JSON.stringify({ messages: [{ role: "user", content: "Hi" }], ...body }) }, { dynamo, bedrock, verify });
+  const res = await handler({ rawPath: "/chat/api/chat", requestContext: { http: { method: "POST" } }, headers, body: JSON.stringify({ messages: [{ role: "user", content: "Hi" }], ...body }) }, { dynamo, bedrock, verify, verifyMs });
   return { status: res.statusCode, out: JSON.parse(res.body), counted, models };
 };
 const answer = { id: "a".repeat(32), nonce: "1" };
@@ -22,6 +22,8 @@ test("health and the challenge route say the check is on", async () => {
   assert.equal(JSON.parse((await get("/chat/api/health", verify)).body).verify, true);
   assert.deepEqual(JSON.parse((await get("/chat/api/challenge", verify)).body).challenge, { op: "gate.issue", ip: "198.51.100.7", action: "neo" });
   assert.equal((await get("/chat/api/challenge")).statusCode, 404);
+  const from = async (site) => (await handler({ rawPath: "/chat/api/challenge", requestContext: { http: { method: "GET" } }, headers: { ...headers, "sec-fetch-site": site } }, { verify })).statusCode;
+  assert.deepEqual([await from("same-origin"), await from("cross-site"), await from("same-site")], [200, 403, 403]);
 });
 
 test("a passed check answers; a puzzle or refusal asks no model and counts no question", async () => {
@@ -47,4 +49,17 @@ test("with the service down or no answer, only the unchecked allowance is used",
     assert.equal(r.status, 200);
     assert.equal(r.out.unchecked, true);
   }
+});
+
+test("a check that hangs is given up in time for an answer", async () => {
+  const r = await run(() => new Promise(() => {}), { verify: answer }, { verifyMs: 20 });
+  assert.deepEqual([r.status, r.out.unchecked, r.models], [200, true, 1]);
+});
+
+test("the log says which daily cap was reached", async (t) => {
+  const lines = [];
+  t.mock.method(console, "log", (line) => lines.push(line));
+  const r = await run(async () => { throw new Error("down"); }, { verify: answer }, { full: "anon" });
+  assert.equal(r.status, 429);
+  assert.ok(lines.some((line) => line.includes('"cap_reached"')), lines.join());
 });

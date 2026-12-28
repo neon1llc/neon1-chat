@@ -41,7 +41,7 @@ resource "aws_budgets_budget" "bedrock" {
 
 # --- A few service alarms, emailed to the same address ---
 #
-# Four signals cover the ways the assistant goes wrong for visitors: answers that fail (store,
+# Five signals cover the ways the assistant goes wrong for visitors: a daily cap reached, answers that fail (store,
 # model, or deadline), crashes or timeouts, throttling, and slowness. Missing data counts as fine,
 # so a quiet day with no questions never alarms. Metrics carry counts and times only, never text.
 # The email subscription must be confirmed once from the inbox before alerts arrive.
@@ -66,10 +66,24 @@ resource "aws_cloudwatch_log_metric_filter" "failures" {
   count          = var.alarms ? 1 : 0
   name           = "${local.name}-failures"
   log_group_name = aws_cloudwatch_log_group.chat.name
-  pattern        = "?chat_error ?limit_error ?handler_error ?config_error"
+  pattern        = "?chat_error ?limit_error ?handler_error ?config_error ?verify_error"
 
   metric_transformation {
     name      = "Failures"
+    namespace = "neon1-chat"
+    value     = "1"
+  }
+}
+
+# One line each time a visitor is turned away by a daily cap, the whole site's or the unchecked share of it
+resource "aws_cloudwatch_log_metric_filter" "caps" {
+  count          = var.alarms ? 1 : 0
+  name           = "${local.name}-caps"
+  log_group_name = aws_cloudwatch_log_group.chat.name
+  pattern        = "cap_reached"
+
+  metric_transformation {
+    name      = "CapReached"
     namespace = "neon1-chat"
     value     = "1"
   }
@@ -79,9 +93,10 @@ locals {
   # Each alarm: its metric, statistic, threshold, and window. A short burst is noise; these ask
   # for a sustained problem before sending an email
   alarms = {
-    failures = { namespace = "neon1-chat", metric = "Failures", stat = "Sum", threshold = 5, period = 900, periods = 1, about = "Five or more questions failed (store, model, or deadline) within 15 minutes." }
+    failures = { namespace = "neon1-chat", metric = "Failures", stat = "Sum", threshold = 5, period = 900, periods = 1, about = "Five or more questions failed (store, model, bot check, or deadline) within 15 minutes." }
     errors   = { namespace = "AWS/Lambda", metric = "Errors", stat = "Sum", threshold = 3, period = 900, periods = 1, about = "The function crashed or timed out three or more times within 15 minutes." }
     throttle = { namespace = "AWS/Lambda", metric = "Throttles", stat = "Sum", threshold = 5, period = 900, periods = 1, about = "Five or more requests were throttled within 15 minutes; expected while paused with concurrency = 0." }
+    capped   = { namespace = "neon1-chat", metric = "CapReached", stat = "Sum", threshold = 1, period = 3600, periods = 1, about = "Neo reached a daily cap and is turning visitors away until midnight UTC. Raise per_day if the questions are real." }
     slow     = { namespace = "AWS/Lambda", metric = "Duration", stat = "p95", threshold = 12000, period = 300, periods = 3, about = "The slowest 5% of requests took over 12 seconds for 15 minutes, close to the 15-second deadline." }
   }
 }

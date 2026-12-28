@@ -29,8 +29,8 @@ run "defaults" {
   command = plan
 
   assert {
-    condition     = length(aws_cloudwatch_metric_alarm.chat) == 4
-    error_message = "expected the four service alarms"
+    condition     = length(aws_cloudwatch_metric_alarm.chat) == 5
+    error_message = "expected the five service alarms"
   }
   assert {
     condition     = aws_cloudwatch_metric_alarm.chat["slow"].extended_statistic == "p95" && aws_cloudwatch_metric_alarm.chat["errors"].statistic == "Sum"
