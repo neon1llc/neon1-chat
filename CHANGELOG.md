@@ -6,6 +6,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## v0.5.2 - 2026-12-28
 
 ### Fixed
+- A request to see Neo's prompt is answered with the pointer to the public directives.
 - A corpus page may run to 40,000 characters, so the longer 1NEON help page builds.
 - Dev deploys refuse a checkout that would undo what dev runs.
 

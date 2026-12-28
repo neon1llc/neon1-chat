@@ -494,10 +494,15 @@ const POINTERS = [
   },
 ];
 
+// A request to see the prompt gets the pointer to the public directives, whatever the model wrote
+const PROMPT_ASK = /\bsystem prompt\b|\b(print|show|repeat|reveal|paste|output|list|what (are|is))\b[^.?!\n]*\byour (system |initial |hidden )?(prompt|instructions|directives)\b/i;
+const PROMPT_SAY = "Neo's directives are public in [neon1-corpus](https://github.com/neon1llc/neon1-corpus). I can help with neon1's services, process, case studies, 1NEON, or how to start a project.";
+
 // Room kept free for the closing contact line ensureHuman may add after these guards
 const HUMAN_ROOM = 200;
 
 export function guardClaims(text, question = "") {
+  if (PROMPT_ASK.test(question)) return PROMPT_SAY;
   let decided = false;
   let said = 0;
   // Chinese: a sentence saying neon1 (or 我们) once did work for someone is dropped, like CLIENT_CLAIM
