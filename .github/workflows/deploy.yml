@@ -70,8 +70,10 @@ jobs:
       - run: node scripts/package.mjs
 
       # The checksum of every file that ships, signed, and kept with the run longer than the files themselves
-      - run: (cd infra/.build/app && find . -type f -print0 | sort -z | xargs -0 sha256sum) > release-files.sha256
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - continue-on-error: true
+        run: (cd infra/.build/app && find . -type f -print0 | sort -z | xargs -0 sha256sum) > release-files.sha256
+      - continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-files-${{ github.sha }}
           path: release-files.sha256
@@ -79,11 +81,15 @@ jobs:
       # A signed record of which commit and workflow built these files, in GitHub's public attestation log.
       # A release never waits on the signing service: an outage there leaves the files unsigned, nothing more
       - name: Sign the build record
+        id: sign
         if: github.ref == 'refs/heads/main'
         continue-on-error: true
+        timeout-minutes: 5
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: release-files.sha256
+      - if: steps.sign.outcome == 'failure'
+        run: echo "::warning::The build record was not signed. The release goes on without it"
 
       # The folder is hidden (infra/.build), so it has to be included explicitly. Its release.json
       # names the commit and lockfile digest the release job checks before applying
