@@ -8,11 +8,11 @@ How work is agreed, paid for, accepted, and ended.
 - A deposit is usually due before work begins. Other invoices are due in 15 days, or charged to a saved card or bank account.
 - You accept the work yourself. Silence never counts as acceptance.
 
-*Reading note: The text below up to the heading The blank agreement (template) is the service agreement, edition 2.6, that a client signs in 1NEON. Quote it as the signed agreement.*
+*Reading note: The text below up to the heading The blank agreement (template) is the service agreement, edition 2.7, that a client signs in 1NEON. Quote it as the signed agreement.*
 
-Edition 2.6
+Edition 2.7
 
-This agreement is between neon1 LLC, doing business as neon1 ("neon1", "I", "me"), 418 Broadway, Ste R, Albany, NY 12207, and the organization named where it is signed in 1NEON ("you"), at the legal name and mailing address recorded with the signature. It covers every project I do for you while it is in effect.
+This agreement is between neon1 LLC, doing business as neon1 ("neon1"), 418 Broadway, Ste R, Albany, NY 12207, and the organization named where it is signed in 1NEON ("you"), at the legal name and mailing address recorded with the signature. It covers every project neon1 does for you while it is in effect.
 
 ## Working together
 
@@ -22,73 +22,73 @@ Each project has a proposal in 1NEON, issued in numbered revisions. A proposal l
 
 ### Purchases
 
-Prices for equipment, software, and services from other vendors are estimates. You buy them yourself, in your name, unless an approval says that I buy them for you. When I do, you pay me back exactly what I paid, shown by the receipt in 1NEON, with no markup.
+Prices for equipment, software, and services from other vendors are estimates. You buy them yourself, in your name, unless an approval says that neon1 buys them for you. When neon1 does, you pay neon1 back exactly what it paid, shown by the receipt in 1NEON, with no markup.
 
 ### Paying
 
-- I invoice through 1NEON for work performed under an approved proposal, according to its billing schedule.
+- neon1 invoices through 1NEON for work performed under an approved proposal, according to its billing schedule.
 
-- For estimated work, I bill the hours worked at the agreed rate, every two weeks unless the proposal says otherwise. Each hour is listed in 1NEON, and the total never passes the estimate's high end unless you approve a change first.
+- For estimated work, neon1 bills the hours worked at the agreed rate, every two weeks unless the proposal says otherwise. Each hour is listed in 1NEON, and the total never passes the estimate's high end unless you approve a change first.
 
-- For a fixed price, set for a small, well-defined job, I bill by the agreed milestones or on delivery, and that price is the whole price for the work described. Unforeseen work or purchases are agreed with you before I add them.
+- For a fixed price, set for a small, well-defined job, neon1 bills by the agreed milestones or on delivery, and that price is the whole price for the work described. Unforeseen work or purchases are agreed with you before neon1 adds them.
 
-- I send the itemized record of work with each invoice, within seven days after the billing period, milestone, or delivery. Any different submission deadline needed for your payment process is agreed in the proposal before work begins.
+- neon1 sends the itemized record of work with each invoice, within seven days after the billing period, milestone, or delivery. Any different submission deadline needed for your payment process is agreed in the proposal before work begins.
 
 - A project usually starts with a deposit of 30% of its fixed price or the low end of its estimate. The proposal may set a different amount, or no deposit, based on the work and payment schedule.
 
-- Any required deposit is due before the work begins. It counts toward later invoices, and I refund any unearned amount when the project ends.
+- Any required deposit is due before the work begins. It counts toward later invoices, and neon1 refunds any unearned amount when the project ends.
 
 - Each other invoice is due within 15 days unless we agree otherwise in writing, or on its charge date when it is charged to a saved card or bank account. Payment for properly performed work does not depend on you recording acceptance, and paying an invoice does not mean you have accepted the work or given up a valid claim. You can pay by bank transfer (ACH), card, check, Zelle, or wire.
 
 - An admin of your organization can save a card or US bank account in 1NEON, under the payment authorization shown there, and remove or replace it at any time.
 
-- A quick fix has no deposit, so it needs a saved card or bank account. When you accept it as done, its price is held on a saved card, not taken. I then review its final invoice, which can add sales tax and extra hours or purchases you approved, and charge it to the saved card or bank account when I issue it. The charge that day is never more than the quoted price plus the extra hours and purchases you approved in writing, and sales tax. A total above that isn't charged that day. It's charged three business days after it's issued, like any other invoice, unless you choose to pay it another way.
+- A quick fix has no deposit, so it needs a saved card or bank account. When you accept it as done, its price is held on a saved card, not taken. neon1 then reviews its final invoice, which can add sales tax and extra hours or purchases you approved, and charges it to the saved card or bank account when it issues it. The charge that day is never more than the quoted price plus the extra hours and purchases you approved in writing, and sales tax. A total above that isn't charged that day. It's charged three business days after it's issued, like any other invoice, unless you choose to pay it another way.
 
-- With one saved, any other invoice except a deposit is charged to it three business days after it is issued, unless you choose to pay that invoice another way before then. An amount you dispute is not charged while the dispute is open. If a charge fails, I may try once more three business days later, and then the invoice is paid another way.
+- With one saved, any other invoice except a deposit is charged to it three business days after it is issued, unless you choose to pay that invoice another way before then. An amount you dispute is not charged while the dispute is open. If a charge fails, neon1 may try once more three business days later, and then the invoice is paid another way.
 
-- If you believe an invoice includes work that wasn't agreed, performed, or delivered as required, tell me promptly, in 1NEON or by email, which amount you dispute and why.
+- If you believe an invoice includes work that wasn't agreed, performed, or delivered as required, tell neon1 promptly, in 1NEON or by email, which amount you dispute and why.
 
-- We'll work to resolve it. The undisputed amount remains payable by its original due date. I won't pause work solely because an amount is genuinely disputed while we're working to resolve it.
+- We'll work to resolve it. The undisputed amount remains payable by its original due date. neon1 won't pause work solely because an amount is genuinely disputed while we're working to resolve it.
 
-- I send a reminder the business day after an invoice is due.
+- neon1 sends a reminder the business day after an invoice is due.
 
-- If an undisputed amount becomes more than seven calendar days overdue, I may pause the affected work after giving you at least two business days' written notice to pay.
+- If an undisputed amount becomes more than seven calendar days overdue, neon1 may pause the affected work after giving you at least two business days' written notice to pay.
 
-- When payment is received or we agree on another arrangement, I resume the work as soon as reasonably practical and confirm any changes to the schedule.
+- When payment is received or we agree on another arrangement, neon1 resumes the work as soon as reasonably practical and confirms any changes to the schedule.
 
 - A pause doesn't cancel obligations already incurred, disable your systems, withhold your data or access, or prevent you from arranging other support.
 
 ### Review and acceptance
 
-When the work is ready, I hand it over: the agreed deliverables, the documentation, and the access you need to use and review the work. I record that date in 1NEON and tell you in writing. Please review the work within 10 business days, and record your acceptance in 1NEON or tell me what does not work as agreed.
+When the work is ready, neon1 hands it over: the agreed deliverables, the documentation, and the access you need to use and review the work. neon1 records that date in 1NEON and tells you in writing. Please review the work within 10 business days, and record your acceptance in 1NEON or tell neon1 what does not work as agreed.
 
-If an agreed check fails, I correct the work and present it again for review. Silence never counts as acceptance. A delay in your review does not postpone payment for properly performed work or change the agreed payment schedule.
+If an agreed check fails, neon1 corrects the work and presents it again for review. Silence never counts as acceptance. A delay in your review does not postpone payment for properly performed work or change the agreed payment schedule.
 
-### When I'm waiting on you
+### When neon1 is waiting on you
 
-- You give me timely answers, the access the work needs, and accounts held in your organization's name. Please don't put passwords or other secrets in 1NEON.
+- You give neon1 timely answers, the access the work needs, and accounts held in your organization's name. Please don't put passwords or other secrets in 1NEON.
 
-- If I cannot continue because I'm waiting for your access, information, decisions, or participation, I tell you what I need and how the delay affects the work.
+- If neon1 cannot continue because it is waiting for your access, information, decisions, or participation, neon1 tells you what it needs and how the delay affects the work.
 
-- If the delay continues for ten business days after that notice, I may pause the affected work and adjust its schedule.
+- If the delay continues for ten business days after that notice, neon1 may pause the affected work and adjust its schedule.
 
-- If it continues for thirty calendar days, I may end the affected project, provided I've given you at least fourteen calendar days' written notice of the intended ending.
+- If it continues for thirty calendar days, neon1 may end the affected project, provided it has given you at least fourteen calendar days' written notice of the intended ending.
 
-- If you resolve the delay before the project ends, we'll agree on a reasonable revised schedule. I'll confirm when I can resume.
+- If you resolve the delay before the project ends, we'll agree on a reasonable revised schedule. neon1 will confirm when work can resume.
 
-- You remain responsible for work properly performed and purchases you approved. I don't charge for unperformed work merely because the project is delayed.
+- You remain responsible for work properly performed and purchases you approved. neon1 doesn't charge for unperformed work merely because the project is delayed.
 
 ### Quality and defect correction
 
-I do the work with care. I fix defects in the agreed work at no charge when you report them within 30 days of handover. A defect is something that does not work as the proposal requires. Handover happens only when I have actually provided what the work needs, as described under Review and acceptance; marking a project complete doesn't start the 30 days on its own. Defects reported in that time remain mine to fix until they are resolved. This period does not limit rights or remedies that the law doesn't allow to be limited.
+neon1 does the work with care. neon1 fixes defects in the agreed work at no charge when you report them within 30 days of handover. A defect is something that does not work as the proposal requires. Handover happens only when neon1 has actually provided what the work needs, as described under Review and acceptance; marking a project complete doesn't start the 30 days on its own. Defects reported in that time remain neon1's to fix until they are resolved. This period does not limit rights or remedies that the law doesn't allow to be limited.
 
 ## Ownership and information
 
 ### Ownership
 
-Once you have paid for a project, what I made for you in it is yours: configurations, scripts, documents, and training material. Until then, you may use it in your business as the work intends. I keep my general know-how and the tools I had before or build for my own use. Where your work uses one of those tools, you get a permanent license to use it in your business. Open-source and third-party software stays under its own license.
+Once you have paid for a project, what neon1 made for you in it is yours: configurations, scripts, documents, and training material. Until then, you may use it in your business as the work intends. neon1 keeps its general know-how and the tools it had before or builds for its own use. Where your work uses one of those tools, you get a permanent license to use it in your business. Open-source and third-party software stays under its own license.
 
-Your existing systems, data, accounts, credentials, and business records are always yours. Whatever is owed, I never disable your systems, withhold your credentials or data, or delete anything of yours.
+Your existing systems, data, accounts, credentials, and business records are always yours. Whatever is owed, neon1 never disables your systems, withholds your credentials or data, or deletes anything of yours.
 
 ### Confidentiality
 
@@ -104,37 +104,37 @@ Your existing systems, data, accounts, credentials, and business records are alw
 
 ### Case studies
 
-You choose whether I may describe our work in anonymized case studies, articles, or examples. Your choice does not affect your services or their price.
+You choose whether neon1 may describe our work in anonymized case studies, articles, or examples. Your choice does not affect your services or their price.
 
 - **Yes:** anonymized case studies are fine.
-- **Decide later:** ask me about each project before publication.
-- **No:** don't publish case studies about my projects.
+- **Decide later:** ask neon1 about each project before publication.
+- **No:** don't publish case studies about neon1's projects.
 
-Nothing is selected for you. Without a recorded choice, I ask first.
+Nothing is selected for you. Without a recorded choice, neon1 asks first.
 
-Anonymized means that the information, alone or combined with other reasonably available information, cannot reasonably identify your organization, your people, or your customers. I don't publish confidential information, personal information, or security-sensitive details.
+Anonymized means that the information, alone or combined with other reasonably available information, cannot reasonably identify your organization, your people, or your customers. neon1 doesn't publish confidential information, personal information, or security-sensitive details.
 
 ### Your name and identifying material
 
-You separately choose whether I may list your organization as a client: **ask me first**, **yes**, or **no**.
+You separately choose whether neon1 may list your organization as a client: **ask neon1 first**, **yes**, or **no**.
 
 A logo, testimonial, quotation, endorsement, identifiable image, or link between your name and a particular case study requires separate permission.
 
-Someone authorized to act for your organization can change these choices at any time. If you withdraw permission, I stop further use and remove the affected material from places I control. Independent copies and archives may remain.
+Someone authorized to act for your organization can change these choices at any time. If you withdraw permission, neon1 stops further use and removes the affected material from places it controls. Independent copies and archives may remain.
 
 ### Regulated data
 
-I don't handle health records, payment card data, or similar regulated personal data unless we sign a separate agreement for it first, such as a business associate agreement.
+neon1 doesn't handle health records, payment card data, or similar regulated personal data unless we sign a separate agreement for it first, such as a business associate agreement.
 
 ### Records
 
-1NEON keeps a record of notices, handovers, review requests, acceptances, invoices, disputes, reminders, pauses, and endings, and either of us can rely on it. I keep signed agreements, approvals, invoices, and payment records for seven years as my business practice, and longer when an actual or reasonably expected dispute, investigation, or legal obligation needs them. If you ask me to delete something, I will, except what I must keep for those reasons.
+1NEON keeps a record of notices, handovers, review requests, acceptances, invoices, disputes, reminders, pauses, and endings, and either of us can rely on it. neon1 keeps signed agreements, approvals, invoices, and payment records for seven years as its business practice, and longer when an actual or reasonably expected dispute, investigation, or legal obligation needs them. If you ask neon1 to delete something, neon1 will, except what it must keep for those reasons.
 
 ## Ending the agreement
 
 ### Limits
 
-Neither of us is liable to the other for indirect or consequential losses, such as lost profits. My total liability for all claims about a project is limited to the fees paid and payable for that project. These limits don't apply to gross negligence, willful misconduct, a breach of confidentiality, or anything the law doesn't allow to be limited, and they never reduce what you owe for work properly performed and purchases you approved.
+Neither of us is liable to the other for indirect or consequential losses, such as lost profits. neon1's total liability for all claims about a project is limited to the fees paid and payable for that project. These limits don't apply to gross negligence, willful misconduct, a breach of confidentiality, or anything the law doesn't allow to be limited, and they never reduce what you owe for work properly performed and purchases you approved.
 
 ### Ending
 
@@ -144,7 +144,7 @@ Neither of us is liable to the other for indirect or consequential losses, such 
 
 - When the project ends, you pay for work properly performed and purchases you approved that cannot reasonably be cancelled or refunded. For unfinished fixed-price work, the amount due follows the agreed milestone or partial-work values in the proposal.
 
-- I send a final statement, credit any deposit and previous payments, and refund any unearned balance within fifteen days after final reconciliation. I return your access and credentials and hand over the work completed so far, with its records. Ownership of commissioned work follows the Ownership section.
+- neon1 sends a final statement, credits any deposit and previous payments, and refunds any unearned balance within fifteen days after final reconciliation. neon1 returns your access and credentials and hands over the work completed so far, with its records. Ownership of commissioned work follows the Ownership section.
 
 - Payment owed, ownership, confidentiality, publication choices, recordkeeping, liability limits, and obligations to correct defects reported within the agreed period continue after ending.
 
@@ -154,9 +154,9 @@ We will first try to settle any disagreement by talking it through. New York law
 
 ### Signing
 
-I work as an independent contractor, not an employee. This agreement and the approved proposals under it are our whole agreement, and it changes only by a new edition signed in 1NEON.
+neon1 works as an independent contractor, not an employee. This agreement and the approved proposals under it are our whole agreement, and it changes only by a new edition signed in 1NEON.
 
-We agree to sign and keep these records electronically. The person signing confirms that they are authorized to sign for your organization, and their typed name in 1NEON is a signature. 1NEON keeps the exact text signed, its edition, the time, and who signed, and you can download a copy or ask me for a paper one at any time.
+We agree to sign and keep these records electronically. The person signing confirms that they are authorized to sign for your organization, and their typed name in 1NEON is a signature. 1NEON keeps the exact text signed, its edition, the time, and who signed, and you can download a copy or ask neon1 for a paper one at any time.
 
 ## The blank agreement (template)
 
@@ -180,41 +180,41 @@ ____
 
 1. Each project starts with a proposal that names its services and what each is worth, the rate or price, the billing schedule, the timeline, and the result you'll be able to check.
 2. A proposal becomes agreed work when you choose an option in it, by signing it.
-3. Agreed work binds both of us: I do the work as described, and you pay as described.
+3. Agreed work binds both of us: neon1 does the work as described, and you pay as described.
 4. If a proposal and this agreement disagree, this agreement wins, unless the proposal names the section it changes.
 
 ### 2. What each of us will do
 
 Each proposal lists its own responsibilities. On every project:
 
-| You will | I will |
+| You will | neon1 will |
 |---|---|
-| Name one person who can make decisions, and answer questions within two business days | Say when I'm working and what I'll do, and answer questions in my working hours (Monday to Thursday 6pm to 9pm, Friday 6pm to 8pm, and weekends 8am to 8pm, Eastern time), usually within a day |
+| Name one person who can make decisions, and answer questions within two business days | Say when it is working and what it will do, and answer questions in its working hours (Monday to Thursday 6pm to 9pm, Friday 6pm to 8pm, and weekends 8am to 8pm, Eastern time), usually within a day |
 | Give the access the work needs, in your own accounts | Use only that access, keep it confidential, and remove it at handover |
 | Make time for testing and training | Test against the agreed checks, show you the result, and train your team |
-| Buy outside accounts and subscriptions in your name, unless a proposal says I buy them for you | Keep every account, login, and record in your name |
+| Buy outside accounts and subscriptions in your name, unless a proposal says neon1 buys them for you | Keep every account, login, and record in your name |
 
-If something outside either of our control holds the work up, I'll pause the timeline, tell you the same day, and give you a new date.
+If something outside either of our control holds the work up, neon1 will pause the timeline, tell you the same day, and give you a new date.
 
-**Systems your business can't run without.** I work in planned appointments on weekday evenings and weekends, with no 24/7 or emergency response. So for anything your business can't run without for a day, I take the work only when someone on your side runs it day to day. That person is named in the [service and recovery profile](../forms/service-and-recovery-profile.md), and the handover is written for them: how it works, how to check it, how to restore it, and whom to call for each part. A [care plan](../templates/care-plan.md) sets my response times in writing, within my working hours. A security incident in progress or an outage needs a provider with emergency coverage first.
+**Systems your business can't run without.** neon1 works in planned appointments on weekday evenings and weekends, with no 24/7 or emergency response. So for anything your business can't run without for a day, neon1 takes the work only when someone on your side runs it day to day. That person is named in the [service and recovery profile](../forms/service-and-recovery-profile.md), and the handover is written for them: how it works, how to check it, how to restore it, and whom to call for each part. A [care plan](../templates/care-plan.md) sets neon1's response times in writing, within its working hours. A security incident in progress or an outage needs a provider with emergency coverage first.
 
 ### 3. Price and payment
 
-1. Each proposal prices the work as an estimate that discovery sets: hours worked at a stated rate, up to a stated high end, billed every two weeks unless the proposal says otherwise. Unforeseen work or purchases are agreed with you before I add them. A proposal may instead state a fixed fee for a small, well-defined job, billed by its milestones or on delivery.
+1. Each proposal prices the work as an estimate that discovery sets: hours worked at a stated rate, up to a stated high end, billed every two weeks unless the proposal says otherwise. Unforeseen work or purchases are agreed with you before neon1 adds them. A proposal may instead state a fixed fee for a small, well-defined job, billed by its milestones or on delivery.
 2. A project usually starts with a deposit of 30% of its fixed price or the low end of its estimate. The proposal may set a different amount, or no deposit, based on the work and payment schedule.
 
-   Any required deposit is due before the work begins. It counts toward later invoices, and I refund any unearned amount when the project ends.
-3. I send the itemized record of work with each invoice, within seven days after the billing period, milestone, or delivery. Any different submission deadline needed for your payment process is agreed in the proposal before work begins. Other invoices are due within 15 days unless we agree otherwise in writing.
+   Any required deposit is due before the work begins. It counts toward later invoices, and neon1 refunds any unearned amount when the project ends.
+3. neon1 sends the itemized record of work with each invoice, within seven days after the billing period, milestone, or delivery. Any different submission deadline needed for your payment process is agreed in the proposal before work begins. Other invoices are due within 15 days unless we agree otherwise in writing.
 4. Payment for properly performed work doesn't depend on you recording acceptance (section 5), and paying an invoice doesn't mean you accept the work or give up a valid claim.
-5. If you believe an invoice includes work that wasn't agreed, performed, or delivered as required, tell me promptly, in 1NEON or by email, which amount you dispute and why.
+5. If you believe an invoice includes work that wasn't agreed, performed, or delivered as required, tell neon1 promptly, in 1NEON or by email, which amount you dispute and why.
 
-   We'll work to resolve it. The undisputed amount remains payable by its original due date. I won't pause work solely because an amount is genuinely disputed while we're working to resolve it.
-6. Outside costs, such as software, hardware, and subscriptions, are billed to you directly by the vendor. When a proposal says I buy something for you, you pay me back exactly what I paid, shown by the receipt, with no markup.
-7. I send a reminder the business day after an invoice is due.
+   We'll work to resolve it. The undisputed amount remains payable by its original due date. neon1 won't pause work solely because an amount is genuinely disputed while we're working to resolve it.
+6. Outside costs, such as software, hardware, and subscriptions, are billed to you directly by the vendor. When a proposal says neon1 buys something for you, you pay neon1 back exactly what it paid, shown by the receipt, with no markup.
+7. neon1 sends a reminder the business day after an invoice is due.
 
-   If an undisputed amount becomes more than seven calendar days overdue, I may pause the affected work after giving you at least two business days' written notice to pay.
+   If an undisputed amount becomes more than seven calendar days overdue, neon1 may pause the affected work after giving you at least two business days' written notice to pay.
 
-   When payment is received or we agree on another arrangement, I resume the work as soon as reasonably practical and confirm any changes to the schedule.
+   When payment is received or we agree on another arrangement, neon1 resumes the work as soon as reasonably practical and confirms any changes to the schedule.
 
    A pause doesn't cancel obligations already incurred, disable your systems, withhold your data or access, or prevent you from arranging other support.
 
@@ -224,29 +224,29 @@ Neither of us adds work, cost, or time without a written [change request](../for
 
 ### 5. Review and acceptance
 
-1. When the work is ready, I hand it over: the agreed deliverables, the documentation, and the access you need to use and review it. I record that date and tell you in writing.
-2. Please review the work within 10 business days, and record your acceptance, in 1NEON or in writing, or tell me which agreed check doesn't pass. If a check fails, I correct the work and present it again. Silence never counts as acceptance.
+1. When the work is ready, neon1 hands it over: the agreed deliverables, the documentation, and the access you need to use and review it. neon1 records that date and tells you in writing.
+2. Please review the work within 10 business days, and record your acceptance, in 1NEON or in writing, or tell neon1 which agreed check doesn't pass. If a check fails, neon1 corrects the work and presents it again. Silence never counts as acceptance.
 3. A delay in your review doesn't postpone payment for properly performed work or change the payment schedule.
-4. If I cannot continue because I'm waiting for your access, information, decisions, or participation, I tell you what I need and how the delay affects the work.
+4. If neon1 cannot continue because it is waiting for your access, information, decisions, or participation, neon1 tells you what it needs and how the delay affects the work.
 
-   If the delay continues for ten business days after that notice, I may pause the affected work and adjust its schedule.
+   If the delay continues for ten business days after that notice, neon1 may pause the affected work and adjust its schedule.
 
-   If it continues for thirty calendar days, I may end the affected project, provided I've given you at least fourteen calendar days' written notice of the intended ending (section 11).
+   If it continues for thirty calendar days, neon1 may end the affected project, provided it has given you at least fourteen calendar days' written notice of the intended ending (section 11).
 
-   If you resolve the delay before the project ends, we'll agree on a reasonable revised schedule. I'll confirm when I can resume.
+   If you resolve the delay before the project ends, we'll agree on a reasonable revised schedule. neon1 will confirm when work can resume.
 
-   You remain responsible for work properly performed and purchases you approved. I don't charge for unperformed work merely because the project is delayed.
+   You remain responsible for work properly performed and purchases you approved. neon1 doesn't charge for unperformed work merely because the project is delayed.
 
 ### 6. After handover
 
-1. Defects reported within 30 days of handover are fixed at no charge, and stay mine to fix until resolved. A defect is the work not doing what the proposal says. Marking a project complete doesn't start the 30 days; handover has to happen.
+1. Defects reported within 30 days of handover are fixed at no charge, and stay neon1's to fix until resolved. A defect is the work not doing what the proposal says. Marking a project complete doesn't start the 30 days; handover has to happen.
 2. Ongoing care is optional and agreed separately, in a [care plan](../templates/care-plan.md).
 3. Beyond that, the work is provided as described in its proposal, without other warranties, except rights the law doesn't allow to be limited.
 
 ### 7. Ownership
 
-1. Once it's paid for, what I make for you is yours: configurations, scripts, documents, and training material. Until then, you may use it in your business as the work intends.
-2. I keep my general know-how and any tools I made before or outside your project. Where your work uses one, you get a permanent license to use it in your business.
+1. Once it's paid for, what neon1 makes for you is yours: configurations, scripts, documents, and training material. Until then, you may use it in your business as the work intends.
+2. neon1 keeps its general know-how and any tools it made before or outside your project. Where your work uses one, you get a permanent license to use it in your business.
 3. Open-source and third-party software stays under its own license.
 4. Your existing systems, data, accounts, credentials, and records are always yours, whatever is owed.
 
@@ -261,21 +261,21 @@ Neither of us adds work, cost, or time without a written [change request](../for
    This duty continues for three years after the agreement ends. Trade secrets stay protected for as long as they remain trade secrets. Personal information, credentials, and security-sensitive information remain protected while held and sensitive, and for as long as applicable law or a separate agreement requires.
 
    Publication requires the permission described in section 9. Nothing here reduces protections required by law or a separate data protection agreement.
-2. I work under the [security and data standard](../standards/security-and-data.md). If the work touches health information, a [business associate agreement](../templates/business-associate-agreement.md) is signed first. Other personal data may need its own terms.
-3. Unless you ask me to delete it, I keep a project's records after it ends, as the privacy policy describes. I keep signed agreements, approvals, invoices, and payment records for seven years as my business practice, and longer while an actual or reasonably expected dispute, investigation, or legal obligation needs them.
+2. neon1 works under the [security and data standard](../standards/security-and-data.md). If the work touches health information, a [business associate agreement](../templates/business-associate-agreement.md) is signed first. Other personal data may need its own terms.
+3. Unless you ask neon1 to delete it, neon1 keeps a project's records after it ends, as the privacy policy describes. neon1 keeps signed agreements, approvals, invoices, and payment records for seven years as its business practice, and longer while an actual or reasonably expected dispute, investigation, or legal obligation needs them.
 
 ### 9. Showing the work
 
-1. You choose whether I may describe our work in anonymized case studies, articles, or examples. Your choice doesn't affect your services or their price. Choose one; nothing is pre-marked: ☐ yes: anonymized case studies are fine ☐ decide later: ask me about each project before publication ☐ no: don't publish case studies about my projects. Without a recorded choice, I ask first.
-2. Anonymized means that the information, alone or combined with other reasonably available information, can't reasonably identify your organization, your people, or your customers. I don't publish confidential information, personal information, or security-sensitive details.
-3. You separately choose whether I may list your organization as a client (choose one): ☐ ask me first ☐ yes ☐ no.
+1. You choose whether neon1 may describe our work in anonymized case studies, articles, or examples. Your choice doesn't affect your services or their price. Choose one; nothing is pre-marked: ☐ yes: anonymized case studies are fine ☐ decide later: ask neon1 about each project before publication ☐ no: don't publish case studies about neon1's projects. Without a recorded choice, neon1 asks first.
+2. Anonymized means that the information, alone or combined with other reasonably available information, can't reasonably identify your organization, your people, or your customers. neon1 doesn't publish confidential information, personal information, or security-sensitive details.
+3. You separately choose whether neon1 may list your organization as a client (choose one): ☐ ask neon1 first ☐ yes ☐ no.
 4. A logo, testimonial, quotation, endorsement, identifiable image, or link between your name and a particular case study requires separate permission.
-5. Someone authorized to act for your organization can change these choices at any time. If you withdraw permission, I stop further use and remove the affected material from places I control. Independent copies and archives may remain.
+5. Someone authorized to act for your organization can change these choices at any time. If you withdraw permission, neon1 stops further use and removes the affected material from places it controls. Independent copies and archives may remain.
 
 ### 10. Limits
 
 1. Each of us is responsible for our own work. Neither of us is liable for the other's lost profits or indirect losses.
-2. My total liability for all claims about a project is limited to the fees paid and payable for that project.
+2. neon1's total liability for all claims about a project is limited to the fees paid and payable for that project.
 3. These limits don't apply to gross negligence, willful misconduct, breaking confidentiality, or what the law doesn't allow to be limited, and they never reduce what you owe for work properly performed and purchases you approved.
 
 ### 11. Ending
@@ -286,13 +286,13 @@ Neither of us adds work, cost, or time without a written [change request](../for
 
    When the project ends, you pay for work properly performed and purchases you approved that cannot reasonably be cancelled or refunded. For unfinished fixed-price work, the amount due follows the agreed milestone or partial-work values in the proposal.
 
-   I send a final statement, credit any deposit and previous payments, and refund any unearned balance within fifteen days after final reconciliation. I return your access and credentials and hand over the work completed so far, with its records. Ownership of commissioned work follows section 7.
+   neon1 sends a final statement, credits any deposit and previous payments, and refunds any unearned balance within fifteen days after final reconciliation. neon1 returns your access and credentials and hands over the work completed so far, with its records. Ownership of commissioned work follows section 7.
 
    Payment owed, ownership, confidentiality, publication choices, recordkeeping, liability limits, and obligations to correct defects reported within the agreed period continue after ending.
 
 ### 12. General
 
-1. I work as an independent contractor, not an employee.
+1. neon1 works as an independent contractor, not an employee.
 2. We'll first try to settle a disagreement by talking it through. New York law governs this agreement, and disputes go to the state or federal courts in New York County, New York. Nothing here waives rights the law doesn't allow to be waived.
 3. This agreement and the proposals under it are the whole agreement between us. A change to this agreement needs to be in writing and signed by both of us.
 4. Electronic signatures and records count the same as paper ones. Each person signing confirms they are authorized to sign for their side, and each of us keeps a copy of the exact signed text.
@@ -302,7 +302,7 @@ Neither of us adds work, cost, or time without a written [change request](../for
 | | Client | neon1 LLC |
 |---|---|---|
 | Signature | ____ | ____ |
-| Name | ____ | Pradeep Tathineni |
+| Name | ____ | ____ |
 | Title | ____ | Owner |
 | Date | ____ | ____ |
 

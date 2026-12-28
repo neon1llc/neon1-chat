@@ -1,6 +1,6 @@
 # neon1-chat
 
-Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers questions about neon1 from neon1's public pages and general technology questions as general information. When it can't answer, it offers Pradeep by email or a first call.
+Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers questions about neon1 from neon1's public pages and general technology questions as general information. When it can't answer, it offers neon1's email or a call by email or a first call.
 
 - `app/` is the function: `src/handler.mjs` (HTTP API), `src/chat.mjs` (prompt and model call), `src/limits.mjs` (caps and cooldowns), and `corpus/` (the public text Neo answers from, plus its directives). `app/eval/` is the prospect question set and its runner. It never ships.
 - `infra/` is the Terraform: a Lambda behind an HTTP API, a DynamoDB table of short-lived counters, a Bedrock budget alert, and two SSM parameters the neon1.tech distribution reads.
@@ -19,7 +19,7 @@ Neo's voice and standing directives live in [neon1-corpus](https://github.com/ne
 **Scope.** `SCOPE` in `app/src/chat.mjs` sets how far Neo goes beyond neon1's pages.
 
 - `general-help` (the default) answers general technology questions, such as how tools connect, security and compliance concepts, and cloud costs.
-- `neon1-only` keeps Neo to neon1's pages and sends other questions to Pradeep.
+- `neon1-only` keeps Neo to neon1's pages and sends other questions to neon1's email.
 
 Either way, facts about neon1 come only from the corpus. Neo gives no prices: the pricing page publishes none, and it explains how a price is set. Neo never commits neon1 to work, timelines, or outcomes.
 
@@ -28,7 +28,7 @@ Either way, facts about neon1 come only from the corpus. Neo gives no prices: th
 This follows the OWASP Top 10 for LLM applications. Every message is data, the prompt holds no secrets, the model has no tools, and every input and output is bounded. Limits escalate per visitor, the whole site is capped, and failures refuse the question.
 
 - **Output checks.** Links stay only when the corpus has them. Sentences with a dollar figure the pricing page doesn't publish are dropped. Replies are cut to the contract's length, and Markdown beyond links and lists is dropped.
-- **Cooldowns.** Questions are counted in DynamoDB before any model call, per visitor and for the whole site. Repeats and misuse earn a longer wait each time, and a quiet day clears it. Every refusal says roughly how long to wait and offers Pradeep by email and a first call. The limits are set in `infra/variables.tf`.
+- **Cooldowns.** Questions are counted in DynamoDB before any model call, per visitor and for the whole site. Repeats and misuse earn a longer wait each time, and a quiet day clears it. Every refusal says roughly how long to wait and offers neon1's email or a call by email and a first call. The limits are set in `infra/variables.tf`.
 - **Misuse.** The model marks a reply to any message that tries to change its rules or role, asks it to pretend, or insults someone. General and off-topic questions aren't marked, and the visitor never sees the marker.
 - **Privacy.** A visitor is counted by a salted hash, never an address, and every item expires on its own. Strikes are logged by reason and level only.
 - **Budget.** Bedrock spending is capped by the question limits and watched by a budget alert. With `credits_table` set, each answered question also adds its tokens and cost to the shared credits ledger, with nothing about the visitor. A write that fails never delays or changes the answer.
@@ -72,13 +72,13 @@ The corpus comes as one file, `chat.bundle.json` on the release, and each docume
 
 ## Operating it
 
-**Failures.** Every failure returns uncached JSON with a `code`, a `retry-after`, and words that offer Pradeep by email and a first call:
+**Failures.** Every failure returns uncached JSON with a `code`, a `retry-after`, and words that offer neon1's email by email and a first call:
 
 - 503 when the counters can't be written or the settings are invalid (the model isn't called), or when Bedrock throttles.
 - 504 when the 15-second request deadline passes.
 - 502 for any other model error.
 
-The function's own timeout is 20 seconds, and each AWS client retries at most once. Logs hold only an event name, an error's class name, and its HTTP status. Counting a flagged reply toward a cooldown is best effort. If it runs past the deadline, the answer is still returned and a `misuse_timeout` event is logged. Each question makes one model call. First person about neon1's work ("I can help", "we", "puedo ayudarte", 我们) is rewritten as "neon1" or "Pradeep" by fixed rules in `app/src/chat.mjs`, not by a second model call. The chat log line records `attempts: 1` with the answer's token usage.
+The function's own timeout is 20 seconds, and each AWS client retries at most once. Logs hold only an event name, an error's class name, and its HTTP status. Counting a flagged reply toward a cooldown is best effort. If it runs past the deadline, the answer is still returned and a `misuse_timeout` event is logged. Each question makes one model call. First person about neon1's work ("I can help", "we", "puedo ayudarte", 我们) is rewritten as "neon1" by fixed rules in `app/src/chat.mjs`, not by a second model call. The chat log line records `attempts: 1` with the answer's token usage.
 
 **Alarms.** Four CloudWatch alarms email the budget address through an SNS topic: failed answers (5 in 15 minutes), crashes or timeouts (3 in 15 minutes), throttles (5 in 15 minutes), and slow answers (the slowest 5% over 12 seconds for 15 minutes). A quiet period never alarms. Confirm the subscription email once after the first apply, or alerts won't arrive.
 

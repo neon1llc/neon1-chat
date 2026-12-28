@@ -141,7 +141,7 @@ test("the prompt carries the public sources and the grounding rules", () => {
   const prompt = systemPrompt(loadCorpus());
   assert.match(prompt, /Facts about neon1 .* come only from the SOURCES/);
   assert.match(prompt, /1 is glad to be of service/);
-  // The human route is in the rules, so Neo can offer Pradeep whenever it can't fully answer
+  // The human route is in the rules, so Neo can offer neon1 whenever it can't fully answer
   assert.match(prompt, /\[hello@neon1\.tech\]\(mailto:hello@neon1\.tech\)/);
   assert.match(prompt, /calendly\.com\/book-neon1\/initial/);
 });

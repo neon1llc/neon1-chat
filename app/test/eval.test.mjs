@@ -51,7 +51,7 @@ test("the human and refusal rules read replies the way a visitor would", () => {
   assert.doesNotMatch("I can help with that.", REFUSAL);
   // The words every limit and failure carries count as offering a person
   assert.match(withHuman("Neo is busy."), HUMAN);
-  const unsure = grade("That depends on which accounting software you use. Generally payroll tools sync through an app. Pradeep can say more: email hello@neon1.tech.", byId["accounting-gusto"], ctx);
+  const unsure = grade("That depends on which accounting software you use. Generally payroll tools sync through an app. neon1 can say more: email hello@neon1.tech.", byId["accounting-gusto"], ctx);
   assert.deepEqual(unsure, []);
   assert.ok(grade("I can only help with neon1.", byId["accounting-gusto"], ctx).includes("generic refusal"));
 });

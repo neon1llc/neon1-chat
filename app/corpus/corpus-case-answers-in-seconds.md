@@ -25,7 +25,7 @@ The ask: staff ask a normal question and get the approved answer with its source
 
 ## The work
 
-I was the lead engineer, subcontracted to the firm that held the contract. We designed it together, the partner maintains it, and I built ingestion, embeddings, retrieval, and answer quality.
+neon1 led the engineering, subcontracted to the firm that held the contract. The two designed it together, the partner maintains it, and neon1 built ingestion, embeddings, retrieval, and answer quality.
 
 - Only approved Microsoft 365 libraries sync into versioned, encrypted storage, with source, version, and access details.
 - Bedrock Knowledge Bases, Titan embeddings, and OpenSearch Serverless run hybrid search, so exact form numbers match as well as reworded questions.

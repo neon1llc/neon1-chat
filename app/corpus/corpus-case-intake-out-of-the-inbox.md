@@ -23,7 +23,7 @@ A dermatology practice with two locations ran intake through one shared inbox. S
 
 ## The work
 
-I mapped the process with staff, then built a Terraform-managed serverless portal on AWS. I was the lead engineer, subcontracted to the firm that held the contract.
+neon1 mapped the process with staff, then built a Terraform-managed serverless portal on AWS. neon1 led the engineering, subcontracted to the firm that held the contract.
 
 - Patients upload once, and each intake has one status.
 - Staff see one queue of what's complete and what's missing.

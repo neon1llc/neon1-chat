@@ -23,7 +23,7 @@ An automotive business ran its application, database, and files on two local ser
 
 ## The work
 
-He led the inventory and dependency discovery. I owned the AWS design, sizing, and migration plan.
+He led the inventory and dependency discovery. neon1 owned the AWS design, sizing, and migration plan.
 
 - A private AWS network built with Terraform, with the application, database, and files each on a service that suits them.
 - A site-to-site VPN connects both offices.

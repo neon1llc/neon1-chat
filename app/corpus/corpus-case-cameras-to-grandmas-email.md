@@ -21,7 +21,7 @@ Everyday technology at home needed to be easier to manage without giving up secu
 
 ## The work
 
-Before founding neon1 LLC, I helped my family improve home technology and account security. I set up camera monitoring, network-level filtering, password management, and stronger sign-in protection.
+Before neon1 LLC was formed, its founder helped family improve home technology and account security. The work covered camera monitoring, network-level filtering, password management, and stronger sign-in protection.
 
 ## The results
 

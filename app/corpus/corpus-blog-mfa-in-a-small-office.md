@@ -39,7 +39,7 @@ The FBI recommends MFA for webmail and remote access, and for tax and accounting
 - **An authenticator app** is good for most staff, especially with number matching, where you type the number shown on the screen. A plain push prompt is a step weaker, because people can be worn down into tapping Approve. A fake page can still relay an app's code or approval, so this isn't phishing-resistant.
 - **Text message codes** are the last resort. Phone numbers can be hijacked, and [NIST's standard](https://pages.nist.gov/800-63-4/sp800-63b.html) restricts them for that reason.
 
-My default for a small office is security keys or passkeys on the owner and admin accounts, and an authenticator app with number matching for everyone else.
+A good default for a small office is security keys or passkeys on the owner and admin accounts, and an authenticator app with number matching for everyone else.
 
 ## Rolling it out
 
@@ -54,7 +54,7 @@ Teach one habit with it: never approve a sign-in you didn't start. A stream of p
 
 Plan an afternoon to set it up and about a week to get used to it.
 
-[Ready, Secure, Go](../products/ready-secure-go.md) is free on GitHub and lists the first five steps for a small office, MFA included. If you'd rather have someone sit with your staff, I do this work for small offices, and the first [30-minute call](https://calendly.com/book-neon1/initial) is free.
+[Ready, Secure, Go](../products/ready-secure-go.md) is free on GitHub and lists the first five steps for a small office, MFA included. If you'd rather have someone sit with your staff, neon1 does this work for small offices, and the first [30-minute call](https://calendly.com/book-neon1/initial) is free.
 
 ## Sources
 

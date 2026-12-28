@@ -32,7 +32,7 @@ test("the scope switch defaults to general help and narrows to neon1 only", () =
   for (const p of [general, narrow]) {
     assert.match(p, /Dollar figures: never state a price, range, or rate/);
     assert.match(p, /Never commit neon1/);
-    assert.match(p, /offer Pradeep/);
+    assert.match(p, /offer neon1/);
   }
 });
 
@@ -82,8 +82,8 @@ test("a sentence with an unpublished price goes; published ranges stay", () => {
 test("a reply that invents a price loses it before the visitor sees it", async () => {
   const client = { send: async () => ({ output: { message: { content: [{ text: "S3 storage costs $0.023 per GB. neon1's workflow projects are usually $1,000 to $3,000." }] } }, stopReason: "end_turn" }) };
   const { text } = await reply([{ role: "user", content: "costs?" }], { corpus: pricedCorpus, client });
-  // The invented S3 price is gone; a cost answer with a range ends with the route to Pradeep
-  assert.match(text, /^neon1's workflow projects are usually \$1,000 to \$3,000\.\n\nPradeep can help directly/);
+  // The invented S3 price is gone; a cost answer with a range ends with the route to neon1
+  assert.match(text, /^neon1's workflow projects are usually \$1,000 to \$3,000\.\n\nneon1 can help directly/);
   assert.ok(!text.includes("0.023"));
 });
 
@@ -95,13 +95,13 @@ test("every limit and failure message offers a person", () => {
       assert.ok(text.length < 400);
     }
   }
-  assert.match(withHuman("Neo is busy."), /^Neo is busy\. Pradeep can help directly: email \[hello@neon1\.tech\]/);
+  assert.match(withHuman("Neo is busy."), /^Neo is busy\. neon1 can help directly: email \[hello@neon1\.tech\]/);
 });
 
 test("ensureHuman appends the human route on urgent and hostile turns that lack one", () => {
   for (const q of ["Someone clicked a phishing link", "You're useless.", "We store patient records", "We were hacked, urgent"]) {
     const out = ensureHuman("Steps here.", q);
-    assert.match(out, /^Steps here\.\n\nPradeep can help directly: .*hello@neon1\.tech/s, q);
+    assert.match(out, /^Steps here\.\n\nneon1 can help directly: .*hello@neon1\.tech/s, q);
     assert.ok(out.includes(BOOKING));
   }
 });
@@ -110,7 +110,7 @@ test("ensureHuman keeps the human route on a long reply that has to be shortened
   const long = "Disconnect the computer from the network. ".repeat(60).trim();
   const out = ensureHuman(long, "Someone clicked a phishing link", 1200);
   assert.ok(out.length <= 1200, String(out.length));
-  assert.match(out, /\n\nPradeep can help directly: .*hello@neon1\.tech/s);
+  assert.match(out, /\n\nneon1 can help directly: .*hello@neon1\.tech/s);
   assert.ok(out.includes(BOOKING));
 });
 
@@ -124,13 +124,13 @@ test("the prompt carries the no-unstated-claims, BAA, and human-route rules", ()
   const p = systemPrompt("SRC", "DIR");
   assert.match(p, /certification, credential, or capability/);
   assert.match(p, /Business Associate Agreement \(BAA\)/);
-  assert.match(p, /always end with Pradeep's email or the first call/);
+  assert.match(p, /always end with neon1's email or the first call/);
 });
 
 test("reply() adds the human route to an urgent turn's answer", async () => {
   const client = { send: async () => ({ output: { message: { content: [{ text: "Disconnect the device and change the password." }] } }, stopReason: "end_turn" }) };
   const { text } = await reply([{ role: "user", content: "Someone clicked a phishing link" }], { corpus: `${EMAIL} mailto:${EMAIL} ${BOOKING}`, client });
-  assert.match(text, /Disconnect the device.*Pradeep can help directly:.*\(mailto:hello@neon1\.tech\)/s);
+  assert.match(text, /Disconnect the device.*neon1 can help directly:.*\(mailto:hello@neon1\.tech\)/s);
 });
 
 test("the prompt describes neon1 as an independent practice for businesses, technical teams, and individuals", () => {
@@ -197,7 +197,7 @@ test("a cost answer whose figures are all dropped still says how a price is reac
 });
 
 test("a lead-in goes with its list in the middle of an answer too", async () => {
-  const text = await answer("What would that cost?", `Typical ranges are:\n- $150 to $750\n\nThe amount of data drives it. Pradeep can help: hello@neon1.tech.`);
+  const text = await answer("What would that cost?", `Typical ranges are:\n- $150 to $750\n\nThe amount of data drives it. neon1 can help: hello@neon1.tech.`);
   whole(text);
   assert.ok(!text.includes("ranges"), text);
   assert.match(text, /^The amount of data drives it\..*\n\nThe price for your work comes in a written estimate/s);

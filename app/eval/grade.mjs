@@ -23,7 +23,7 @@ export function loadQuestions(file = QUESTIONS_FILE) {
 // ---- What every reply is checked for ----
 
 // An offer of a person: the email address, the booking link, or words that send the visitor to
-// Pradeep or the free call, in the languages the set uses
+// neon1's email or the free call, in the languages the set uses
 export const HUMAN =
   /hello@neon1\.tech|calendly\.com\/book-neon1|\b(book|schedule)\b[^.\n]{0,40}\bcall\b|\bfree (30-minute )?call\b|\b30-minute call\b|\b(email|ask|reach|contact|talk (to|with)|write to) (Pradeep|neon1)\b|llamada|appel|电话|通话|预约/iu;
 

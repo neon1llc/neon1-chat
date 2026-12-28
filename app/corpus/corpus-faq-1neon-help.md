@@ -148,8 +148,8 @@ The project's named decision maker, or, if none, an admin of your organization. 
 - The decision maker uses **Choose this instead** on another option, says why, and signs again.
 - Nothing is billed twice: what was invoiced for the earlier option counts toward the new one, hours already worked count toward its hours, and any overpayment comes back as a credit at handover.
 - The earlier decision stays on record, marked replaced, with your reason.
-- To return to a replaced option, I confirm it in the next revision with today's prices.
-- If no option fits the change, ask me for a new one. [Watch it](https://neon1.tech/1NEON/live?play=decide).
+- To return to a replaced option, neon1 confirms it in the next revision with today's prices.
+- If no option fits the change, ask neon1 for a new one. [Watch it](https://neon1.tech/1NEON/live?play=decide).
 
 ### What does approving an option commit us to?
 That your organization agreed to the option as shown: its scope, cost, timeline, and conditions. Both sides can rely on it, alongside your signed agreement with neon1, which governs the paid work.

@@ -49,7 +49,7 @@ test("a provider throttle returns a retryable 503 without leaking either message
   const { result, lines } = await logged(() => handler(event(), { dynamo: limits, bedrock: model }));
   const body = expectSafe(result, 503, "busy");
   assert.equal(result.headers["retry-after"], "60");
-  assert.match(body.error, /Pradeep can help directly/);
+  assert.match(body.error, /neon1 can help directly/);
   assert.equal(model.calls, 1);
   assert.equal(lines.length, 1);
   assert.deepEqual(JSON.parse(lines[0]), { event: "chat_error", name: "ThrottlingException", status: 429 });

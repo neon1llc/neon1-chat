@@ -8,7 +8,7 @@ Design, build, and improve technology that does a defined job well, and leave th
 
 ## The promise
 
-neon1 is Pradeep Tathineni's independent engineering and technology consulting practice, for businesses, technical teams, and individuals. You can count on five things:
+neon1 is an independent engineering and technology consulting practice, for businesses, technical teams, and individuals. You can count on five things:
 
 - **A clear recommendation.** What will help, and what it costs to build and run, before you decide.
 - **Scope you approve.** Deliverables, acceptance criteria, and price agreed before work starts, and changed only with your approval.

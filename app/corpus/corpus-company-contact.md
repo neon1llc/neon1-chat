@@ -14,7 +14,7 @@ How to reach neon1, when, and what the first call covers.
 | **Call or text** | [(424) 32-neon1](tel:+14243263661), that's (424) 326-3661 |
 | **Message** | [send a message](https://neon1.tech/#contact) |
 | **Book a call** | [calendly.com/book-neon1/initial](https://calendly.com/book-neon1/initial) |
-| **LinkedIn** | [Pradeep](https://www.linkedin.com/in/pradeep-tathineni/) and [neon1](https://www.linkedin.com/company/neon1llc) |
+| **LinkedIn** | [neon1](https://www.linkedin.com/company/neon1llc) |
 | **GitHub** | [neon1llc](https://github.com/neon1llc) |
 
 ## Hours and what to expect

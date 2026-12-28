@@ -54,7 +54,7 @@ The IRS never calls, emails, or texts asking for an IP PIN, and clients share it
 
 ## What to get done before January
 
-It takes a few evenings. In your office, I'd go in this order:
+It takes a few evenings. A sensible order for your office:
 
 - [ ] Name your Qualified Individual, and write it down.
 - [ ] Fill in Publication 5708 with how your office works today, not how you wish it worked.
@@ -69,7 +69,7 @@ It takes a few evenings. In your office, I'd go in this order:
 
 ## Going further
 
-[Compliance basics for small businesses](../products/you-have-20-seconds-to-comply.md) and the [Phishing awareness session kit](../products/phish-out-of-water.md) are on GitHub, and you can use them without talking to me. I do this work for small offices: MFA, encryption and backups, the plan from Publication 5708, and the staff session. The first [30-minute call](https://calendly.com/book-neon1/initial) is free.
+[Compliance basics for small businesses](../products/you-have-20-seconds-to-comply.md) and the [Phishing awareness session kit](../products/phish-out-of-water.md) are on GitHub, and you can use them without talking to neon1. neon1 does this work for small offices: MFA, encryption and backups, the plan from Publication 5708, and the staff session. The first [30-minute call](https://calendly.com/book-neon1/initial) is free.
 
 ## Sources
 

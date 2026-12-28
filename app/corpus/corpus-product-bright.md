@@ -14,7 +14,7 @@ neon1's place to learn and be tutored, for any age.
 | Area | What the learner gets |
 | --- | --- |
 | **Learning, free** | Every course, with guided lessons, a notebook for trying ideas, and self-checks, at your own pace. |
-| **Tutoring with Pradeep Tathineni** | One-on-one or in a small group, such as a family or a team. Each session is planned, and ends with a short recap and one next step. Assignments come back with feedback. |
+| **Tutoring** | One-on-one or in a small group, such as a family or a team. Each session is planned, and ends with a short recap and one next step. Assignments come back with feedback. |
 | **For adults and teams** | Courses on staying safe, taken alone or run live for a team. The leader sees who joined and the totals, with no names beside answers. The first is Scams and phishing. |
 | **Practice that counts** | In Math, Electromagnetism, The invisible world, Robots, and Security, each skill has a level, from Not started to Mastered, that moves as you practice and pass quizzes and unit tests. |
 | **Messages and progress in one place** | You and your tutor see the same messages, sessions, assignments, and goals, and so does a parent of anyone under 18. |

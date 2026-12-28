@@ -27,7 +27,7 @@ neon1 monitors and records activity across its website and related services to p
 | Network and location | IP address, network, connection details including a technical signature of your browser's connection, and country, region, and city | 90 days |
 | Returns | A random ID saved in your browser | In your browser until 90 days after your last visit, or until you turn this off or clear it, and with each visit for 90 days |
 | Security logs | For each file requested: IP address, browser, country, network, the page or file, and the response | 90 days, or up to a year if they show an attack |
-| Flood counter | A one-way code made from your IP address and the date | About 7 days |
+| Flood counter | While monitoring sends, a one-way code made from your IP address and the date | About 7 days |
 
 ## What is monitored
 
@@ -40,7 +40,7 @@ neon1 monitors and records activity across its website and related services to p
 | Request logs, for signs of attack | Protect the site and its users |
 | Daily totals that name no address or visitor | Follow trends |
 
-Daily totals and facts about networks and organizations are kept longer than the records above.
+Daily totals are kept longer than the records above.
 
 ## What is never recorded
 
@@ -59,11 +59,11 @@ Each has an automated test, and a release fails if one breaks.
 |---|---|
 | What you type is never recorded | Recording stops at your first keystroke, paste, or dropped file, and no field's contents are sent |
 | With returns off, a visit is never linked to another | No shared ID or connection is used to join it |
-| In the EU, EEA, UK, Switzerland, and unknown countries, nothing is kept before a yes | Your browser sends no activity, and the server refuses it. Security logs and the flood counter are separate |
+| In the EU, EEA, UK, Switzerland, and unknown countries, nothing is kept before a yes | Your browser sends no activity, and the server refuses it. Security logs and the human check on forms are separate |
 | In California and unknown regions, no recording or finer detail before a yes | These and sources wait until you press OK or turn on activity or sources. Visit statistics are on |
 | Closing the notice is not agreement | Only OK, Allow, or turning an item on counts |
 | With visits and activity off, the page sends nothing about the visit | Your choice is saved in your browser and in a cookie until you clear them |
-| A visitor's IP address is never sent to another service automatically | Organization lookups send only a network number or an organization's name |
+| Monitoring never sends a visitor's IP address to another service automatically | Organization lookups send only a network number or an organization's name |
 | Visits are kept 90 days and recordings 30, and links that name a setup expire with it | They're deleted automatically |
 
 ## Your choices
@@ -81,11 +81,11 @@ Open [your privacy choices](https://neon1.tech/#privacy-settings), also linked f
 - **Sources**, which covers the site or campaign you came from, your device and browser, including language, time zone, and screen, your IP address, and rough area. Off keeps them out of visit records. A recording still shows your window size.
 - **Returns**, which recognizes a return visit. Off removes the random ID. Pages in one tab are still grouped as one visit.
 
-With visits and activity both off, the page sends nothing about your visit. If you turned off pages and actions before, all four optional switches stay off. Turning something off stops new records. Earlier ones expire on the schedule above. Security logs and the flood counter stay on. Your choices are saved for up to 400 days. neon1 doesn't change them for a Global Privacy Control or Do Not Track signal.
+With visits and activity both off, the page sends nothing about your visit. If you turned off pages and actions before, all four optional switches stay off. Turning something off stops new records. Earlier ones expire on the schedule above, or sooner [if you ask](https://neon1.tech/knowledge/policies/privacy/#getting-a-copy-or-deleting). Security logs stay on. Your choices are saved for up to 400 days. neon1 doesn't change them for a Global Privacy Control or Do Not Track signal.
 
 ## Connect this browser
 
-You can tell neon1 which visits are yours. In your privacy choices, under **connect this browser**, enter your email. neon1 sends a 6-digit code, good for 10 minutes, and entering it links that browser's visits from then on to your email address while **returns** is on. Your earlier visits aren't linked, and your visits still count in neon1's totals. neon1's own browsers are left out of them.
+Where your privacy choices show **connect this browser**, you can tell neon1 which visits are yours. Enter your email. neon1 sends a 6-digit code, good for 10 minutes, and entering it links that browser's visits from then on to your email address while **returns** is on. Your earlier visits aren't linked, and your visits still count in neon1's totals. neon1's own browsers are left out of them.
 
 neon1 keeps the email, a name for the browser such as "Safari on iPhone", and the date for up to 400 days. **Turn off** in the same place deletes them, and past visits can no longer be matched to you. If you clear your cookies first, email [privacy@neon1.tech](mailto:privacy@neon1.tech) to have them deleted sooner. A record of the code email stays with neon1's mail, and a one-way code of your address limits repeat requests for 7 days.
 
