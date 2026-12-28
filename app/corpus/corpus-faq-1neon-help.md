@@ -16,7 +16,7 @@ Signed in? Tap **?** at the top right of any page for help with that page.
 The portal where we run your projects together: what you need, the work, the results, and the handover. [Watch it](https://neon1.tech/1NEON/live).
 
 ### What if 1NEON is paused?
-It's read only for everyone until it ends. The site and the sign-in screen say so, with the end time when there is one. Nothing is lost: no account is deleted or suspended meanwhile, and those dates move back by the length of the pause. An automatic charge that came due waits for neon1, then shows a new day with the usual notice.
+It's read only until the pause ends, and the sign-in screen gives the end time when there is one. Nothing is lost, and account dates move back by the length of the pause. An automatic charge that came due waits for neon1, then shows a new day with the usual notice.
 
 ### Can I try it first?
 - Yes, without signing in: the [guided walkthrough](https://neon1.tech/1NEON/live) (about three minutes; the full story takes 20), the [sample project](https://neon1.tech/1NEON/example), and the [interactive demo](https://neon1.tech/1NEON/demo/), where changes stay in your browser.
@@ -38,7 +38,7 @@ Outline up to three projects, then ask for an assessment under **Next step** on 
 What you write about a project before neon1 assesses it, in six parts: what it is, how it works today, what done looks like, who and what it touches, a measure, and timing and limits. Every part is optional. **Next step** on Home and the project's **Overview** show what's written, with a tip for each missing part. [What to write](https://neon1.tech/knowledge/guides/free-accounts/#what-to-write) has examples.
 
 ### What is Ready for Execute?
-The meter on a project's **Overview**, before the work starts. A free account first sees only its six outline sections, all optional; the percent follows once you ask for an assessment. Each outline section is 10, the assessment 10, options 10, and an approved option 20, so 100% needs a decision. The outline then carries into the work, its measure into **Observe** and what done looks like into the checks. [Watch it](https://neon1.tech/1NEON/live?play=free).
+The meter on a project's **Overview**, before the work starts. It fills as you write the six optional outline sections, ask for an assessment, compare options, and approve one. The outline then carries into the work. [Watch it](https://neon1.tech/1NEON/live?play=free).
 
 ### How do I ask for an assessment?
 Under **Next step** on Home, write the note (required, a sentence or two), choose one to three projects, and choose **Request assessment**, then **Submit request**. neon1 gets it 30 minutes after your last change, so you can **Edit** or **Withdraw** it until then. An edit after that goes out as an update. neon1 replies by email.
@@ -81,14 +81,10 @@ They're the project's health, as the team sets it. A new project is **Not assess
 **Waiting on** is whose move it is. A project waits on your decision maker while it sits in a lane that stands for a decision, or once neon1 has recorded that it needs something from you. Otherwise it waits on neon1. **Owner** is the project's sponsor, or its decision maker, or its engineer when it has neither.
 
 ### What is a workflow?
-The lanes a project moves through, each under a NEON phase. 1NEON comes with **Core** (one lane per phase), **Established** (nine), **Full** (seventeen), and **Quick list** (To do, then Done, for checklists and small jobs with nothing to approve). Use Core for other small work, Established for most, and Full when more people follow each step. To make your own, duplicate one in **Settings**. Set a default, one per project type, or one on a project's Overview. Once work starts, only neon1 changes it.
+The lanes a project moves through, each under a NEON phase. 1NEON comes with **Core** (one lane per phase), **Established** (nine), **Full** (seventeen), and **Quick list** (To do, then Done, for checklists and small jobs with nothing to approve). Established fits most work, Core small work, and Full when more people follow each step. To make your own, duplicate one in **Settings**. Once work starts, neon1 changes it for you.
 
 ### What is a blueprint?
-- What a project of one type starts with in a workflow: what each lane asks before the project moves on, and its first questions and checks.
-- 1NEON has one for each of its eight project types in each of Core, Established, and Full.
-- Duplicate one to change its starters, add people with their roles, and set a target date in days after the start.
-- A copy stays **unlinked** until you link it to a workflow of your own and a project type.
-- From then on, a new project of that type starts with all of it.
+What a project of one type starts with in a workflow: its first questions and checks, and what each lane asks before the project moves on. Duplicate one to change its starters, people, and target date, then link the copy to a workflow of your own and a project type.
 
 ### What if we rename, reorder, or remove lanes?
 Projects follow the new names and order. A hidden lane still shows while a project is in it, and a project in a removed lane moves to the nearest lane in the same phase. The lane you mark as Decide still asks for an approved option, and Closed still ends a project.
@@ -112,7 +108,7 @@ Open it, choose **Delete** from its More menu (•••), and confirm. Approved
 Under **Projects**, **Timeline** draws each project from start to target date. The line is today, the diamond the target, and the red stretch time past it. In a project, **Work** has a Timeline of its items. [Watch it](https://neon1.tech/1NEON/live?play=care).
 
 ### Is there a simpler way for a small job?
-- Yes. For a fix of a few hours, neon1 starts a **Quick fix** with no proposal.
+- Yes. For a fix of a few hours, neon1 starts a **Quick fix**.
 - Its one quote is an estimate capped at the quoted hours, or a fixed price for a small, well-defined job.
 - **Approve the quote**: an admin saves a card or bank account, and you sign once.
 - Accept the finished fix with your signature, and the price is held on the card, not taken. neon1 reviews the final invoice, adds sales tax and extra hours you approved, and it's charged when issued.
@@ -141,7 +137,7 @@ You do, in your organization's name, unless you agree neon1 does. Expected purch
 Add it as a request. If it changes the agreed scope, it waits for the next revision with its own price, so no work or cost is added without a written change.
 
 ### Who can approve?
-The project's named decision maker, or, if none, an admin of your organization. An admin names them under **People** on the overview. The decision maker can also let someone on the project (a sponsor, stakeholder, or tech contact) approve changes and purchases up to a dollar amount, set beside their name. Options and the handover stay with the decision maker. Each change is recorded. neon1 can't be named, except in its own organization. [Watch it](https://neon1.tech/1NEON/live?play=decide).
+The project's named decision maker, or, if none, an admin of your organization. An admin names them under **People** on the overview. The decision maker can also let someone on the project (a sponsor, stakeholder, or tech contact) approve changes and purchases up to a dollar amount, set beside their name. Options and the handover stay with the decision maker. Each change is recorded. [Watch it](https://neon1.tech/1NEON/live?play=decide).
 
 ### Can I change my mind after approving an option?
 - Yes, until you accept the handover.
@@ -188,7 +184,6 @@ Once texts are on. Add your mobile number on your profile, agree to texts, save,
 
 ### Why does it ask me to confirm it's me?
 - Admin actions (inviting people, changing access or settings, and deleting a project or someone else's comment or file) also need a recent confirmation with a passkey, an authenticator app, or a text-message code.
-- A stolen email account isn't enough.
 - Add one under Two-step verification, plus a backup.
 - You won't be asked again for 12 hours in that sign-in. [Watch it](https://neon1.tech/1NEON/live?play=passkey).
 - Approvals, signatures, and payment changes need one from the last 10 minutes: your passkey, or an emailed code if you have none.
@@ -209,10 +204,7 @@ Open your profile from the menu, under **Account**, to change your name, title, 
 - You can still sign in with an emailed code.
 - Admin actions wait, and if you have a passkey, so do approvals, signatures, and payment changes.
 - With another method, confirm with it, then replace the lost one.
-- If you've lost every method, email [hello@neon1.tech](mailto:hello@neon1.tech) from your account's address.
-- Since a stolen mailbox is what the second step guards against, neon1 also calls a number already on record (never one from the email), and gets another admin's written OK if you have one.
-- Then neon1 removes the lost methods, records it, and emails you.
-- There's no self-service reset.
+- If you've lost every method, email [hello@neon1.tech](mailto:hello@neon1.tech) from your account's address. neon1 confirms it's you by calling a number already on record, and gets another admin's written OK if you have one, then removes the lost methods and emails you.
 
 ### My email address changed.
 Your email is how 1NEON knows you, so you can't change it on your profile. Ask an admin to invite the new address and deactivate the old one, or email [hello@neon1.tech](mailto:hello@neon1.tech). Earlier work stays under the old address.
@@ -281,13 +273,13 @@ neon1's terms for all work with your organization: how work is agreed, paying, o
 ## Support and your data
 
 ### Something urgent is wrong. Who do I tell?
-Email [hello@neon1.tech](mailto:hello@neon1.tech) with what happened and when. neon1 works planned hours with no emergency response, so for something that can't wait, such as bank fraud or an outage, contact the provider responsible first. Report a security problem in the portal itself to [security@neon1.tech](mailto:security@neon1.tech).
+Email [hello@neon1.tech](mailto:hello@neon1.tech) with what happened and when. For something that can't wait, such as bank fraud or an outage, contact the provider responsible first: neon1 isn't an emergency service. Report a security problem in the portal itself to [security@neon1.tech](mailto:security@neon1.tech).
 
 ### Can we get a copy of our data?
 - Yes, any time, without asking.
 - An admin opens **Settings** and chooses **Download everything** under Your data.
 - The zip holds every project's records, decisions and signatures, proposals, invoices, payments, and handover steps as JSON and CSV, plus your billing details, every comment, the chat with neon1, the activity history, every uploaded file as uploaded, and projects in Trash.
-- README.txt says what each file holds, and manifest.json lists every file with a SHA-256 checksum.
+- README.txt says what each file holds.
 - Not included: other people's private chat messages, unissued invoice drafts, files still uploading, and each person's notifications, sign-in methods, and display preferences.
 - If anything is missing, the file ends in -partial.zip instead of -complete.zip, and the README and Settings say what and why.
 
@@ -298,8 +290,7 @@ It's kept as the record of the work unless your organization asks neon1 to delet
 - Neo answers about neon1 from its published pages, and inside your organization in 1NEON it also answers from your work.
 - Open the round button at the bottom right, choose **Project**, and ask about your organization's work (what's stuck, what was decided, what to do next) or how to do something in 1NEON.
 - It answers from your projects, their items, and your pages, and from this FAQ and the 1NEON guide, leans on the project you have open, and links each answer to where it found it.
-- It doesn't read files, comments, chat, proposals, or invoices, leaves out any project flagged for sensitive data, and can't change anything.
-- Ask about what it doesn't read and it says where to look.
+- Files, comments, chat, proposals, invoices, and any project flagged for sensitive data stay out of it, and it says where to look instead.
 - Each person can ask 40 questions a day.
 - Each answer is paid from your AI credit and shows what it cost and what's left. [Watch it](https://neon1.tech/1NEON/live?play=trin).
 
