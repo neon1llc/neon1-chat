@@ -3,7 +3,7 @@
 // skipped, the model is never called when the caps can't be counted, and no message text or raw
 // error message reaches the logs. Timers are faked, so nothing here waits in real time.
 
-import { test, mock } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
 
 process.env.EDGE_CHECK = "off";

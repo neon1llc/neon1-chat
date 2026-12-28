@@ -5,7 +5,8 @@ import { test } from "node:test";
 // Unit tests call the handler directly, as CloudFront would after its own check
 process.env.EDGE_CHECK = "off";
 import assert from "node:assert/strict";
-import { handler, validate, viewerIp } from "../src/handler.mjs";
+import { check } from "../src/contract.mjs";
+import { handler, viewerIp } from "../src/handler.mjs";
 import { systemPrompt, loadCorpus } from "../src/chat.mjs";
 import { visitorKey } from "../src/limits.mjs";
 
@@ -74,11 +75,11 @@ test("the visitor cap stops the request before the model is called", async () =>
 });
 
 test("malformed or oversized conversations are rejected", () => {
-  assert.equal(validate({ messages: [] }), null);
-  assert.equal(validate({ messages: [{ role: "assistant", content: "hi" }] }), null);
-  assert.equal(validate({ messages: [{ role: "user", content: "x".repeat(1201) }] }), null);
-  assert.equal(validate({ messages: [{ role: "user", content: "a" }, { role: "assistant", content: "b" }] }), null);
-  assert.deepEqual(validate({ messages: [{ role: "user", content: " hi " }] }), [{ role: "user", content: "hi" }]);
+  assert.ok(!check({ messages: [] }).messages);
+  assert.ok(!check({ messages: [{ role: "assistant", content: "hi" }] }).messages);
+  assert.ok(!check({ messages: [{ role: "user", content: "x".repeat(1201) }] }).messages);
+  assert.ok(!check({ messages: [{ role: "user", content: "a" }, { role: "assistant", content: "b" }] }).messages);
+  assert.deepEqual(check({ messages: [{ role: "user", content: " hi " }] }).messages, [{ role: "user", content: "hi" }]);
 });
 
 test("only JSON is read, so another site can't spend a visitor's messages", async () => {
@@ -168,7 +169,7 @@ test("a reply longer than the contract allows is shortened so it fits back into 
   const res = await handler(event({ messages: [{ role: "user", content: "Tell me everything." }] }), { dynamo: fake(() => ({})), bedrock: long });
   const { reply } = JSON.parse(res.body);
   assert.ok(reply.length <= 1200);
-  assert.ok(validate({ messages: [{ role: "user", content: "q" }, { role: "assistant", content: reply }, { role: "user", content: "next" }] }));
+  assert.ok(check({ messages: [{ role: "user", content: "q" }, { role: "assistant", content: reply }, { role: "user", content: "next" }] }).messages);
 });
 
 test("a flagged reply loses its marker and counts toward a misuse strike, and the visitor still gets it", async () => {

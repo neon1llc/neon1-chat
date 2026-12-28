@@ -71,7 +71,7 @@ const PREFIXES = {
   "case-studies": ["case-studies-", "case-"],
   engagement: ["engagement-", "company-", "policy-"],
 };
-export function pageOf({ id = "", section = "" } = {}) {
+function pageOf({ id = "", section = "" } = {}) {
   if (!/^[a-z0-9-]+$/.test(id) || !/^[a-z0-9-]+$/.test(section)) return null;
   const prefix = (PREFIXES[section] ?? [`${section}-`]).find((p) => id.startsWith(p) && id.length > p.length);
   const slug = prefix ? id.slice(prefix.length) : id;
@@ -85,7 +85,7 @@ export function pageOf({ id = "", section = "" } = {}) {
 // service pages (about 160,000, some 40,000 tokens); cached, so cost moves little. Doubled to 340,000
 // (December 2026) so Neo reads every guide and blog post in full and links it: about 290,000 characters
 // with the rules, some 73,000 tokens, about 1.1 cents a question at most at Qwen3 Next's price
-export const TOTAL_MAX = 340000;
+const TOTAL_MAX = 340000;
 
 // ---- Cutting long READMEs ----
 

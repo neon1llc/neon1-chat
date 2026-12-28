@@ -3,7 +3,7 @@
 name: deploy
 
 # Pushes to main that change shipped app files, locked dependencies, the
-# packaging and verification scripts) or the infrastructure, or a manual run
+# packaging and verification scripts, or the infrastructure, or a manual run
 on:
   push:
     branches: [main]

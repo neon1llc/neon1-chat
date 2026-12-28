@@ -30,11 +30,11 @@ export const FORGIVE = 86400;
 // so only a reload or a script gets this far)
 export const PUSHES = 3;
 // The same question this many times in ten minutes is a strike
-export const REPEATS = 3;
+const REPEATS = 3;
 // Shorter messages ("thanks", "ok", "yes") are left out of the repeat check, since people say them often
-export const REPEAT_MIN = 15;
+const REPEAT_MIN = 15;
 // Flagged messages (attempts to change Neo's rules, abuse, persistent off-topic) per hour per strike
-export const MISUSE = 3;
+const MISUSE = 3;
 
 // ---- Keys ----
 
@@ -56,7 +56,7 @@ export function visitorKey(ip, now = new Date(), salt = process.env.HASH_SALT ??
 }
 
 // A visitor's strike record; not dated, so a cooldown and its strikes carry across midnight
-export const penaltyKey = (ip, salt = process.env.HASH_SALT ?? "") => `pen#${hash(`${salt}|penalty|${network(ip)}`)}`;
+const penaltyKey = (ip, salt = process.env.HASH_SALT ?? "") => `pen#${hash(`${salt}|penalty|${network(ip)}`)}`;
 
 // One-way fingerprint of a question, kept for ten minutes only to notice the same text sent again;
 // null for short messages, which are never counted
@@ -123,9 +123,9 @@ async function readPenalty(client, table, pk, signal, epoch = Math.floor(Date.no
     }),
     { abortSignal: signal },
   );
-  res.Item = res?.Attributes;
-  const n = (k) => Number(res?.Item?.[k]?.N ?? 0);
-  return { level: n("level"), until: n("until"), last: n("last"), why: res?.Item?.why?.S ?? "burst" };
+  const item = res?.Attributes;
+  const n = (k) => Number(item?.[k]?.N ?? 0);
+  return { level: n("level"), until: n("until"), last: n("last"), why: item?.why?.S ?? "burst" };
 }
 
 /**

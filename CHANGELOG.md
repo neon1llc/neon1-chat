@@ -8,6 +8,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Terraform: the assistant is one module in `infra/modules/chat`, called by `infra/envs/dev` and `infra/envs/prod`. Each has its own state and values file. Production is no longer the default of a shared folder, and no deployed resource changes.
 - Terraform checks run from `scripts/check-infra.sh`, now with tflint.
 - A new corpus release is offered to Neo within a day instead of the following Monday.
+- The README matches the current limits, prompt size, question set, and bot check.
 
 ## v0.5.2 - 2026-12-28
 
