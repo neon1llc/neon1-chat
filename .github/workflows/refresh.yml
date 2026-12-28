@@ -1,13 +1,14 @@
 # .github/workflows/refresh.yml - Keep the assistant's corpus in step with neon1-corpus's latest release:
-# rebuild it every Monday (or on demand) and, for any change, push a branch and open an issue that links
-# to it, so a refreshed corpus ships through the same checks and review as any other change. The
+# rebuild it within a day of a corpus release, every Monday, or on demand and, for any change, push a
+# branch and open an issue that links to it, so a refreshed corpus ships through the same checks and review as any other change. The
 # organization keeps Actions from opening pull requests, since that same switch lets them approve.
 
 name: refresh
 
 on:
   schedule:
-    - cron: "17 11 * * 1"
+    # Daily, so a corpus release reaches the assistant's queue within a day. Days without one stop at the first step
+    - cron: "17 11 * * *"
   workflow_dispatch:
 
 # Read-only by default; the job adds what it needs to push a branch, open an issue, and start CI
@@ -23,25 +24,45 @@ jobs:
       actions: write
 
     steps:
-      # The token stays for the branch push below; nothing else in this job runs third-party code
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A daily run goes on only for a corpus release that is neither in the assistant nor already offered. Mondays and
+      # runs by hand always rebuild, since the other sources change without a release
+      - id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo neon1llc/neon1-corpus --json tagName --jq .tagName)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%u)" != 1 ]; then
+            built=$(gh api "repos/$GITHUB_REPOSITORY/contents/app/corpus/manifest.json" -H "Accept: application/vnd.github.raw+json" | grep -o 'neon1-corpus v[0-9.]*' | sort -u)
+            offered=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=50" --jq "[.[] | select(.title | contains(\"refresh $tag \"))] | length")
+            if [ "$built" = "neon1-corpus $tag" ] || [ "$offered" != 0 ]; then echo "$tag is already in or offered"; exit 0; fi
+          fi
+          echo "go=1" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      # The token stays for the branch push below; nothing else in this job runs third-party code
+      - if: steps.due.outputs.go
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - if: steps.due.outputs.go
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
 
       # Every source is public: the latest neon1-corpus release and public GitHub files. The build is all or
       # nothing; a failed source leaves the committed corpus as it was. The token only raises
       # the GitHub API rate limit for release and commit lookups
-      - run: node scripts/build-corpus.mjs
+      - if: steps.due.outputs.go
+        run: node scripts/build-corpus.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
       # git status, not git diff, so new and deleted files count as changes too. Pushes
       # made with this token don't start workflows, so CI is started on the branch explicitly
       - name: Offer a changed corpus for review
+        if: steps.due.outputs.go
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.due.outputs.tag }}
         run: |
           if [ -z "$(git status --porcelain -- app/corpus)" ]; then
             echo "corpus unchanged"
@@ -56,7 +77,7 @@ jobs:
           git commit -m "chore: refresh the corpus from neon1-corpus"
           git push origin "$branch"
           gh workflow run ci.yml --ref "$branch"
-          gh issue create --title "Corpus refresh ready to review ($(date -u +%Y-%m-%d))" \
-            --body "The weekly rebuild changed the corpus. app/corpus/manifest.json lists each source's URL, revision, and digest. Merging deploys it.
+          gh issue create --title "Corpus refresh $TAG ready to review ($(date -u +%Y-%m-%d))" \
+            --body "The rebuild changed the corpus. app/corpus/manifest.json lists each source's URL, revision, and digest. Merging deploys it.
 
           [Open the pull request](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1)"
