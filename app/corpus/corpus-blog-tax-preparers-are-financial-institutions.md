@@ -2,7 +2,7 @@
 
 What the FTC Safeguards Rule asks of a small tax or accounting office, and what to get done before tax season.
 
-**The short version**
+**Summary**
 
 - If you prepare taxes, even alone at a kitchen table, the FTC counts you as a financial institution that needs a written security plan.
 - The plan comes down to one person in charge, multi-factor sign-in, encryption, and reporting large breaches within 30 days.

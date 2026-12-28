@@ -2,7 +2,7 @@
 
 How business email compromise works, the one rule that stops most of it, and what to do in the first hour if money was sent.
 
-**The short version**
+**Summary**
 
 - Never change bank details or send an urgent payment because of an email or text. Call back on a number you already had.
 - If money went out, call your bank at once and report it at ic3.gov. [What to do](#if-money-was-sent).

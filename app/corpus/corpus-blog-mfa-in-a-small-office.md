@@ -2,7 +2,7 @@
 
 What the FBI's newest numbers on email compromise mean for a small office, which accounts to protect first, and how to roll out MFA without locking anyone out.
 
-**The short version**
+**Summary**
 
 - Put a second sign-in step on email and admin accounts first, then client data, remote access, and money.
 - Use security keys or passkeys for owners and admins, and an authenticator app for everyone else. [See the steps](#rolling-it-out).

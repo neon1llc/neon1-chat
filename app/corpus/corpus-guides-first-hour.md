@@ -2,7 +2,7 @@
 
 What to do, and not do, in the first hour after a hacked account, ransomware, a lost laptop, or money sent to a scammer.
 
-**The short version**
+**Summary**
 
 - Disconnect what's affected, but don't turn it off or wipe it. Call your bank first if money moved.
 - Write down what you see and when, then call your IT help, insurer, and lawyer. [See the steps](#the-first-hour).

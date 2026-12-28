@@ -1,6 +1,12 @@
 # Backups you can trust (https://neon1.tech/knowledge/guides/backups-you-can-trust/)
 
-How a small office or household checks that its backups would restore what it needs.
+How a small office or household checks its backups would restore what it needs.
+
+**Summary**
+
+- Until you've restored from a backup, you don't know it works.
+- Keep three copies, on two kinds of storage, with one away from the building.
+- Sync isn't backup. Do a test restore every few months.
 
 Until you've restored from a backup, you don't know it works. Find out before you need it.
 

@@ -2,7 +2,7 @@
 
 Make sure the business, not a former employee or vendor, controls its domain, admin accounts, and the list of what it runs.
 
-**The short version**
+**Summary**
 
 - Register your domain and admin accounts in the business's name, on a business address, with auto-renew and a second admin.
 - Keep one written list of systems, accounts, and who can change them. [What to list](#keep-one-list).

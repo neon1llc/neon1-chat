@@ -2,7 +2,7 @@
 
 Two short checklists that give new people what they need on day one and close every door the day someone leaves.
 
-**The short version**
+**Summary**
 
 - Give each person their own accounts, only the access the job needs, and a second sign-in step from day one.
 - On the last day, turn off accounts, collect devices, and change any shared passwords they knew. [See the checklists](#when-someone-leaves).

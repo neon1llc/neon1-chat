@@ -1,6 +1,12 @@
 # Saga (https://neon1.tech/knowledge/company/history/)
 
-What neon1 has done since the first free projects in 2024, with links to the public records: filings, client work, products, releases, and decisions.
+What neon1 has done since 2024, with a record for each step.
+
+**Summary**
+
+- Free projects from August 2024; neon1 LLC formed in New York on July 24, 2025.
+- Client work since August 2025, including an AWS server migration and a patient intake portal.
+- Since November 2026: 1NEON, the Neo assistant, and public releases.
 
 The records are the [state registration](registration.md), case studies, release notes on [GitHub](https://github.com/neon1llc), and the domain registry. Client and personal names stay private.
 

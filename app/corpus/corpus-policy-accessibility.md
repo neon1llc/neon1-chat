@@ -12,7 +12,7 @@ neon1.tech aims to meet the [Web Content Accessibility Guidelines (WCAG) 2.2](ht
 
 - A "skip to content" link and semantic headings on the site and portal pages. The not-found page and the guided walkthrough have no skip link yet.
 - Navigation and controls built from standard links and buttons, so they work with a keyboard.
-- A pause control for the animated rain. The rain stops when the tab is hidden and becomes a still image when your device asks for reduced motion. The site's own Motion setting, in its settings, does the same for the rain and the rotating headline.
+- A pause control for the animated rain. The rain stops when the tab is hidden and becomes a still image when your device asks for reduced motion. The site's own Motion setting, under preferences, does the same for the rain and the rotating headline.
 - The terminal and the white rabbit are optional. Every page and service is reachable without them.
 - Every Knowledge Center PDF has a web page with the same text, and the PDFs are tagged for screen readers.
 

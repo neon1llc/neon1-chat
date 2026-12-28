@@ -14,7 +14,10 @@ Each folder with a `versions.tf` is a stack. State for each is in `s3://neon1-tf
 - `dns/` holds the zone-wide records no app stack owns: a dated SOA serial, CAA (Amazon only), and the apex mail records for Google Workspace (MX, SPF, DKIM, DMARC, TLS reporting, and BIMI). See [dns/README.md](dns/README.md).
 - `catchall/` shows the not-found page on every other `neon1.tech` name through a wildcard record and its own small distribution. It's applied by hand.
 - `github/` lets GitHub Actions reach AWS without stored keys. See [github/README.md](github/README.md).
-- `account/` holds account-wide guardrails: the CloudTrail audit trail and its locked bucket, the recurring-spend budget, a separate budget that reports one-time fees such as domain renewals, and the cost anomaly email. Applied by hand (`make plan STACK=account`, then `make apply STACK=account`), never by CI.
+- `backup-account/` makes the second AWS account that keeps copies of production's backups. Applied by hand.
+- `account/` holds account-wide guardrails: the CloudTrail audit trail and its locked bucket, the recurring-spend and one-time-fee budgets, the Bedrock spend block, uptime (site and 1NEON API) and cost alerts (sent on by neon1-notify), and the cost anomaly email. It's applied by hand. See [account/README.md](account/README.md).
+- `site-dev/` hosts dev.neon1.tech, a private copy of the site with its own bucket, distribution, release store, and sign-in. See [site-dev/README.md](site-dev/README.md).
+- `tools/` holds the permission ceilings for short-lived tool machines. It is applied by hand. See [tools/README.md](tools/README.md).
 
 The Route 53 zone for neon1.tech is referenced, not owned. Each stack manages only its own records and leaves the rest alone. Credentials come from the environment (`AWS_PROFILE=neon1` locally, OIDC in CI). No profile is set in providers or backends.
 
@@ -34,24 +37,3 @@ make apply STACK=site      # applies exactly that plan
 Pushing to `main` runs the checks, then plans and applies `site` and `dns` with the role from the repository variable `AWS_TERRAFORM_ROLE_ARN`. CI only plans `github`, because that role can't change IAM. Apply `github` by hand, as [github/README.md](github/README.md) describes. A new stack needs a line in the workflow matrix and access in that role's policy.
 
 Changes move through neon1's four [release levels](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md#release-levels): Implemented, Verified, Released, and Qualified. Every stack's plan or apply passing and the tag mark Released. I read any plan that replaces or destroys a resource before applying it. Qualified needs a tested recovery, such as restoring neon1.tech from this repository.
-
-## How the repositories fit together
-
-| Repository | Owns | Reads from others | Deploys |
-|---|---|---|---|
-| neon1-aws-core | The neon1.tech distribution, certificate, and apex and `www` records (`site/`); the SOA, CAA, and apex mail records (`dns/`); every GitHub role and boundary (`github/`) | `/1neon/prod/*` and `/neon1-chat/prod/*` in SSM | `site` and `dns` on push to main; `github` by hand |
-| neon1-app-core | Shared app code: `@neon1/tokens`, `@neon1/ui`, `@neon1/portal` | Nothing | Packages to GitHub Packages |
-| neon1-site | The marketing site's files | Nothing | Bucket sync and invalidation on push to main |
-| neon1-1NEON | The portal's buckets, table, functions, user pool, HTTP API, and alarms | Nothing | Terraform and app deploys on push to main |
-| neon1-chat | The assistant's table, function, HTTP API, alarms, and corpus | Nothing | Terraform (which ships the code) on push to main |
-
-The SSM parameters are the shared contract. 1NEON publishes `app_bucket_domain` and `api_domain`, and the assistant publishes `api_domain` and `origin_secret`. The `site` stack reads them on each apply, so a first bootstrap goes in this order: the `github` stack by hand, then 1NEON's and the assistant's Terraform, then `site`.
-
-Manual steps:
-
-- Confirming each alarm email subscription once from the inbox.
-- Rotating the origin secret, described in neon1-chat's README.
-
-Everything here is production-specific: one account, `us-east-1`, and the names above. A staging account would need its own state bucket, `EXPECTED_ACCOUNT`, and variable values.
-
-To roll back, revert the commit on main and let CI apply it, or apply `github` by hand. State is versioned in `neon1-tfstate`, so a bad state write can be restored from an earlier object version.

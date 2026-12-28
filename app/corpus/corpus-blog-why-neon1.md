@@ -2,7 +2,7 @@
 
 Why neon1 exists, how I work, and how a 1NEON account lets you start whenever you have the time.
 
-**The short version**
+**Summary**
 
 - The hard part is usually where systems meet. I started neon1 to work there.
 - Every project runs through four phases, and you choose from a few options.

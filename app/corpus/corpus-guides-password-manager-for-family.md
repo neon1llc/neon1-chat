@@ -2,7 +2,7 @@
 
 How to move a household onto a password manager, step by step, without locking anyone out.
 
-**The short version**
+**Summary**
 
 - One person sets up a family account, and everyone gets their own vault plus a shared one.
 - Set up recovery first and keep it on paper at home, since most products can't let you back in without it.
