@@ -1,0 +1,6 @@
+# .trivyignore - Trivy findings accepted on purpose, each with its reason.
+
+
+# Alert messages carry names and numbers, never client data or secrets, so the topic keeps the default
+# encryption in transit without a paid key that every publishing service must be granted
+AWS-0095

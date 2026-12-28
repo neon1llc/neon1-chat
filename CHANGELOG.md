@@ -10,6 +10,15 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - A bot check that hangs is given up after 3 seconds, so the question still gets its answer.
 - The log says when a daily cap is reached.
 - Another site's page can't ask for a bot check challenge in a visitor's name.
+- A bot check that hangs is given up after 3 seconds, so the question still gets its answer.
+- The log says when a daily cap is reached, and an alarm tells the owner.
+- The failures alarm counts bot checks that failed.
+- Another site's page can't ask for a bot check challenge in a visitor's name.
+- Terraform: the assistant is one module in `infra/modules/chat`, called by `infra/envs/dev` and `infra/envs/prod`. Each has its own state and values file. Production is no longer the default of a shared folder, and no deployed resource changes.
+- Terraform checks run from `scripts/check-infra.sh`, now with tflint.
+- Terraform changes only the AWS account it is given (`expected_account_id`, which has no default), and CI scans it for misconfigurations.
+- Each release keeps the checksum of every file it ships, with a signed record of the commit and workflow that built them.
+- CI audits shipped dependencies, and every job has a time limit.
 - A new corpus release is offered to Neo within a day instead of the following Monday.
 - The README matches the current limits, prompt size, question set, and bot check.
 
