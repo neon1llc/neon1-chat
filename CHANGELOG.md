@@ -3,7 +3,7 @@
 neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.0 (see neon1's [versioning standard](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md)). Each release is tagged on the commit that shipped it, once it's live. Corpus refreshes that change no code ship under the current release.
 
 
-## Unreleased
+## v0.5.2 - 2026-12-28
 
 ### Fixed
 - A corpus page may run to 40,000 characters, so the longer 1NEON help page builds.
