@@ -24,6 +24,9 @@ const defaultVerifier = process.env.VERIFY_FUNCTION ? lambdaVerifier(process.env
 // 20-second timeout, so a slow dependency ends in a clear answer instead of a gateway error
 export const DEADLINE_MS = 15000;
 
+// The bot check's share of it. Past this the question goes on as an unchecked one, with time left for an answer
+export const VERIFY_MS = 3000;
+
 // Caps must be whole numbers of at least 1; a bad value fails closed, before any model call
 const whole = (v, fallback) => {
   const n = Number(v ?? fallback);
@@ -155,6 +158,10 @@ async function route(event, deps) {
 
   // A fresh challenge for the window to answer with its next question
   if (verifier && method === "GET" && path.endsWith("/challenge")) {
+    // Another site's page can't ask on a visitor's behalf and use up their share. A browser says where a request
+    // came from; one that doesn't say is let through, to the service's own limits
+    const from = event.headers?.["sec-fetch-site"];
+    if (from && from !== "same-origin") return json(403, { error: "forbidden" });
     const r = await before(deadline, (signal) => verifier("gate.issue", { action: "neo", ...known(event) }, signal));
     if (r.reason === "busy") return failure(429, "busy", withHuman("Neo is busy. Try again in a moment."), 2);
     return r.ok ? json(200, { challenge: r.challenge }) : failure(429, "cooldown", withHuman("Neo has had too many messages from your network. Try again later."), 3600);
@@ -203,7 +210,7 @@ async function route(event, deps) {
     const given = answerFields(body.verify);
     if (given) {
       try {
-        const r = await before(deadline, (signal) => verifier("gate.verify", { ...given, action: "neo", ...known(event) }, signal));
+        const r = await before(Math.min(deadline, Date.now() + (deps.verifyMs ?? VERIFY_MS)), (signal) => verifier("gate.verify", { ...given, action: "neo", ...known(event) }, signal));
         if (r.challenge) return json(409, { error: "One quick check.", code: "check_again", challenge: r.challenge });
         // A network flagged for abuse: Neo has no email step, so it rests
         if (r.reason === "email") return failure(403, "refused", withHuman("Neo is paused for your network for now."));
@@ -228,6 +235,8 @@ async function route(event, deps) {
   if (blocked) {
     // Strikes are logged by level and reason only, so alarms and reviews can see abuse without an address
     if (blocked.reason && !blocked.waiting) console.log(JSON.stringify({ event: "strike", reason: blocked.reason, level: blocked.level }));
+    // A day's cap turns every visitor away until midnight, so the owner hears of it (the cap-reached alarm)
+    if (blocked.blocked === "daily" || blocked.blocked === "unchecked") console.log(JSON.stringify({ event: "cap_reached", cap: blocked.blocked }));
     if (blocked.blocked === "daily") return failure(429, "daily", `Neo has answered all it can for today. Try again tomorrow, or [book a call](${BOOKING}).`, blocked.retry);
     if (blocked.blocked === "unchecked") return failure(429, "unchecked", withHuman("Neo couldn't run its bot check and has no unchecked answers left today. Send it again, or reload the page."), blocked.retry);
     return failure(429, "cooldown", cooldownText(blocked), blocked.retry);
