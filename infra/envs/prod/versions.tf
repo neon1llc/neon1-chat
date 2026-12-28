@@ -1,4 +1,4 @@
-# infra/versions.tf - Terraform and provider versions, the shared S3 state, and the AWS
+# infra/envs/prod/versions.tf - Terraform and provider versions, this environment's own state, and the AWS
 # provider with default tags.
 
 

@@ -1,0 +1,60 @@
+# infra/envs/dev/variables.tf - Inputs for the dev assistant. Values are in terraform.tfvars; the module checks them.
+
+
+variable "env" {
+  description = "Environment name, prod or dev."
+  type        = string
+}
+
+variable "permissions_boundary" {
+  description = "Name of the IAM policy that caps the function's role."
+  type        = string
+}
+
+variable "alarms" {
+  description = "Create the monthly Bedrock budget and the service alarms."
+  type        = bool
+}
+
+variable "human_check" {
+  description = "Use neon1-verify for the bot check."
+  type        = bool
+}
+
+variable "turnstile_site_key" {
+  description = "Turnstile site key for the chat; empty turns that check off."
+  type        = string
+}
+
+variable "credits_table" {
+  description = "Credits ledger table to meter use into; empty turns metering off."
+  type        = string
+}
+
+variable "model" {
+  description = "Bedrock model ID or US inference profile ID."
+  type        = string
+}
+
+variable "per_day" {
+  description = "Questions the whole site may ask in a day."
+  type        = number
+}
+
+variable "budget_usd" {
+  description = "Monthly Bedrock spend that triggers an email, where alarms are on."
+  type        = number
+}
+
+variable "concurrency" {
+  description = "Most function instances running at once; 0 pauses the assistant."
+  type        = number
+}
+
+# Never in a values file: pass it as TF_VAR_origin_secret_previous for one apply of a rotation (README)
+variable "origin_secret_previous" {
+  description = "Previous origin secret, accepted alongside the current one during a rotation."
+  type        = string
+  default     = ""
+  sensitive   = true
+}

@@ -1,22 +1,37 @@
-# infra/variables.tf - The model, caps, and alert address. Defaults are production values.
+# infra/modules/chat/variables.tf - What an environment sets: names, switches, the model, caps, and the alert address.
 #
 # Each number is checked at plan time: a cap of zero, a fraction, or a typo with extra digits
 # fails the plan instead of breaking the function or its spend bounds. The one deliberate
 # exception is concurrency = 0, which is the switch that pauses the assistant (see README).
 
 
-# Which copy this is. prod is the live assistant; dev (its own state, see README) sits behind the dev site, with no
-# budget or alarms. Only these two names are allowed, so a typo can't create a third copy
+# Names every resource and SSM path. Only these two are allowed, so a typo can't create a third copy
 variable "env" {
   description = "prod or dev."
   type        = string
-  default     = "prod"
 
   validation {
     condition     = contains(["prod", "dev"], var.env)
     error_message = "env must be prod or dev."
   }
 }
+
+variable "permissions_boundary" {
+  description = "Name of the IAM policy neon1-aws-core sets as the ceiling for this environment's role."
+  type        = string
+}
+
+variable "package_path" {
+  description = "Where the function's zip is built, a path the environment owns."
+  type        = string
+}
+
+# Dev has none: they would alarm on test traffic
+variable "alarms" {
+  description = "Create the monthly Bedrock budget, the service alarms, and the topic that emails them."
+  type        = bool
+}
+
 
 # The Bedrock model the function calls: a model ID, or a "us." cross-region inference profile
 variable "model" {
@@ -178,7 +193,7 @@ variable "per_day_unchecked" {
 }
 
 variable "human_check" {
-  description = "Use neon1-verify for the bot check. Unset means on in dev and off in production."
+  description = "Use neon1-verify for the bot check, in place of Turnstile. The permissions boundary has to allow it."
   type        = bool
-  default     = null
+  default     = false
 }

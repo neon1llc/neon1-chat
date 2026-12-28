@@ -3,7 +3,7 @@
 Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers questions about neon1 from neon1's public pages and general technology questions as general information. When it can't answer, it offers Pradeep by email or a first call.
 
 - `app/` is the function: `src/handler.mjs` (HTTP API), `src/chat.mjs` (prompt and model call), `src/limits.mjs` (caps and cooldowns), and `corpus/` (the public text Neo answers from, plus its directives). `app/eval/` is the prospect question set and its runner. It never ships.
-- `infra/` is the Terraform: a Lambda behind an HTTP API, a DynamoDB table of short-lived counters, a Bedrock budget alert, and two SSM parameters the neon1.tech distribution reads.
+- `infra/modules/chat/` is the Terraform: a Lambda behind an HTTP API, a DynamoDB table of short-lived counters, a Bedrock budget alert, and two SSM parameters the neon1.tech distribution reads. `infra/envs/dev/` and `infra/envs/prod/` call it, each with its own state and its own values in `terraform.tfvars`.
 - The chat window is in [neon1-site](https://github.com/neon1llc/neon1-site) under `shared/`. The site and 1NEON load the same file.
 
 ## How it stays grounded and cheap
@@ -111,9 +111,9 @@ The workflow uses the role in the repository variable `AWS_TERRAFORM_ROLE_ARN` (
 ```bash
 export AWS_PROFILE=neon1
 node scripts/package.mjs
-terraform -chdir=infra init
-terraform -chdir=infra plan -out=tfplan
-terraform -chdir=infra apply tfplan
+terraform -chdir=infra/envs/prod init
+terraform -chdir=infra/envs/prod plan -out=tfplan
+terraform -chdir=infra/envs/prod apply tfplan
 ```
 
 Dev has its own copy, `neon1-chat-dev`, behind dev.neon1.tech, with its own state and no budget or alarms. From a pushed checkout of the branch you want to try:
@@ -124,7 +124,7 @@ scripts/deploy-dev.sh
 
 It refuses a checkout that doesn't contain what dev Neo runs (`scripts/dev-live.sh`); `--rollback` replaces it on purpose.
 
-The dev site reads `/neon1-chat/dev/api_domain` and `/neon1-chat/dev/origin_secret` (neon1-aws-core `edge-dev`). Prod is untouched: it keeps the default `env = "prod"` and its own state.
+The dev site reads `/neon1-chat/dev/api_domain` and `/neon1-chat/dev/origin_secret` (neon1-aws-core `edge-dev`). Prod has its own folder, values, and state, so a dev deploy can't reach it.
 
 The `/chat/api/*` route on neon1.tech belongs to the neon1-aws-core site stack. It reads `/neon1-chat/prod/api_domain` and `/neon1-chat/prod/origin_secret`, so apply this stack first.
 

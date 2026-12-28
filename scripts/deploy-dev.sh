@@ -7,8 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 rollback=(); if [ "${1:-}" = --rollback ]; then rollback=(--rollback); shift; fi
 exec scripts/dev-live.sh chat ${rollback[@]+"${rollback[@]}"} -- bash -euo pipefail -c '
-  export TF_DATA_DIR=.terraform-dev
   node scripts/package.mjs
-  terraform -chdir=infra init -input=false -reconfigure -backend-config="key=neon1-chat/dev/terraform.tfstate"
-  terraform -chdir=infra apply -var env=dev "$@"
+  terraform -chdir=infra/envs/dev init -input=false
+  terraform -chdir=infra/envs/dev apply "$@"
 ' _ "$@"

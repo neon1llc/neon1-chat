@@ -1,5 +1,5 @@
-# infra/tests/inputs.tftest.hcl - Plan-time checks on the stack's inputs, with every provider
-# mocked: no AWS credentials or calls. Run with `terraform -chdir=infra test`.
+# infra/modules/chat/tests/inputs.tftest.hcl - Plan-time checks on the module's inputs, with every provider
+# mocked: no AWS credentials or calls. Run with `terraform -chdir=infra/modules/chat test`.
 
 mock_provider "aws" {
   # The account and region feed ARNs; any well-formed values will do
@@ -15,6 +15,14 @@ mock_provider "aws" {
 }
 mock_provider "archive" {}
 mock_provider "random" {}
+
+# Production's switches, so each run below changes only what it is about
+variables {
+  env                  = "prod"
+  permissions_boundary = "neon1-boundary-chat"
+  package_path         = "./.build/app.zip"
+  alarms               = true
+}
 
 # The production defaults plan cleanly, alarms included
 run "defaults" {
@@ -130,11 +138,37 @@ run "bad_email" {
 # The dev copy has its own names and no budget or alarms
 run "dev_copy" {
   command = plan
-  variables { env = "dev" }
+  variables {
+    env    = "dev"
+    alarms = false
+  }
 
   assert {
     condition     = aws_lambda_function.chat.function_name == "neon1-chat-dev" && length(aws_cloudwatch_metric_alarm.chat) == 0 && length(aws_budgets_budget.bedrock) == 0
     error_message = "dev is named neon1-chat-dev with no alarms or budget"
+  }
+}
+
+# The human check brings its route and the one function it may call, and neither exists without it
+run "human_check_on" {
+  command = plan
+  variables {
+    env         = "dev"
+    human_check = true
+  }
+
+  assert {
+    condition     = contains(keys(aws_apigatewayv2_route.chat), "GET /chat/api/challenge") && endswith(aws_lambda_function.chat.environment[0].variables["VERIFY_FUNCTION"], ":neon1-verify-dev")
+    error_message = "human_check adds the challenge route and names neon1-verify"
+  }
+}
+
+run "human_check_off" {
+  command = plan
+
+  assert {
+    condition     = length(aws_apigatewayv2_route.chat) == 2 && aws_lambda_function.chat.environment[0].variables["VERIFY_FUNCTION"] == ""
+    error_message = "without human_check there are two routes and no verify function"
   }
 }
 

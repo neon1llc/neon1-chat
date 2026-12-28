@@ -1,4 +1,4 @@
-# infra/outputs.tf - What the site stack and a person checking the deploy need.
+# infra/modules/chat/outputs.tf - What the site stack and a person checking the deploy need.
 
 
 output "api_domain" {

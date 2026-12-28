@@ -49,10 +49,7 @@ jobs:
         with:
           terraform_version: 1.16.0
           terraform_wrapper: false
-      - run: terraform fmt -check -recursive -diff infra
-      - run: terraform -chdir=infra init -backend=false -input=false
-      - run: terraform -chdir=infra validate -no-color
-      - run: terraform -chdir=infra test -no-color
+      - run: scripts/check-infra.sh
 
       # A CycloneDX inventory of what ships (production dependencies only), kept with the run
       - run: npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json
@@ -156,11 +153,11 @@ jobs:
       - name: Plan
         if: env.superseded != 'yes'
         run: |
-          terraform -chdir=infra init -input=false
-          terraform -chdir=infra plan -input=false -no-color -out=tfplan
+          terraform -chdir=infra/envs/prod init -input=false
+          terraform -chdir=infra/envs/prod plan -input=false -no-color -out=tfplan
       - name: Apply
         if: env.superseded != 'yes'
-        run: terraform -chdir=infra apply -input=false -no-color tfplan
+        run: terraform -chdir=infra/envs/prod apply -input=false -no-color tfplan
 
       # The live assistant answers its health check through neon1.tech with this commit, corpus,
       # and lockfile; anything else (an old version still serving, say) fails the job

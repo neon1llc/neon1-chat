@@ -26,7 +26,7 @@ updates:
 
   # Terraform providers, from each stack's lock file
   - package-ecosystem: terraform
-    directories: ["/infra"]
+    directories: ["/infra/envs/dev", "/infra/envs/prod"]
     schedule: { interval: monthly }
     open-pull-requests-limit: 2
     groups:

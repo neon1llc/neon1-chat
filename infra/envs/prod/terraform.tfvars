@@ -1,0 +1,18 @@
+# infra/envs/prod/terraform.tfvars - Values for the production assistant. Nothing here is secret.
+
+
+env = "prod"
+# The ceiling shared with the deploy role; it does not allow the human check
+permissions_boundary = "neon1-boundary-chat"
+
+# Feature switches
+alarms             = true
+human_check        = false
+turnstile_site_key = ""
+credits_table      = ""
+
+# The model and its spend limits
+model       = "qwen.qwen3-next-80b-a3b"
+per_day     = 70
+budget_usd  = 25
+concurrency = 5

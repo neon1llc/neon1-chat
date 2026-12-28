@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .terraform/
+*.auto.tfvars
 *.tfstate*
 *.tfplan
 tfplan
@@ -12,3 +13,5 @@ tfplan
 app/.corpus-*/
 .terraform-dev/
 tfdev
+# Only the environments pin providers; a module test makes its own
+infra/modules/*/.terraform.lock.hcl

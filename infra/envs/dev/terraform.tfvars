@@ -1,0 +1,18 @@
+# infra/envs/dev/terraform.tfvars - Values for the dev assistant. Nothing here is secret.
+
+
+env = "dev"
+# This ceiling also allows the human check
+permissions_boundary = "neon1-boundary-chat-dev"
+
+# Feature switches
+alarms             = false
+human_check        = true
+turnstile_site_key = ""
+credits_table      = ""
+
+# The model and its spend limits
+model       = "qwen.qwen3-next-80b-a3b"
+per_day     = 70
+budget_usd  = 25
+concurrency = 5
