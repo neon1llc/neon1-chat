@@ -6,6 +6,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ### Changed
 - A new corpus release is offered to Neo within a day instead of the following Monday.
+- The README matches the current limits, prompt size, question set, and bot check.
 
 ## v0.5.2 - 2026-12-28
 

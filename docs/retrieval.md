@@ -5,7 +5,7 @@ Neo sends neon1's whole public corpus with every question. This page says why, a
 ## Why full context today
 
 - **Nothing is missed.** A question that touches pricing, a guide, and the agreement at once gets all three. Retrieval can miss a passage that uses different words from the question, and a missed passage is an invented or empty answer.
-- **It's cheap at neon1's size.** About 272,000 characters is some 68,000 tokens, about 1.1 cents a question at most at Qwen3 Next's price. Live Neo answered about a dozen questions in December 2026 for about $0.07.
+- **It's cheap at neon1's size.** About 267,000 characters, plus the rules, is some 72,000 tokens, about 1.1 cents a question at most at Qwen3 Next's price. Live Neo answered about a dozen questions in December 2026 for about $0.07.
 - **Nothing extra to run or keep in step.** No embeddings job, index, or second model. A corpus release is the only update, and the eval tests exactly what visitors get.
 - **One model call.** No retrieval step adding latency, or failing on its own.
 
