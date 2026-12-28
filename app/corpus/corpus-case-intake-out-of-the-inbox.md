@@ -37,8 +37,8 @@ I mapped the process with staff, then built a Terraform-managed serverless porta
 | Staff time per intake | ~24 min | ~8 min |
 | Intakes needing a missing-document follow-up | ~34% | ~10% |
 
-Four weeks before and after, with the same definitions. Where there was no digital record, mostly before launch, figures come from the old records and a short staff survey.
+Four weeks before and after, with the same definitions. Some earlier figures come from the old records and a short staff survey.
 
 ## After handover
 
-The partner maintains the portal. Next is a direct interface to the record system, once its vendor enables one.
+The partner maintains the portal. Next is a direct interface to the record system.

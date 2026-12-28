@@ -2,7 +2,7 @@
 
 # neon1-site
 
-The neon1.tech website: a static page in `src/app/public/`, served from a private S3 bucket through CloudFront. The hosting lives in [neon1-aws-infrastructure](https://github.com/neon1llc/neon1-aws-infrastructure) under `site/`.
+The neon1.tech website: a static page in `src/app/public/`, served from a private S3 bucket through CloudFront. The hosting lives in [neon1-aws-core](https://github.com/neon1llc/neon1-aws-core) under `site/`.
 
 `src/app/public/shared/` holds the design that [1NEON](https://github.com/neon1llc/neon1-1NEON) loads from this site: fonts, brand colors, the rain and its controls, and the chat window (`chat.js` and `chat.css`). Changes show up in both, so check the 1NEON sign-in screen too.
 
@@ -26,7 +26,7 @@ The asset check follows each page into its stylesheets and scripts, so a missing
 
 ## Words from neon1-corpus
 
-The case studies and the questions are written in [neon1-corpus](https://github.com/neon1llc/neon1-corpus), where neon1's public words live, and copied into `index.html` between `<!-- corpus:NAME -->` comments. Edit them there, not here. The Knowledge Center (`/knowledge/`) and the blog (`/blog/`, with an RSS feed at `/blog/feed.xml`) come from the same corpus, one folder of `index.html` pages per document or post, using the page shell in `scripts/page-shell.mjs`. Shelves and posts come from the corpus manifest, so new ones need no change here. Each post ends with share links to each service's share page, plus Copy link and the device share sheet from `js/blog-share.js`, with no outside scripts.
+The case studies, service cards, products rows, about paragraphs, and contact facts are written in [neon1-corpus](https://github.com/neon1llc/neon1-corpus), where neon1's public words live, and copied into `index.html` between `<!-- corpus:NAME -->` comments. Edit them there, not here. The Knowledge Center (`/knowledge/`) and the blog (`/blog/`, with an RSS feed at `/blog/feed.xml`) come from the same corpus, one folder of `index.html` pages per document or post, using the page shell in `scripts/page-shell.mjs`. Shelves and posts come from the corpus manifest, so new ones need no change here. Each post ends with share links to each service's share page, plus Copy link and the device share sheet from `js/blog-share.js`, with no outside scripts.
 
 Every build reads the newest corpus release (the highest `vX.Y.Z` tag; `make corpus-tag` prints it). `make content` writes the blocks in `index.html`, `/knowledge/`, `/blog/`, the sitemap's blocks, and `/llms.txt`. The `/knowledge/` and `/blog/` folders are built, never committed, and the committed `index.html` blocks are only the last sync.
 

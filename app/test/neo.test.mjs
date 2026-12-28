@@ -163,8 +163,8 @@ test("the prompt carries the alternatives, evidence, capacity, and no-credential
 });
 
 test("the corpus Neo reads carries the alternatives page and the capability statement", () => {
-  assert.match(corpus, /# Where else to get help/);
-  assert.match(corpus, /Better than neon1 when/);
+  assert.match(corpus, /# Ways to get technology work done/);
+  assert.match(corpus, /A good fit when/);
   assert.match(corpus, /# Capability statement/);
   assert.match(corpus, /Permission-aware document assistant/);
 });

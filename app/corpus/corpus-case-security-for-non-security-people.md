@@ -12,7 +12,7 @@ Community education, 2025
 |---|---|
 | **The problem** | People knew they were exposed online, but not where to start. |
 | **The work** | Practical online safety sessions. |
-| **The results** | Educational, not certified training. |
+| **The results** | Steps people can apply themselves. |
 | **After handover** | Sessions for your group on request. |
 
 ## The problem
@@ -27,7 +27,7 @@ The sessions cover account security, fraud, home and business networks, privacy,
 
 ## The results
 
-These are educational sessions, not certified training or a formal security assessment.
+Practical online safety steps, for any level of experience.
 
 ## After handover
 

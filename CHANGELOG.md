@@ -5,6 +5,8 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Changed
+- Shorter answers that keep to the question, and the pages Neo reads refreshed.
+- A shorter README section on how Neo handles abuse.
 - A bot check that hangs is given up after 3 seconds, so the question still gets its answer.
 - The log says when a daily cap is reached.
 - Another site's page can't ask for a bot check challenge in a visitor's name.

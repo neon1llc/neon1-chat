@@ -13,7 +13,7 @@ Personal or volunteer work: Personal project, before neon1, 2025
 | **The problem** | Home technology needed to be easier to manage and secure. |
 | **The work** | Camera monitoring, network filtering, passwords, and stronger sign-in. |
 | **The results** | Easier to manage without giving up security. |
-| **After handover** | Not a client engagement. |
+| **After handover** | A personal project. |
 
 ## The problem
 
@@ -25,8 +25,8 @@ Before founding neon1 LLC, I helped my family improve home technology and accoun
 
 ## The results
 
-The goal was to make everyday technology easier to manage without sacrificing security.
+Everyday technology that is easier to manage, without giving up security.
 
 ## After handover
 
-This was a personal project, not a commercial client engagement.
+This was a personal project.

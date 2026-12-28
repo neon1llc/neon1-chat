@@ -13,7 +13,7 @@ Personal or volunteer work: Before neon1, 2025
 | **The problem** | Helping a school community make better use of technology. |
 | **The work** | Educational technology setup and online safety guidance. |
 | **The results** | It shaped neon1. |
-| **After handover** | Not a neon1 engagement. |
+| **After handover** | Before neon1. |
 
 ## The problem
 
@@ -29,4 +29,4 @@ That experience helped shape neon1: technology should be understandable, useful,
 
 ## After handover
 
-This was part of my experience before forming the company, not a commercial neon1 engagement. Schools and community groups can [contact neon1](../engagement/contact.md).
+Schools and community groups can [contact neon1](../engagement/contact.md).

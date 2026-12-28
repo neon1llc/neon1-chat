@@ -1,20 +1,31 @@
 # Capability statement (https://neon1.tech/knowledge/engagement/capabilities/)
 
-neon1 on one page for a buyer, partner, or procurement office: what it does, how it differs, work it has delivered, and the company's details.
+neon1 on one page for a buyer, partner, or procurement office.
 
-neon1 is an independent engineering and technology consulting practice run by Pradeep Tathineni, a cloud and AI engineer with more than eight years in cloud infrastructure, automation, and software delivery, and recent work in AI evaluation and operations. It assesses, designs, builds, integrates, and improves technology systems for businesses, technical teams, and individuals.
+**Summary**
+
+- Independent engineering and technology consulting, with more than eight years in cloud, automation, and software.
+- Scope, acceptance criteria, and price are agreed before work starts.
+- New York LLC, formed in July 2025, working remotely across the US.
+
+neon1 is an independent engineering and technology consulting practice run by Pradeep Tathineni, a cloud and AI engineer with more than eight years in cloud infrastructure, automation, and software delivery, with recent work in AI evaluation and operations.
 
 ## What neon1 does
 
-Seven services: [custom software](../guides/use-case-custom-software.md), [workflow automation](../guides/use-case-workflows.md), [cloud, DevOps, and AI](../guides/use-case-cloud.md), [modernization](../guides/use-case-modernization.md), [networks, connected devices, and IoT](../guides/use-case-networks.md), security [readiness](../guides/use-case-security-readiness.md) and [awareness](../guides/use-case-security-readiness.md#security-awareness) for any age or audience, and [general tech support](../guides/use-case-tech-support.md). Audit opinions come from independent auditors.
+- [Custom software](../guides/use-case-custom-software.md)
+- [Workflow automation](../guides/use-case-workflows.md)
+- [Cloud, DevOps, and AI](../guides/use-case-cloud.md)
+- [Modernization](../guides/use-case-modernization.md)
+- [Networks, connected devices, and IoT](../guides/use-case-networks.md)
+- Security [readiness](../guides/use-case-security-readiness.md) and [awareness](../guides/use-case-security-readiness.md#security-awareness)
+- [General tech support](../guides/use-case-tech-support.md)
 
 ## How engagements work
 
-- **Partners disclosed.** A partner on your project is named in its proposal, and a case study says when one took part.
 - **Defined scope.** Deliverables, acceptance criteria, and a price are agreed before work starts.
 - **Measured results.** Work is checked against agreed criteria, and a published figure says how it was measured.
-- **A person decides.** AI helps with research, polish, review, and building. Pradeep makes the decisions and approves every release ([how neon1 uses AI](../policies/ai-use.md)).
-- **Open code.** neon1's tools and this site are public on [GitHub](https://github.com/neon1llc). AWS CLIP and 1NEON are MIT and DeployOps is Apache-2.0. The site, Neo, the infrastructure, and the corpus tooling are source-available under FSL-1.1, and neon1's documents are CC BY-ND 4.0.
+- **Partners named.** A partner on your project is named in its proposal.
+- **Open code.** neon1's tools and this site are public on [GitHub](https://github.com/neon1llc).
 
 ## Delivered work and education
 
@@ -31,7 +42,7 @@ Seven services: [custom software](../guides/use-case-custom-software.md), [workf
 | | |
 |---|---|
 | **Legal name** | neon1 LLC, doing business as neon1 |
-| **Type** | Limited liability company, owner-operated small business |
+| **Type** | Limited liability company |
 | **Formed** | July 24, 2025, in New York |
 | **New York DOS ID** | 7668765, active ([state registration](../company/registration.md)) |
 | **Business address** | 418 Broadway, Ste R, Albany, NY 12207 |

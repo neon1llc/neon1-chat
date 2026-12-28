@@ -19,7 +19,7 @@ Microsoft 365 stays the source · Answers cite their document · Scored on 80 te
 
 ## The problem
 
-The firm's knowledge sat across Microsoft 365: policies, manuals, Word files, and PDFs. A routine lookup often meant asking a senior colleague. Drafts, old versions, and restricted files sat beside the right answer, so a plain chatbot would have been risky.
+The firm's knowledge sat across Microsoft 365: policies, manuals, Word files, and PDFs. A routine lookup often meant asking a senior colleague. Drafts, old versions, and restricted files sat beside the right answer.
 
 The ask: staff ask a normal question and get the approved answer with its source document.
 
@@ -41,7 +41,7 @@ I was the lead engineer, subcontracted to the firm that held the contract. We de
 | Answers fully supported by their source | under 80% | 90%+ |
 | Interruptions of senior staff per week | ~18 | ~7 |
 
-Measured on 80 representative questions, including ones it should refuse. A fast answer from the wrong document counted as a failure. Interruptions come from a staff survey. These results describe that test set, so each answer carries citations to check.
+Measured on 80 representative questions, including ones it should refuse. Interruptions come from a staff survey.
 
 > "The work helped quicken the direction that we were moving on for some time, working toward a completely centralized single cloud for our org, assets and products used. And using AI safely and intentionally. The knowledge base project was a push forward for us on both fronts."
 >
@@ -49,4 +49,4 @@ Measured on 80 representative questions, including ones it should refuse. A fast
 
 ## After handover
 
-Microsoft 365 stays the source of truth, and the index can be rebuilt from it. The firm decides which documents are approved and who sees them. Next is an MCP server over the same retrieval, so agents work under the same permissions.
+Microsoft 365 stays the source of truth. The firm decides which documents are approved and who sees them. Next is an MCP server over the same retrieval, so agents work under the same permissions.

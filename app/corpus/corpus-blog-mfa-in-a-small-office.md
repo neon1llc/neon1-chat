@@ -1,6 +1,6 @@
 # Turning on multi-factor authentication in a small office (https://neon1.tech/blog/mfa-in-a-small-office/)
 
-What the FBI's newest numbers on email compromise mean for a small office, which accounts to protect first, and how to roll out MFA without locking anyone out.
+Which accounts to protect first, and how to roll out MFA without locking anyone out.
 
 **Summary**
 
@@ -11,9 +11,17 @@ What the FBI's newest numbers on email compromise mean for a small office, which
 
 That's about 68 complaints a day, averaging roughly $123,000 each. It counts only the ones someone reported.
 
-Here's how one can go. The office manager at a four-person tax office, invented for this example, gets a page that looks exactly like the Microsoft 365 sign-in and types the password. Nothing seems wrong. For three weeks, someone else quietly reads the office mailbox. Then a client gets an email from the office's real address asking them to send their balance to a new bank account. It looks like every other email the office sends, because it came from the same mailbox.
+## How it happens
 
-A second proof at sign-in, called multi-factor authentication or MFA, makes a stolen password useless on its own. The strongest kinds would have refused the fake page outright. The FBI recommends MFA for webmail and remote access, and for tax and accounting offices the [FTC Safeguards Rule requires it](https://www.ecfr.gov/current/title-16/section-314.4), or an equally strong control approved in writing, for anyone who signs in to a system with client information. Filing season usually opens in late January, so the quiet weeks before it are the time to set this up.
+The office manager at a four-person tax office, invented for this example, gets a page that looks exactly like the Microsoft 365 sign-in and types the password. Nothing seems wrong.
+
+For three weeks, someone else quietly reads the office mailbox. Then a client gets an email from the office's real address asking them to send their balance to a new bank account. It looks like every other email the office sends, because it came from the same mailbox.
+
+## What a second step stops
+
+A second proof at sign-in, called multi-factor authentication or MFA, makes a stolen password useless on its own. The strongest kinds would have refused the fake page outright.
+
+The FBI recommends MFA for webmail and remote access, and for tax and accounting offices the [FTC Safeguards Rule requires it](https://www.ecfr.gov/current/title-16/section-314.4), or an equally strong control approved in writing, for anyone who signs in to a system with client information. Filing season usually opens in late January, so the quiet weeks before it are the time to set this up.
 
 ## Which accounts first
 

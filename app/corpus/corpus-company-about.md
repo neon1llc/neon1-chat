@@ -6,7 +6,7 @@ Who is behind neon1, the work so far, and how to start.
 
 - neon1 is Pradeep Tathineni's independent engineering and technology consulting practice, formed in New York in July 2025.
 - More than eight years as a cloud and DevOps engineer, mostly on AWS.
-- I take a few clients at a time, and publish client work only with permission.
+- Client work is published only with permission.
 
 ## Experience
 
@@ -18,13 +18,13 @@ I've spent more than eight years as a cloud and DevOps engineer, mostly on AWS. 
 
 Through neon1 I've [migrated a two-site business to AWS](../case-studies/two-offices-off-local-servers.md) and [integrated a business's operations and monitoring](../case-studies/one-view-of-the-shop.md). As a subcontractor, I built a [permission-aware document assistant](../case-studies/answers-in-seconds.md) and a [patient intake portal](../case-studies/intake-out-of-the-inbox.md). I publish client work only [with permission](../faq/working-with-neon1.md#publishing-client-work).
 
-I was consulting independently before I formed the LLC to give the practice a name. neon1 began with [work with a local school community](../company/history.md#where-neon1-started) and free help for people I already knew.
+neon1 began with [work with a local school community](../company/history.md#where-neon1-started).
 
 ## Current work
 
-What I publish builds on years of my own work, and AI now helps me research, polish, and review it. I make the decisions and approve every release. [How neon1 uses AI](../policies/ai-use.md) has the detail.
+AI helps me research, polish, and review what I publish. I make the decisions and approve every release. [How neon1 uses AI](../policies/ai-use.md) has the detail.
 
-I take a few clients at a time. When work calls for a better-suited third party, such as a contractor or specialist, I say so and can help source and vet the best options. See [when I work and what I cover](../faq/working-with-neon1.md), then [contact me](../engagement/contact.md).
+When work calls for a contractor or specialist, I can help source and vet the best options. To start, [contact me](../engagement/contact.md).
 
 ## More about neon1
 
@@ -32,4 +32,3 @@ I take a few clients at a time. When work calls for a better-suited third party,
 - [Capability statement](../engagement/capabilities.md): services, experience, and credentials on one page
 - [How neon1 is built](architecture.md): the systems behind this site and 1NEON
 - [How neon1 uses AI](../policies/ai-use.md): where AI helps and what stays a person's decision
-- [State registration](registration.md): the LLC's New York record

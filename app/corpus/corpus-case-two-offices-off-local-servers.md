@@ -36,4 +36,4 @@ Both offices moved to AWS without an application rewrite.
 
 ## After handover
 
-The technical lead runs it, with the architecture and operating steps written down. Bigger changes come only if reliability, capacity, or cost makes the case.
+The technical lead runs it, with the architecture and operating steps written down.

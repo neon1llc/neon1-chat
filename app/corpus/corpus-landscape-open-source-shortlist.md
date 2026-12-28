@@ -3,7 +3,7 @@
 The open-source projects neon1 looks at first for common small-business needs, what each is for, and what to check before relying on one.
 
 > [!warning] A shortlist, not a recommendation
-> Repositories, purpose, and licenses reviewed in November 2026. That's discovery, not a production test or security review. Open-source software still costs time to host, update, and back up. The [technology decisions](../standards/technology-decisions.md) standard explains how a tool earns its place.
+> Repositories, purpose, and licenses reviewed in November 2026. Open-source software still costs time to host, update, and back up. The [technology decisions](../standards/technology-decisions.md) standard explains how a tool earns its place.
 
 ## How to read this
 

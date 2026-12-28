@@ -1,6 +1,6 @@
 # Why I started neon1 (https://neon1.tech/blog/why-neon1/)
 
-Why neon1 exists, how I work, and how a 1NEON account lets you start whenever you have the time.
+Where neon1 came from, and what working with me is like.
 
 **Summary**
 
@@ -12,9 +12,13 @@ The hard part of most technology work is rarely one system. It's the place where
 
 I'm Pradeep. For more than eight years I've built and run cloud systems as an engineer, and the work I've learned the most from sat across those boundaries: integrations, migrations, AI that has to be measured, and networks that carry real equipment. neon1 is how I take that work on directly, for businesses, technical teams, and individuals.
 
-My seven [services](../engagement/index.md) run from custom software and workflow automation to security and general tech support. I work remotely across the US, and on site by arrangement. Outside the US, ask.
+My seven [services](../engagement/index.md) run from custom software and workflow automation to security and general tech support. I work remotely across the US, and on site by arrangement.
 
-Every project runs through [four phases](../engagement/process.md): Needs, Execute, Observe, and Normalize. I learn how the work gets done today, including what your own team already knows better than I do, before I suggest anything. Then you get one recommendation, or options when there's a real choice, and you decide. Sometimes the right option is a setting, a cleanup, or leaving something alone. When we're done, you have the documentation and the accounts, and everything stays yours.
+## How I work
+
+Every project runs through [four phases](../engagement/process.md): Needs, Execute, Observe, and Normalize. I learn how the work gets done today before I suggest anything.
+
+Then you get one recommendation, or options when there's a real choice, and you decide. When we're done, you have the documentation and the accounts, and everything stays yours.
 
 This blog carries answers to questions clients ask, like [what a federal security rule means for a tax office](tax-preparers-are-financial-institutions.md), why I run neon1 the way I do, and what building neon1 in the open has taught me.
 
@@ -22,7 +26,7 @@ This blog carries answers to questions clients ask, like [what a federal securit
 
 Anyone can open a [free 1NEON account](../guides/free-accounts.md), the portal where I run every client project, and outline what their projects need in their own words. From the account you can ask for an assessment of up to three projects, or book a call, and I'll have read what you wrote before we talk.
 
-The account holds up to 3 projects. You can invite two more editors and five viewers. Proposals and billing open once we agree to work together. An account left unchanged for 30 days is removed after a few reminders. To see the portal first, the [guided walkthrough](https://neon1.tech/1NEON/live) plays a made-up project in about three minutes.
+To see the portal first, the [guided walkthrough](https://neon1.tech/1NEON/live) plays a made-up project in about three minutes.
 
 ## Sources
 
