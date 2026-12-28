@@ -1,6 +1,12 @@
 # Services (https://neon1.tech/knowledge/engagement/services/)
 
-Seven services, from custom software and automation to networks, security, and tech support, each from a focused assessment to a complete implementation.
+What neon1 does, and how to start.
+
+**Summary**
+
+- Seven services, from custom software and automation to networks, security, and tech support.
+- You get the price in writing before work begins.
+- [Book a call](contact.md) or write it down in a [1NEON account](https://neon1.tech/1NEON/?signup=1).
 
 neon1 is an independent engineering and technology consulting practice. It assesses, designs, builds, integrates, and improves technology systems for businesses, technical teams, and individuals.
 

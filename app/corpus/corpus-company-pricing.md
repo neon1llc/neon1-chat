@@ -2,7 +2,7 @@
 
 How a neon1 project is priced: a first call, a written estimate for each piece of work, changes agreed first, approval before work starts, and payment.
 
-**The short version**
+**Summary**
 
 - Every piece of work is priced in writing before it starts: a first call, a written estimate with the hours behind it, changes agreed before they are added, and your approval to begin. Larger efforts are priced part by part. If the work takes fewer hours, you pay for fewer.
 

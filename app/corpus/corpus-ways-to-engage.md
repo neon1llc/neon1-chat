@@ -2,7 +2,7 @@
 
 Six ways to work with neon1, from a quick fix to ongoing care, with when each fits and where to start from wherever you are.
 
-**The short version**
+**Summary**
 
 - Start wherever you are: an idea, a half-built system, something live that keeps breaking, or a system that needs an owner. Every engagement is scoped and priced in writing before it starts.
 

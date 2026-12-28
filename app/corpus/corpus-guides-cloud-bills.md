@@ -2,7 +2,7 @@
 
 Budgets, alerts, and a monthly check that catch runaway cloud and AI spend before the invoice does, on AWS, Azure, or Google Cloud.
 
-**The short version**
+**Summary**
 
 - Set a monthly budget with alerts at half, most, and all of it, and turn on anomaly alerts.
 - Tag what each thing is for, and look at the bill monthly for anything nobody owns. [See the checklist](#check-it-monthly).

@@ -2,7 +2,7 @@
 
 What SPF, DKIM, and DMARC do, why Gmail and Outlook now expect them, and how to turn them on without losing your own mail.
 
-**The short version**
+**Summary**
 
 - Three DNS records prove your mail is really from you: SPF, DKIM, and DMARC.
 - Start DMARC in report-only mode, fix every service that sends as you, then move to quarantine and reject. [See the steps](#turn-it-on-safely).
