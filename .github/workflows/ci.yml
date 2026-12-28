@@ -25,6 +25,7 @@ jobs:
     # A name no other workflow uses, so branch rules can require exactly this check
     name: ci-app
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       # Actions are pinned to commit SHAs; the checkout keeps no token
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -45,6 +46,8 @@ jobs:
           [ "$top" = "$pkg" ] || { echo "::error::CHANGELOG.md says v$top but package.json says $pkg"; exit 1; }
           echo "release v$top"
       - run: npm ci
+      # A known serious flaw in anything that ships stops the change
+      - run: npm audit --omit=dev --audit-level=high
       # A mismatch against the bundle's pinned corpus ref blocks CI; today's content drift is advisory. A rollback to a release without the check (v0.5.0) skips it
       - name: Check Neo corpus bundle freshness
         run: npm run --if-present check:corpus
@@ -61,6 +64,7 @@ jobs:
     # A name no other workflow uses, so branch rules can require exactly this check
     name: ci-terraform
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -80,6 +84,7 @@ jobs:
     # A name no other workflow uses, so branch rules can require exactly this check
     name: ci-secrets
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

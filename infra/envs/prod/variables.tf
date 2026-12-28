@@ -1,6 +1,16 @@
 # infra/envs/prod/variables.tf - Inputs for the production assistant. Values are in terraform.tfvars; the module checks them.
 
 
+variable "expected_account_id" {
+  description = "The only AWS account this environment may change. No default, so a plan without it stops."
+  type        = string
+
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.expected_account_id))
+    error_message = "Use the 12-digit AWS account ID for this environment."
+  }
+}
+
 variable "env" {
   description = "Environment name, prod or dev."
   type        = string
