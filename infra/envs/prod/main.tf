@@ -14,6 +14,7 @@ module "chat" {
   credits_table          = var.credits_table
   model                  = var.model
   per_day                = var.per_day
+  per_day_unchecked      = var.per_day_unchecked
   budget_usd             = var.budget_usd
   concurrency            = var.concurrency
   origin_secret_previous = var.origin_secret_previous

@@ -41,6 +41,11 @@ variable "per_day" {
   type        = number
 }
 
+variable "per_day_unchecked" {
+  description = "Of the daily cap, how many questions may come without passing the bot check."
+  type        = number
+}
+
 variable "budget_usd" {
   description = "Monthly Bedrock spend that triggers an email, where alarms are on."
   type        = number
