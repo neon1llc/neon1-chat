@@ -123,7 +123,9 @@ Dev has its own copy, `neon1-chat-dev`, behind dev.neon1.tech, with its own stat
 scripts/deploy-dev.sh
 ```
 
-It refuses a checkout that doesn't contain what dev Neo runs (`scripts/dev-live.sh`); `--rollback` replaces it on purpose.
+First put the AWS account ID in `infra/envs/dev/private.auto.tfvars`, which Git ignores: `expected_account_id = "123456789012"`. A plan stops without it, and in any other account. A production apply by hand needs the same file in `infra/envs/prod`.
+
+The script refuses a checkout that doesn't contain what dev Neo runs (`scripts/dev-live.sh`); `--rollback` replaces it on purpose.
 
 The dev site reads `/neon1-chat/dev/api_domain` and `/neon1-chat/dev/origin_secret` (neon1-aws-core `edge-dev`). Prod has its own folder, values, and state, so a dev deploy can't reach it.
 
