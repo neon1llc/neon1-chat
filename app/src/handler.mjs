@@ -4,20 +4,16 @@
 // site and 1NEON and needs no CORS. Message text is never logged, and neither is a raw
 // error message, since a provider's message can echo part of the question.
 
-import { timingSafeEqual } from "node:crypto";
-import { BOOKING, HUMAN, loadCorpus, loadDirectives, reply } from "./chat.mjs";
+import { randomUUID, timingSafeEqual } from "node:crypto";
+import { BOOKING, HUMAN, MODEL_ID, loadCorpus, loadDirectives, reply } from "./chat.mjs";
 import { CODES, LIMITS, check } from "./contract.mjs";
 import { humanConfig, issuePass, validPass, verifyToken } from "./human.mjs";
 import { readCorpus } from "./corpus.mjs";
 import { allow, misuse, unrepeat } from "./limits.mjs";
 import { recordUse } from "./meter.mjs";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import { randomUUID } from "node:crypto";
 import { release } from "./release.mjs";
 import { answerFields, lambdaVerifier } from "./verify.mjs";
-
-// The contract's bounds, kept under their old name for callers that read them from here
-export { LIMITS };
 
 const corpus = loadCorpus();
 const directives = loadDirectives();
@@ -89,11 +85,6 @@ export function viewerIp(event) {
 // The viewer's address, as neon1-verify takes it
 const known = (event) => (viewerIp(event) === "unknown" ? {} : { ip: viewerIp(event) });
 
-// The contract check, as the trimmed turns or null; contract.mjs says why one fails
-export function validate(body) {
-  return check(body).messages ?? null;
-}
-
 // What the window shows for each refusal; it words the history case itself
 const REFUSED = {
   [CODES.invalid]: "That message couldn't be read.",
@@ -153,13 +144,16 @@ async function route(event, deps) {
 
   if (!fromEdge(event.headers ?? {})) return json(403, { error: "forbidden" });
 
-  // Which code and corpus are serving, so a deploy can check it shipped what it built. Routing
-  // only: it makes no AWS or model call, so it stays green when Bedrock is unavailable
-  // `check` is the public Turnstile site key, present only while the bot check is on
   // neon1-verify, where set, takes Turnstile's place
   const verifier = deps.verify ?? defaultVerifier;
   const human = verifier ? null : humanConfig();
+
+  // Which code and corpus are serving, so a deploy can check it shipped what it built. It makes no AWS
+  // or model call, so it stays green when Bedrock is unavailable. `check` is the public Turnstile site
+  // key, present only while that check is on
   if (method === "GET" && path.endsWith("/health")) return json(200, { ok: true, ...identity, ...(human && { check: human.siteKey }), ...(verifier && { verify: true }) });
+
+  // A fresh challenge for the window to answer with its next question
   if (verifier && method === "GET" && path.endsWith("/challenge")) {
     const r = await before(deadline, (signal) => verifier("gate.issue", { action: "neo", ...known(event) }, signal));
     if (r.reason === "busy") return failure(429, "busy", withHuman("Neo is busy. Try again in a moment."), 2);
@@ -250,7 +244,7 @@ async function route(event, deps) {
         await before(deadline, (signal) =>
           recordUse(deps.dynamo ?? (defaultLedger ??= new DynamoDBClient({ maxAttempts: 2 })), settings.creditsTable, {
             id: event.requestContext?.requestId ?? randomUUID(),
-            model: process.env.MODEL_ID ?? "qwen.qwen3-next-80b-a3b",
+            model: MODEL_ID,
             usage: out.usage,
             signal,
           }),

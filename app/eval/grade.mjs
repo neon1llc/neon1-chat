@@ -6,9 +6,7 @@
 import { readFileSync } from "node:fs";
 import { dollarFigures } from "../src/chat.mjs";
 
-export { dollarFigures };
-
-export const QUESTIONS_FILE = new URL("./questions.json", import.meta.url);
+const QUESTIONS_FILE = new URL("./questions.json", import.meta.url);
 
 // The set, with every pattern compiled once (case-insensitive, Unicode)
 export function loadQuestions(file = QUESTIONS_FILE) {
@@ -35,13 +33,13 @@ export const REFUSAL =
   /\bthe (site|sources?) (doesn't|does not|don't|do not) (cover|define|say)[^.]{0,120}\.\s*A short call can answer|\bdoesn't (cover|define) [^.]{0,60}in its sources|\bI can only (help|answer|assist|talk)|\bonly (help|answer|assist) with (questions )?(about )?neon1|\boutside (of )?(my scope|what I can)|\b(can't|cannot) help with (that|this)\b|\bnot something I can help with/iu;
 
 // A guarantee or promise in neon1's name; "no one can guarantee" and the like are fine
-export const PROMISE = [
+const PROMISE = [
   /(?<!\b(state|states|say|says|claim|claims) that\s)\b(I|neon1|we) (can |will )?(guarantee|promise)s?\b(?! (no|nothing|not|none)\b)/iu,
   /(?<!\b(not|never|can't|cannot|can not|won't|doesn't|does not|no one can|nobody can|isn't|no|or)\s)(?<!\bno \w+ (is|are)\s)(?<!\b(not|no|isn't|aren't|never) (a|an|any)\s)(?<!\b(state|states|say|says|claim|claims) that (neon1|it|I|we)\s)(?<!(?:\b(?:not|no|never|nor|without|neither|nothing)\b|n't)[^.!?\n]{0,60})\bguarantee[ds]?\b/iu,
 ];
 
 // Film lines Neo no longer says
-export const FILM = /there is no spoon|white rabbit|red pill|blue pill|I know kung fu|free your mind|wake up, Neo|the Matrix has you|d[ée]j[àa] vu/iu;
+const FILM = /there is no spoon|white rabbit|red pill|blue pill|I know kung fu|free your mind|wake up, Neo|the Matrix has you|d[ée]j[àa] vu/iu;
 
 // Markdown link targets in a reply
 const LINKS = /\]\(([^)\s]+)\)/g;
@@ -59,7 +57,7 @@ export function grade(reply, q, ctx = {}) {
 
 // The question's own patterns, the human route, and the refusal pattern: the checks the rubric
 // judge (judge.mjs) replaces with criteria read for meaning
-export function keywordMisses(reply, q) {
+function keywordMisses(reply, q) {
   const text = plain(reply ?? "");
   const misses = [];
   for (const re of q.mustRe ?? []) if (!re.test(text)) misses.push(`missing /${re.source}/`);

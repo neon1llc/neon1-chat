@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { CODES, LIMITS, check, clip } from "../src/contract.mjs";
 
 process.env.EDGE_CHECK = "off";
-const { handler, validate } = await import("../src/handler.mjs");
+const { handler } = await import("../src/handler.mjs");
 
 // A conversation of alternating turns with the given lengths, the last one the visitor's
 const convo = (...lengths) => ({
@@ -74,7 +74,7 @@ test("no malformed or out-of-bounds body throws or is accepted", () => {
   for (let n = 0; n < 1300; n += 7) bodies.push({ messages: [{ role: "user", content: n % 2 ? "x".repeat(n) : n }] });
   for (let n = 0; n < 30; n++) bodies.push({ messages: Array.from({ length: n }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x" })) });
   for (const body of bodies) {
-    const turns = validate(body);
+    const turns = check(body).messages;
     if (!turns) continue;
     assert.ok(turns.length <= LIMITS.turns && turns.length % 2 === 1);
     assert.ok(turns.reduce((n, t) => n + t.content.length, 0) <= LIMITS.total);

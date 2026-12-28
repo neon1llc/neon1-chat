@@ -38,7 +38,7 @@ export function readCorpus(dir = CORPUS_DIR) {
 
 // Directive documents say how Neo behaves (its character and rules), not facts about neon1, so
 // they go in the prompt's rules and never among the sources it answers from
-export const isDirective = (name) => name.startsWith("directive-");
+const isDirective = (name) => name.startsWith("directive-");
 
 // The text that goes in the prompt as SOURCES: each listed fact file, trimmed, in authority order
 export function loadCorpus(dir = CORPUS_DIR) {

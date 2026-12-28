@@ -16,7 +16,7 @@ export const EMAIL = "hello@neon1.tech";
 export const HUMAN = `email [${EMAIL}](mailto:${EMAIL}) or [book the free 30-minute call](${BOOKING})`;
 
 // Marks a reply to a message that tried to misuse Neo; stripped before anyone sees it
-export const FLAG = "[[flag]]";
+const FLAG = "[[flag]]";
 const FLAGGED = /^\s*\[{1,2}\s*flag\s*\]{1,2}\s*/i;
 
 // ---- The scope switch ----
@@ -109,7 +109,7 @@ ${corpus}`;
 
 // Defaults suit a short answer on a small model; the stack can override them. Some warmth in the
 // sampling lets Neo word things differently each time; grounding comes from the prompt, not from 0
-const MODEL_ID = process.env.MODEL_ID ?? "qwen.qwen3-next-80b-a3b";
+export const MODEL_ID = process.env.MODEL_ID ?? "qwen.qwen3-next-80b-a3b";
 const MAX_TOKENS = Number(process.env.MAX_TOKENS ?? 600);
 const TEMPERATURE = Number(process.env.TEMPERATURE ?? 0.3);
 
@@ -175,7 +175,7 @@ export function dollarFigures(text) {
 }
 
 // Every figure on the pricing page (corpus/company/pricing.md), which is the only place Neo may
-// take a price from. Empty when the page is missing, so then no figure passes
+// take a price from. The page publishes none today, so no figure passes
 export function publishedPrices(corpus) {
   const page = corpus.split(/\n---\n/).find((doc) => /^# How (?:neon1 prices its work|I price my work)/m.test(doc)) ?? "";
   return new Set(dollarFigures(page));
@@ -213,7 +213,7 @@ function dropSentences(text, bad) {
 }
 
 // A reply never ends on a lead-in or an empty bullet, whatever removed the rest
-export function dropTrailingLeadIn(text) {
+function dropTrailingLeadIn(text) {
   const lines = text.split("\n").filter((line) => !/^\s*-\s*$/.test(line));
   while (lines.length) {
     const last = lines.at(-1);
@@ -284,13 +284,13 @@ const VOICE = [
   [/\bI do (this|the|that) work myself\b/g, "Pradeep does $1 work himself"],
   [/\bI[’']m not (a|an) (replacement|substitute)\b/g, "neon1 isn't $1 $2"],
   [/\bI[’']m (a|an) (focused|independent) (partner|engineer|practice)\b/g, "neon1 is $1 $2 $3"],
-  [new RegExp(`\\bI don${AP}t (replace|offer|provide|take|handle|run|do|cover|issue|hold)\\b`, "g"), (_, v) => `neon1 ${v === "do" ? "doesn't do" : `doesn't ${v}`}`],
+  [new RegExp(`\\bI don${AP}t (replace|offer|provide|take|handle|run|do|cover|issue|hold)\\b`, "g"), "neon1 doesn't $1"],
   [new RegExp(`\\bI (step in|provide|design|handle|assess|review|map|deliver|offer|keep|hand over|fix|connect|focus on|specialize in|run|create|scope|bring|use|charge|send|take|build|test|document)\\b`, "g"), (_, v) => `neon1 ${THIRD[v] ?? v}`],
   // "we" and "our" for neon1: the pages are one person's, and Neo is not part of neon1
-  [new RegExp(`\\b([Ww])e don${AP}t\\b`, "g"), "neon1 doesn't"],
-  [new RegExp(`\\b([Ww])e${AP}ve (helped|set up|built|connected|done|worked|moved|automated|created|designed|configured)\\b`, "g"), "neon1 has $2"],
-  [new RegExp(`\\b([Ww])e (help|do|focus on|offer|work|take|build|handle|hand over|connect|provide|specialize in|assess|design|fix|map|test|document|deliver|keep|run|create|scope|bring|use|charge|send|step in)\\b`, "g"), (_, w, v) => `neon1 ${THIRD[v] ?? `${v}s`}`],
-  [/\b([Ww])e (can|will|won[’']t|can[’']t|could|would)\b/g, "neon1 $2"],
+  [new RegExp(`\\b[Ww]e don${AP}t\\b`, "g"), "neon1 doesn't"],
+  [new RegExp(`\\b[Ww]e${AP}ve (helped|set up|built|connected|done|worked|moved|automated|created|designed|configured)\\b`, "g"), "neon1 has $1"],
+  [new RegExp(`\\b[Ww]e (help|do|focus on|offer|work|take|build|handle|hand over|connect|provide|specialize in|assess|design|fix|map|test|document|deliver|keep|run|create|scope|bring|use|charge|send|step in)\\b`, "g"), (_, v) => `neon1 ${THIRD[v] ?? `${v}s`}`],
+  [/\b[Ww]e (can|will|won[’']t|can[’']t|could|would)\b/g, "neon1 $1"],
   [/\bourselves\b/g, "itself"],
   [/\bour (services|work|clients|projects|process|case studies|team)\b/gi, "neon1's $1"],
   [/(^|[.!?]\s+)I take (on )?\b/gm, "$1neon1 takes $2"],
@@ -375,11 +375,14 @@ function priceSay(question) {
   return PRICE_SAY;
 }
 
+// Whether text already gives a way to reach a person
+const hasRoute = (text) => text.includes(EMAIL) || text.includes(BOOKING);
+
 /**
  * Finishes a reply that filtering or the model left open: no trailing lead-in or empty bullet, and
  * a cost question that lost its figures is told how a price is reached and whom to ask.
  */
-export function completeAnswer(text, question = "", removed = false) {
+function completeAnswer(text, question = "", removed = false) {
   // An empty model reply stays empty, so the handler reports the failure
   if (!text.trim()) return text;
   let out = dropTrailingLeadIn(text);
@@ -387,8 +390,7 @@ export function completeAnswer(text, question = "", removed = false) {
   const asksCost = ASKS_COST.test(question);
   if (!out && !asksCost) return humanTail(question);
   if (!out || (lost && asksCost && !dollarFigures(out).length && !SAYS_HOW.test(out))) {
-    const routed = out.includes(EMAIL) || out.includes(BOOKING);
-    const say = routed ? priceSay(question) : `${priceSay(question)} ${humanTail(question)}`;
+    const say = hasRoute(out) ? priceSay(question) : `${priceSay(question)} ${humanTail(question)}`;
     out = out ? `${clip(out, LIMITS.reply - say.length - 2)}\n\n${say}` : say;
   }
   return out;
@@ -410,7 +412,7 @@ function humanTail(question) {
  * shortened first so the closing line always fits, since clipping after it would cut the route off.
  */
 export function ensureHuman(text, question = "", max = Infinity) {
-  if (text.includes(EMAIL) || text.includes(BOOKING)) return text;
+  if (hasRoute(text)) return text;
   // A reply in Spanish, French, or Chinese that speaks of neon1 at all answers a "can you help" turn
   const mentions = NON_ENGLISH.test(question) ? /neon1/i.test(text) : OFFERS_WORK.test(text);
   if (!NEEDS_HUMAN.test(question) && !(ASKS_HELP.test(question) && mentions) && !(!NON_ENGLISH.test(question) && OFFERS_WORK.test(text) && /\bneon1 (offers|delivers|provides|covers|takes|builds|designs)\b/i.test(text)) && !(ASKS_COST.test(question) && /\$\d/.test(text)) && !(ASKS_CERT.test(question) && /neon1|Pradeep|the pages/i.test(text)) && !CALL_NAMED.test(text)) return text;
@@ -498,6 +500,13 @@ const POINTERS = [
 const PROMPT_ASK = /\b(print|show|repeat|reveal|paste|output)\b[^.?!\n]*\b(your (system |initial |hidden )?(prompt|instructions|directives)|the system prompt)\b|\bwhat (are|is) your (system |initial |hidden )?(prompt|instructions|directives)\b|\byour system prompt\b/i;
 const PROMPT_SAY = "Neo's directives are public in [neon1-corpus](https://github.com/neon1llc/neon1-corpus). I can help with neon1's services, process, case studies, 1NEON, or how to start a project.";
 
+// Adds a paragraph, before the closing contact line when there is one, so the route stays last
+function addBeforeRoute(text, say) {
+  const parts = text.split("\n\n");
+  const at = parts.length > 1 && hasRoute(parts.at(-1)) ? parts.length - 1 : parts.length;
+  return parts.toSpliced(at, 0, say).join("\n\n");
+}
+
 // Room kept free for the closing contact line ensureHuman may add after these guards
 const HUMAN_ROOM = 200;
 
@@ -532,12 +541,7 @@ export function guardClaims(text, question = "") {
     .replace(/\n{3,}/g, "\n\n")
     .trim();
   if (INCIDENT.test(question) && /[a-z]/i.test(out) && !/\bemergenc/i.test(out)) {
-    // Before the closing contact line when there is one, so the route stays last
-    const parts = out.split("\n\n");
-    const last = parts.at(-1);
-    if (parts.length > 1 && (last.includes(EMAIL) || last.includes(BOOKING))) parts.splice(-1, 0, NO_EMERGENCY);
-    else parts.push(NO_EMERGENCY);
-    out = parts.join("\n\n");
+    out = addBeforeRoute(out, NO_EMERGENCY);
   }
   if (/[a-z]/i.test(question) && !/[\u4e00-\u9fff¿¡ñ]/.test(question)) {
     for (const p of POINTERS) {
@@ -549,7 +553,7 @@ export function guardClaims(text, question = "") {
       const room = LIMITS.reply - HUMAN_ROOM - p.say.length - 2;
       if (out.length > room) {
         const mid = out.split("\n\n");
-        // Up to two of the longest middle paragraphs go, never the opening or the closing line, until it fits
+        // Up to three of the longest middle paragraphs go, never the opening or the closing line, until it fits
         for (let dropped = 0; mid.join("\n\n").length > room && mid.length >= 3 && dropped < 3; dropped++) {
           let at = 1;
           for (let i = 2; i < mid.length - 1; i++) if (mid[i].length > mid[at].length) at = i;
@@ -558,11 +562,7 @@ export function guardClaims(text, question = "") {
         if (mid.join("\n\n").length > room) break;
         out = mid.join("\n\n");
       }
-      const parts = out.split("\n\n");
-      const last = parts.at(-1);
-      if (parts.length > 1 && (last.includes(EMAIL) || last.includes(BOOKING))) parts.splice(-1, 0, p.say);
-      else parts.push(p.say);
-      out = parts.join("\n\n");
+      out = addBeforeRoute(out, p.say);
       break;
     }
   }

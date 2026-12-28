@@ -113,12 +113,9 @@ function offline() {
       // The human route and the scope switch are always in the rules
       if (!system.includes("hello@neon1.tech") || !system.includes("calendly.com/book-neon1/initial")) problems.push("the human route is missing from the prompt");
       if (!/SCOPE: (general-help|neon1-only)/.test(system)) problems.push("the scope switch isn't named in the prompt");
-      if (req.system.some((b) => /^FIT:/.test(b.text ?? ""))) problems.push("a film-line note is still assembled");
       // The facts the expected answer depends on are in the sources the prompt carries
       for (const passage of q.support ?? []) if (!system.includes(passage)) problems.push(`"${passage}" isn't in the prompt's sources`);
     }
-    // The rules themselves can't be broken by a good reply: a written reply that only offers a human
-    // isn't graded here, but every pattern must at least compile, which loadQuestions already did
     if (problems.length) failed++;
     console.log(`${problems.length ? "FAIL" : "ok  "} [${q.group}] ${q.id}${problems.length ? `\n     ${problems.join("; ")}` : ""}`);
   }
