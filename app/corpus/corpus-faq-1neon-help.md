@@ -19,7 +19,7 @@ The portal where we run your projects together: what you need, the work, the res
 It's read only until the pause ends, and the sign-in screen gives the end time when there is one. Nothing is lost, and account dates move back by the length of the pause. An automatic charge that came due waits for neon1, then shows a new day with the usual notice.
 
 ### Can I try it first?
-- Yes, without signing in: the [guided walkthrough](https://neon1.tech/1NEON/live) (about three minutes; the full story takes 20), the [sample project](https://neon1.tech/1NEON/example), and the [interactive demo](https://neon1.tech/1NEON/demo/), where changes stay in your browser.
+- Yes, without signing in: the [guided walkthrough](https://neon1.tech/1NEON/live) (about four minutes; the full story takes 20), the [sample project](https://neon1.tech/1NEON/example), and the [interactive demo](https://neon1.tech/1NEON/demo/), where changes stay in your browser.
 - Short walkthroughs cover [sign-up to client](https://neon1.tech/1NEON/live?play=free), [invitations](https://neon1.tech/1NEON/live?play=invite), [passkeys](https://neon1.tech/1NEON/live?play=passkey), [authenticator apps](https://neon1.tech/1NEON/live?play=authenticator), [texts](https://neon1.tech/1NEON/live?play=texts), the [calendar](https://neon1.tech/1NEON/live?play=calendar), and [Neo's Project tab](https://neon1.tech/1NEON/live?play=trin).
 
 ### How do I get in?
@@ -30,6 +30,9 @@ Check spam or promotions, wait a minute, then choose **Send a new code**. A code
 
 ### How do I see where I'm signed in?
 Open your profile and find **Your devices**. Sign out one or all. A new browser emails you; choose **This wasn't me** to sign every device out and remove any sign-in method added in the last 7 days. After that, changes to agreements, payments, and people wait 24 hours, or until you use a passkey you added at least 7 days before.
+
+### Why was I signed out?
+1NEON signs you out after 14 days without use, or after 4 hours if **remember me** is off. A page left open doesn't count as use. Either way, a sign-in lasts 30 days at most.
 
 ### What do I do first in a new account?
 Outline up to three projects, then ask for an assessment under **Next step** on Home. **Get to know 1NEON** links to a sample project, a walkthrough, the demo, and these FAQs. [Watch it](https://neon1.tech/1NEON/live?play=free).
@@ -175,7 +178,7 @@ It keeps one file for the page, named for it. Save again and the same file is up
 Every file is virus-checked before anyone can download it and stays private to your organization.
 
 ### What can I upload?
-A free account holds up to 10 files, 25 MB each and 50 MB in all. A client account takes any file up to 100 MB. What not to upload is in the [terms of use](../policies/terms.md).
+A free account holds up to 10 files, 25 MB each and 50 MB in all. A client account takes files up to 100 MB: documents, pictures, audio, video, data files, and archives. Put anything else in a zip file. What not to upload is in the [terms of use](../policies/terms.md).
 
 ## People and access
 
@@ -206,6 +209,11 @@ A sign-in with your face, fingerprint, or device PIN instead of a code. It's phi
 
 ### How do I change my name or the look?
 Open your profile from the menu, under **Account**, to change your name, title, time zone, menu, or notifications. Most changes save by themselves. Settings, at the top of the menu, sets theme, light or dark, size, and motion. [Watch it](https://neon1.tech/1NEON/live?play=profile).
+### Can I get a copy of my data, or delete my account?
+- On your profile, under **Account**, **Download** saves your profile, devices, sign-ins, messages, and activity as one JSON file.
+- **Ask neon1** beside Delete your account sends the request. neon1 answers by email within 30 days and says what goes and what has to stay. Your organization keeps its projects.
+- An admin gets the organization's data from Settings, with **Download everything**.
+
 ### I lost my phone or my authenticator app.
 - You can still sign in with an emailed code.
 - Admin actions wait, and if you have a passkey, so do approvals, signatures, and payment changes.

@@ -18,7 +18,7 @@ Every [course](https://neon1.tech/bright/courses/), unit, worksheet, and lesson,
 
 ### What does signing in add?
 
-Saved levels and notes, quizzes, unit tests, course challenges, Review, and tutoring if you're taking it.
+Saved levels, a notebook with projects and a portfolio, quizzes, unit tests, course challenges, Review, and tutoring if you're taking it.
 
 ## Courses and practice
 
@@ -37,6 +37,14 @@ In Math, Electromagnetism, The invisible world, Robots, and Security, each skill
 ### Can I print a lesson's questions?
 
 Yes. Each unit with graded questions has a **Worksheet**.
+
+### Who can see my notebook?
+
+Only you, until you show something. Your tutor sees what you show them, and so does your parent if you're under 18. You can make it private again at any time.
+
+### What is a unit's project?
+
+One thing to make with what the unit taught: a few steps, things to have, and how to tell it's finished. A finished project can go in your portfolio with one line about what you can do now.
 
 ## Accounts and signing in
 
