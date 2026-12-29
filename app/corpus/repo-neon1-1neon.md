@@ -13,7 +13,7 @@ Fonts, colors, and the rain load from [neon1-site](https://github.com/neon1llc/n
 
 ## Run it locally
 
-Node 22.
+Node 24.
 
 ```bash
 npm install
@@ -31,7 +31,7 @@ Locally there's no sign-in. Pick a demo account instead.
 
 [dev.neon1.tech/1NEON](https://dev.neon1.tech/1NEON/) is a private copy behind dev.neon1.tech's sign-in. It runs `infra/envs/dev` with its own API, table, documents bucket, and sign-in pool on auth-dev.neon1.tech. Dev SMS is on (`texts_live` defaults to `true` there). A SecureString allowlist limits delivery to test numbers, and the AWS account is in the SMS sandbox, so only verified destinations receive. Dev runs no malware scan and keeps locked records one day.
 
-- **Deploys:** pushing the `dev` branch ships the functions and app in about a minute. `dev-sync` runs inside every production deploy, beside the release job: it merges main into `dev` and rebuilds the dev backend, so a dev failure shows red on the deploy run. Dev is never tagged. Changelog entries wait under `## Unreleased`, and each work branch goes to main on its own. To release, rename the entry to `## vX.Y.Z - date` and run `npm run bump -- X.Y.Z` so `package.json` matches in the same commit. The walkthroughs run in three shards, and a commit whose web app, packages, scripts, lockfile, config and workflows match a passing dev or main run (and the live site is the same version) skips them; anything else plays them all.
+- **Deploys:** pushing the `dev` branch ships the functions and app in about a minute. `dev-sync` runs inside every production deploy, beside the release job: it merges main into `dev` and rebuilds the dev backend, so a dev failure shows red on the deploy run. Dev is never tagged. Changelog entries wait under `## Unreleased`, and each work branch goes to main on its own. To release, rename the entry to `## vX.Y.Z - date` and run `npm run bump -- X.Y.Z` so `package.json` matches in the same commit. The walkthroughs run in six shards, and a commit whose web app, packages, scripts, lockfile, config and workflows match a passing dev or main run (and the live site is the same version) skips them; anything else plays them all.
 - **Data:** dev holds made-up data only. `AWS_PROFILE=neon1 npx tsx apps/api/src/dev-sample.ts --yes` empties dev's table and documents, then fills them with the fictional organizations, people (`.example` addresses), projects, invoices, and payments local development uses, plus one text file. Sign in again afterwards.
 - **MATRIS:** one made-up client on dev that covers every portal state, for sign-in testing by role. `AWS_PROFILE=neon1 npx tsx src/scripts/matris.ts --yes` from `apps/api` builds or resets it (run it again after `dev-sample.ts`). People, sign-ins, and coverage: [docs/matris.md](docs/matris.md).
 - **Payments:** dev takes Stripe test-mode keys only (`/1neon/dev/stripe/secret-key` and `/1neon/dev/stripe/webhook-secret` in SSM, a test-mode webhook to `https://dev.neon1.tech/1NEON/api/billing/stripe`). The webhook also needs `charge.dispute.created`, `charge.dispute.updated`, and `charge.dispute.closed` (chargebacks and bank returns, `apps/api/src/disputes.ts`). Cards, bank transfers, and webhooks work end to end with Stripe's test numbers. A live key on dev turns online payment off.
