@@ -16,6 +16,7 @@ make content    # write the case studies, questions, Knowledge Center, and blog 
 make serve      # http://localhost:8000
 make behavior   # the page driven in headless Chromium; needs Node's playwright package and its browser
 make perf       # the white rabbit's draw calls, triangles, and resources against their budget; same needs
+make idle       # what the moving backgrounds do on an untouched page: nothing while covered, paused, or hidden; same needs
 ```
 
 Run `make help` to list every target.
