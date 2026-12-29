@@ -6,6 +6,7 @@ Ten steps that stop most attacks on a small office, in the order to take them.
 
 - Start with a second sign-in step on email and admin accounts, tested backups, automatic updates, and a call-back rule for payment changes.
 - Then list your devices and accounts, close what nobody uses, and write down who to call. [See the ten steps](#the-ten-steps).
+- To see what each step stops, [find out which doors are open](#which-doors-are-open) in your office.
 
 Most attacks on small offices are not clever. They use a reused password, an unpatched laptop, or a convincing email about a payment. Ten steps close most of those doors.
 
@@ -23,6 +24,46 @@ Most attacks on small offices are not clever. They use a reused password, an unp
 | 8 | Protect your email domain with SPF, DKIM, and DMARC | Stops others sending email that looks like yours | [Stop others sending email as you](email-authentication.md) |
 | 9 | Turn on alerts for new sign-ins, forwarding rules, and large payments | Early warning turns a disaster into a fix | Your email and bank's security settings |
 | 10 | Write down who to call and what to do first | The first hour decides how bad it gets | [The first hour after something goes wrong](first-hour.md) |
+
+## Which doors are open?
+
+An attack needs several things to go its way. Each one is a door, and one of the ten steps shuts it. No door holds every time, so shut more than one.
+
+### A stolen password
+
+| What happens | What shuts the door |
+|---|---|
+| A password someone on your staff also used elsewhere leaks | Step 2: a password manager, so every account has its own |
+| Someone signs in to your email with it | Step 1: a second sign-in step |
+| They add a rule that hides replies, and read along for weeks | Step 9: an alert for new forwarding rules |
+| They write as your supplier, with a new account to pay | Step 5: a call to a number you already had |
+
+### A fake invoice
+
+| What happens | What shuts the door |
+|---|---|
+| An email arrives that seems to come from your own address | Step 8: SPF, DKIM, and DMARC on your domain |
+| It gives new bank details for a bill you expected | Step 5: a call to a number you already had |
+| The payment goes out on a busy Friday | Step 9: an alert for large payments |
+| The bank may still stop it, if you call right away | Step 10: who to call, written down |
+
+### Ransomware
+
+| What happens | What shuts the door |
+|---|---|
+| A laptop that missed its updates is broken into | Step 4: automatic updates |
+| They sign in as an admin with a stolen password | Step 1: a second sign-in step |
+| They lock your files, and every backup they can reach | Step 3: a copy kept offline, and a tested restore |
+| Work stops, and nobody knows who to call first | Step 10: who to call, written down |
+
+### A bad goodbye
+
+| What happens | What shuts the door |
+|---|---|
+| Someone leaves, and their sign-in still works next week | Step 7: accounts closed the same day |
+| They know the password everyone shares | Step 2: a password manager, and no shared sign-ins |
+| Only they could get in to the website's account | Step 6: a list of accounts and who has admin rights |
+| A forwarding rule still sends them your mail | Step 9: an alert for new forwarding rules |
 
 ## Check it monthly
 

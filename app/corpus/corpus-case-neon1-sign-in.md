@@ -6,7 +6,7 @@ One account for 1NEON and bright, and no password to steal.
 
 neon1 as its own client, 2026
 
-**0** passwords
+**0 passwords** · one account for 1NEON and bright
 
 | | In short |
 |---|---|

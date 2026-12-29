@@ -10,7 +10,7 @@ neon1 as its own client, 2026
 
 | | In short |
 |---|---|
-| **Needs** | Understand how public pages are used, with the visitor's choice. |
+| **Needs** | Understand how public pages are used, with a way to turn it off. |
 | **Execute** | neon1's own collector, checked in the page and again on the server. |
 | **Observe** | Live on the public website. |
 | **Normalize** | Records expire on their own. |
@@ -30,7 +30,7 @@ A project in [how neon1 runs itself](neon1-runs-itself.md). neon1 is the client.
 neon1 wrote [its own monitoring](../company/architecture.md#recording-a-visit) on AWS.
 
 - The page checks the visitor's choice, and the server checks it again before keeping anything.
-- Where the law calls for it, everything starts off.
+- It starts on, and anyone can turn it off. Where the law calls for it, it starts off and asks first.
 - A recording stops once someone types, pastes, or chooses a file.
 - Records expire on their own.
 
