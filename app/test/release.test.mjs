@@ -61,5 +61,5 @@ test("only a job that runs none of this repository's code can sign the build rec
 
 test("a rollback keeps every file its checks read that an earlier release doesn't have", () => {
   const kept = read(".github/workflows/release-control.yml").match(/KEEP_PATHS: "(.+)"/)[1].split(" ");
-  for (const f of ["infra", "scripts/check-infra.sh", ".tflint.hcl", ".trivyignore"]) assert.ok(kept.includes(f) && existsSync(new URL(`../../${f}`, import.meta.url)), f);
+  for (const f of ["infra", "scripts/check-infra.sh", ".tflint.hcl", ".trivyignore", "scripts/apply-stack.mjs", "scripts/deploy-prod.sh"]) assert.ok(kept.includes(f) && existsSync(new URL(`../../${f}`, import.meta.url)), f);
 });
