@@ -21,7 +21,7 @@ make idle       # what the moving backgrounds do on an untouched page: nothing w
 
 Run `make help` to list every target.
 
-A release version appears in the version meta of `index.html` and `tour.html`, the footer's link text, and the top `## vX.Y.Z` entry in `CHANGELOG.md`. `make release` (part of `make check`) fails if they disagree.
+A release version appears in the version meta of `index.html` and `tour.html`, `version.json`, the neon1-site row, the footer's link text, any literal `?v=`, and the top `## vX.Y.Z` entry in `CHANGELOG.md`. `make release` (part of `make check`) fails if they disagree.
 
 The asset check follows each page into its stylesheets and scripts, so a missing texture or module fails it. List a path a script builds at run time, like `` `/media/white-rabbit/tex/${name}.webp` ``, in `scripts/assets.json` with where its names come from. Every name it expands to must be a file.
 
@@ -44,7 +44,3 @@ Every build reads the newest corpus release (the highest `vX.Y.Z` tag; `make cor
 A corpus release reaches neon1.tech without a site change. The deploy workflow's watch runs every 15 minutes, or on demand from the Actions tab. It compares the newest corpus release with `/knowledge/corpus.json` on the live site. When they differ, it runs the same checks, browser tests, PDF printing, and release switch as a site deploy, built from `main` and that corpus release. The site's version and tags don't move, and `/knowledge/corpus.json` names the corpus release that's live.
 
 Everything is static HTML written at build time, so search engines, link previews, and readers without JavaScript get whole pages. Nothing on a page fetches corpus content at run time. `make static` (part of `make check`) fails if a page script references the corpus or GitHub.
-
-## Design
-
-`src/app/public/shared/neon1.css` is the parent of every neon1 surface, 1NEON included: one type scale, one spacing scale, and the shared components. [docs/DESIGN.md](docs/DESIGN.md) has the steps, the rules, and what they were built from. `make logic` fails on a text size written as a number.

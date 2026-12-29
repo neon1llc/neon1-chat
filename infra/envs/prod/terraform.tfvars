@@ -7,7 +7,7 @@ permissions_boundary = "neon1-boundary-chat"
 
 # Feature switches
 alarms             = true
-human_check        = true
+human_check        = false
 turnstile_site_key = ""
 credits_table      = ""
 
