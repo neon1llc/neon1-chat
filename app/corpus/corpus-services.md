@@ -30,20 +30,12 @@ A quick fix, an assessment, advisory work, a scoped project, a project in parts,
 
 ## Who keeps what
 
-| Service | You keep |
-|---|---|
-| Custom software | The source code, its repository, and the accounts it runs in |
-| Workflow automation | Your systems of record, accounts, data, and a runbook for each integration |
-| Cloud, DevOps, and AI | Repositories, infrastructure code, and production on-call |
-| Modernization | Your systems, data, and the record of what changed |
-| Networks, connected devices, and IoT | The equipment, its admin accounts, the network diagram, and the asset inventory |
-| Security readiness and awareness | Your controls, evidence, and risk decisions |
-| General tech support | Your devices, accounts, passwords, and a note of what changed |
+You keep the accounts, code, data, equipment, and documentation, whichever service it is.
 
-When work calls for a better-suited third party, such as a licensed trade, an auditor, or a penetration tester, neon1 says so and helps source and vet the best options, and the proposal defines their role. Where and when neon1 works is on the [contact page](contact.md).
+When work calls for a better-suited third party, such as a licensed trade, an auditor, or a penetration tester, neon1 helps source and vet the best options, and the proposal defines their role. Where and when neon1 works is on the [contact page](contact.md).
 
 ## Past work
 
 See [capabilities](capabilities.md) for delivered work, and the [case studies](https://neon1.tech/knowledge/#case-studies) for each project.
 
-[Book a call](contact.md) with the problem, the systems involved, and what a good result looks like. Or start with a [1NEON account](https://neon1.tech/1NEON/?signup=1) and write it down there.
+[Book a call](contact.md), or start with a [1NEON account](https://neon1.tech/1NEON/?signup=1).

@@ -1,6 +1,12 @@
 # Modernization (https://neon1.tech/knowledge/guides/use-case-modernization/)
 
-Greenfield, migrate, retrofit, upgrade, or repair: from a full redesign to a targeted fix, one approach or several.
+Five ways to renew an aging system, from a full redesign to a targeted repair.
+
+**Summary**
+
+- Worth doing when support is ending, costs keep rising, or only one person knows how the system works.
+- Only what earns the change is changed. What works stays as it is.
+- Every step is checked and has a way back.
 
 ## When it's worth doing
 

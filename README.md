@@ -1,6 +1,6 @@
 # neon1-chat
 
-Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers questions about neon1 from neon1's public pages and general technology questions as general information. When it can't answer, it offers Pradeep by email or a first call.
+Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers questions about neon1 from neon1's public pages and general technology questions as general information. When it can't answer, it offers neon1's email or a call by email or a first call.
 
 - `app/` is the function: `src/handler.mjs` (HTTP API), `src/chat.mjs` (prompt and model call), `src/limits.mjs` (caps and cooldowns), and `corpus/` (the public text Neo answers from, plus its directives). `app/eval/` is the prospect question set and its runner. It never ships.
 - `infra/modules/chat/` is the Terraform: a Lambda behind an HTTP API, a DynamoDB table of short-lived counters, a Bedrock budget alert, and two SSM parameters the neon1.tech distribution reads. `infra/envs/dev/` and `infra/envs/prod/` call it, each with its own state and its own values in `terraform.tfvars`.
@@ -8,7 +8,7 @@ Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers 
 
 ## How it stays grounded and cheap
 
-The whole corpus, every guide and blog post included (about 267,000 characters), goes in the system prompt with the rules (some 72,000 tokens in all), so there's no search index to run ([why not retrieval](docs/retrieval.md)). Qwen3 Next 80B on Amazon Bedrock writes the reply for about 1.1 cents a question at most (November prices of $0.14 per million input tokens and $1.20 per million output tokens, with no prompt caching). An earlier version of the eval picked it over gpt-oss-120b, Nova 2 Lite, Nemotron Super, DeepSeek V3.2, Kimi K2.5, and Mistral Large 3. It passed every case across repeated runs at about the price of gpt-oss-120b, which once repeated a planted price.
+The whole corpus, every guide and blog post included (about 267,000 characters), goes in the system prompt with the rules (some 72,000 tokens in all), so there's no search index to run ([why not retrieval](docs/retrieval.md)). Qwen3 Next 80B on Amazon Bedrock writes the reply, picked from seven models by the eval.
 
 To change models, update `chat_model_id` in the function's permissions boundary in neon1-aws-core (applied by hand), then `model` here. Replies sample at temperature 0.3: wording varies a little, and facts drift less than at 0.7. The prompt keeps them grounded. This app never logs or stores message text.
 
@@ -19,7 +19,7 @@ Neo's voice and standing directives live in [neon1-corpus](https://github.com/ne
 **Scope.** `SCOPE` in `app/src/chat.mjs` sets how far Neo goes beyond neon1's pages.
 
 - `general-help` (the default) answers general technology questions, such as how tools connect, security and compliance concepts, and cloud costs.
-- `neon1-only` keeps Neo to neon1's pages and sends other questions to Pradeep.
+- `neon1-only` keeps Neo to neon1's pages and sends other questions to neon1's email.
 
 Either way, facts about neon1 come only from the corpus. Neo gives no prices: the pricing page publishes none, and it explains how a price is set. Neo never commits neon1 to work, timelines, or outcomes.
 
@@ -28,14 +28,11 @@ Either way, facts about neon1 come only from the corpus. Neo gives no prices: th
 This follows the OWASP Top 10 for LLM applications. Every message is data, the prompt holds no secrets, the model has no tools, and every input and output is bounded. Limits escalate per visitor, the whole site is capped, and failures refuse the question.
 
 - **Output checks.** Links stay only when the corpus has them. Sentences with a dollar figure the pricing page doesn't publish are dropped. Replies are cut to the contract's length, and Markdown beyond links and lists is dropped.
-- **Cooldowns.** Limits count questions in DynamoDB before any model call: 6 a minute and 15 an hour per visitor, and 70 a day for the whole site. Each strike in a day earns a longer cooldown: 2 minutes, 10, an hour, then a day. A quiet day clears the strikes. Messages during a cooldown get no answer, and three tries is another strike. The daily cap is nobody's strike, and its refusal says to try again tomorrow and links the call booking. Other refusals say roughly how long to wait, never how many messages it took. They offer Pradeep by email and a first call, so a visitor on a network someone else tripped is never stuck.
-- **Repeats and misuse.** The same question three times in ten minutes is a strike; a try Neo failed to answer does not count. Messages under 15 characters, such as "thanks", never count. The model marks a reply to any message that tries to change its rules or role, asks it to pretend, or insults someone. General and off-topic questions aren't marked. The marker is removed before the visitor sees the reply, and every third marked message in an hour is a strike from the next message.
-- **Who counts as one visitor.** A salted hash of the IPv4 address, or of the IPv6 /64, since one home or phone gets a whole /64. The table never holds an address. A question's fingerprint lives ten minutes, and every item expires on its own. Strikes are logged by reason and level only.
-- **Concurrency.** At most 5 copies of the function run at once, and the HTTP API throttles the route to 5 requests a second.
-- **Budget.** A Bedrock budget emails at 80% (forecast) and 100% (actual) of its monthly amount. It's an alert, not a cap, and covers Bedrock only. Separately, the account stack emails on a daily Bedrock threshold and denies the admin user and the evaluation role past a monthly limit. This function isn't denied, so its own caps are what limit it: 70 questions a day, set from the measured cost of a question.
-- **Spend metering.** With `credits_table` set, each answered question appends one line to the shared credits ledger: kind `meter`, no amount, the tokens and cost in the line. Nobody is billed and no balance moves, and the line names no visitor. The admin's AI spend card reads it, so Neo's share is counted, not estimated from Bedrock's bill. A write that fails or runs past the request's deadline is logged by name and never delays or changes the answer. Empty (the default) turns it off.
+- **Cooldowns.** Questions are counted in DynamoDB before any model call, per visitor and for the whole site. Repeats and misuse earn a longer wait each time, and a quiet day clears it. Every refusal says roughly how long to wait and offers neon1's email or a call by email and a first call. The limits are set in `infra/variables.tf`.
+- **Misuse.** The model marks a reply to any message that tries to change its rules or role, asks it to pretend, or insults someone. General and off-topic questions aren't marked, and the visitor never sees the marker.
+- **Privacy.** A visitor is counted by a salted hash, never an address, and every item expires on its own. Strikes are logged by reason and level only.
+- **Budget.** Bedrock spending is capped by the question limits and watched by a budget alert. With `credits_table` set, each answered question also adds its tokens and cost to the shared credits ledger, with nothing about the visitor. A write that fails never delays or changes the answer.
 - **Fails closed.** If the counters can't be written, every question is refused.
-- **Not yet.** A web application firewall waits until there's client traffic to protect. An invisible [bot check](#bot-check) is built and off in production.
 
 ## The conversation contract
 
@@ -75,13 +72,13 @@ The corpus comes as one file, `chat.bundle.json` on the release, and each docume
 
 ## Operating it
 
-**Failures.** Every failure returns uncached JSON with a `code`, a `retry-after`, and words that offer Pradeep by email and a first call:
+**Failures.** Every failure returns uncached JSON with a `code`, a `retry-after`, and words that offer neon1's email by email and a first call:
 
 - 503 when the counters can't be written or the settings are invalid (the model isn't called), or when Bedrock throttles.
 - 504 when the 15-second request deadline passes.
 - 502 for any other model error.
 
-The function's own timeout is 20 seconds, and each AWS client retries at most once. Logs hold only an event name, an error's class name, and its HTTP status. Counting a flagged reply toward a cooldown is best effort. If it runs past the deadline, the answer is still returned and a `misuse_timeout` event is logged. Each question makes one model call. First person about neon1's work ("I can help", "we", "puedo ayudarte", 我们) is rewritten as "neon1" or "Pradeep" by fixed rules in `app/src/chat.mjs`, not by a second model call. The chat log line records `attempts: 1` with the answer's token usage.
+The function's own timeout is 20 seconds, and each AWS client retries at most once. Logs hold only an event name, an error's class name, and its HTTP status. Counting a flagged reply toward a cooldown is best effort. If it runs past the deadline, the answer is still returned and a `misuse_timeout` event is logged. Each question makes one model call. First person about neon1's work ("I can help", "we", "puedo ayudarte", 我们) is rewritten as "neon1" by fixed rules in `app/src/chat.mjs`, not by a second model call. The chat log line records `attempts: 1` with the answer's token usage.
 
 **Alarms.** Four CloudWatch alarms email the budget address through an SNS topic: failed answers (5 in 15 minutes), crashes or timeouts (3 in 15 minutes), throttles (5 in 15 minutes), and slow answers (the slowest 5% over 12 seconds for 15 minutes). A quiet period never alarms. Confirm the subscription email once after the first apply, or alerts won't arrive.
 

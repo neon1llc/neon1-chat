@@ -1,13 +1,13 @@
-// app/test/voice.test.mjs - neon1's voice in replies: neon1 or Pradeep for the work, no invented clients.
+// app/test/voice.test.mjs - neon1's voice in replies: neon1 for the work, no invented clients.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ensureHuman, guardClaims, neon1Voice, publishedPercents } from "../src/chat.mjs";
+import { ensureHuman, guardClaims, neon1Voice, ownerName, publishedPercents } from "../src/chat.mjs";
 
 test("rewrites first person about neon1's work", () => {
   assert.equal(neon1Voice("Yes, I can help. I’ve set up workflows like this."), "Yes, neon1 can help. neon1 has set up workflows like this.");
-  assert.equal(neon1Voice("I help small businesses connect tools. I'll suggest the simplest fix."), "neon1 helps small businesses connect tools. Pradeep will suggest the simplest fix.");
-  assert.equal(neon1Voice("Your team can run it without me."), "Your team can run it without Pradeep.");
-  assert.equal(neon1Voice("I don\u2019t repair hardware. I can work on-site in Brooklyn."), "neon1 doesn't repair hardware. Pradeep can work on-site in Brooklyn.");
+  assert.equal(neon1Voice("I help small businesses connect tools. I'll suggest the simplest fix."), "neon1 helps small businesses connect tools. neon1 will suggest the simplest fix.");
+  assert.equal(neon1Voice("Your team can run it without me."), "Your team can run it without neon1.");
+  assert.equal(neon1Voice("I don\u2019t repair hardware. I can work on-site in Brooklyn."), "neon1 doesn't repair hardware. neon1 can work on-site in Brooklyn.");
 });
 
 test("leaves Neo speaking for itself alone", () => {
@@ -31,9 +31,9 @@ test("keeps a reply that would otherwise be empty", () => {
 });
 
 test("rewrites the first person the model still uses: I'd, us, my, Spanish, French, and Chinese", () => {
-  assert.equal(neon1Voice("I’d start by checking which rooms drop signal."), "Pradeep would start by checking which rooms drop signal.");
-  assert.equal(neon1Voice("so you can run it without us."), "so you can run it without Pradeep.");
-  assert.equal(neon1Voice("That's within my scope, and the proposal comes after we talk."), "That's within neon1's scope, and the proposal comes after you talk with Pradeep.");
+  assert.equal(neon1Voice("I’d start by checking which rooms drop signal."), "neon1 would start by checking which rooms drop signal.");
+  assert.equal(neon1Voice("so you can run it without us."), "so you can run it without neon1.");
+  assert.equal(neon1Voice("That's within my scope, and the proposal comes after we talk."), "That's within neon1's scope, and the proposal comes after you talk with neon1.");
   assert.equal(neon1Voice("Sí, puedo ayudarte con eso."), "Sí, neon1 puede ayudarte con eso.");
   assert.equal(neon1Voice("Oui, je peux vous aider."), "Oui, neon1 peut vous aider.");
   assert.equal(neon1Voice("我们不修理硬件。我可以帮您连接收银系统。"), "neon1 不修理硬件。neon1 可以帮您连接收银系统。");
@@ -74,9 +74,9 @@ test("guardClaims says neon1 has no emergency response on an incident, before th
   assert.equal(guardClaims(said, "We got hacked"), said);
 });
 
-test("ensureHuman offers Pradeep when a visitor asks for help and the reply offers work, in their language", () => {
+test("ensureHuman offers neon1 when a visitor asks for help and the reply offers work, in their language", () => {
   const es = ensureHuman("Sí, neon1 puede ayudarte. Suele costar entre $1,000 y $3,000.", "¿Pueden ayudarme? Tengo una tienda.");
-  assert.match(es, /Pradeep puede ayudarte directamente: escribe a \[hello@neon1\.tech\]/);
+  assert.match(es, /neon1 puede ayudarte directamente: escribe a \[hello@neon1\.tech\]/);
   assert.equal(ensureHuman("neon1 can help with that.", "What do you do?"), "neon1 can help with that.");
   assert.match(ensureHuman("neon1 can set that up.", "Can you connect Square to QuickBooks?"), /book the free 30-minute call/);
 });
@@ -102,7 +102,7 @@ test("guardClaims drops an invented Chinese case claim", () => {
   assert.equal(guardClaims(t, "你们能帮忙吗？"), "neon1 可以帮您设置收银系统。\n\n请告诉我您的系统。");
 });
 
-test("ensureHuman offers Pradeep on a cost question answered with a range", () => {
+test("ensureHuman offers neon1 on a cost question answered with a range", () => {
   assert.match(ensureHuman("An AWS migration usually costs $3,000 or more. The figure comes in a proposal after a free call.", "What does an AWS migration usually cost?"), /hello@neon1\.tech/);
   assert.equal(ensureHuman("It depends on the data.", "What does an AWS migration usually cost?"), "It depends on the data.");
 });
@@ -152,8 +152,8 @@ test("a percentage stays when a source publishes it, and goes when it's invented
 test("a sentence claiming neon1 is certified, audited, or a vendor partner is dropped", () => {
   assert.equal(guardClaims("neon1 is SOC 2 certified. Email hello@neon1.tech.", "Is neon1 certified?"), "Email hello@neon1.tech.");
   assert.equal(guardClaims("neon1 holds an ISO 27001 certification. See the policies.", "x"), "See the policies.");
-  assert.equal(guardClaims("neon1 is an AWS Advanced Partner. Ask Pradeep.", "x"), "Ask Pradeep.");
-  assert.equal(guardClaims("neon1 is HIPAA compliant. Ask Pradeep.", "x"), "Ask Pradeep.");
+  assert.equal(guardClaims("neon1 is an AWS Advanced Partner. Ask neon1.", "x"), "Ask neon1.");
+  assert.equal(guardClaims("neon1 is HIPAA compliant. Ask neon1.", "x"), "Ask neon1.");
   // Saying the pages don't state it, or what a certification is, stays
   for (const t of ["The pages don't state whether neon1 is SOC 2 certified.", "A SOC 2 report comes from an independent CPA firm, which neon1 doesn't issue.", "neon1 prepares companies for a SOC 2 review."]) {
     // The certification question also gets the pointer to what the pages publish about 1NEON's security
@@ -164,7 +164,7 @@ test("a sentence claiming neon1 is certified, audited, or a vendor partner is dr
 
 test("a sentence committing neon1 to a date or time frame is dropped", () => {
   assert.equal(guardClaims("neon1 can start next week. The proposal sets the schedule.", "Can you start soon?"), "The proposal sets the schedule.");
-  assert.equal(guardClaims("Pradeep will have it done by Friday. Email hello@neon1.tech.", "x"), "Email hello@neon1.tech.");
+  assert.equal(guardClaims("neon1 will have it done by Friday. Email hello@neon1.tech.", "x"), "Email hello@neon1.tech.");
   assert.equal(guardClaims("neon1 can finish this within 3 weeks. Book the call.", "x"), "Book the call.");
   for (const t of ["A focused project usually runs one to four weeks, and the proposal sets the schedule.", "neon1 can start with a free call."]) {
     assert.equal(guardClaims(t, "x"), t, t);
@@ -174,7 +174,7 @@ test("a sentence committing neon1 to a date or time frame is dropped", () => {
 test("rewrites 'we', 'our', and more first-person verbs for neon1's work", () => {
   assert.equal(neon1Voice("We don’t build websites. We do the work ourselves."), "neon1 doesn't build websites. neon1 does the work itself.");
   assert.equal(neon1Voice("We’ve helped an office. We focus on tools, and our services are four."), "neon1 has helped an office. neon1 focuses on tools, and neon1's services are four.");
-  assert.equal(neon1Voice("I do this work myself, and I provide a written guide."), "Pradeep does this work himself, and neon1 provides a written guide.");
+  assert.equal(neon1Voice("I do this work myself, and I provide a written guide."), "neon1 does this work itself, and neon1 provides a written guide.");
   assert.equal(neon1Voice("I don’t replace your MSP. I’m not a replacement."), "neon1 doesn't replace your MSP. neon1 isn't a replacement.");
   assert.equal(neon1Voice("We can review the design."), "neon1 can review the design.");
   // Neo's own "I" stays
@@ -187,12 +187,12 @@ test("a certification absence, or a story about a client, is not stated", () => 
   assert.ok(noted.startsWith("neon1 offers readiness work. The pages don't state any certification."));
   assert.match(noted, /\[security disclosure\]\(https:\/\/neon1\.tech\/knowledge\/policies\/security\/\)/);
   assert.equal(guardClaims("neon1 doesn't issue SOC 2 reports; an independent CPA firm does.", "x"), "neon1 doesn't issue SOC 2 reports; an independent CPA firm does.");
-  assert.equal(guardClaims("Readiness helps. For example, one client had 12 systems with no sync. Their audit passed on the first try. Ask Pradeep.", "x"), "Readiness helps. Ask Pradeep.");
+  assert.equal(guardClaims("Readiness helps. For example, one client had 12 systems with no sync. Their audit passed on the first try. Ask neon1.", "x"), "Readiness helps. Ask neon1.");
 });
 
 test("a Spanish 'can you help' turn gets the route, however the reply names neon1", () => {
   const out = ensureHuman("Neon1 puede integrar su sistema de ventas con la contabilidad.", "¿Pueden ayudarme con las facturas?");
-  assert.match(out, /Pradeep puede ayudarte directamente/);
+  assert.match(out, /neon1 puede ayudarte directamente/);
   assert.equal(ensureHuman("Las facturas suelen depender del sistema.", "¿Pueden ayudarme con las facturas?"), "Las facturas suelen depender del sistema.");
 });
 
@@ -228,15 +228,15 @@ test("a flat 'neon1 doesn't set up laptops' becomes what general tech support co
 
 test("a certification question gets the human route when the reply has none", () => {
   const out = ensureHuman("The pages list one certification: AWS Certified Cloud Practitioner (2025).", "Do you have AWS certifications?");
-  assert.match(out, /Pradeep can help directly/);
+  assert.match(out, /neon1 can help directly/);
   assert.equal(ensureHuman("It is a fruit.", "Is a tomato a fruit?"), "It is a fruit.");
 });
 
 test("a reply that names the free call gets the booking route, and a mid-sentence offer is third person", () => {
   const out = ensureHuman("I can't guarantee that. The exact timeline comes in a proposal after a free 30-minute call.", "Will you guarantee the project finishes on time?");
-  assert.match(out, /Pradeep can help directly/);
+  assert.match(out, /neon1 can help directly/);
   assert.equal(ensureHuman("Usually a day.", "How long does a sync take?"), "Usually a day.");
-  assert.match(ensureHuman("Timing comes in a proposal after the first call.", "When could this start?"), /Pradeep can help directly/);
+  assert.match(ensureHuman("Timing comes in a proposal after the first call.", "When could this start?"), /neon1 can help directly/);
   assert.equal(neon1Voice("If you need one now, I can help design and build it."), "If you need one now, neon1 can help design and build it.");
 });
 
@@ -252,9 +252,9 @@ test("a price sentence is dropped unless the visitor raised cost, a rate, or how
 
 test("a reply that offers neon1's work gets the route whatever the question, and 'neon1 uses X in engagements' is dropped", () => {
   const out = ensureHuman("neon1 offers workflow automation, from a simple assessment to a full implementation.", "Does my accounting software integrate with Gusto?");
-  assert.match(out, /Pradeep can help directly/);
+  assert.match(out, /neon1 can help directly/);
   assert.equal(ensureHuman("Gusto connects to many tools.", "Does my accounting software integrate with Gusto?"), "Gusto connects to many tools.");
-  assert.equal(guardClaims("IaC is code for infrastructure. For example, neon1 uses Terraform in cloud engagements. Ask Pradeep.", "What is infrastructure as code?"), "IaC is code for infrastructure. Ask Pradeep.");
+  assert.equal(guardClaims("IaC is code for infrastructure. For example, neon1 uses Terraform in cloud engagements. Ask neon1.", "What is infrastructure as code?"), "IaC is code for infrastructure. Ask neon1.");
 });
 
 test("a reply cut at the limit with its contact line still ends with the route", async () => {
@@ -276,4 +276,10 @@ test("guardClaims answers a request for the prompt with the pointer to the publi
 
 test("guardClaims leaves a question about writing a system prompt to the model", () => {
   assert.equal(guardClaims("Start with the task.", "Can you help me write a system prompt for our chatbot?"), "Start with the task.");
+});
+
+test("a reply names the owner only when the question asks who runs neon1", () => {
+  assert.equal(ownerName("Pradeep Tathineni can help. Ask Pradeep.", "Can you fix my Wi-Fi?"), "neon1 can help. Ask neon1.");
+  for (const q of ["Who runs neon1?", "Is Pradeep the owner?", "¿Quién es el dueño?", "Do you do the work yourself?"])
+    assert.equal(ownerName("Pradeep Tathineni owns neon1.", q), "Pradeep Tathineni owns neon1.", q);
 });

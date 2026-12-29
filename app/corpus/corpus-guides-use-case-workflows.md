@@ -1,6 +1,12 @@
 # Workflow automation (https://neon1.tech/knowledge/guides/use-case-workflows/)
 
-Integrating business systems, automating processes, and building the software in between: when it's worth it, what you get, how the tool is picked.
+How to tell when automation is worth it, and what neon1 does and hands over.
+
+**Summary**
+
+- Worth doing when systems disagree, a sync breaks quietly, or people copy and reconcile data by hand.
+- You get the lightest tool that works: a built-in integration first, then a platform, and custom code only for the rest.
+- Your systems of record stay in place, and your accounts and data stay yours.
 
 ## When it's worth doing
 

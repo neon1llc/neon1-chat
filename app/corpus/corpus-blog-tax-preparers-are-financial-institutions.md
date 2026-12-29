@@ -12,7 +12,13 @@ A couple, invented for this example, has had their taxes done at the same small 
 
 Everything that return took sits in a preparer's client folder: Social Security numbers, income, prior returns, and the refund account.
 
-The Federal Trade Commission [names tax preparation services](https://www.ecfr.gov/current/title-16/section-314.2) as a "financial institution" under its [Safeguards Rule](https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know), whether you work alone at a kitchen table or run a ten-person firm. The Gramm-Leach-Bliley Act requires financial institutions to protect customers' personal information, and for most businesses outside banking the FTC enforces it through [16 CFR Part 314](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314). The FTC [rewrote the rule in 2021](https://www.federalregister.gov/documents/2021/12/09/2021-25736/standards-for-safeguarding-customer-information), mostly effective June 9, 2023, and a [later amendment](https://www.federalregister.gov/documents/2023/11/13/2023-24412/standards-for-safeguarding-customer-information) added a duty to report certain breaches, starting May 13, 2024.
+## Why the rule covers you
+
+The Federal Trade Commission [names tax preparation services](https://www.ecfr.gov/current/title-16/section-314.2) as a "financial institution" under its [Safeguards Rule](https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know), whether you work alone at a kitchen table or run a ten-person firm.
+
+The Gramm-Leach-Bliley Act requires financial institutions to protect customers' personal information, and for most businesses outside banking the FTC enforces it through [16 CFR Part 314](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314).
+
+The FTC [rewrote the rule in 2021](https://www.federalregister.gov/documents/2021/12/09/2021-25736/standards-for-safeguarding-customer-information), mostly effective June 9, 2023, and a [later amendment](https://www.federalregister.gov/documents/2023/11/13/2023-24412/standards-for-safeguarding-customer-information) added a duty to report certain breaches, starting May 13, 2024.
 
 ## What the rule asks for
 
@@ -39,11 +45,16 @@ Each time you apply for or renew your PTIN, [Form W-12](https://www.irs.gov/pub/
 
 ## The IP PIN gap
 
-The IRS's online tool for an [Identity Protection PIN](https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin), a six-digit number that helps stop someone else filing under a Social Security number, is offline from November 16, 2026, until mid-January 2027. Clients with a 2026 PIN should keep it with their tax records, since the IRS issues a new number each calendar year. Anyone seeking a 2027 PIN can request one through their IRS online account when the system returns. The IRS never calls, emails, or texts asking for an IP PIN, and clients share it with their preparer only when ready to file.
+The IRS's online tool for an [Identity Protection PIN](https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin), a six-digit number that helps stop someone else filing under a Social Security number, is offline from November 16, 2026, until mid-January 2027.
+
+- **Clients with a 2026 PIN** should keep it with their tax records, since the IRS issues a new number each calendar year.
+- **Anyone seeking a 2027 PIN** can request one through their IRS online account when the system returns.
+
+The IRS never calls, emails, or texts asking for an IP PIN, and clients share it with their preparer only when ready to file.
 
 ## What to get done before January
 
-It takes a few evenings. In your office, I'd go in this order:
+It takes a few evenings. A sensible order for your office:
 
 - [ ] Name your Qualified Individual, and write it down.
 - [ ] Fill in Publication 5708 with how your office works today, not how you wish it worked.
@@ -58,7 +69,7 @@ It takes a few evenings. In your office, I'd go in this order:
 
 ## Going further
 
-[Compliance basics for small businesses](../products/you-have-20-seconds-to-comply.md) and the [Phishing awareness session kit](../products/phish-out-of-water.md) are on GitHub, and you can use them without talking to me. I do this work for small offices: MFA, encryption and backups, the plan from Publication 5708, and the staff session. The first [30-minute call](https://calendly.com/book-neon1/initial) is free.
+[Compliance basics for small businesses](../products/you-have-20-seconds-to-comply.md) and the [Phishing awareness session kit](../products/phish-out-of-water.md) are on GitHub, and you can use them without talking to neon1. neon1 does this work for small offices: MFA, encryption and backups, the plan from Publication 5708, and the staff session. The first [30-minute call](https://calendly.com/book-neon1/initial) is free.
 
 ## Sources
 

@@ -10,18 +10,18 @@ Personal or volunteer work: Free work, before neon1, 2024 to 2025
 
 | | In short |
 |---|---|
-| **The problem** | People I knew had technology that was failing them, and no one to call. |
+| **The problem** | People nearby had technology that was failing them, and no one to call. |
 | **The work** | Monitoring, alerts, cloud records, lab rebuilds, point-of-sale, and bookkeeping. |
 | **The results** | Each one runs on its own, and the owners know how it works. |
-| **After handover** | Not client engagements. |
+| **After handover** | The owners run each one. |
 
 ## The problem
 
-Before I formed neon1 LLC, people I knew had technology that was failing them: a landline alert that no longer worked, records on paper, a lab where machines had died, a register that couldn't keep up. None of them had someone to call.
+Before neon1 LLC was formed, its founder helped people whose technology was failing them: a landline alert that no longer worked, records on paper, a lab where machines had died, a register that couldn't keep up.
 
 ## The work
 
-| When | Who | What I did |
+| When | Who | What was done |
 |---|---|---|
 | August 2024 | A farm, in a dry season | Soil moisture and pump monitoring across three crops |
 | September 2024 | A school tutoring program | Moved it online |
@@ -43,10 +43,10 @@ Before I formed neon1 LLC, people I knew had technology that was failing them: a
 
 ## The results
 
-Each setup runs without me, and the people who use it know how it works.
+Each setup runs on its own, and the people who use it know how it works.
 
 ## After handover
 
-The owners run each setup themselves and call when something new comes up. The same habits carry into neon1's paid work: use what's already there, add only what's missing, and explain it in plain words.
+The owners run each setup themselves.
 
 See also [where neon1 started](../company/history.md#where-neon1-started) and [home technology and account security](cameras-to-grandmas-email.md), and the [saga](../company/history.md).

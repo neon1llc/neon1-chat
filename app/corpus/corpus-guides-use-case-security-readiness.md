@@ -1,6 +1,12 @@
 # Security readiness and awareness (https://neon1.tech/knowledge/guides/use-case-security-readiness/)
 
-Assessing technical risk, strengthening controls, preparing for a security review or audit, and awareness sessions for teams and families: what you get and how the work runs.
+Getting ready for a security review or audit, and awareness sessions for teams and families.
+
+**Summary**
+
+- neon1 finds the gaps, fixes them with you, and gathers the evidence. An independent auditor gives the opinion.
+- Worth doing when a questionnaire or audit is coming, access has grown loose, or a restore was never tested.
+- Awareness sessions take about an hour and are hands-on.
 
 ## When it's worth doing
 
@@ -22,11 +28,16 @@ Assessing technical risk, strengthening controls, preparing for a security revie
 
 ## What you get
 
-Prioritized findings, a remediation plan, the changes made and verified, and evidence of the checks performed.
+- Prioritized findings and a remediation plan.
+- The changes, made and verified.
+- Evidence of the checks performed.
 
 ## Around the review
 
-neon1 gets you ready, and an independent auditor, such as a CPA firm for SOC 2, gives the opinion. A compliance platform such as Vanta, Drata, or Secureframe can carry ongoing evidence collection across many controls, and neon1 helps set it up. For a penetration test neon1 brings in a specialist and turns the findings into fixes. On a legal question about an obligation, neon1 works with your lawyer on the technical side. Work with health information starts once a [business associate agreement](../templates/business-associate-agreement.md) is signed.
+- **The audit opinion.** neon1 gets you ready, and an independent auditor, such as a CPA firm for SOC 2, gives the opinion.
+- **Ongoing evidence.** A compliance platform such as Vanta, Drata, or Secureframe can carry evidence collection across many controls, and neon1 helps set it up.
+- **Penetration tests.** neon1 brings in a specialist and turns the findings into fixes.
+- **Health information.** Work with it starts once a [business associate agreement](../templates/business-associate-agreement.md) is signed.
 
 ## Security awareness
 
@@ -36,7 +47,7 @@ neon1 gets you ready, and an independent auditor, such as a CPA firm for SOC 2, 
 - A busy season is coming, or a wider security project is under way.
 - A team, school, or family wants habits they can use the same day.
 
-The sessions are informational and hands-on, not certified training.
+The sessions are informational and hands-on.
 
 ### How a session runs
 

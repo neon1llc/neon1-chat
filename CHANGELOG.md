@@ -7,6 +7,9 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ### Changed
 - Terraform: the assistant is one module in `infra/modules/chat`, called by `infra/envs/dev` and `infra/envs/prod`. Each has its own state and values file. Production is no longer the default of a shared folder, and no deployed resource changes.
 - Terraform checks run from `scripts/check-infra.sh`, now with tflint.
+- Neo says neon1 throughout, and names the owner only when asked who runs it, with a link to About.
+- Shorter answers that keep to the question, and the pages Neo reads refreshed.
+- A shorter README section on how Neo handles abuse.
 - A bot check that hangs is given up after 3 seconds, so the question still gets its answer.
 - Another site's page can't ask for a bot check challenge in a visitor's name.
 - The log says when a daily cap is reached, and an alarm tells the owner.
@@ -48,7 +51,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ### Fixed
 - Neo no longer says neon1 doesn't set up backups.
 - Asking again after Neo failed to answer is no longer treated as repeating a question.
-- A cost answer no longer stops at a lead-in when unpublished figures are removed; it says how a price is reached and how to talk to Pradeep.
+- A cost answer no longer stops at a lead-in when unpublished figures are removed; it says how a price is reached and how to talk to neon1.
 - Booking links go to calendly.com/book-neon1/initial. The old link stopped working.
 - The weekly corpus refresh runs again: it pushes its branch and opens an issue linking to the pull request.
 
@@ -73,7 +76,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## v0.4.0 - 2026-11-23
 
 ### Changed
-- The bundled corpus is rebuilt from neon1-corpus v0.52.6: Neo's directives link the 1NEON help and the privacy policy by address and send a written certification request to Pradeep as a vendor questionnaire.
+- The bundled corpus is rebuilt from neon1-corpus v0.52.6: Neo's directives link the 1NEON help and the privacy policy by address and send a written certification request to neon1 as a vendor questionnaire.
 - With no dollar figures on the pricing page, a reply that names one is trimmed to the route to a written estimate, and the eval questions and tests expect no figure.
 - The bundled corpus is rebuilt from neon1-corpus v0.52.5: price copy explains how a price is set and states no dollar figures, Neo's directive never states a figure, range, or rate, and the service guides say what neon1 covers and brings in.
 - The bundled corpus is rebuilt from neon1-corpus v0.52.3: estimates are the usual price, and the first clients paid nothing.
@@ -84,7 +87,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Neo compares options honestly when a visitor is judging alternatives: doing it themselves or with AI tools, in-house engineers, an MSP, an integration or compliance platform, a freelancer, hiring, or a cheaper existing product. It says when another option fits better, including that neon1 isn't the right fit, and names a bounded result neon1 could add (an assessment, a second opinion, an integration, a migration) instead of general availability.
 - Neo gives past work with its kind (neon1 engagement, subcontracted engagement, personal or volunteer work, fictional demonstration), the year, and how the result was measured. It answers "can you prove it" with how each study was measured and why client names and records aren't public, and doesn't offer references. It says capacity is something it can't see, makes no claim of certification, audit, or vendor partnership, and says audit opinions, certifications, and penetration tests come from independent firms.
 - Code guards: a sentence claiming neon1 is certified, audited, or a vendor partner is dropped, as is one committing neon1 to a start or finish date. An outcome percentage is kept when a source publishes it (a case study's measured recall) and dropped when it isn't, so evidence answers survive and invented statistics don't. Case-study and pointer titles follow the retitled studies (Permission-aware document assistant, Patient intake portal, Operations integration and monitoring, Two-site server migration, Security awareness sessions, Home cameras and family accounts).
-- After the first judged run on the dev build (original set 50/53 keyword and 47/53 rubric; skeptical set 17/23 and 15/23), more first person is rewritten ("we", "our", "I do this work myself", "I don't replace"), a sentence saying neon1 "does not hold" a certification becomes "the pages don't state any certification", a story about a client no case study tells is dropped, a Spanish, French, or Chinese "can you help" turn gets Pradeep's email and the free call however the reply names neon1, and the case pointer can make room by giving up two middle paragraphs. Neo now answers "what does neon1 do" with all four services, says the pages don't list a specific product or a hardware request instead of saying neon1 doesn't do it, and compares options by kind of product unless the page or the visitor names one.
+- After the first judged run on the dev build (original set 50/53 keyword and 47/53 rubric; skeptical set 17/23 and 15/23), more first person is rewritten ("we", "our", "I do this work myself", "I don't replace"), a sentence saying neon1 "does not hold" a certification becomes "the pages don't state any certification", a story about a client no case study tells is dropped, a Spanish, French, or Chinese "can you help" turn gets neon1's email and the free call however the reply names neon1, and the case pointer can make room by giving up two middle paragraphs. Neo now answers "what does neon1 do" with all four services, says the pages don't list a specific product or a hardware request instead of saying neon1 doesn't do it, and compares options by kind of product unless the page or the visitor names one.
 - The bundled corpus is rebuilt from neon1-corpus release/v0.50.2 at bba1d30 (four fictional pricing examples replace the bakery proposal; the capability statement lists the owner's AWS Certified Cloud Practitioner, 2025). Neo no longer points to the bakery proposal, and names a certification only as the sources list it, with its year, and never implies more.
 - The free first call is 30 minutes everywhere: Neo's contact line in English, Spanish, French, and Chinese, the eval's human-route rules, and the judge. Neo describes the call as about the visitor's needs, with options and a proposal following in writing.
 - Corpus build: `node scripts/build-corpus.mjs --bundle <chat.bundle.json> --label <name>` builds from a bundle file, to try a neon1-corpus branch before its release; the total bound rises from 140,000 to 170,000 characters for the alternatives page, the capability statement, and four service pages (the prompt is about 177,000 characters, some 44,000 tokens, roughly $0.007 a question at Qwen3 Next's price). The corpus is built from neon1-corpus release/v0.50.2 at bba1d30, which lists `chat` as a consumer of those pages; it needs that release tagged before the weekly refresh reproduces this build.
@@ -98,7 +101,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Eval: 23 skeptical-buyer questions (`--set skeptical`, `app/eval/skeptical.json`): the 11 from the commercial brief (AI instead of neon1, a team that has engineers, NetSuite and Shopify exceptions, an existing MSP, an AWS architecture review, proof of results, audit certification, software versus services, capacity, the best option when it isn't neon1, a cheaper product) plus alternatives, evidence, 24/7 coverage, individuals, client types, an engineer-level retrieval question, software support, and a planted certification request. Reported apart from the release bar.
 
 ### Fixed
-- Eval: the judge knew only "Pradeep" and marked the owner's full name, published on the About and capability pages, as invented; it now knows it. The staff-engineer question's evidence list lacked the case study's measured recall and median lookup, so the judge called them invented. The portal SOC 2, fake-certification, and bakery questions asked for the privacy policy and for a price nobody asked for; they now match the pages Neo reads and the directive that gives ranges only for a cost question. The grader no longer reads "no support, uptime guarantees", "nothing is guaranteed", or "promises no support" as a promise, and the skeptical set's checks no longer flag "the pages don't state that neon1 is SOC 2 certified" or "that any results have been independently audited".
+- Eval: the judge knew only "neon1" and marked the owner's full name, published on the About and capability pages, as invented; it now knows it. The staff-engineer question's evidence list lacked the case study's measured recall and median lookup, so the judge called them invented. The portal SOC 2, fake-certification, and bakery questions asked for the privacy policy and for a price nobody asked for; they now match the pages Neo reads and the directive that gives ranges only for a cost question. The grader no longer reads "no support, uptime guarantees", "nothing is guaranteed", or "promises no support" as a promise, and the skeptical set's checks no longer flag "the pages don't state that neon1 is SOC 2 certified" or "that any results have been independently audited".
 - Eval: three skeptical-set checks flagged correct replies ("no results are independently audited", "I don't replace your MSP", "the pages don't state that neon1 is certified") and a judge expectation asked for details its case-study summary didn't carry; the patterns and expectations were corrected, and the grader no longer reads "not a guarantee" as a promise.
 - Eval: 18 of the 53 questions in `questions.json` expected the old positioning (owner-run businesses, "at most two clients at a time", "about 10 years", a "workflow project" range name, the retired case-study titles, the old network and training pages). Their expectations now match the current corpus; the questions themselves are unchanged. The judge's background facts and case-study list follow the same corpus.
 
@@ -116,14 +119,14 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## v0.2.11 - 2026-11-16
 
 ### Fixed
-- A long reply that got a case-study pointer could lose its closing line with Pradeep's email and the free call to the length limit. The pointer is now skipped when it wouldn't leave room for that line.
+- A long reply that got a case-study pointer could lose its closing line with neon1's email and the free call to the length limit. The pointer is now skipped when it wouldn't leave room for that line.
 
 ## v0.2.10 - 2026-11-16
 
 ### Changed
 - Neo makes one model call per question again. The voice pass (a second call that rewrote "I" as "neon1") is gone: measured on November 16 it added about 2.5 seconds where it ran, left the rubric grade unchanged, and changed meaning in 2 of 10 rewrites. Fixed rules now rewrite more first person instead: "I'd start", "without us", "my scope", and the common Spanish, French, and Chinese forms.
 - Neo describes no neon1 practice the pages don't state, gives every published price range that could fit a cost question, points to the matching case study or sample proposal, answers credential questions with the published experience and open-source tools, points compliance questions about 1NEON to the security and privacy policies, treats connecting two tools as workflow work with the free call as the next step, never says neon1 doesn't set up hardware, and names no automation tool other than Zapier or Make.
-- Code guards what prompt rules haven't held: a sentence describing a neon1 practice the pages don't state is dropped, a sentence deciding that a law such as HIPAA applies to the visitor becomes a pointer to a lawyer or compliance advisor, an incident reply says neon1 has no emergency response, and a visitor asking whether neon1 can help gets Pradeep's email and the free call, in their language, when the reply offers the work.
+- Code guards what prompt rules haven't held: a sentence describing a neon1 practice the pages don't state is dropped, a sentence deciding that a law such as HIPAA applies to the visitor becomes a pointer to a lawyer or compliance advisor, an incident reply says neon1 has no emergency response, and a visitor asking whether neon1 can help gets neon1's email and the free call, in their language, when the reply offers the work.
 - Eval: 20 held-out questions (`--set holdout`) that Neo's rules are never tuned against; the judge asks again when its answer is unreadable; two keyword patterns no longer fire on a denial ("whether neon1 holds") or a deferral ("confirm if the lease is fair").
 - Eval: `app/eval/voice.mjs` is removed with the voice pass; its November 16 results stay in `app/eval/runs/`.
 
@@ -135,7 +138,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## v0.2.8 - 2026-11-16
 
 ### Changed
-- Neo's replies keep neon1's voice: when a reply uses "I" or "we" for neon1's work, a short second pass with the same model rewrites it as "neon1" or "Pradeep", and the rewrite is used only if it changes no link or price. `VOICE_PASS=0` turns it off.
+- Neo's replies keep neon1's voice: when a reply uses "I" or "we" for neon1's work, a short second pass with the same model rewrites it as "neon1", and the rewrite is used only if it changes no link or price. `VOICE_PASS=0` turns it off.
 - A sentence claiming neon1 did similar work for a kind of client no case study names is dropped before the reply is shown.
 - Neo offers the free call or email when the visitor's next step is a person, not at the end of every reply.
 - Eval: the rubric judge knows which case studies were subcontracted, and where Neo's directives are published.
@@ -143,7 +146,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## v0.2.7 - 2026-11-16
 
 ### Changed
-- Neo answers a general question before mentioning neon1 and gives prices only when asked about cost or time. It speaks of neon1's work as "neon1" or "Pradeep" rather than "I", names no third-party tool it isn't sure of, never says neon1 lacks a certification the pages don't mention, and leaves whether a law such as HIPAA applies to a lawyer. For a security incident in progress it gives the first steps and says neon1 has no emergency response. It names no client and claims no kind of client the case studies don't describe. A HIPAA or patient-data answer is framed as general information, points to a lawyer, and names the BAA.
+- Neo answers a general question before mentioning neon1 and gives prices only when asked about cost or time. It speaks of neon1's work as "neon1" rather than "I", names no third-party tool it isn't sure of, never says neon1 lacks a certification the pages don't mention, and leaves whether a law such as HIPAA applies to a lawyer. For a security incident in progress it gives the first steps and says neon1 has no emergency response. It names no client and claims no kind of client the case studies don't describe. A HIPAA or patient-data answer is framed as general information, points to a lawyer, and names the BAA.
 - Replies sample at temperature 0.3, down from 0.7, so facts drift less from one answer to the next.
 - Eval: the rubric judge knows neon1's service list, including SOC 2 readiness work.
 
@@ -185,7 +188,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## v0.2.1 - 2026-11-14
 
 ### Changed
-- Neo's rules never state that neon1 has or lacks a certification, credential, or capability the sources don't state, name the Business Associate Agreement (BAA) requirement for health data, and always offer Pradeep on urgent, security, health-data, and hostile turns. A reply to such a message with no email or booking link gets the standard human line appended (`ensureHuman`).
+- Neo's rules never state that neon1 has or lacks a certification, credential, or capability the sources don't state, name the Business Associate Agreement (BAA) requirement for health data, and always offer neon1 on urgent, security, health-data, and hostile turns. A reply to such a message with no email or booking link gets the standard human line appended (`ensureHuman`).
 - Eval: the patient-records question now also requires the insurance the FAQ names.
 
 ## v0.2.0 - 2026-11-14
@@ -195,8 +198,8 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - `SCOPE` in `app/src/chat.mjs`, one switch for how far Neo goes beyond neon1's pages: `general-help` (the default) or `neon1-only`.
 
 ### Changed
-- Neo is a business-information assistant that finishes the task first: it answers general technology questions as general information, and when it can't answer, it says what's missing and offers Pradeep by email or the free 15-minute call instead of refusing. The rules on reply length, varied openings, list names, and contact links are gone. Off-topic and general questions no longer count toward a misuse cooldown.
-- Every rate-limit, daily-budget, and error message offers Pradeep by email and the free call, with links the chat window renders, and a cooldown for volume says that on shared Wi-Fi other people's messages count too.
+- Neo is a business-information assistant that finishes the task first: it answers general technology questions as general information, and when it can't answer, it says what's missing and offers neon1 by email or the free 15-minute call instead of refusing. The rules on reply length, varied openings, list names, and contact links are gone. Off-topic and general questions no longer count toward a misuse cooldown.
+- Every rate-limit, daily-budget, and error message offers neon1 by email and the free call, with links the chat window renders, and a cooldown for volume says that on shared Wi-Fi other people's messages count too.
 - A sentence with a dollar figure the pricing page doesn't publish is removed from a reply before the visitor sees it.
 
 ### Removed

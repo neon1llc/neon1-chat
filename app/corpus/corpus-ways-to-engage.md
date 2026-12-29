@@ -1,12 +1,14 @@
 # Ways to engage (https://neon1.tech/knowledge/engagement/ways-to-engage/)
 
-Six ways to work with neon1, from a quick fix to ongoing care, with when each fits and where to start from wherever you are.
+Six ways to work with neon1, and when each one fits.
 
 **Summary**
 
-- Start wherever you are: an idea, a half-built system, something live that keeps breaking, or a system that needs an owner. Every engagement is scoped and priced in writing before it starts.
+- For one small problem, ask for a quick fix. To learn what you have or need first, ask for an assessment.
+- For a defined result, choose a project. Larger work is split into parts.
+- For a system that needs looking after, choose ongoing care.
 
-Every engagement starts with a [first call](contact.md) and is scoped and priced in writing before work begins. [Pricing](pricing.md) explains how.
+Every engagement starts with a [first call](contact.md) and is scoped and priced in writing before work begins.
 
 ## Start wherever you are
 
@@ -37,7 +39,6 @@ Choose it when:
 
 - You need to know what you have before deciding what to build.
 - A review, renewal, or audit is coming and you want the gaps first.
-- Two people on your team disagree about the state of a system.
 
 ### Advisory
 
@@ -64,7 +65,7 @@ Larger work split into parts. Each part is a self-contained piece of up to about
 
 Choose it when:
 
-- The whole effort is too large or too uncertain to price at once.
+- The whole effort is too large to price at once.
 - You want a working result, and a point to stop or change course, at the end of every part.
 
 ### Ongoing care
@@ -78,6 +79,6 @@ Choose it when:
 
 ## How each is priced
 
-A [quick fix](pricing.md#quick-fixes) gets one quote, a capped estimate or a fixed price, with nothing paid up front. Assessments, advisory work, and scoped projects are each priced as an estimate. A project in parts is priced part by part. Ongoing care is monthly. A proposal makes one recommendation, or sets out options when there's a real choice.
+A [quick fix](pricing.md#quick-fixes) gets one quote. Assessments, advisory work, and scoped projects each get an estimate, a project in parts is priced part by part, and ongoing care is monthly. [Pricing](pricing.md) has the detail.
 
-You can also outline a project in a [1NEON account](../guides/free-accounts.md) and ask for its initial assessment: a written read, with a likely approach and the first questions to settle. It's lighter than the paid assessment above.
+An assessment asked for from a [1NEON account](../guides/free-accounts.md) is free and lighter: a written read of your outline, with a likely approach and the first questions to settle.

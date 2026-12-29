@@ -13,10 +13,6 @@ Incident response training for small businesses: a runbook, playbooks, tabletop 
 - **Notification rules:** example deadlines from named U.S. federal and New York rules, including the FTC Safeguards Rule, HIPAA, Regulation S-P, 23 NYCRR 500, and New York's 30-day breach notice, each linked to the rule's text.
 - **Licenses:** code under MIT, written material under CC BY-SA 4.0, and the names reserved.
 
-## Current limits
-
-Notification rules cover U.S. federal requirements and New York. Other states are linked through the NCSL list rather than summarized. Requirements vary by jurisdiction, sector, and contract.
-
 ## Next step
 
 For a tabletop exercise run with your team, [contact neon1](../engagement/contact.md). For SOC 2 evidence built on the same records, see [SOC 2 readiness, step by step](soc-it-2-me.md).

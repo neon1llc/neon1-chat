@@ -1,6 +1,12 @@
 # Custom software (https://neon1.tech/knowledge/guides/use-case-custom-software/)
 
-Web apps, portals, internal tools, APIs, and services for needs off-the-shelf software doesn't meet: when to build, what you get, what you keep.
+When building your own software is worth it, what you get, and what it takes from you.
+
+**Summary**
+
+- Build when no product fits, or the closest one needs constant workarounds. A product, a setting, or an automation is checked first.
+- You own the code, the accounts, and the data.
+- Plan for someone who knows the work, real examples, and time to try it at each milestone.
 
 ## When it's worth building
 
@@ -20,7 +26,7 @@ Web apps, portals, internal tools, APIs, and services for needs off-the-shelf so
 
 ## What you get
 
-- A short requirements and design record that says what the software does and what it doesn't.
+- A short requirements and design record.
 - The working application in your accounts, with its source code in your repository.
 - Tests against the agreed acceptance criteria, including failure cases.
 - Release, monitoring, and recovery steps written down for whoever runs it next.
@@ -34,6 +40,6 @@ Web apps, portals, internal tools, APIs, and services for needs off-the-shelf so
 
 ## Build only what's needed
 
-A product, a configuration change, or an [automation](use-case-workflows.md) is checked first, because that usually costs less to own. When building is right, neon1 chooses common, well-supported tools, so the code stays maintainable by you or another developer. You own the code, the accounts, and the data.
+A product, a configuration change, or an [automation](use-case-workflows.md) is checked first. When building is right, neon1 chooses common, well-supported tools, so the code stays maintainable by you or another developer. You own the code, the accounts, and the data.
 
 [Book a call](../engagement/contact.md) with what the software needs to do and who will use it.

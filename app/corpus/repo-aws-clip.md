@@ -4,9 +4,7 @@
 
 AWS CLIP (AWS CLI Plus) sits in front of AWS CLI v2 for multi-profile work. It finds your profiles, logs in through each profile's own path, checks the active account and principal, and confirms risky commands against the account you expect. For one-off work, use `aws` directly.
 
-**Status:** v0.x, early software. Tests run against a fake AWS CLI and never contact AWS. I've only used it on my own machines.
-
-**Not access control.** Anyone with a shell can run `aws` directly. Real limits belong in IAM, permission boundaries, and service control policies.
+AWS CLIP is a safety prompt, not access control. Limits belong in IAM, permission boundaries, and service control policies. Commands may change before v1.0.
 
 ## Where it fits
 
@@ -50,7 +48,7 @@ Then confirm that AWS CLI v2 is on `PATH` and run:
 aws-clip doctor
 ```
 
-Release binaries are provided for Linux and macOS on amd64 and arm64. Windows amd64 is supported through `go install`; prebuilt Windows binaries are not provided. CI tests Go 1.26 and 1.27 on Linux, macOS, and Windows.
+Release binaries are provided for Linux and macOS on amd64 and arm64. Windows amd64 is supported through `go install`; prebuilt Windows binaries are not provided. CI tests Go 1.26 and 1.27 on Linux and Windows, and 1.27 on macOS, for every change. Both run on macOS before a release.
 
 Or build from a clone:
 

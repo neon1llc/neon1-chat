@@ -57,7 +57,7 @@ const failure = (statusCode, code, error, retry) =>
 
 // Whenever Neo can't answer (limited, out of budget, or failing), the words say how to reach a
 // person now. The window renders the Markdown links (neon1-site shared/chat.js)
-export const withHuman = (text) => `${text} Pradeep can help directly: ${HUMAN}.`;
+export const withHuman = (text) => `${text} neon1 can help directly: ${HUMAN}.`;
 
 // Only an error's class name and HTTP status are ever logged
 const logError = (event, err) =>
