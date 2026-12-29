@@ -10,6 +10,7 @@
 #        .github/release.sh offer <code> <changes>         prints the approval and what it covers; <changes> counts AWS settings changed
 #        .github/release.sh approved <approval>            stops unless it's a finished plan of this commit; sets run= and code=
 #        .github/release.sh publish                        tags the version and publishes its notes
+#        .github/release.sh sync [deploy]                  merges main into dev; with deploy, starts dev's own deploy when that changed its files
 # Needs GH_TOKEN and GitHub Actions' own variables. The same file in every neon1 repository that deploys: change all of them together.
 set -euo pipefail
 
@@ -95,9 +96,22 @@ publish() {
     || echo "::warning::$version has no release notes yet"
 }
 
+# Dev always holds what production runs, a fix made straight on main too. Merged, never forced. A push made with this workflow's
+# token starts nothing, so dev's deploy is started here
+sync() {
+  local merged before after
+  merged=$(gh api "$repo/merges" -f base=dev -f head="$sha" -f commit_message="Merge main into dev" --jq '[.sha, .parents[0].sha] | join(" ")') \
+    || stop "Production is live, but main could not be merged into dev. Merge it by hand"
+  if [ -z "$merged" ]; then echo "dev already has main"; return; fi
+  before=$(gh api "$repo/commits/${merged#* }" --jq .commit.tree.sha)
+  after=$(gh api "$repo/commits/${merged% *}" --jq .commit.tree.sha)
+  echo "main is merged into dev" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  if [ "${1:-}" = deploy ] && [ "$before" != "$after" ]; then gh workflow run deploy.yml -R "$GITHUB_REPOSITORY" --ref dev; fi
+}
+
 command="${1:-}"; shift || true
 case "$command" in
   version) on_newest_main; version "$@" ;;
-  files | offer | approved | publish) "$command" "$@" ;;
-  *) echo "Usage: .github/release.sh version|files|offer|approved|publish" >&2; exit 2 ;;
+  files | offer | approved | publish | sync) "$command" "$@" ;;
+  *) echo "Usage: .github/release.sh version|files|offer|approved|publish|sync" >&2; exit 2 ;;
 esac

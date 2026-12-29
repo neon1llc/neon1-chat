@@ -17,6 +17,8 @@ case "$2" in
   */commits/main) echo "$HEAD_OF_MAIN" ;;
   */actions/runs/*) echo "$RUN" ;;
   */git/tags) echo tag-object ;;
+  */merges) if [ "${MERGE:-}" = conflict ]; then exit 1; fi; echo "${MERGE:-}" ;;
+  */commits/*) echo "tree-of-${2##*/}" | sed 's/-same$//' ;;
   view) exit 1 ;;
 esac
 G
@@ -71,3 +73,11 @@ grep -q "git/refs -f ref=refs/tags/v1.1.0 -f sha=tag-object" "$CALLS" || fail "t
 if ! grep -q "Released 2026-12-29" "$CALLS" || ! grep -q -- "- New" "$CALLS" || grep -q -- "- First" "$CALLS"; then fail "the notes are this version's"; fi
 : > "$CALLS"; yes "a restored release keeps its tag" TAGS="v1.1.0 bbb" "$r" publish
 if grep -q "git/refs" "$CALLS"; then fail "a tag was moved"; fi
+
+: > "$CALLS"; yes "a dev that already has main is left alone" "$r" sync deploy
+if grep -q "workflow run" "$CALLS"; then fail "nothing is deployed"; fi
+: > "$CALLS"; yes "main is merged into dev" MERGE="new old" "$r" sync deploy
+grep -q "workflow run deploy.yml -R neon1llc/x --ref dev" "$CALLS" || fail "and dev deploys it"
+: > "$CALLS"; yes "a merge that changes no file starts no deploy" MERGE="new new-same" "$r" sync deploy
+if grep -q "workflow run" "$CALLS"; then fail "nothing is deployed"; fi
+no "a merge that conflicts says so" MERGE=conflict "$r" sync deploy

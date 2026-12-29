@@ -179,6 +179,10 @@ test('production from GitHub applies only the plan whose code it was given', () 
     const applies = repo.calls().match(/ apply /g).length;
     assert.equal(repo.run(['prod', '--approve', code], github).status, 0);
     assert.equal(repo.calls().match(/ apply /g).length, applies);
+    // Even then only with the files that were approved, and never with a made-up code
+    assert.match(repo.run(['prod', '--approve', '0'.repeat(20)], github).stderr, /does not match/);
+    writeFileSync(join(repo.root, 'out/index.mjs'), 'other code');
+    assert.match(repo.run(['prod', '--approve', code], github).stderr, /does not match/);
   } finally { repo.done(); }
 });
 

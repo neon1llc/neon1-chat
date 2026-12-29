@@ -102,7 +102,7 @@ A push to `dev` deploys dev. A push to `main` deploys nothing. Production is the
 
 The function runs the exact AWS SDK versions in `package-lock.json`, and the code applied is the code that was tested. `/chat/api/health` reports the commit, the lockfile digest, and the digest of the corpus it loaded. After applying, `scripts/verify-release.mjs` checks those against the deployed commit and fails the job if an older build is still serving. Only then is the version tagged and its notes published.
 
-To go back, start `release-control` with an earlier tag, or revert on `main` and run `deploy` twice.
+To go back, start `release-control` with an earlier tag, or revert on `main` and run `deploy` twice. While GitHub is down, check out the tag on the Mac and run `scripts/deploy-prod.sh vX.Y.Z`, for any release that has that script.
 
 The roles are in neon1-aws-core `github/`: the repository variable `AWS_TERRAFORM_ROLE_ARN` for production, and the secret `AWS_DEV_DEPLOY_ROLE_ARN` for dev. What a run may change is in `infra/deploy.json`; the rest, such as deleting the table, is applied by hand. `scripts/deploy-prod.sh` on a signed-in machine does the same as the two runs and asks before it applies.
 

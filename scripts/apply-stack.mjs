@@ -103,10 +103,11 @@ const files = path => (statSync(path).isDirectory()
 
 /** One code for a commit, its built files, and every planned change with its values. A hash, so the values stay out of the log */
 export function approvalCode({ commit, built, plan }) {
-  const hash = createHash('sha256').update(`${commit}\n`);
-  for (const path of built.flatMap(files)) hash.update(`${path} ${createHash('sha256').update(readFileSync(path)).digest('hex')}\n`);
-  hash.update(JSON.stringify(planned(plan).map(({ address, change }) => [address, change.actions, change.before, change.after, change.after_unknown])));
-  return hash.digest('hex').slice(0, 20);
+  const shipped = createHash('sha256').update(`${commit}\n`);
+  for (const path of built.flatMap(files)) shipped.update(`${path} ${createHash('sha256').update(readFileSync(path)).digest('hex')}\n`);
+  const changes = createHash('sha256').update(JSON.stringify(planned(plan).map(({ address, change }) => [address, change.actions, change.before, change.after, change.after_unknown])));
+  // Ten characters for the commit and its files, then ten for the plan
+  return shipped.digest('hex').slice(0, 10) + changes.digest('hex').slice(0, 10);
 }
 
 
@@ -219,8 +220,8 @@ async function main() {
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${config.stack} ${env}\n\n\`\`\`\n${list.join('\n') || 'The stack is as written; only files change.'}\n\`\`\`\n`);
     return;
   }
-  // A deploy that failed after its apply can run again: nothing is left to apply, and its files come from the approved run
-  if (approve && cloudRun && !list.length) { console.log('Nothing left to apply'); return; }
+  // A deploy that failed after its apply can run again: nothing is left to apply, but the commit and files must still be the approved ones
+  if (approve && cloudRun && !list.length && approve.slice(0, 10) === code.slice(0, 10)) { console.log('Nothing left to apply'); return; }
   if (approve && approve !== code) stop('the code does not match: the commit, the build, or what AWS has now differs from the approved plan. Nothing was changed; start again with a new plan');
   if (!cloudRun && !flag('--yes') && !approve && list.length) {
     const ask = createInterface({ input: process.stdin, output: process.stdout });

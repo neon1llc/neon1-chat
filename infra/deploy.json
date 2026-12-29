@@ -11,8 +11,7 @@
       "aws_apigatewayv2_integration": ["create", "update"],
       "aws_apigatewayv2_route": ["create", "update"],
       "aws_apigatewayv2_stage": ["update"],
-      "aws_cloudwatch_log_group": ["create", "update"],
-      "aws_cloudwatch_metric_alarm": ["create", "update"]
+      "aws_cloudwatch_log_group": ["create", "update"]
     }
   },
   "prod": { "cloud": "any", "keep": ["aws_dynamodb_table"] }

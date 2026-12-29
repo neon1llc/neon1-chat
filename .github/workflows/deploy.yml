@@ -188,7 +188,7 @@ jobs:
       # Short-lived credentials through GitHub OIDC. The production role trusts only main and the dev role only dev (neon1-aws-core github/)
       - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
-          role-to-assume: ${{ github.ref == 'refs/heads/main' && vars.AWS_TERRAFORM_ROLE_ARN || secrets.AWS_DEV_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ github.ref == 'refs/heads/main' && (secrets.AWS_TERRAFORM_ROLE_ARN || vars.AWS_TERRAFORM_ROLE_ARN) || secrets.AWS_DEV_DEPLOY_ROLE_ARN }}
           mask-aws-account-id: true
           aws-region: us-east-1
       - name: Deploy dev
@@ -227,6 +227,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      # Starts dev's own deploy after main is merged into it
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -235,3 +237,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: .github/release.sh publish
+      # Production is live by now, so a conflict with dev is reported and nothing else
+      - name: Merge main into dev
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/release.sh sync deploy
