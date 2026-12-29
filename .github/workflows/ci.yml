@@ -7,7 +7,7 @@ name: ci
 on:
   push:
   pull_request:
-    branches: [main, release/next]
+    branches: [main, dev]
   workflow_dispatch:
 
 # Read-only token; CI never writes to the repo
