@@ -88,6 +88,14 @@ export function viewerIp(event) {
 // The viewer's address, as neon1-verify takes it
 const known = (event) => (viewerIp(event) === "unknown" ? {} : { ip: viewerIp(event) });
 
+// The passes 1NEON sets when this browser proves an email address, so someone who did that in place of the
+// puzzle isn't asked it again. The check reads and limits them; nothing here opens or keeps them
+export function passes(event) {
+  const jar = new Map((event.cookies ?? []).map((c) => [c.slice(0, c.indexOf("=")), c.slice(c.indexOf("=") + 1)]));
+  const device = jar.get("__Host-neon1_pass"), clearance = jar.get("__Host-neon1_clear");
+  return { ...(device && { device }), ...(clearance && { clearance }) };
+}
+
 // What the window shows for each refusal; it words the history case itself
 const REFUSED = {
   [CODES.invalid]: "That message couldn't be read.",
@@ -210,7 +218,7 @@ async function route(event, deps) {
     const given = answerFields(body.verify);
     if (given) {
       try {
-        const r = await before(Math.min(deadline, Date.now() + (deps.verifyMs ?? VERIFY_MS)), (signal) => verifier("gate.verify", { ...given, action: "neo", ...known(event) }, signal));
+        const r = await before(Math.min(deadline, Date.now() + (deps.verifyMs ?? VERIFY_MS)), (signal) => verifier("gate.verify", { ...given, action: "neo", ...known(event), ...passes(event) }, signal));
         if (r.challenge) return json(409, { error: "One quick check.", code: "check_again", challenge: r.challenge });
         // A network flagged for abuse: Neo has no email step, so it rests
         if (r.reason === "email") return failure(403, "refused", withHuman("Neo is paused for your network for now."));

@@ -42,6 +42,15 @@ test("the page's answer can't choose the operation or action", async () => {
   assert.deepEqual([seen.op, seen.action, seen.email], ["gate.verify", "neo", undefined]);
 });
 
+// Someone who proved an email address in place of the puzzle has these, set by 1NEON
+test("a browser's passes reach the check, and nothing else from its cookies", async () => {
+  let seen;
+  const event = { rawPath: "/chat/api/chat", requestContext: { http: { method: "POST" } }, headers, cookies: ["theme=dark", "__Host-neon1_pass=d.tag", "__Host-neon1_clear=c.tag==", "__Host-session=secret"], body: JSON.stringify({ messages: [{ role: "user", content: "Hi" }], verify: { ...answer, clearance: "forged" } }) };
+  await handler(event, { verify: async (op, input) => ((seen = input), { ok: false, reason: "refused" }) });
+  assert.deepEqual([seen.device, seen.clearance], ["d.tag", "c.tag=="]);
+  assert.equal(JSON.stringify(seen).includes("secret"), false);
+});
+
 // Down, or no answer sent: the small unchecked allowance, as when Turnstile couldn't run
 test("with the service down or no answer, only the unchecked allowance is used", async () => {
   for (const [verify, body] of [[async () => { throw new Error("down"); }, { verify: answer }], [async () => ({ ok: true }), {}], [async () => ({ ok: true, degraded: true }), { verify: answer }]]) {
