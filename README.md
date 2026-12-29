@@ -134,7 +134,7 @@ Changes move through neon1's four [release levels](https://github.com/neon1llc/n
 
 Neo's chat can run a bot check no visitor sees, one of two:
 
-- **neon1-verify**, neon1's own check, on in dev unless `human_check` turns it off, and not available in production yet. It gives the window a challenge for each question, with a puzzle only when the sender looks automated.
+- **neon1-verify**, neon1's own check, on where `human_check` is set, as in dev and production. It gives the window a challenge for each question, with a puzzle only when the sender looks automated.
 - **Cloudflare Turnstile**, used where neon1-verify is off and its keys are set.
 
 With Turnstile, the window gets a token when the chat opens, and a good one earns a one-hour pass for that network. Questions without it (a blocked script, Cloudflare down, a bot) are still answered, but only `per_day_unchecked` of them a day. To turn it on, in this order: ship the site's `chat.js` and a content policy that allows `https://challenges.cloudflare.com`; put the secret in SSM at `/neon1-chat/<env>/turnstile_secret`; apply with `turnstile_site_key`. Dev uses Cloudflare's test keys (site key `1x00000000000000000000BB`, secret `1x0000000000000000000000000000000AA`). A `live` eval sends no token, so it gets only the unchecked allowance.

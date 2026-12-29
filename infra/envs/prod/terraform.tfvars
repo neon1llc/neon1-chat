@@ -2,12 +2,12 @@
 
 
 env = "prod"
-# The ceiling shared with the deploy role; it does not allow the human check
+# The ceiling shared with the deploy role. Turn the human check on only once it allows neon1-verify-prod
 permissions_boundary = "neon1-boundary-chat"
 
 # Feature switches
 alarms             = true
-human_check        = false
+human_check        = true
 turnstile_site_key = ""
 credits_table      = ""
 
