@@ -52,7 +52,7 @@ What you approve in a [proposal](../examples/proposal.md) is what we both agree 
 
 ## Do you use AI?
 
-Yes. It helps with research, polish, review, and building, under Pradeep's direction. He makes the decisions and approves every release. Once bright opens, where its AI tools write something for you, you will get a small free amount each month, and past it you pay what it costs neon1, nothing more. [How neon1 uses AI](../policies/ai-use.md) has the detail.
+Yes. It helps with research, polish, review, and building, under Pradeep's direction. He makes the decisions and approves every release. Once bright's AI tools are turned on, where they write something for you, you will get a small free amount each month, and past it you pay what it costs neon1, nothing more. [How neon1 uses AI](../policies/ai-use.md) has the detail.
 
 ## Isn't publishing how you work a security risk?
 
