@@ -12,4 +12,4 @@ The neon1 client portal at [neon1.tech/1NEON](https://neon1.tech/1NEON/). Projec
 
 ## Next step
 
-Watch a [three-minute walkthrough](https://neon1.tech/1NEON/live) of a fictional project, read a [sample project](https://neon1.tech/1NEON/example), or [try the demo](https://neon1.tech/1NEON/demo/), which runs in your browser with made-up data. To use 1NEON for real, [make a free account](../guides/free-accounts.md), outline a project, and ask for an assessment, or start with [a first call](../engagement/contact.md). In the portal, see [1NEON help](../faq/1neon-help.md).
+Watch a [four-minute walkthrough](https://neon1.tech/1NEON/live) of a fictional project, read a [sample project](https://neon1.tech/1NEON/example), or [try the demo](https://neon1.tech/1NEON/demo/), which runs in your browser with made-up data. To use 1NEON for real, [make a free account](../guides/free-accounts.md), outline a project, and ask for an assessment, or start with [a first call](../engagement/contact.md). In the portal, see [1NEON help](../faq/1neon-help.md).

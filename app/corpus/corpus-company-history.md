@@ -14,9 +14,10 @@ The records are the [state registration](registration.md), case studies, release
 
 | When | What happened | Record |
 |---|---|---|
+| December 28, 2026 | bright opened to everyone | [bright](../products/bright.md) |
 | December 21, 2026 | bright, free courses and tutoring for any age, started | [bright](../products/bright.md) |
 | November 12, 2026 | First blog post | [Tax preparers are financial institutions](https://neon1.tech/blog/tax-preparers-are-financial-institutions/) |
-| November 10, 2026 | neon1's AWS infrastructure moved to code, in public | [Infrastructure release notes](https://github.com/neon1llc/neon1-aws-infrastructure/blob/main/CHANGELOG.md), v0.1.0 |
+| November 10, 2026 | neon1's AWS infrastructure moved to code, in public | [Infrastructure release notes](https://github.com/neon1llc/neon1-aws-core/blob/main/CHANGELOG.md), v0.1.0 |
 | November 10, 2026 | Neo, the site's assistant, first released | [Neo release notes](https://github.com/neon1llc/neon1-chat/blob/main/CHANGELOG.md), v0.1.0 |
 | November 10, 2026 | 1NEON, the client portal, first released | [1NEON release notes](https://github.com/neon1llc/neon1-1NEON/blob/main/CHANGELOG.md), v0.1.0 |
 | November 9, 2026 | neon1's writing gathered into one public library, shared by the site, 1NEON, and Neo | [neon1-corpus](https://github.com/neon1llc/neon1-corpus) |
