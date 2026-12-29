@@ -29,6 +29,7 @@ neon1 needed a public website, answers for visitors, a place for client work, an
 - **Dev before live.** A change is [tried on dev](../company/architecture.md#trying-a-change-on-dev-first), then [shipped](../company/architecture.md#how-a-change-ships).
 - **Sign-in without passwords.** [One account](neon1-sign-in.md) for 1NEON and bright.
 - **Monitoring with a choice.** neon1 wrote its own [visit monitoring](neon1-visit-monitoring.md). Visitors choose what it records.
+- **Recovery, tested.** [Targets and a timed restore](neon1-recovery.md) for client records.
 - **One view of the business.** A private portal brings visitors, money, and work boards together.
 
 ![Visitors in neon1's private portal, with made-up data](../../images/admin-visitors.png "Visitors. Made-up data.")
