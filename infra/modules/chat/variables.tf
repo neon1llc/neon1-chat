@@ -197,3 +197,9 @@ variable "human_check" {
   type        = bool
   default     = false
 }
+
+variable "access_log" {
+  description = "Log each API request, without address or question. The role that applies this must be allowed to set up log delivery (neon1-aws-core's github stack)."
+  type        = bool
+  default     = false
+}

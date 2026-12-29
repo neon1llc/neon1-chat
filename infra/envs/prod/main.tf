@@ -10,6 +10,7 @@ module "chat" {
   permissions_boundary   = var.permissions_boundary
   alarms                 = var.alarms
   human_check            = var.human_check
+  access_log             = var.access_log
   turnstile_site_key     = var.turnstile_site_key
   credits_table          = var.credits_table
   model                  = var.model

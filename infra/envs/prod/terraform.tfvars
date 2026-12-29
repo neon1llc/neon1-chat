@@ -18,3 +18,6 @@ per_day = 70
 per_day_unchecked = 10
 budget_usd        = 25
 concurrency       = 5
+
+# Production turns this on once its deploy role may set up log delivery
+access_log = false

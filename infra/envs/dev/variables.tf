@@ -73,3 +73,8 @@ variable "origin_secret_previous" {
   default     = ""
   sensitive   = true
 }
+
+variable "access_log" {
+  description = "Log each API request."
+  type        = bool
+}

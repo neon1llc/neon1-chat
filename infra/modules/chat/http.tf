@@ -39,14 +39,18 @@ resource "aws_apigatewayv2_stage" "default" {
   }
 
   # One line per request, with no address, browser, or question, as the privacy policy says of Neo's logs
-  access_log_settings {
-    destination_arn = aws_cloudwatch_log_group.api.arn
-    format          = jsonencode({ time = "$context.requestTime", requestId = "$context.requestId", routeKey = "$context.routeKey", status = "$context.status", latency = "$context.responseLatency", length = "$context.responseLength" })
+  dynamic "access_log_settings" {
+    for_each = aws_cloudwatch_log_group.api
+    content {
+      destination_arn = access_log_settings.value.arn
+      format          = jsonencode({ time = "$context.requestTime", requestId = "$context.requestId", routeKey = "$context.routeKey", status = "$context.status", latency = "$context.responseLatency", length = "$context.responseLength" })
+    }
   }
 }
 
 # Requests the throttle refuses never reach the function, so only this log shows them. Kept as long as the function's
 resource "aws_cloudwatch_log_group" "api" {
+  count             = var.access_log ? 1 : 0
   name              = "/aws/apigateway/${local.name}"
   retention_in_days = 14
 }

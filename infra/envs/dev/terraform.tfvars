@@ -18,3 +18,6 @@ per_day = 70
 per_day_unchecked = 60
 budget_usd        = 25
 concurrency       = 5
+
+# One line per API request, kept as long as the function log
+access_log = true
