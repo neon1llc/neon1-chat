@@ -6,7 +6,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ### Changed
 - A push to `main` no longer deploys. Production takes two runs started by hand: one plans and prints an approval, and one applies exactly that plan. A push to `dev` deploys dev.
-- Production Neo uses neon1's own human check: a question carries an answered challenge, with a puzzle only when the sender looks automated. Needs neon1-verify's production stack and neon1-aws-core's ceiling first.
+- Neo can use neon1's own human check where `human_check` is set: a question carries an answered challenge, with a puzzle only when the sender looks automated. Needs neon1-verify's production stack and neon1-aws-core's ceiling first.
 - Neo says bright is open, with a link.
 - Neo says visits are recorded by default, and how to turn that off.
 - Terraform: the assistant is one module in `infra/modules/chat`, called by `infra/envs/dev` and `infra/envs/prod`. Each has its own state and values file. Production is no longer the default of a shared folder, and no deployed resource changes.
