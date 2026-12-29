@@ -17,6 +17,7 @@ case "$2" in
   */commits/main) echo "$HEAD_OF_MAIN" ;;
   */actions/runs/*) echo "$RUN" ;;
   */git/tags) echo tag-object ;;
+  */git/commits) echo recorded ;;
   */merges) if [ "${MERGE:-}" = conflict ]; then exit 1; fi; echo "${MERGE:-}" ;;
   */commits/*) echo "tree-of-${2##*/}" | sed 's/-same$//' ;;
   view) exit 1 ;;
@@ -81,3 +82,6 @@ grep -q "workflow run deploy.yml -R neon1llc/x --ref dev" "$CALLS" || fail "and 
 : > "$CALLS"; yes "a merge that changes no file starts no deploy" MERGE="new new-same" "$r" sync deploy
 if grep -q "workflow run" "$CALLS"; then fail "nothing is deployed"; fi
 no "a merge that conflicts says so" MERGE=conflict "$r" sync deploy
+: > "$CALLS"; yes "a release put back leaves dev's files alone" TAGS="v1.1.0 bbb" "$r" sync deploy
+grep -q "parents\[\]=.* -f parents\[\]=$GITHUB_SHA" "$CALLS" && grep -q "PATCH repos/neon1llc/x/git/refs/heads/dev -f sha=recorded" "$CALLS" || fail "the merge is recorded"
+if grep -Eq "/merges|workflow run" "$CALLS"; then fail "dev's files were changed"; fi

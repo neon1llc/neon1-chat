@@ -40,7 +40,7 @@ const removes = (before, after) => ['tags', 'tags_all'].some(set => Object.keys(
   || (before?.retention_in_days > 0 && !after?.retention_in_days);
 
 /** Why this change waits for a person, or nothing when a deploy from GitHub may make it. A kind that isn't listed waits */
-function refusal({ type, change }, cloud, keep) {
+function refusal({ type, change }, cloud, keep, env) {
   const { actions, before, after, after_unknown: unknown } = change;
   const differs = (...names) => names.some(name => JSON.stringify(before?.[name] ?? null) !== JSON.stringify(after?.[name] ?? null));
   const update = actions[0] === 'update';
@@ -50,6 +50,8 @@ function refusal({ type, change }, cloud, keep) {
   if (!Object.hasOwn(cloud, type) || !actions.every(action => cloud[type].includes(action))) return 'is changed by hand';
   if (type === 'aws_lambda_permission' && !(CALLERS.includes(after?.principal) && (after.source_arn || unknown?.source_arn))) return 'lets a new kind of caller in';
   if (type === 'aws_lambda_function' && update && differs('role')) return 'gives the function another role';
+  // Reserved from the one pool production also draws on, so dev's role can't. Found here, before AWS refuses it halfway through
+  if (type === 'aws_lambda_function' && env === 'dev' && (update ? differs('reserved_concurrent_executions') : after?.reserved_concurrent_executions >= 0)) return 'reserves capacity';
   if (type === 'aws_apigatewayv2_route' && (update ? differs('authorization_type', 'authorizer_id', 'authorization_scopes') : (after?.authorization_type ?? 'NONE') === 'NONE')) return 'changes who a route lets in';
   if (update && removes(before, after)) return 'takes away a tag or a limit';
 }
@@ -88,8 +90,8 @@ function detail({ type, change }, namesOnly) {
   return names.length ? ` (${names.join(', ')})` : '';
 }
 
-export const byHand = (plan, cloud, keep = []) => planned(plan).flatMap(item => {
-  const why = refusal(item, cloud, keep);
+export const byHand = (plan, cloud, keep = [], env) => planned(plan).flatMap(item => {
+  const why = refusal(item, cloud, keep, env);
   return why ? [`${item.address} ${why}`] : [];
 });
 
@@ -206,7 +208,7 @@ async function main() {
   const list = planned(plan).map(item => `  ${item.change.actions.join(' and ')} ${item.address}${detail(item, config.names)}`).map(line => (cloudRun ? safeForLog(line, values.text) : line));
   console.log(list.length ? `${config.stack} ${env}, ${list.length} planned:\n${list.join('\n')}` : `${config.stack} ${env}: the stack is as written`);
 
-  const manual = byHand(plan, config.cloud ?? {}, config.keep);
+  const manual = byHand(plan, config.cloud ?? {}, config.keep, env);
   if (manual.length) console.log(`Not for a deploy from GitHub:\n${manual.map(line => `  ${cloudRun ? safeForLog(line, values.text) : line}`).join('\n')}`);
   if (manual.length && cloudRun) stop('nothing was changed. Apply this one by hand on the Mac');
   if (deletes(plan).length && !(cloudRun && config.cloud === 'any') && !flag('--allow-destroy') && !flag('--plan-only')) stop('the plan deletes something. A settings file missing a line reads as "take that away". Pass --allow-destroy if it is meant');

@@ -99,7 +99,18 @@ publish() {
 # Dev always holds what production runs, a fix made straight on main too. Merged, never forced. A push made with this workflow's
 # token starts nothing, so dev's deploy is started here
 sync() {
-  local merged before after
+  local version at merged before after dev
+  version=$(grep -oE '^## v[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | head -1 | cut -c4-)
+  at=$(tagged "$version") || stop "Could not read the tags"
+  # An earlier release was put back on main. Dev keeps its newer files and only records the merge, so its next release brings them back
+  if [ -n "$at" ] && [ "$at" != "$sha" ]; then
+    dev=$(gh api "$repo/commits/dev" --jq .sha)
+    after=$(gh api "$repo/commits/$dev" --jq .commit.tree.sha)
+    merged=$(gh api "$repo/git/commits" -f message="Merge main into dev, keeping dev's files" -f tree="$after" -f "parents[]=$dev" -f "parents[]=$sha" --jq .sha)
+    gh api -X PATCH "$repo/git/refs/heads/dev" -f sha="$merged" >/dev/null
+    echo "$version was put back, so dev keeps its own files" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+    return
+  fi
   merged=$(gh api "$repo/merges" -f base=dev -f head="$sha" -f commit_message="Merge main into dev" --jq '[.sha, .parents[0].sha] | join(" ")') \
     || stop "Production is live, but main could not be merged into dev. Merge it by hand"
   if [ -z "$merged" ]; then echo "dev already has main"; return; fi

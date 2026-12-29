@@ -62,6 +62,15 @@ test('a stack that GitHub may change as a whole still leaves deleting what holds
   assert.equal(byHand(plan(change('aws_dynamodb_table', ['delete', 'create'])), 'any', keep).length, 1);
 });
 
+test('dev never reserves capacity from the pool production shares', () => {
+  const reserve = (actions, before, after) => plan(change('aws_lambda_function', actions, { before: before && { reserved_concurrent_executions: before }, after: { reserved_concurrent_executions: after } }));
+  for (const one of [reserve(['create'], null, 1), reserve(['update'], -1, 5)]) {
+    assert.equal(byHand(one, cloud, [], 'dev').length, 1);
+    assert.deepEqual(byHand(one, cloud, [], 'prod'), []);
+  }
+  for (const one of [reserve(['create'], null, -1), reserve(['update'], 5, 5)]) assert.deepEqual(byHand(one, cloud, [], 'dev'), []);
+});
+
 test('a function\'s new code doesn\'t count as a change of settings', () => {
   const code = { before: { source_code_hash: 'a', memory_size: 1 }, after: { source_code_hash: 'b', memory_size: 1 }, after_unknown: { last_modified: true } };
   assert.equal(beyondCode(plan(change('aws_lambda_function', ['update'], code))), 0);
