@@ -195,7 +195,11 @@ async function main() {
   const backend = Object.entries(config.backend ?? {}).map(([key, value]) => `-backend-config=${key}=${value.replaceAll('{env}', env)}`);
   const saved = folder => join(work, `${folder.replaceAll('/', '-')}.plan`);
   const plans = folders.map(folder => {
-    terraform(folder, 'init', '-input=false', '-no-color', '-reconfigure', ...(cloudRun ? ['-lockfile=readonly'] : []), ...backend);
+    // The lock file names each provider's version and its signed checksums. Setting up may add this machine's own checksum, and nothing else
+    const locked = () => (existsSync(join(folder, '.terraform.lock.hcl')) ? readFileSync(join(folder, '.terraform.lock.hcl'), 'utf8').split('\n').filter(line => /^provider |^ *version |"zh:/.test(line)).join('\n') : '');
+    const before = locked();
+    terraform(folder, 'init', '-input=false', '-no-color', '-reconfigure', ...backend);
+    if (cloudRun && locked() !== before) stop("the lock file doesn't name every provider at its version. Run terraform init on the Mac and commit it. Nothing was changed");
     const shown = terraform(folder, 'plan', '-input=false', '-no-color', `-out=${saved(folder)}`, values.option, ...options);
     // The full plan shows people's addresses, so only a deploy by hand prints it
     if (!cloudRun) console.log(shown);

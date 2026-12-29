@@ -130,6 +130,7 @@ function repository(planJson, { stored = true, config = {} } = {}) {
   const script = (name, body) => { writeFileSync(join(bin, name), `#!/usr/bin/env bash\n${body}\n`); chmodSync(join(bin, name), 0o755); };
   script('terraform', `echo "$*" >> "${root}/calls"
 case "$2" in
+  init) if [ -f "${root}/init" ]; then cat "${root}/init" >> infra/envs/dev/.terraform.lock.hcl; fi ;;
   plan) if [ -f "${root}/broken" ]; then echo 'Error: bad ${kept}' >&2; exit 1; fi; for a in "$@"; do case "$a" in -var-file=*) cat "\${a#-var-file=}" > "${root}/values";; esac; done; echo "full plan with ${kept}" ;;
   show) cat "${root}/plan.json" ;;
   apply) echo 'aws_x.y: Modifications complete after 1s [id=${kept}]'; echo 'Apply complete! Resources: 0 added, 1 changed, 0 destroyed.' ;;
@@ -205,6 +206,19 @@ test('a plan with something for a person changes nothing from GitHub, and no opt
     assert.ok(!repo.applied());
     assert.equal(repo.run(['dev', '--yes', '--allow-destroy']).status, 0);
     assert.ok(repo.applied());
+  } finally { repo.done(); }
+});
+
+test('setting up on GitHub may add this machine\'s checksum to the lock file, and no provider or version', () => {
+  const repo = repository(safe);
+  try {
+    writeFileSync(join(repo.root, 'infra/envs/dev/.terraform.lock.hcl'), 'provider "aws" {\n  version = "6.0.0"\n    "h1:mac",\n    "zh:signed",\n');
+    writeFileSync(join(repo.root, 'init'), '    "h1:linux",\n');
+    assert.equal(repo.run(['dev'], github).status, 0);
+    rmSync(join(repo.root, 'calls'));
+    writeFileSync(join(repo.root, 'init'), 'provider "other" {\n  version = "1.0.0"\n');
+    assert.match(repo.run(['dev'], github).stderr, /lock file/);
+    assert.ok(!repo.applied());
   } finally { repo.done(); }
 });
 
