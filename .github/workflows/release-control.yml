@@ -40,7 +40,7 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     # contents moves main and dev within their rules; actions starts the checks and the deploy
     permissions:
       contents: write
@@ -62,8 +62,8 @@ jobs:
           CHECKS_WORKFLOW: ci.yml
           REQUIRED_CHECKS: ci-secrets ci-app ci-terraform
           DEPLOY_WORKFLOW: deploy.yml
-          # Today's checks run the last three, and releases up to v0.5.2 don't have them
-          KEEP_PATHS: "infra scripts/check-infra.sh .tflint.hcl .trivyignore"
+          # Today's checks and deploy run these, and older releases don't have them all
+          KEEP_PATHS: "infra .tflint.hcl .trivyignore scripts/check-infra.sh scripts/apply-stack.mjs scripts/deploy-dev.sh scripts/deploy-prod.sh scripts/dev-live.sh"
         run: |
           cp .github/release-control.sh "$RUNNER_TEMP/release-control.sh"
           bash "$RUNNER_TEMP/release-control.sh"

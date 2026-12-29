@@ -14,14 +14,16 @@ if [ "${1:-}" = --rollback ]; then rollback=1; shift; fi
 if [ "${1:-}" != -- ] || [ $# -lt 2 ]; then die "$usage"; fi
 shift
 
-export AWS_PROFILE="${AWS_PROFILE:-neon1}" AWS_REGION="${AWS_REGION:-us-east-1}"
+# In GitHub Actions the workflow has signed in to its own role, and its checkout already holds every branch
+[ -n "${GITHUB_ACTIONS:-}" ] || export AWS_PROFILE="${AWS_PROFILE:-neon1}"
+export AWS_REGION="${AWS_REGION:-us-east-1}"
 param="/neon1/dev-live/$name"
 
 lock="${TMPDIR:-/tmp}/dev-live-$name.lock"
 mkdir "$lock" 2>/dev/null || die "another $name dev deploy is running (if not, remove $lock)"
 trap 'rm -rf "$lock"' EXIT
 
-git fetch -q origin
+[ -n "${GITHUB_ACTIONS:-}" ] || git fetch -q origin
 [ -z "$(git status --porcelain --untracked-files=no)" ] || die "uncommitted changes; commit and push first"
 head=$(git rev-parse HEAD)
 [ -n "$(git branch -r --contains "$head")" ] || die "${head:0:7} isn't pushed; push it first, so the next deploy can compare against it"
