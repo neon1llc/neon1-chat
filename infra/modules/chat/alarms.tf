@@ -101,6 +101,13 @@ locals {
   }
 }
 
+# The ones that can't wait for email. neon1-aws-core's topic sends them through neon1-notify as an email and a phone push; the
+# rest only email. A few on purpose: a phone that buzzes for everything gets ignored
+locals {
+  phone           = ["failures"]
+  phone_topic_arn = "arn:aws:sns:us-east-1:${local.account}:neon1-uptime"
+}
+
 # One alarm per entry above; p95 needs extended_statistic, the counts a plain statistic
 resource "aws_cloudwatch_metric_alarm" "chat" {
   for_each = var.alarms ? local.alarms : {}
@@ -118,6 +125,6 @@ resource "aws_cloudwatch_metric_alarm" "chat" {
   evaluation_periods  = each.value.periods
   datapoints_to_alarm = each.value.periods
   treat_missing_data  = "notBreaching"
-  alarm_actions       = [aws_sns_topic.alerts[0].arn]
-  ok_actions          = [aws_sns_topic.alerts[0].arn]
+  alarm_actions       = [contains(local.phone, each.key) ? local.phone_topic_arn : aws_sns_topic.alerts[0].arn]
+  ok_actions          = [contains(local.phone, each.key) ? local.phone_topic_arn : aws_sns_topic.alerts[0].arn]
 }
