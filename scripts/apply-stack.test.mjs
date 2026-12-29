@@ -208,6 +208,23 @@ test('a plan with something for a person changes nothing from GitHub, and no opt
   } finally { repo.done(); }
 });
 
+test('by hand, a release deletes what its removals.txt names and nothing else', () => {
+  const [gone, other] = [change('aws_cloudwatch_metric_alarm', ['delete']), change('aws_dynamodb_table', ['delete'])];
+  const repo = repository(plan(gone));
+  try {
+    writeFileSync(join(repo.root, 'infra/envs/prod/removals.txt'), `# About\n${gone.address}\n`);
+    assert.equal(repo.run(['prod', '--yes']).status, 0);
+    assert.ok(repo.applied());
+    for (const more of [plan(gone, other), plan({ ...gone, change: { ...gone.change, actions: ['delete', 'create'] } })]) {
+      writeFileSync(join(repo.root, 'plan.json'), JSON.stringify(more));
+      assert.match(repo.run(['prod', '--yes']).stderr, /deletes something/);
+    }
+    // GitHub's role can delete nothing, named or not
+    writeFileSync(join(repo.root, 'plan.json'), JSON.stringify(plan(gone)));
+    assert.equal(repo.run(['prod', '--plan-only'], github).status, 1);
+  } finally { repo.done(); }
+});
+
 test('the plan names what each update changes and the rights a role gains, never a value', () => {
   const policy = (...actions) => JSON.stringify({ Statement: actions.map(Action => ({ Effect: 'Allow', Action, Resource: '*' })) });
   const env = variables => [{ variables }];

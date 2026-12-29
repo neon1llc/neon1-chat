@@ -5,7 +5,7 @@
 // In GitHub Actions it stops before any change when the plan holds something the deploy role may not do (infra/deploy.json
 // lists what it may), and production needs two runs: --plan-only prints a code, and --approve takes it. The code covers the
 // commit, the built files, and every planned change, so the second run applies what the first one showed or nothing. By hand it
-// lists the same things and asks, and a deletion needs --allow-destroy.
+// lists the same things and asks, and a deletion needs its name in removals.txt or --allow-destroy.
 //
 // Usage: node scripts/apply-stack.mjs <dev|prod> [--plan-only | --approve <code>] [--yes] [--allow-destroy] [-target=... and other terraform plan options]
 // infra/deploy.json (deploy.json where there's no infra folder) may set anything per environment ("prod": {...}):
@@ -32,7 +32,8 @@ export const planned = plan => (plan.resource_changes ?? [])
   .filter(({ change }) => change.importing || change.actions.some(action => action !== 'no-op' && action !== 'read'))
   .sort((a, b) => (a.address < b.address ? -1 : 1));
 
-export const deletes = plan => planned(plan).filter(({ change }) => change.actions.includes('delete')).map(({ address }) => address);
+/** What the plan deletes or replaces, less the deletions a release has named. A replacement is never one of those */
+export const deletes = (plan, named = []) => planned(plan).filter(({ address, change }) => change.actions.includes('delete') && !(change.actions.length === 1 && named.includes(address))).map(({ address }) => address);
 
 /** What an update takes away that the role can't: AWS has a separate call for each, and the role holds none of them */
 const removes = (before, after) => ['tags', 'tags_all'].some(set => Object.keys(before?.[set] ?? {}).some(tag => after?.[set] && !(tag in after[set])))
@@ -211,7 +212,9 @@ async function main() {
   const manual = byHand(plan, config.cloud ?? {}, config.keep, env);
   if (manual.length) console.log(`Not for a deploy from GitHub:\n${manual.map(line => `  ${cloudRun ? safeForLog(line, values.text) : line}`).join('\n')}`);
   if (manual.length && cloudRun) stop('nothing was changed. Apply this one by hand on the Mac');
-  if (deletes(plan).length && !(cloudRun && config.cloud === 'any') && !flag('--allow-destroy') && !flag('--plan-only')) stop('the plan deletes something. A settings file missing a line reads as "take that away". Pass --allow-destroy if it is meant');
+  // infra/envs/<env>/removals.txt names what the next release may delete, one address to a line, as the plan prints it
+  const removals = folders.map(folder => join(folder, 'removals.txt')).filter(existsSync).flatMap(path => readFileSync(path, 'utf8').split('\n').filter(line => line && !line.startsWith('#')));
+  if (deletes(plan, removals).length && !(cloudRun && config.cloud === 'any') && !flag('--allow-destroy') && !flag('--plan-only')) stop('the plan deletes something. A settings file missing a line reads as "take that away". Name it in removals.txt, or pass --allow-destroy, if it is meant');
 
   const missing = config.built.filter(path => (cloudRun || flag('--plan-only') || approve) && !existsSync(path));
   if (missing.length) stop(`build first: ${missing.join(' and ')} isn't here`);
