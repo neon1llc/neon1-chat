@@ -80,7 +80,7 @@ New York law governs these terms, and disputes go to the state or federal courts
 
 ### 8. bright
 
-bright, at neon1.tech/bright, is neon1's place to learn and be tutored. It's in development and isn't open yet. It uses your neon1 account, so these terms apply to it, with what this section adds.
+bright, at neon1.tech/bright, is neon1's place to learn and be tutored. It uses your neon1 account, so these terms apply to it, with what this section adds.
 
 **Who can use it**
 
@@ -93,9 +93,9 @@ bright, at neon1.tech/bright, is neon1's place to learn and be tutored. It's in 
 - From 13, a parent can move the child to their own account.
 - A parent or guardian who links a learner under 18 accepts these terms for that learner and is responsible for how the learner uses bright.
 
-- **Teens.** A linked guardian sees a teen's sessions, assignments, messages, recaps, and skill levels, and the tutor sees the teen's practice. A teen's notebook and pages stay private. A teen with their own account decides whether to delete their data. A guardian's access ends when the learner turns 18. The [privacy policy](https://neon1.tech/knowledge/policies/privacy/) says who sees what.
+- **Teens.** A linked guardian sees a teen's sessions, assignments, messages, recaps, and skill levels, and the tutor sees the teen's practice. A teen's notebook and pages stay private unless the teen shares them, and what a teen shares with the tutor, the guardian sees too. A teen with their own account decides whether to delete their data. A guardian's access ends when the learner turns 18. The [privacy policy](https://neon1.tech/knowledge/policies/privacy/) says who sees what.
 - **Courses and tutoring.** The courses are free. Tutoring is arranged with neon1 directly, and its price and schedule are agreed before it starts. Live sessions aren't recorded, and you agree not to record one without the consent of everyone in it and, for a learner under 18, of a guardian.
-- **AI tools.** A tutor's AI drafts and the assistant are automated and can be wrong, so check what matters against the lesson or with your tutor. AI drafts about a learner under 18 stay off until a parent or guardian allows them, and a teen can stop them. The assistant answers adults only. The [AI use policy](https://neon1.tech/knowledge/policies/ai-use/) says what each tool sends to a model.
+- **AI tools.** These aren't turned on yet in bright. A tutor's AI drafts and the assistant are automated and can be wrong, so check what matters against the lesson or with your tutor. AI drafts about a learner under 18 stay off until a parent or guardian allows them, and a teen can stop them. The assistant answers adults only. The [AI use policy](https://neon1.tech/knowledge/policies/ai-use/) says what each tool sends to a model.
 - **AI credit.** AI tools are paid from one balance on your neon1 account, shared with Neo in 1NEON.
 - Each adult account gets $0.75 of free credit a month, and all free credit together is capped at $15 a month, so free credit can run out before the month does.
 - You can add $5 to $500 of credit.

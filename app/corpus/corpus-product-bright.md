@@ -4,12 +4,11 @@ neon1's place to learn and be tutored, for any age.
 
 **Summary**
 
+- Open at neon1.tech/bright.
 - Courses are free; tutoring is arranged and priced before it starts.
 - It uses the same neon1 account as 1NEON.
 
-*In development*
-
-**A place to learn and be tutored, for any age,** with the same neon1 account as [1NEON](1neon.md).
+**A place to learn and be tutored, for any age.** [bright](https://neon1.tech/bright/) uses the same neon1 account as [1NEON](1neon.md).
 
 | Area | What the learner gets |
 | --- | --- |
@@ -34,4 +33,4 @@ Monday to Thursday 6pm to 9pm, Friday 6pm to 8pm, and weekends 8am to 8pm, Easte
 
 ## Next step
 
-To ask about tutoring, [book a first call](../engagement/contact.md).
+Open [bright](https://neon1.tech/bright/) or read the [FAQs](../faq/bright-help.md). To ask about tutoring, [book a first call](../engagement/contact.md).

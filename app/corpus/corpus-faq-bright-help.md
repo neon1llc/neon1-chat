@@ -1,0 +1,115 @@
+# bright help (https://neon1.tech/knowledge/faq/bright-help/)
+
+Short answers about courses, accounts, families, and tutoring in bright.
+
+## Getting started
+
+### What is bright?
+
+A place to learn and be tutored, for any age, at [neon1.tech/bright](https://neon1.tech/bright/).
+
+### What can I use without signing in?
+
+Every [course](https://neon1.tech/bright/courses/), unit, worksheet, and lesson, and the [tutoring page](https://neon1.tech/bright/tutor/). Answers are marked, but levels aren't kept.
+
+### What does signing in add?
+
+Saved levels and notes, quizzes, unit tests, course challenges, Review, and tutoring if you're taking it.
+
+## Courses and practice
+
+### Which subjects are there?
+
+Math, electromagnetism, physics, coding, computer logic, robots, security, and more. The [course list](https://neon1.tech/bright/courses/) shows each course's grades.
+
+### How does a lesson work?
+
+**Learn** takes one idea at a time, **Explore** gives you a simulation you control, and **Practice** asks questions with answers.
+
+### What do the levels mean?
+
+In Math, Electromagnetism, The invisible world, Robots, and Security, each skill is Not started, Attempted, Familiar, Proficient, or Mastered. Practice, quizzes, and unit tests move it.
+
+### Can I print a lesson's questions?
+
+Yes. Each unit with graded questions has a **Worksheet**.
+
+## Accounts and signing in
+
+### Who can create an account?
+
+Anyone 13 and up. A child under 13 joins through a parent's account.
+
+### How do I sign in?
+
+By email or with a passkey. There's no password. It's the same neon1 account as [1NEON](https://neon1.tech/1NEON/).
+
+### My parent set me up. Where do I start?
+
+[Enter your code, card, or PIN](https://neon1.tech/bright/join/).
+
+## Families
+
+### How do I add my child?
+
+Create your own account, open **Family**, and add your child. You read the notice and agree before anything about a child under 13 is used.
+
+### How does my child sign in?
+
+With a code, a card to scan, or a PIN that you make. They need no email or password.
+
+### What can a parent see?
+
+Sessions, messages, assignments, and skill levels until the learner turns 18.
+
+### Can the other parent join?
+
+Yes. Invite them by email or with a one-use code, then approve them.
+
+### My teen has their own account. How do we link?
+
+Your teen makes a code from their account and approves you.
+
+## Tutoring
+
+### Who is tutoring for?
+
+Children, teens, adults, and older learners, one-on-one or in a small group, in math, physics, electricity and magnetism, coding, and computer logic.
+
+### How do I start?
+
+[Book a call](https://calendly.com/book-neon1/initial). Tutoring is arranged and priced before it starts.
+
+### How are sessions booked?
+
+In **Tutoring**, pick an open time. Your tutor accepts it before it's booked. For anyone under 18, a parent books.
+
+### What happens in a session?
+
+Your tutor plans it, then closes it with a short recap, what you did on your own, and one next step.
+
+## For adults and teams
+
+### Is there training for a team?
+
+Yes, short courses on staying safe, such as scams and phishing. Take one alone, or lead it live: people join with a code and answer on their own screens.
+
+### Does the leader see my answers?
+
+The leader sees who joined and the totals, with no names beside answers.
+
+## Your data
+
+### What does bright keep?
+
+[Privacy in bright](https://neon1.tech/knowledge/policies/privacy-bright/) lists it, with who sees it and for how long.
+
+### Can I download my data?
+
+Yes, from **Account**, or from **Family** for a child under 13.
+
+## Help
+
+### Something is broken, or I have a question.
+
+[Report a bug](https://neon1.tech/report-bug/), or email [hello@neon1.tech](mailto:hello@neon1.tech).

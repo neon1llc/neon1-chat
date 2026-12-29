@@ -57,7 +57,7 @@ neon1 tells you about any referral fee or benefit before you decide. Anything it
 
 ## Do you tutor?
 
-Yes, with [bright](../products/bright.md) for the sessions and lessons. neon1 tutors math, physics, electricity and magnetism, coding, and computer logic, one-on-one or in a small group, for any age. Children under 13 join through a parent's account. Sessions fit the [hours above](#when-do-you-work). To ask about tutoring, [book a first call](../engagement/contact.md).
+Yes, with [bright](../products/bright.md) for the sessions and lessons. neon1 tutors math, physics, electricity and magnetism, coding, and computer logic, one-on-one or in a small group, for any age. Children under 13 join through a parent's account. Sessions fit the [hours above](#when-do-you-work). [bright help](bright-help.md) answers more. To ask about tutoring, [book a first call](../engagement/contact.md).
 
 ## Do you run security training?
 

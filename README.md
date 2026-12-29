@@ -8,7 +8,7 @@ Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers 
 
 ## How it stays grounded and cheap
 
-The whole corpus, every guide and blog post included (about 267,000 characters), goes in the system prompt with the rules (some 72,000 tokens in all), so there's no search index to run ([why not retrieval](docs/retrieval.md)). Qwen3 Next 80B on Amazon Bedrock writes the reply, picked from seven models by the eval.
+The whole corpus, every guide and blog post included (about 280,000 characters), goes in the system prompt with the rules (some 73,000 tokens in all), so there's no search index to run ([why not retrieval](docs/retrieval.md)). Qwen3 Next 80B on Amazon Bedrock writes the reply, picked from seven models by the eval.
 
 To change models, update `chat_model_id` in the function's permissions boundary in neon1-aws-core (applied by hand), then `model` here. Replies sample at temperature 0.3: wording varies a little, and facts drift less than at 0.7. The prompt keeps them grounded. This app never logs or stores message text.
 
