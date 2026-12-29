@@ -5,6 +5,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Changed
+- Neo prices larger work part by part, and no longer says phases.
 - Typical lengths match the Contact page: a few hours to about six weeks, with larger work split into parts.
 - Neo says bright is open, with a link.
 - Neo says visits are recorded by default, and how to turn that off.
