@@ -12,16 +12,16 @@ Two offices, two servers · Site-to-site VPN · Sized from measured use · A way
 
 | | In short |
 |---|---|
-| **The problem** | The app, database, and files lived on two local servers both offices used. |
-| **The work** | Moved them to AWS with their technical lead, linked over a VPN. |
-| **The results** | Both offices moved without an application rewrite. |
-| **After handover** | Their technical lead runs it. |
+| **Needs** | The app, database, and files lived on two local servers both offices used. |
+| **Execute** | Moved them to AWS with their technical lead, linked over a VPN. |
+| **Observe** | Both offices moved without an application rewrite. |
+| **Normalize** | Their technical lead runs it. |
 
-## The problem
+## Needs
 
 An automotive business ran its application, database, and files on two local servers shared by both offices, and both had to keep working through the move. Their technical lead knew the servers best.
 
-## The work
+## Execute
 
 He led the inventory and dependency discovery. neon1 owned the AWS design, sizing, and migration plan.
 
@@ -30,10 +30,10 @@ He led the inventory and dependency discovery. neon1 owned the AWS design, sizin
 - Sizing came from measured use, not the old hardware.
 - Data was moved ahead of the cutover, with a way back until both offices signed off.
 
-## The results
+## Observe
 
 Both offices moved to AWS without an application rewrite.
 
-## After handover
+## Normalize
 
 The technical lead runs it, with the architecture and operating steps written down.

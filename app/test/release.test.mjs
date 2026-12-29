@@ -3,9 +3,11 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { compare, verify } from "../../scripts/verify-release.mjs";
 import { readCorpus } from "../src/corpus.mjs";
 
+const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 process.env.EDGE_CHECK = "off";
 const { handler } = await import("../src/handler.mjs");
 
@@ -46,4 +48,18 @@ test("a check that recovers within its retries passes", async () => {
   let calls = 0;
   const later = async () => new Response(JSON.stringify(++calls < 3 ? { ok: true, ...want, commit: "old" } : { ok: true, ...want }));
   assert.deepEqual(await verify("https://health.invalid/", want, { fetch: later, wait: async () => {} }), []);
+});
+
+test("only a job that runs none of this repository's code can sign the build record", () => {
+  const jobs = read(".github/workflows/deploy.yml").split(/^  (?=[a-z-]+:\n)/m);
+  const signs = jobs.filter((j) => j.includes("attestations: write"));
+  assert.equal(signs.length, 1);
+  assert.doesNotMatch(signs[0], /actions\/checkout|npm |node /);
+  // Nothing waits for it, so the signing service can't hold up a release
+  assert.ok(signs[0].startsWith("sign:") && !jobs.some((j) => /needs:.*\bsign\b/.test(j)));
+});
+
+test("a rollback keeps every file its checks read that an earlier release doesn't have", () => {
+  const kept = read(".github/workflows/release-control.yml").match(/KEEP_PATHS: "(.+)"/)[1].split(" ");
+  for (const f of ["infra", "scripts/check-infra.sh", ".tflint.hcl", ".trivyignore"]) assert.ok(kept.includes(f) && existsSync(new URL(`../../${f}`, import.meta.url)), f);
 });

@@ -12,16 +12,16 @@ Two locations · Serverless on AWS, in Terraform · The health record system unc
 
 | | In short |
 |---|---|
-| **The problem** | Intake ran through a shared inbox, with staff chasing documents by email. |
-| **The work** | An AWS portal where patients upload once and staff see what's complete. |
-| **The results** | Compared four weeks before and after. |
-| **After handover** | The partner maintains it. |
+| **Needs** | Intake ran through a shared inbox, with staff chasing documents by email. |
+| **Execute** | An AWS portal where patients upload once and staff see what's complete. |
+| **Observe** | Compared four weeks before and after. |
+| **Normalize** | The partner maintains it. |
 
-## The problem
+## Needs
 
 A dermatology practice with two locations ran intake through one shared inbox. Staff downloaded, tracked, and re-uploaded each document, and anything missing started another round of emails.
 
-## The work
+## Execute
 
 neon1 mapped the process with staff, then built a Terraform-managed serverless portal on AWS. neon1 led the engineering, subcontracted to the firm that held the contract.
 
@@ -29,7 +29,7 @@ neon1 mapped the process with staff, then built a Terraform-managed serverless p
 - Staff see one queue of what's complete and what's missing.
 - The practice's health record system stays the clinical record, and the portal doesn't depend on its vendor's interface.
 
-## The results
+## Observe
 
 | Measure | Before | After |
 |---|---|---|
@@ -39,6 +39,6 @@ neon1 mapped the process with staff, then built a Terraform-managed serverless p
 
 Four weeks before and after, with the same definitions. Some earlier figures come from the old records and a short staff survey.
 
-## After handover
+## Normalize
 
 The partner maintains the portal. Next is a direct interface to the record system.

@@ -62,7 +62,8 @@ jobs:
           CHECKS_WORKFLOW: ci.yml
           REQUIRED_CHECKS: ci-secrets ci-app ci-terraform
           DEPLOY_WORKFLOW: deploy.yml
-          KEEP_PATHS: "infra"
+          # Today's checks run the last three, and releases up to v0.5.2 don't have them
+          KEEP_PATHS: "infra scripts/check-infra.sh .tflint.hcl .trivyignore"
         run: |
           cp .github/release-control.sh "$RUNNER_TEMP/release-control.sh"
           bash "$RUNNER_TEMP/release-control.sh"

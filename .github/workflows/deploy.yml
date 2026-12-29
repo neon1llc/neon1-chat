@@ -36,9 +36,6 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      # The signed build record
-      id-token: write
-      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -69,7 +66,7 @@ jobs:
       # The release folder Terraform zips: source, listed corpus, pinned SDK, and release.json
       - run: node scripts/package.mjs
 
-      # The checksum of every file that ships, signed, and kept with the run longer than the files themselves
+      # The checksum of every file that ships, for the sign job, kept with the run longer than the files themselves
       - continue-on-error: true
         run: (cd infra/.build/app && find . -type f -print0 | sort -z | xargs -0 sha256sum) > release-files.sha256
       - continue-on-error: true
@@ -78,18 +75,6 @@ jobs:
           name: release-files-${{ github.sha }}
           path: release-files.sha256
           retention-days: 90
-      # A signed record of which commit and workflow built these files, in GitHub's public attestation log.
-      # A release never waits on the signing service: an outage there leaves the files unsigned, nothing more
-      - name: Sign the build record
-        id: sign
-        if: github.ref == 'refs/heads/main'
-        continue-on-error: true
-        timeout-minutes: 5
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
-        with:
-          subject-path: release-files.sha256
-      - if: steps.sign.outcome == 'failure'
-        run: echo "::warning::The build record was not signed. The release goes on without it"
 
       # The folder is hidden (infra/.build), so it has to be included explicitly. Its release.json
       # names the commit and lockfile digest the release job checks before applying
@@ -100,6 +85,28 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
+
+  # A signed record of which commit and workflow built these files, in GitHub's public attestation log. Only this job can
+  # sign, and it runs no code from the repository or its packages. Nothing waits on it: an outage there leaves the files
+  # unsigned, nothing more
+  sign:
+    needs: gate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files-${{ github.sha }}
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release-files.sha256
+      - if: failure()
+        run: echo "::warning::The build record was not signed. The release goes on without it"
 
   # ---- Release: one job, so one lock covers the apply and everything that ships with it ----
 

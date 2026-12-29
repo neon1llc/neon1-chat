@@ -10,25 +10,25 @@ Community education, 2025
 
 | | In short |
 |---|---|
-| **The problem** | People knew they were exposed online, but not where to start. |
-| **The work** | Practical online safety sessions. |
-| **The results** | Steps people can apply themselves. |
-| **After handover** | Sessions for your group on request. |
+| **Needs** | People knew they were exposed online, but not where to start. |
+| **Execute** | Practical online safety sessions. |
+| **Observe** | Steps people can apply themselves. |
+| **Normalize** | Sessions for your group on request. |
 
-## The problem
+## Needs
 
 People knew their accounts, homes, and businesses were exposed, but the advice they'd seen was too technical or too vague to use.
 
-## The work
+## Execute
 
 neon1 leads practical online safety sessions for people with different levels of technical experience.
 
 The sessions cover account security, fraud, home and business networks, privacy, and connected devices. The focus is on steps participants can understand and apply themselves.
 
-## The results
+## Observe
 
 Practical online safety steps, for any level of experience.
 
-## After handover
+## Normalize
 
 Controls and audit preparation are [security readiness](../guides/use-case-security-readiness.md) work. [Contact neon1](../engagement/contact.md) about a session for your group.

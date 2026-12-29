@@ -10,23 +10,23 @@ Personal or volunteer work: Personal project, before neon1, 2025
 
 | | In short |
 |---|---|
-| **The problem** | Home technology needed to be easier to manage and secure. |
-| **The work** | Camera monitoring, network filtering, passwords, and stronger sign-in. |
-| **The results** | Easier to manage without giving up security. |
-| **After handover** | A personal project. |
+| **Needs** | Home technology needed to be easier to manage and secure. |
+| **Execute** | Camera monitoring, network filtering, passwords, and stronger sign-in. |
+| **Observe** | Easier to manage without giving up security. |
+| **Normalize** | A personal project. |
 
-## The problem
+## Needs
 
 Everyday technology at home needed to be easier to manage without giving up security.
 
-## The work
+## Execute
 
 Before neon1 LLC was formed, its founder helped family improve home technology and account security. The work covered camera monitoring, network-level filtering, password management, and stronger sign-in protection.
 
-## The results
+## Observe
 
 Everyday technology that is easier to manage, without giving up security.
 
-## After handover
+## Normalize
 
 This was a personal project.

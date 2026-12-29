@@ -10,16 +10,16 @@ Personal or volunteer work: Free work, before neon1, 2024 to 2025
 
 | | In short |
 |---|---|
-| **The problem** | People nearby had technology that was failing them, and no one to call. |
-| **The work** | Monitoring, alerts, cloud records, lab rebuilds, point-of-sale, and bookkeeping. |
-| **The results** | Each one runs on its own, and the owners know how it works. |
-| **After handover** | The owners run each one. |
+| **Needs** | People nearby had technology that was failing them, and no one to call. |
+| **Execute** | Monitoring, alerts, cloud records, lab rebuilds, point-of-sale, and bookkeeping. |
+| **Observe** | Each one runs on its own, and the owners know how it works. |
+| **Normalize** | The owners run each one. |
 
-## The problem
+## Needs
 
 Before neon1 LLC was formed, its founder helped people whose technology was failing them: a landline alert that no longer worked, records on paper, a lab where machines had died, a register that couldn't keep up.
 
-## The work
+## Execute
 
 | When | Who | What was done |
 |---|---|---|
@@ -41,11 +41,11 @@ Before neon1 LLC was formed, its founder helped people whose technology was fail
 | July 2025 | An independent contractor | Cut weekly bookkeeping reconciliation from hours to minutes |
 | July 2025 | Small businesses | Built self-service client portals |
 
-## The results
+## Observe
 
 Each setup runs on its own, and the people who use it know how it works.
 
-## After handover
+## Normalize
 
 The owners run each setup themselves.
 

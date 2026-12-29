@@ -26,7 +26,7 @@ Neo, the chat on neon1.tech (and the first tab of the round button in 1NEON), is
 
 ### Neo inside 1NEON
 
-Neo's Project tab inside 1NEON is an automated assistant too.
+Where turned on, Neo's Project tab inside 1NEON is an automated assistant too.
 
 - **What it does:** it answers questions about your organization's own projects, items, and pages, and how to use 1NEON from its guide and FAQ, with a link to where it found each answer.
 - **What it doesn't:** it suggests, can't change anything, and keeps neither your questions nor its answers.
@@ -36,7 +36,7 @@ What it sends to its model, and for how long its search index lasts, is in the [
 
 ## AI credit
 
-Where an AI tool asks a model to work for you, it's paid for from AI credit: bright's writing tools, and Neo in 1NEON. One balance covers both, on one account. Neo on neon1.tech stays free.
+AI credit starts when the tools that use it are turned on. Where an AI tool asks a model to work for you, it's paid for from AI credit: bright's writing tools, and Neo in 1NEON. One balance covers both, on one account. Neo on neon1.tech stays free.
 
 - **Free each month:** every adult account gets $0.75 of credit. Free credit is shared across accounts and can run out before the month does.
 - **Adding more:** in 1NEON on your profile, or in bright. Choose $5, $10, $20, or $50, or any whole dollar from $5 to $500.

@@ -12,18 +12,18 @@ Microsoft 365 stays the source · Answers cite their document · Scored on 80 te
 
 | | In short |
 |---|---|
-| **The problem** | Staff spent minutes searching Microsoft 365, or asked a senior colleague. |
-| **The work** | An AWS Bedrock assistant that answers from approved documents each person may see. |
-| **The results** | Timed lookups before and after, and scored 80 test questions. |
-| **After handover** | Next, an MCP server so agents search with the same permissions. |
+| **Needs** | Staff spent minutes searching Microsoft 365, or asked a senior colleague. |
+| **Execute** | An AWS Bedrock assistant that answers from approved documents each person may see. |
+| **Observe** | Timed lookups before and after, and scored 80 test questions. |
+| **Normalize** | Next, an MCP server so agents search with the same permissions. |
 
-## The problem
+## Needs
 
 The firm's knowledge sat across Microsoft 365: policies, manuals, Word files, and PDFs. A routine lookup often meant asking a senior colleague. Drafts, old versions, and restricted files sat beside the right answer.
 
-The ask: staff ask a normal question and get the approved answer with its source document.
+Staff needed to ask a normal question and get the approved answer with its source document.
 
-## The work
+## Execute
 
 neon1 led the engineering, subcontracted to the firm that held the contract. The two designed it together, the partner maintains it, and neon1 built ingestion, embeddings, retrieval, and answer quality.
 
@@ -32,7 +32,7 @@ neon1 led the engineering, subcontracted to the firm that held the contract. The
 - Each question is checked against what that person may see before retrieval. The assistant answers from the passages, with citations, or says it doesn't know.
 - Terraform and GitHub Actions deploy it.
 
-## The results
+## Observe
 
 | Measure | Before | After |
 |---|---|---|
@@ -47,6 +47,6 @@ Measured on 80 representative questions, including ones it should refuse. Interr
 >
 > Boris M., Boris M Tax
 
-## After handover
+## Normalize
 
 Microsoft 365 stays the source of truth. The firm decides which documents are approved and who sees them. Next is an MCP server over the same retrieval, so agents work under the same permissions.

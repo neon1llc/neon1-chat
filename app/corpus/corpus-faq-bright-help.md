@@ -8,6 +8,10 @@ Short answers about courses, accounts, families, and tutoring in bright.
 
 A place to learn and be tutored, for any age, at [neon1.tech/bright](https://neon1.tech/bright/).
 
+### Can I see it before signing up?
+
+Yes. There is [a two-minute walkthrough](https://neon1.tech/bright/live) and [the full story](https://neon1.tech/bright/live?play=full), from sign-up to a weekly report.
+
 ### What can I use without signing in?
 
 Every [course](https://neon1.tech/bright/courses/), unit, worksheet, and lesson, and the [tutoring page](https://neon1.tech/bright/tutor/). Answers are marked, but levels aren't kept.
@@ -24,7 +28,7 @@ Math, electromagnetism, physics, coding, computer logic, robots, security, and m
 
 ### How does a lesson work?
 
-**Learn** takes one idea at a time, **Explore** gives you a simulation you control, and **Practice** asks questions with answers.
+**Learn** takes one idea at a time, **Explore** gives you a simulation you control, and **Practice** asks questions with answers. [Watch it](https://neon1.tech/bright/live?play=learn).
 
 ### What do the levels mean?
 
@@ -38,21 +42,21 @@ Yes. Each unit with graded questions has a **Worksheet**.
 
 ### Who can create an account?
 
-Anyone 13 and up. A child under 13 joins through a parent's account.
+Anyone 13 and up. A child under 13 joins through a parent's account. [Watch it](https://neon1.tech/bright/live?play=signup).
 
 ### How do I sign in?
 
-By email or with a passkey. There's no password. It's the same neon1 account as [1NEON](https://neon1.tech/1NEON/).
+By email or with a passkey. There's no password. It's the same neon1 account as [1NEON](https://neon1.tech/1NEON/). [Watch a passkey sign-in](https://neon1.tech/bright/live?play=passkey).
 
 ### My parent set me up. Where do I start?
 
-[Enter your code, card, or PIN](https://neon1.tech/bright/join/).
+[Enter your code, card, or PIN](https://neon1.tech/bright/join/). [Watch it](https://neon1.tech/bright/live?play=device).
 
 ## Families
 
 ### How do I add my child?
 
-Create your own account, open **Family**, and add your child. You read the notice and agree before anything about a child under 13 is used.
+Create your own account, open **Family**, and add your child. You read the notice and agree before anything about a child under 13 is used. [Watch it](https://neon1.tech/bright/live?play=child).
 
 ### How does my child sign in?
 
@@ -60,7 +64,7 @@ With a code, a card to scan, or a PIN that you make. They need no email or passw
 
 ### What can a parent see?
 
-Sessions, messages, assignments, and skill levels until the learner turns 18.
+Sessions, messages, assignments, and skill levels until the learner turns 18. [Watch it](https://neon1.tech/bright/live?play=report).
 
 ### Can the other parent join?
 
@@ -68,13 +72,13 @@ Yes. Invite them by email or with a one-use code, then approve them.
 
 ### My teen has their own account. How do we link?
 
-Your teen makes a code from their account and approves you.
+Your teen makes a code from their account and approves you. [Watch it](https://neon1.tech/bright/live?play=teen).
 
 ## Tutoring
 
 ### Who is tutoring for?
 
-Children, teens, adults, and older learners, one-on-one or in a small group, in math, physics, electricity and magnetism, coding, and computer logic.
+Children, teens, adults, and older learners, one-on-one or in a small group, in math, physics, electricity and magnetism, coding, and computer logic. [Watch an adult learn](https://neon1.tech/bright/live?play=adult).
 
 ### How do I start?
 
@@ -82,17 +86,17 @@ Children, teens, adults, and older learners, one-on-one or in a small group, in 
 
 ### How are sessions booked?
 
-In **Tutoring**, pick an open time. Your tutor accepts it before it's booked. For anyone under 18, a parent books.
+In **Tutoring**, pick an open time. Your tutor accepts it before it's booked. For anyone under 18, a parent books. [Watch it](https://neon1.tech/bright/live?play=book).
 
 ### What happens in a session?
 
-Your tutor plans it, then closes it with a short recap, what you did on your own, and one next step.
+Your tutor plans it, then closes it with a short recap, what you did on your own, and one next step. Watch [the plan](https://neon1.tech/bright/live?play=plan), [the work](https://neon1.tech/bright/live?play=work), [the feedback](https://neon1.tech/bright/live?play=feedback), and [the recap](https://neon1.tech/bright/live?play=recap).
 
 ## For adults and teams
 
 ### Is there training for a team?
 
-Yes, short courses on staying safe, such as scams and phishing. Take one alone, or lead it live: people join with a code and answer on their own screens.
+Yes, short courses on staying safe, such as scams and phishing. Take one alone, or lead it live: people join with a code and answer on their own screens. [Watch it](https://neon1.tech/bright/live?play=team).
 
 ### Does the leader see my answers?
 
@@ -106,7 +110,7 @@ The leader sees who joined and the totals, with no names beside answers.
 
 ### Can I download my data?
 
-Yes, from **Account**, or from **Family** for a child under 13.
+Yes, from **Account**, or from **Family** for a child under 13. [Watch it](https://neon1.tech/bright/live?play=data).
 
 ## Help
 
