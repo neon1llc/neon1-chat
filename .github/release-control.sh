@@ -6,8 +6,9 @@
 # A promotion fast-forwards main to the exact commit that was previewed on SOURCE_BRANCH. A rollback adds one commit on
 # main holding the earlier release's files: all of them, or only RESTORE_PATHS. Pipeline files, and any KEEP_PATHS, stay
 # as they are. With VERSIONED=1 (the corpus, whose readers take the newest tag) a rollback is released as a new version.
-# Either way the commit must pass
-# CHECKS_WORKFLOW before main moves, and the run ends only when the production deploy does.
+# Either way the commit must pass CHECKS_WORKFLOW before main moves. Production is then two runs of DEPLOY_WORKFLOW: a plan, and the
+# run that ships it. Whoever started this confirmed the commit, not the plan, so a plan that changes AWS settings stops here with its
+# approval, for the owner to read and use. The run ends only when the production deploy does.
 
 set -euo pipefail
 
@@ -16,9 +17,10 @@ KEEP_PATHS="${KEEP_PATHS:-}"
 RESTORE_PATHS="${RESTORE_PATHS:-}"
 SOURCE_BRANCH="${SOURCE_BRANCH:-dev}"
 VERSIONED="${VERSIONED:-}"
+ROLLBACK_BLOCKED="${ROLLBACK_BLOCKED:-}"
+ROLLBACK_BLOCKED_WHY="${ROLLBACK_BLOCKED_WHY:-}"
 POLL="${POLL:-10}"
 
-# Stop with a workflow error annotation; summary also writes to the run page
 fail() { echo "::error::$*"; exit 1; }
 summary() { echo "$*" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"; }
 
@@ -53,6 +55,21 @@ run_and_wait() {
   [ -n "$id" ] || fail "$workflow did not start on $branch"
   summary "$workflow on $branch: run $id"
   gh run watch "$id" --exit-status --interval 10 >/dev/null || fail "$workflow failed on $branch (run $id)."
+  last_run=$id
+}
+
+# Plans production, then ships that plan. Anything after the commit goes to the planning run
+deploy() {
+  local sha=$1 out approval changes
+  shift
+  run_and_wait "$DEPLOY_WORKFLOW" main "$sha" "$@"
+  out=$(mktemp -d)
+  gh run download "$last_run" --name approval --dir "$out" || fail "the plan (run $last_run) left no approval"
+  read -r approval changes < "$out/approval.txt"
+  if [ "$changes" != 0 ]; then
+    fail "main is ready, and nothing is deployed: the plan (run $last_run) changes AWS settings ($changes). Read it, then start $DEPLOY_WORKFLOW on main with the approval $approval"
+  fi
+  run_and_wait "$DEPLOY_WORKFLOW" main "$sha" -f "approve=$approval"
 }
 
 git config user.name "github-actions[bot]"
@@ -60,6 +77,8 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
 case "$ACTION" in
   promote)
+    # Checks a release must have that a push may leave out. Not for a rollback: an older release may not have them
+    REQUIRED_CHECKS="$REQUIRED_CHECKS ${PROMOTE_CHECKS:-}"
     [[ "$TARGET" =~ ^[0-9a-f]{40}$ ]] || fail "a promotion names the previewed dev commit"
     git check-ref-format "refs/heads/$SOURCE_BRANCH" || fail "that is not a branch name"
     [ "$SOURCE_BRANCH" != main ] || fail "choose a branch other than main"
@@ -77,6 +96,10 @@ case "$ACTION" in
     [[ "$TARGET" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "a rollback names a release tag"
     git rev-parse -q --verify "refs/tags/$TARGET^{commit}" >/dev/null || fail "no release $TARGET"
     git merge-base --is-ancestor "refs/tags/$TARGET" "$main" || fail "$TARGET is not part of main's history"
+    # A release at or below ROLLBACK_BLOCKED would do harm over today's data
+    if [ -n "$ROLLBACK_BLOCKED" ] && [ "$(printf '%s\n' "$TARGET" "$ROLLBACK_BLOCKED" | sort -V | head -1)" = "$TARGET" ]; then
+      fail "$TARGET can't be restored: ${ROLLBACK_BLOCKED_WHY:-it is unsafe to run again}. Fix forward instead."
+    fi
     git checkout -q --detach "$main"
     # Makes one path match a commit, including files that commit does not have
     take() {
@@ -89,6 +112,8 @@ case "$ACTION" in
       # The earlier release's files, with today's pipeline and kept paths
       git read-tree --reset -u "refs/tags/$TARGET^{commit}"
       for path in .github $KEEP_PATHS; do take "$main" "$path"; done
+      # CHECKS_FROM_RELEASE=1: the earlier release's own checks workflow, since today's runs scripts that release never had
+      if [ "${CHECKS_FROM_RELEASE:-}" = 1 ]; then take "refs/tags/$TARGET^{commit}" ".github/workflows/$CHECKS_WORKFLOW"; fi
     fi
     if git diff --cached --quiet "$main"; then fail "$TARGET already matches what main holds"; fi
     if [ "$VERSIONED" = 1 ]; then
@@ -126,9 +151,9 @@ fi
 
 if [ "$VERSIONED" = 1 ]; then
   version=$(top_version "$release")
-  run_and_wait "$DEPLOY_WORKFLOW" main "$release" -f "version=$version" -f "commit=$release"
+  deploy "$release"
   summary "v$version is published. neon1.tech picks it up within about 15 minutes."
   exit 0
 fi
-run_and_wait "$DEPLOY_WORKFLOW" main "$release"
+if [ "$ACTION" = rollback ]; then deploy "$release" -f "rollback=$TARGET"; else deploy "$release"; fi
 summary "production deployed from ${release:0:7}"

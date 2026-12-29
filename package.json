@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test app/test/*.test.mjs",
+    "test": "node --test app/test/*.test.mjs scripts/apply-stack.test.mjs && bash .github/release.test.sh",
     "corpus": "node scripts/build-corpus.mjs",
     "check:corpus": "node scripts/check-corpus.mjs",
     "eval": "node app/eval/run.mjs",

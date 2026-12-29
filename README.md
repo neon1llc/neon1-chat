@@ -68,7 +68,7 @@ The corpus comes as one file, `chat.bundle.json` on the release, and each docume
 
 `app/corpus/manifest.json` records each file's URL, the corpus release or commit read, when it was fetched, and its digest, plus one digest for the whole corpus. The function reads only the files the manifest lists.
 
-`refresh.yml` rebuilds the corpus within a day of a corpus release, and every Monday, and, for any change, pushes a branch and opens an issue that links to its pull request. CI runs on the branch, and merging deploys. Run `npm run eval` after changing the prompt or the model.
+`refresh.yml` rebuilds the corpus within a day of a corpus release, and every Monday, and, for any change, pushes a branch and opens an issue that links to its pull request. CI runs on the branch. It ships with the next release, under a patch version. Run `npm run eval` after changing the prompt or the model.
 
 ## Operating it
 
@@ -95,34 +95,18 @@ Baselines are saved beside the set, such as `app/eval/baseline-2026-12-28.json`.
 
 ## Deploys
 
-Pushing to `main` runs `deploy.yml` in two stages.
+A push to `dev` deploys dev. A push to `main` deploys nothing. Production is the `deploy` workflow started by hand on `main`, twice:
 
-1. **Gates.** None touch AWS. They run the full-history secret scan, the tests, the Terraform format, validate, and mocked-provider checks, and `scripts/package.mjs`. That script stages the release folder Terraform zips: `app/src`, the corpus files its manifest lists, and the production dependencies from `npm ci --omit=dev` on the tested lockfile. The folder is uploaded as the run's artifact.
-2. **Release.** When every gate passes, the `release` job downloads the artifact and checks that its `release.json` names this commit and lockfile digest. Then it plans and applies.
+1. **Plan.** The full-history secret scan, the tests, and the Terraform format, validate, and mocked-provider checks run first, with no AWS access. `scripts/package.mjs` stages the release folder Terraform zips: `app/src`, the corpus files its manifest lists, and the production dependencies from `npm ci --omit=dev` on the tested lockfile. Then the run lists what would change by name, changes nothing, and prints an approval.
+2. **Apply.** Started again with that approval (`gh workflow run deploy.yml --ref main -f approve=<approval>`), it applies that commit, those files, and that plan. If any of them differs, or `main` has moved, it stops before touching AWS. The changelog's newest entry must be a dated version that no other commit was released as.
 
-The function runs the exact AWS SDK versions in `package-lock.json`, and the code applied is the code that was tested. `/chat/api/health` reports the commit, the lockfile digest, and the digest of the corpus it loaded. After applying, `scripts/verify-release.mjs` checks those against the deployed commit and fails the job if an older build is still serving. Changes to `package.json`, `package-lock.json`, or those two scripts deploy too.
+The function runs the exact AWS SDK versions in `package-lock.json`, and the code applied is the code that was tested. `/chat/api/health` reports the commit, the lockfile digest, and the digest of the corpus it loaded. After applying, `scripts/verify-release.mjs` checks those against the deployed commit and fails the job if an older build is still serving. Only then is the version tagged and its notes published.
 
-The `release` job sits alone in the `release-prod` concurrency group with cancel-in-progress off, so a running release finishes and a second one waits. A release that waited while main moved on stops before touching AWS, so a queued older commit never rolls production back. The job runs only when `AWS_TERRAFORM_ROLE_ARN` is set. Without it the gates still run and nothing is applied.
+To go back, start `release-control` with an earlier tag, or revert on `main` and run `deploy` twice. While GitHub is down, check out the tag on the Mac and run `scripts/deploy-prod.sh vX.Y.Z`, for any release that has that script.
 
-The workflow uses the role in the repository variable `AWS_TERRAFORM_ROLE_ARN` (defined in neon1-aws-core `github/chat.tf`). To apply by hand:
+The roles are in neon1-aws-core `github/`: the repository variable `AWS_TERRAFORM_ROLE_ARN` for production, and the secret `AWS_DEV_DEPLOY_ROLE_ARN` for dev. What a run may change is in `infra/deploy.json`; the rest, such as deleting the table, is applied by hand. `scripts/deploy-prod.sh` on a signed-in machine does the same as the two runs and asks before it applies.
 
-```bash
-export AWS_PROFILE=neon1
-node scripts/package.mjs
-terraform -chdir=infra/envs/prod init
-terraform -chdir=infra/envs/prod plan -out=tfplan
-terraform -chdir=infra/envs/prod apply tfplan
-```
-
-Dev has its own copy, `neon1-chat-dev`, behind dev.neon1.tech, with its own state and no budget or alarms. From a pushed checkout of the branch you want to try:
-
-```bash
-scripts/deploy-dev.sh
-```
-
-First put the AWS account ID in `infra/envs/dev/private.auto.tfvars`, which Git ignores: `expected_account_id = "123456789012"`. A plan stops without it, and in any other account. A production apply by hand needs the same file in `infra/envs/prod`.
-
-The script refuses a checkout that doesn't contain what dev Neo runs (`scripts/dev-live.sh`); `--rollback` replaces it on purpose.
+Dev is `neon1-chat-dev`, behind dev.neon1.tech, with its own state and no budget or alarms. To try a branch on it from a pushed checkout, run `scripts/deploy-dev.sh`. The script refuses a checkout that doesn't contain what dev Neo runs (`scripts/dev-live.sh`); `--rollback` replaces it on purpose.
 
 The dev site reads `/neon1-chat/dev/api_domain` and `/neon1-chat/dev/origin_secret` (neon1-aws-core `edge-dev`). Prod has its own folder, values, and state, so a dev deploy can't reach it.
 

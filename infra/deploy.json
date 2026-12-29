@@ -1,0 +1,18 @@
+{
+  "about": "What a deploy from GitHub may change. Dev matches the deploy role in neon1-aws-core github/modules/app-deploy, and anything not listed is applied by hand. Production may change its whole stack, once its plan is approved, except to delete the table.",
+  "stack": "neon1-chat",
+  "names": true,
+  "built": ["infra/.build/app"],
+  "dev": {
+    "cloud": {
+      "aws_lambda_function": ["create", "update"],
+      "aws_lambda_permission": ["create"],
+      "aws_iam_role_policy": ["create", "update"],
+      "aws_apigatewayv2_integration": ["create", "update"],
+      "aws_apigatewayv2_route": ["create", "update"],
+      "aws_apigatewayv2_stage": ["update"],
+      "aws_cloudwatch_log_group": ["create", "update"]
+    }
+  },
+  "prod": { "cloud": "any", "keep": ["aws_dynamodb_table"] }
+}

@@ -79,6 +79,6 @@ jobs:
           git push origin "$branch"
           gh workflow run ci.yml --ref "$branch"
           gh issue create --title "Corpus refresh $TAG ready to review ($(date -u +%Y-%m-%d))" \
-            --body "The rebuild changed the corpus. app/corpus/manifest.json lists each source's URL, revision, and digest. Merging deploys it.
+            --body "The rebuild changed the corpus. app/corpus/manifest.json lists each source's URL, revision, and digest. It ships with the next release, under a patch version.
 
           [Open the pull request](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1)"
