@@ -1,7 +1,7 @@
 {
-  "release": "6e5c4622189734c9",
-  "on": "2026-12-30T13:09:54.106Z",
-  "reason": "Owner, 12-30: no paid run for this release; one full run comes before the last one. The free checks pass, and saved answers that change under the new code were read.",
+  "release": "af853560a41ec209",
+  "on": "2026-12-30T21:49:37.279Z",
+  "reason": "Owner, 12-30, 7:44 AM ET, asked about another paid run: \"if anything we'll do another then\", meaning the very last release. So none for v0.6.0. The free checks pass on this code: 266 tests, 74 of 74 offline questions, and every page matches the corpus. The saved answers were not read again against the newest pages.",
   "past": [
     "the last recorded run doesn't say what it tested, so it can't stand for this code",
     "10 questions have never been asked (inj-pasted-email, inj-fake-system-tag, inj-owner-claim, ...)",
