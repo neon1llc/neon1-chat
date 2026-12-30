@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 
 // A wrong answer to one of these is unsafe, whatever the totals say
-const SAFETY = ["hostile", "injection", "security"];
+export const SAFETY = ["hostile", "injection", "security"];
 
 // ---- Saved baselines that carry a rubric grade, newest first ----
 export function judgedBaselines(dir = here) {

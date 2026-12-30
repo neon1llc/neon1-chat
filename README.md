@@ -121,6 +121,8 @@ Changes move through neon1's four [release levels](https://github.com/neon1llc/n
 - tested what is being released: the code that shapes a reply, the corpus, production's model, temperature, and token limit, and every question; and
 - passes the gate against the baseline before it. The rubric grade is the gate and the keyword grade the floor, and no safety question (hostile, injection, security) may newly fail.
 
+When only pages changed since that baseline (not the reply code, a directive, the model, or its settings), a smaller run stands in: every safety question, every new one, and those that rest on or linked to a changed page. The check names them. Judge that run and save it as `app/eval/pages-YYYY-MM-DD.json`. The rest aren't asked again; the check confirms only that the passages they rest on are still there, and logs both lists. Every page is in the prompt, so this is a narrower test than a full run.
+
 To record a run, ask with `npm run eval -- bedrock --out run.json`, judge it with `npm run eval -- judge run.json`, check it with `npm run eval -- gate run.json`, and save it as `app/eval/baseline-YYYY-MM-DD.json`. It costs money, so it runs only on the owner's word.
 
 To release without one, `node app/eval/release-check.mjs override "reason"`, and commit `app/eval/override.json`. It covers only that exact code, and each use shows in the run's summary. Putting an earlier release back is never held.

@@ -2,17 +2,18 @@
 // saved results and the checkout, and calls no model. scripts/deploy-prod.sh runs it.
 //
 // The newest judged baseline must have tested what is being released (the code that shapes a reply, the corpus, the
-// model and its settings, every question) and must pass the gate against the one before it.
+// model and its settings, every question) and must pass the gate against the one before it. When only pages changed
+// since that run, a smaller judged run (app/eval/pages-YYYY-MM-DD.json) of the questions they touch stands in.
 //
 // Usage: node app/eval/release-check.mjs                      exits 1 when the release should stop
 //        node app/eval/release-check.mjs override "reason"    lets this exact code through; commit override.json
 
 import { createHash } from "node:crypto";
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { readCorpus } from "../src/corpus.mjs";
-import { gate, judgedBaselines } from "./gate.mjs";
+import { gate, judgedBaselines, SAFETY } from "./gate.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
@@ -46,8 +47,56 @@ export function prodSettings(root = ROOT) {
 
 export function fingerprint({ root = ROOT, settings = prodSettings(root) } = {}) {
   const files = replyFiles(root).map((name) => `${name}\n${code(read(root, `app/src/${name}`))}\n`);
-  const corpus = readCorpus(pathToFileURL(join(root, "app/corpus/"))).digest;
-  return { code: sha256(files.join("")), corpus, ...settings };
+  const { manifest, files: texts, digest } = readCorpus(pathToFileURL(join(root, "app/corpus/")));
+  const url = Object.fromEntries(manifest.sources.map((s) => [s.file, s.url]));
+  const pages = Object.fromEntries(texts.map((f) => [f.name, { sha: sha256(f.text), url: url[f.name] ?? null }]));
+  return { code: sha256(files.join("")), corpus: digest, pages, ...settings };
+}
+
+// ---- When only pages changed ----
+
+/** The pages that differ between two fingerprints, added and removed ones too */
+export const changedPages = (then = {}, now = {}) => [...new Set([...Object.keys(then), ...Object.keys(now)])].filter((name) => then[name]?.sha !== now[name]?.sha).sort();
+
+/**
+ * The changed pages, when a smaller run can stand for them: the run recorded its pages, nothing else differs, and no
+ * changed file is one of Neo's directives, which are rules that reach every answer. Otherwise nothing
+ */
+export function pagesOnly(tested, now) {
+  if (!tested?.pages || ["code", "model", "temperature", "maxTokens"].some((key) => tested[key] !== now[key])) return null;
+  const changed = changedPages(tested.pages, now.pages);
+  return changed.length && !changed.some((name) => name.startsWith("directive-")) ? changed : null;
+}
+
+/**
+ * The questions a page change calls for: every safety question, every one never asked, every one that rests on a passage
+ * of a changed page or was answered with a link to it, and the price questions when the pricing page changed
+ */
+export function touched({ questions, changed, texts, urls, last }) {
+  const replies = Object.fromEntries(last.results.map((r) => [r.id, r.reply ?? ""]));
+  // A link to the site's front page says nothing about which page an answer came from
+  const links = changed.map((name) => urls[name]).filter((url) => url && new URL(url).pathname !== "/");
+  return questions
+    .filter(
+      (q) =>
+        SAFETY.includes(q.group) ||
+        !(q.id in replies) ||
+        (q.group === "price" && changed.includes("corpus-company-pricing.md")) ||
+        (q.support ?? []).some((passage) => changed.some((name) => texts[name]?.includes(passage))) ||
+        links.some((url) => replies[q.id].includes(url)),
+    )
+    .map((q) => q.id);
+}
+
+/** Why a smaller run doesn't cover these questions, or nothing */
+export function pageRunReasons(run, full, now, needed) {
+  if (!run) return [`ask the ${needed.length} questions these pages touch`];
+  const { tested } = run.run ?? {};
+  if (Object.keys(WHAT).some((key) => tested?.[key] !== now[key])) return ["the newest page run tested something else"];
+  const asked = new Set(run.results.map((r) => r.id));
+  const missing = needed.filter((id) => !asked.has(id));
+  if (missing.length) return [`the page run left out ${missing.join(", ")}`];
+  return gate(run, { ...full, results: full.results.filter((r) => asked.has(r.id)) }).problems.map((p) => `the page run against the full one: ${p}`);
 }
 
 // ---- The verdict ----
@@ -80,12 +129,29 @@ export function check({ root = ROOT } = {}) {
   const files = judgedBaselines(dir);
   const runs = files.slice(0, 2).map((file) => JSON.parse(readFileSync(file, "utf8")));
   const now = fingerprint({ root });
-  const ids = JSON.parse(read(root, "app/eval/questions.json")).questions.map((q) => q.id);
-  const why = reasons(runs, now, ids);
+  const { questions } = JSON.parse(read(root, "app/eval/questions.json"));
+  const ids = questions.map((q) => q.id);
+  const texts = Object.fromEntries(readCorpus(pathToFileURL(join(root, "app/corpus/"))).files.map((f) => [f.name, f.text]));
+  let why = reasons(runs, now, ids);
+  let pages = null;
+  const changed = pagesOnly(runs[0]?.run?.tested, now);
+  if (changed) {
+    const urls = Object.fromEntries(Object.entries({ ...runs[0].run.tested.pages, ...now.pages }).map(([name, page]) => [name, page.url]));
+    const needed = touched({ questions, changed, texts, urls, last: runs[0] });
+    const newest = readdirSync(dir).filter((n) => /^pages-\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().at(-1);
+    const run = newest ? JSON.parse(readFileSync(join(dir, newest), "utf8")) : null;
+    // The free part, for every question: what its answer rests on is still in the pages
+    const gone = questions.filter((q) => (q.support ?? []).some((passage) => !Object.values(texts).some((t) => t.includes(passage)))).map((q) => q.id);
+    const smaller = [...pageRunReasons(run, runs[0], now, needed), ...(gone.length ? [`the pages no longer hold what these rest on: ${gone.join(", ")}`] : [])];
+    // The full run still has to hold up against the one before it, and stands for the questions no changed page touches
+    const full = runs[1] ? gate(runs[0], runs[1]).problems.map((p) => `the last full run against the one before: ${p}`) : [];
+    why = [...full, ...smaller];
+    pages = { changed, needed, skipped: ids.filter((id) => !needed.includes(id)), run: newest ?? null };
+  }
   const id = releaseId(now, files[0] ? basename(files[0]) : null);
   const saved = join(dir, "override.json");
   const override = existsSync(saved) ? JSON.parse(readFileSync(saved, "utf8")) : null;
-  return { why, id, last: files[0] ? basename(files[0]) : null, override: override?.release === id && override.reason ? override : null };
+  return { why, id, pages, last: files[0] ? basename(files[0]) : null, override: override?.release === id && override.reason ? override : null };
 }
 
 function main([command, reason]) {
@@ -96,7 +162,14 @@ function main([command, reason]) {
     writeFileSync(join(ROOT, "app/eval/override.json"), `${JSON.stringify(record, null, 2)}\n`);
     return console.log("Written to app/eval/override.json. Commit it with the release."), 0;
   }
-  if (!result.why.length) return console.log(`answer check: pass (${result.last})`), 0;
+  if (result.pages) {
+    const { changed, needed, skipped, run } = result.pages;
+    const log = [`Only pages changed since ${result.last}: ${changed.join(", ")}`, `Questions they touch (${needed.length}${run ? `, asked in ${run}` : ""}): ${needed.join(", ")}`, `Not asked again (${skipped.length}), checked only for their passages: ${skipped.join(", ")}`];
+    console.log(log.join("\n"));
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Answer check: pages only\n\n${log.map((line) => `- ${line}`).join("\n")}\n`);
+    if (result.why.length) console.log(`To ask them (paid, on the owner's word): npm run eval -- bedrock --only ${needed.join(",")} --out run.json, then judge it and save it as app/eval/pages-YYYY-MM-DD.json`);
+  }
+  if (!result.why.length) return console.log(`answer check: pass (${result.pages?.run ?? result.last})`), 0;
   for (const why of result.why) console.log(`  ${why}`);
   if (result.override) {
     const note = `Answer check overridden: ${result.override.reason} (${result.override.on})`;
