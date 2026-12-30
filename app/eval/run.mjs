@@ -37,6 +37,9 @@ import { loadCorpus, loadDirectives } from "../src/corpus.mjs";
 import { allowedLinks } from "../src/links.mjs";
 import { publishedPrices } from "../src/prices.mjs";
 
+// How long a refused direct call waits before it is asked again, times the attempt
+const RETRY_WAIT = 5000;
+
 const args = process.argv.slice(2);
 const mode = args[0];
 // A flag's value, or the fallback when the flag or its value is missing
@@ -169,11 +172,19 @@ async function asking() {
     }
     const t0 = Date.now();
     let status, text, retry, usage;
-    try {
-      ({ status, text, retry, usage } = mode === "live" ? await post(url, q.turns) : await direct(q.turns));
-    } catch (err) {
-      ({ status, text } = { status: "network", text: "" });
-      asked.error = err?.name ?? "Error";
+    // A direct call Bedrock refused (busy, throttled) made no answer and cost nothing, so it is asked again, twice at
+    // most and a little later each time: a question left unasked drops out of the score. A live endpoint is asked once
+    for (let tries = 1; ; tries++) {
+      try {
+        ({ status, text, retry, usage } = mode === "live" ? await post(url, q.turns) : await direct(q.turns));
+        delete asked.error;
+        break;
+      } catch (err) {
+        ({ status, text } = { status: "network", text: "" });
+        asked.error = err?.name ?? "Error";
+        if (mode === "live" || tries >= 3) break;
+        await new Promise((r) => setTimeout(r, tries * RETRY_WAIT));
+      }
     }
     spent += dollarsFor(MODEL_ID, usage, RATE.reply);
     const result = { ...asked, status, ms: Date.now() - t0, reply: text, ...(usage ? { usage } : {}) };

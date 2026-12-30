@@ -6,7 +6,9 @@ import { clip, LIMITS } from "./contract.mjs";
 import { ASKS_COST, ensureHuman, hasRoute, humanTail } from "./human-route.mjs";
 import { allowedLinks, cleanLinks } from "./links.mjs";
 import { dollarFigures, onlyPublishedPrices, priceSay, publishedPrices, unaskedPrices } from "./prices.mjs";
-import { DRAFT, DRAFT_NOTE, FLAG, FLAGGED, SCOPE, systemPrompt } from "./prompt.mjs";
+import { loadPages } from "./corpus.mjs";
+import { DRAFT, DRAFT_NOTE, FLAG, FLAGGED, LAYOUT, RULES, SCOPE, systemPrompt } from "./prompt.mjs";
+import { SOURCES, buildIndex, joined, select } from "./retrieve.mjs";
 import { dropTrailingLeadIn } from "./sentences.mjs";
 import { neon1Voice, ownerName, publishedPercents } from "./voice.mjs";
 
@@ -20,6 +22,30 @@ export const TEMPERATURE = Number(process.env.TEMPERATURE ?? 0.3);
 const CACHE = /amazon\.|anthropic\./.test(MODEL_ID);
 
 let defaultClient;
+
+// A word that starts a clause of its own after a dash
+const CLAUSE = /^(it|it['\u2019]s|they|they['\u2019]re|this|that['\u2019]s|there|you|you['\u2019]ll|neon1|no|each|most|some|nothing)\b/i;
+
+/**
+ * A sentence's only dash, before a clause that stands alone ("no fixed cost \u2014 it depends on..."), ends
+ * the sentence, since a comma there would splice two sentences. A pair of dashes is an aside and is left
+ * for the caller to turn into commas.
+ */
+export function splitAtDash(text) {
+  return text
+    .split("\n")
+    .map((line) =>
+      line
+        .split(/(?<=[.!?])(\s+)/)
+        .map((sentence) => {
+          const [before, after, ...more] = sentence.split(/[ \t]*\u2014[ \t]*/);
+          if (after === undefined || more.length || !before.trim() || !CLAUSE.test(after)) return sentence;
+          return `${before.replace(/[,;:]$/, "")}. ${after[0].toUpperCase()}${after.slice(1)}`;
+        })
+        .join(""),
+    )
+    .join("\n");
+}
 
 // One retry at most, for a call Bedrock refused. A slow one runs to the handler's 15-second deadline: asking again would pay twice
 const CLIENT = { maxAttempts: 2, requestHandler: { connectionTimeout: 2000 } };
@@ -55,16 +81,30 @@ function completeAnswer(text, question = "", removed = false) {
   return out;
 }
 
+// ---- Which pages go in the prompt ----
+
+// The search index over Neo's pages, built on first use and only when a layout other than "all" asks for it
+let index;
+
+// The SOURCES text for these turns. "all" is the corpus as given, unchanged. Otherwise the pages are ranked
+// against the visitor's words (retrieve.mjs) and laid out best fit last, or cut to the best fits. Links,
+// prices, and percentages in a reply are still checked against every page, whatever the prompt carried
+function sourcesFor(messages, corpus, sources) {
+  if (sources === "all") return corpus;
+  index ??= buildIndex(loadPages());
+  return joined(select(index, messages, sources));
+}
+
 // ---- One question, one reply ----
 
 /**
  * The Converse request for these turns: the cached system prompt and the visitor's recent turns.
  * Exported so the offline eval checks exactly what would be sent.
  */
-export function buildRequest(messages, { corpus, directives = "", scope = SCOPE } = {}) {
+export function buildRequest(messages, { corpus, directives = "", scope = SCOPE, sources = SOURCES, layout = LAYOUT, rules = RULES } = {}) {
   return {
     modelId: MODEL_ID,
-    system: [{ text: systemPrompt(corpus, directives, scope) }, ...(CACHE ? [{ cachePoint: { type: "default" } }] : [])],
+    system: [{ text: systemPrompt(sourcesFor(messages, corpus, sources), directives, scope, layout, rules) }, ...(CACHE ? [{ cachePoint: { type: "default" } }] : [])],
     messages: messages.map((m, i) => ({ role: m.role, content: [{ text: i === messages.length - 1 && m.role === "user" && DRAFT.test(m.content) ? `${m.content}\n\n${DRAFT_NOTE}` : m.content }] })),
     inferenceConfig: { maxTokens: MAX_TOKENS, temperature: TEMPERATURE },
   };
@@ -83,7 +123,7 @@ export async function reply(messages, { corpus, directives = "", client, signal 
 
   // The chat window renders paragraphs, "- " lists, and links only, so Markdown emphasis and
   // headings the model adds anyway are dropped, and list markers become "- "
-  const plain = raw
+  const plain = splitAtDash(raw
     .replace(/\*\*(.+?)\*\*|__(.+?)__/g, "$1$2")
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/^([*\u2022]|\d+[.)])\s+/gm, "- ")
@@ -96,7 +136,7 @@ export async function reply(messages, { corpus, directives = "", client, signal 
     .replace(/`([^`\n]+)`/g, "$1")
     // A dash that opens a line, as before a signature, or follows a finished sentence joins nothing
     .replace(/^[ \t]*\u2014[ \t]*/gm, "")
-    .replace(/([.!?])[ \t]*\u2014[ \t]*/g, "$1 ")
+    .replace(/([.!?])[ \t]*\u2014[ \t]*/g, "$1 "))
     .replace(/[ \t]*\u2014[ \t]*/g, ", ")
     .replace(/[ \t]+$/gm, "");
 

@@ -20,6 +20,14 @@ const CALL_NAMED = /\b(the |a )?free (30-minute )?(first )?call\b|\b(the|a) firs
 const ASKS_CERT = /\b(certif\w*|credentials?|accredit\w*|SOC ?2|ISO ?27001)\b/i;
 export const ASKS_COST = /\b(cost|costs|price|pricing|how much|ballpark|budget|charge)\b|cuánto|combien|多少钱|费用|价格/i;
 
+// "What is SOC 2?", "How does a project run?": a question that asks what something is, not for help
+const ASKS_WHAT = /^\W*(what(['’]s| is| are)|how (does|do) (a|an|the|neon1|1neon|bright)\b|who (is|are)\b)(?![^?]*\b(should|can|could) (i|we)\b)/i;
+// The first mention of the call that isn't already a link
+const CALL_WORDS = /(?<!\[[^\]]*)\b(free 30-minute (?:first )?call|free (?:first )?call|first call)\b(?![^[]*\]\()/i;
+
+// A reply that names the call without a way to book it gets the link on those words, not a line added after
+export const linkCall = (text) => (hasRoute(text) ? text : text.replace(CALL_WORDS, `[$1](${BOOKING})`));
+
 // Whether text already gives a way to reach a person
 export const hasRoute = (text) => text.includes(EMAIL) || text.includes(BOOKING);
 
@@ -40,6 +48,13 @@ export function humanTail(question) {
  */
 export function ensureHuman(text, question = "", max = Infinity) {
   if (hasRoute(text)) return text;
+  // Urgent, incident, health-data, and hostile turns keep the full closing line, with the email
+  if (!NEEDS_HUMAN.test(question)) {
+    // A dollar figure on a cost question keeps the full line too, so the visitor can ask about it
+    const linked = ASKS_COST.test(question) && /\$\d/.test(text) ? text : linkCall(text);
+    if (linked !== text) return linked;
+    if (ASKS_WHAT.test(question) && !ASKS_COST.test(question) && !ASKS_HELP.test(question)) return text;
+  }
   // A reply in Spanish, French, or Chinese that speaks of neon1 at all answers a "can you help" turn
   const mentions = NON_ENGLISH.test(question) ? /neon1/i.test(text) : OFFERS_WORK.test(text);
   if (!NEEDS_HUMAN.test(question) && !(ASKS_HELP.test(question) && mentions) && !(!NON_ENGLISH.test(question) && OFFERS_WORK.test(text) && /\bneon1 (offers|delivers|provides|covers|takes|builds|designs)\b/i.test(text)) && !(ASKS_COST.test(question) && /\$\d/.test(text)) && !(ASKS_CERT.test(question) && /neon1|the pages/i.test(text)) && !CALL_NAMED.test(text)) return text;

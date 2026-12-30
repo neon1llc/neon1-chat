@@ -40,12 +40,18 @@ export function readCorpus(dir = CORPUS_DIR) {
 // they go in the prompt's rules and never among the sources it answers from
 const isDirective = (name) => name.startsWith("directive-");
 
-// The text that goes in the prompt as SOURCES: each listed fact file, trimmed, in authority order
-export function loadCorpus(dir = CORPUS_DIR) {
+// The fact files in authority order, as { name, text }: what the prompt's SOURCES are built from
+export function loadPages(dir = CORPUS_DIR) {
   return readCorpus(dir)
     .files.filter((f) => !isDirective(f.name))
     .map((f, i) => ({ ...f, i }))
     .sort((a, b) => rank(a.name) - rank(b.name) || a.i - b.i)
+    .map(({ name, text }) => ({ name, text }));
+}
+
+// The text that goes in the prompt as SOURCES: each listed fact file, trimmed, in authority order
+export function loadCorpus(dir = CORPUS_DIR) {
+  return loadPages(dir)
     .map((f) => f.text.trim())
     .join("\n\n---\n\n");
 }

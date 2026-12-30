@@ -45,6 +45,8 @@ const VOICE = [
   [new RegExp(`\\b[Ww]e${AP}ve (helped|set up|built|connected|done|worked|moved|automated|created|designed|configured)\\b`, "g"), "neon1 has $1"],
   [new RegExp(`\\b[Ww]e (help|do|focus on|offer|work|take|build|handle|hand over|connect|provide|specialize in|assess|design|fix|map|test|document|deliver|keep|run|create|scope|bring|use|charge|send|step in)\\b`, "g"), (_, v) => `neon1 ${THIRD[v] ?? `${v}s`}`],
   [/\b[Ww]e (can|will|won[’']t|can[’']t|could|would)\b/g, "neon1 $1"],
+  // Past work told as "we": the pages' case studies are neon1's
+  [/\b[Ww]e (helped|built|moved|connected|automated|designed|set up|created|migrated)\b/g, "neon1 $1"],
   [/\bourselves\b/g, "itself"],
   [/\bour (services|work|clients|projects|process|case studies|team)\b/gi, "neon1's $1"],
   [/(^|[.!?]\s+)I take (on )?\b/gm, "$1neon1 takes $2"],
@@ -111,6 +113,8 @@ export function ownerName(text, question = "") {
 // "I design, build, or fix" becomes "neon1 designs, builds, or fixes": the verbs after the first follow it
 const LISTED_VERBS = new RegExp(`\\bneon1 (?:${Object.values(THIRD).join("|")})(?:,? (?:and |or )?(?:${VERBS})(?=,| and | or | \\w))+`, "g");
 const BARE_VERB = new RegExp(`(,? (?:and |or )|, )(${VERBS})\\b`, "g");
+// "neon1 builds just enough, then hand it over": a verb after ", then" or ", and then" in the same sentence follows too
+const THEN_VERB = new RegExp(`(\\bneon1 (?:${Object.values(THIRD).join("|")})\\b[^.!?\\n]*?, (?:and )?then )(${VERBS}|hand)\\b`, "g");
 
 // Rewrites first-person offers (English, Spanish, French, Chinese) to name neon1, and drops
 // sentences that claim client work or percentages the sources do not publish, unless nothing would be left
@@ -118,7 +122,7 @@ export function neon1Voice(text, percents = new Set(), question = "") {
   let out = VOICE_ZH.reduce((t, [re, to]) => t.replace(re, to), text);
   if (!/[a-z]/i.test(out)) return out;
   // In words written for the visitor to send, "we" is the visitor's own business
-  if (!DRAFT.test(question)) out = VOICE.reduce((t, [re, to]) => t.replace(re, to), out).replace(LISTED_VERBS, (all) => all.replace(BARE_VERB, (_, lead, verb) => lead + THIRD[verb]));
+  if (!DRAFT.test(question)) out = VOICE.reduce((t, [re, to]) => t.replace(re, to), out).replace(LISTED_VERBS, (all) => all.replace(BARE_VERB, (_, lead, verb) => lead + THIRD[verb])).replace(THEN_VERB, (_, lead, verb) => lead + (THIRD[verb] ?? `${verb}s`));
   const bad = (s) => CLIENT_CLAIM.test(s) || inventedPercent(s, percents);
   const kept = out
     .split("\n")
