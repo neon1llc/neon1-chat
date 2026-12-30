@@ -8,7 +8,7 @@ How a small office or household checks its backups would restore what it needs.
 - Keep three copies, on two kinds of storage, with one away from the building.
 - Sync isn't backup. Do a test restore every few months.
 
-Until you've restored from a backup, you don't know it works. Find out before you need it.
+Find out whether your backups work before you need them.
 
 ## Know what you'd lose
 
@@ -51,8 +51,6 @@ Write down anything confusing or slow.
 - Do a test restore every few months, and after any big change.
 - Keep the instructions somewhere you can reach if your main computer fails.
 - Make sure more than one person knows how to get the data back.
-
-A backup review is one of the smallest projects neon1 takes on.
 
 ## Sources
 

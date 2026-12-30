@@ -42,7 +42,7 @@ Common examples:
 
 ## Working with neon1
 
-Where possible, projects avoid patient information. When one needs it, the [BAA request](../templates/baa-request.md) comes first and the agreement is signed before any access. See [the example agreement](../templates/business-associate-agreement.md) and a [filled-out request](../examples/baa-request.md) for a fictional practice.
+Where possible, projects avoid patient information. When one needs it, the [BAA request](https://neon1.tech/knowledge/templates/baa-request/) comes first and the agreement is signed before any access. See [the example agreement](https://neon1.tech/knowledge/templates/business-associate-agreement/) and a [filled-out request](https://neon1.tech/knowledge/examples/baa-request/) for a fictional practice.
 
 ## Sources
 

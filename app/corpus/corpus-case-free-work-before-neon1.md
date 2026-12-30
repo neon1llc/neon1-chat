@@ -49,4 +49,4 @@ Each setup runs on its own, and the people who use it know how it works.
 
 The owners run each setup themselves.
 
-See also [where neon1 started](../company/history.md#where-neon1-started) and [home technology and account security](cameras-to-grandmas-email.md), and the [saga](../company/history.md).
+See also [where neon1 started](https://neon1.tech/knowledge/company/history/#where-neon1-started) and [home technology and account security](https://neon1.tech/knowledge/case-studies/cameras-to-grandmas-email/), and the [saga](https://neon1.tech/knowledge/company/history/).

@@ -15,7 +15,7 @@ neon1 as its own client, 2026
 | **Observe** | Live on the public website. |
 | **Normalize** | Records expire on their own. |
 
-A project in [how neon1 runs itself](neon1-runs-itself.md). neon1 is the client.
+A project in [how neon1 runs itself](https://neon1.tech/knowledge/case-studies/neon1-runs-itself/). neon1 is the client.
 
 ## Needs
 
@@ -27,7 +27,7 @@ A project in [how neon1 runs itself](neon1-runs-itself.md). neon1 is the client.
 
 ## Execute
 
-neon1 wrote [its own monitoring](../company/architecture.md#recording-a-visit) on AWS.
+neon1 wrote [its own monitoring](https://neon1.tech/knowledge/company/architecture/#recording-a-visit) on AWS.
 
 - The page checks the visitor's choice, and the server checks it again before keeping anything.
 - It starts on, and anyone can turn it off. Where the law calls for it, it starts off and asks first.
@@ -40,4 +40,4 @@ Monitoring is live on the public website. Anyone can change their choices in [pr
 
 ## Normalize
 
-[How neon1 monitors and records activity](../company/monitoring.md) says what is recorded, for how long, and how to turn it off.
+[How neon1 monitors and records activity](https://neon1.tech/knowledge/company/monitoring/) says what is recorded, for how long, and how to turn it off.
