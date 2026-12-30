@@ -22,7 +22,7 @@ const event = (body) => ({
   headers: { "content-type": "application/json", "cloudfront-viewer-address": "198.51.100.7:51234" },
   body: JSON.stringify(body),
 });
-const ask = { messages: [{ role: "user", content: "What do you do?" }] };
+const ask = { messages: [{ role: "user", content: "How does it work?" }] };
 
 test("cost rounds each part up from Bedrock's list price, plus the infrastructure share", () => {
   // 70,000 input tokens at $0.14 per million and 150 output at $1.20 per million

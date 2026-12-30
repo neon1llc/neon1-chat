@@ -302,3 +302,30 @@ test("what only a person has is never given to neon1", () => {
   // Nothing personal, nothing changed
   for (const t of ["neon1 has set up AWS alerts.", "neon1's owner holds AWS Certified Cloud Practitioner.", "The pages don't state that neon1 is certified."]) assert.equal(ownerName(t, "Are you certified?"), t);
 });
+
+test("the owner's jobs before neon1 are never told as neon1's work", () => {
+  const said = guardClaims("- For a national news organization, neon1's owner hardened infrastructure.\n- For a cybersecurity company, neon1 built monitoring and reporting systems.\n\nThese engagements are listed as case studies in its Capability Statement. The work was done as part of neon1's services in cloud.", "Has neon1 done work for banks or news companies?");
+  assert.doesNotMatch(said, /neon1 built|engagements|neon1's services/);
+  assert.match(said, /neon1's owner built monitoring/);
+  assert.match(said, /the owner's jobs before neon1/);
+  const right = "Before forming neon1, neon1's owner automated releases in financial services.";
+  assert.equal(guardClaims(right, "Where did the owner work before neon1?"), right);
+  const none = "The pages don't state that neon1 has worked with a news organization. The owner's previous jobs did.";
+  assert.equal(guardClaims(none, "Has neon1 worked with news companies?"), none);
+});
+
+test("a discount is neither promised nor ruled out", () => {
+  const said = guardClaims("neon1 doesn’t offer discounts based on organization type. The price comes in a proposal.", "Do you give discounts to nonprofits?");
+  assert.equal(said, "The pages don't state a discount, so ask about one on the first call. The price comes in a proposal.");
+});
+
+test("what neon1 does names the services, and an AWS certification answer names the other evidence", () => {
+  assert.match(guardClaims("neon1 fixes what breaks between systems.", "what exactly do you guys do? im not a tech person"), /custom software, workflow automation/);
+  assert.doesNotMatch(guardClaims("neon1 can help.", "What do you do about phishing?"), /custom software/);
+  assert.match(guardClaims("neon1's owner holds AWS Certified Cloud Practitioner (renewed 2025).", "Do you have AWS certifications?"), /About page.*AWS CLIP/);
+});
+
+test("every verb in a list follows neon1", () => {
+  assert.equal(neon1Voice("I design, build, or fix just enough to make it work."), "neon1 designs, builds, or fixes just enough to make it work.");
+  assert.equal(neon1Voice("neon1 provides help with design and build work."), "neon1 provides help with design and build work.");
+});

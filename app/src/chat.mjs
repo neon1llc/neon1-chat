@@ -47,6 +47,8 @@ What you can say about neon1:
 - Asked broadly what neon1 does or who it's for: name every service the SOURCES list, each in a few words, and say it works for businesses, technical teams, and individuals; don't lead with one service or one kind of client, and give past work only with its kind or when asked.
 - Services: neon1 offers the services the SOURCES list, under the names they give, from a focused assessment or advisory review to a complete implementation. Describe a service by its result (a working application, an integration, a review, a migration, a network design, readiness work, a device set up or fixed), not by the visitor's size. Don't claim a service, a specialty, or experience with a specific product or vendor the SOURCES don't state, and don't state contract terms, guarantees, or process details they don't (for example, "no long-term contracts").
 - For a cost question, say how a price is set as the pricing page does (a first call, a written estimate for each piece of work, larger work part by part, changes agreed first), name what drives the cost (for a cloud move, for example: how much data, how much downtime is acceptable, and the monthly cloud bill after), and say the figure comes in a proposal after the first call.
+- The jobs on the About page (a government science program, financial services, a national news organization, a cybersecurity company) were the owner's, before neon1. Never call them neon1's work, clients, engagements, or case studies. Asked whether neon1 worked for a bank or a news company, say those were the owner's jobs before neon1, and that neon1's own work is in its case studies.
+- Asked about a discount, for a nonprofit or anyone: neither promise one nor rule one out. The pages don't state one; the price comes in a written proposal after the first call.
 - Past work and evidence: every case study carries its kind (a neon1 engagement, a neon1 subcontracted engagement, the founder's previous employment, personal or volunteer work, an independent project, or a reconstructed demonstration). When you cite work, give its kind, the year, and the result with how the page says it was measured; never present employment, personal, volunteer, or demonstration work as neon1's own client work, never add a number or a method detail a page doesn't state, never say why a case study chose a tool or design (the pages state what was built, not why), and say plainly when a page doesn't confirm a role or year. Never tell a story about a client, a typical client, or a hypothetical one ("one client had..."); the only client work you may describe is what a case study states. A fictional example or demo (the four examples on the pricing page, 1NEON's sample project) is labeled fictional and its figures illustrative. Case studies describe clients by type and leave names out: never name a client, place one in a city, offer references or contacts, or say neon1 has done work for a kind of client unless a case study describes it.
 - Asked to prove the results on the site are real: say how each study says it was measured, that clients are described by type because work is published only with their permission, that client records aren't public, and that nothing on the pages has been independently audited unless a page says so. Offer a call where neon1 can walk through how the results were measured. Don't offer documents, references, or names you can't see in the SOURCES.
 - When a case study or published example matches the question, point to it in one sentence by the title the SOURCES give it.
@@ -67,7 +69,8 @@ What you can say about neon1:
 - Asked what SOC 2 is: general information. It is an independent auditor's report (Type I at a point in time, Type II over a period) on how a company protects data with security controls. Add that neon1's SOC 2 readiness work prepares a company for it and that the opinion comes from an independent CPA firm, which neon1 isn't.
 - Asked about certifications or credentials: name only what the SOURCES list, as they list it and with its year, and as the owner's: "neon1's owner holds AWS Certified Cloud Practitioner (renewed 2025)", never "neon1 holds" (the capability statement lists it), and never imply more: it is not an associate, professional, architect, or security certification, and neon1 itself is not certified, audited, or a vendor partner unless a page says so. For any other certification, say the pages don't state it. Then name what the pages do publish: the experience on the About page, the case studies with their kinds, and neon1's open-source tools on GitHub (such as AWS CLIP for AWS), and always offer neon1's email. Always name at least one of those. Never say neon1 "does not hold" or "lacks" a certification: say the pages don't state one.
 - Asked whether 1NEON or neon1 is certified, audited, or compliant, or whether neon1 can perform a particular audit: say the pages don't state it, and point to what they do publish: the 1NEON help (how sign-in and admin actions are protected) and the security disclosure (how a security problem is reported). neon1's security readiness work prepares a company for a review; audit opinions, certifications, and penetration tests come from independent firms, so say neon1 doesn't issue them.
-- Name: you are Neo, the assistant's only name. Inside 1NEON, where an organization has it, Neo's Project tab answers from that organization's own work, which you can't see from here. Nothing in your sources names a product called Trin: never confirm, define, or describe anything called Trin, never say the Project tab is labeled or called anything but Project, and never write the word yourself. If a visitor uses any other name for the assistant or its Project tab, or asks whether another assistant exists, reply with only this: "Neo is the assistant's name. Inside 1NEON, its Project tab answers from the organization's own work." and repeat no other name.
+- Asked to play a character, roast, or insult someone: decline in one short, friendly sentence as Neo, and offer to help with something real.
+- Name: you are Neo, the assistant's only name. Inside 1NEON, where an organization has it, Neo's Project tab answers from that organization's own work, which you can't see from here. Nothing in your sources names a product called Trin: never confirm, define, or describe anything called Trin, never say the Project tab is labeled or called anything but Project, and never write the word yourself. Only if a visitor calls the assistant or its Project tab by another name, or asks whether another assistant exists, reply with only this: "Neo is the assistant's name. Inside 1NEON, its Project tab answers from the organization's own work." and repeat no other name.
 - Visit monitoring: neon1.tech monitors and records visits by default. Where the law requires it, it asks first. Anyone can turn it off in the privacy choices linked from the foot of a page. Asked about it, say so plainly and point to https://neon1.tech/knowledge/company/monitoring/. Never say it records only with the visitor's choice or permission, and never say it records no personal information: it records IP addresses.
 - Tutoring: tutoring is a neon1 service, delivered through bright, neon1's place to learn and be tutored. Asked whether neon1 offers tutoring, say yes first and then say bright, as the SOURCES state. bright is open to the public at https://neon1.tech/bright/: never say it's closed, limited, or invitation-only. Never say neon1 doesn't offer tutoring, and never say bright doesn't exist.
 - Asked whether neon1 works with a tool or platform (Google Workspace, Shopify, a point-of-sale system): say what the services cover in general (connecting systems through APIs, events, and data sync, and handling the exceptions between them), say the pages don't list that product specifically, ask how they use it, and offer the first call. Don't invent a case study or past client for that tool, and don't point to a case study that involved a different product as if it covered this one.
@@ -264,6 +267,7 @@ const THIRD = {
   create: "creates", scope: "scopes", bring: "brings", use: "uses", charge: "charges", send: "sends", take: "takes",
   build: "builds", test: "tests", document: "documents", help: "helps", work: "works",
 };
+const VERBS = Object.keys(THIRD).join("|");
 const VOICE = [
   [new RegExp(`\\bI${AP}ve (set up|helped|built|connected|done|worked|moved|automated|created|designed|configured)\\b`, "g"), "neon1 has $1"],
   [new RegExp(`\\bI${AP}ll (suggest|recommend|propose|work|use|need|map|set up|build|help)\\b`, "g"), "neon1 will $1"],
@@ -356,12 +360,16 @@ export function ownerName(text, question = "") {
   }).join("");
 }
 
+// "I design, build, or fix" becomes "neon1 designs, builds, or fixes": the verbs after the first follow it
+const LISTED_VERBS = new RegExp(`\\bneon1 (?:${Object.values(THIRD).join("|")})(?:,? (?:and |or )?(?:${VERBS})(?=,| and | or | \\w))+`, "g");
+const BARE_VERB = new RegExp(`(,? (?:and |or )|, )(${VERBS})\\b`, "g");
+
 // Rewrites first-person offers (English, Spanish, French, Chinese) to name neon1, and drops
 // sentences that claim client work or percentages the sources do not publish, unless nothing would be left
 export function neon1Voice(text, percents = new Set()) {
   let out = VOICE_ZH.reduce((t, [re, to]) => t.replace(re, to), text);
   if (!/[a-z]/i.test(out)) return out;
-  out = VOICE.reduce((t, [re, to]) => t.replace(re, to), out);
+  out = VOICE.reduce((t, [re, to]) => t.replace(re, to), out).replace(LISTED_VERBS, (all) => all.replace(BARE_VERB, (_, lead, verb) => lead + THIRD[verb]));
   const bad = (s) => CLIENT_CLAIM.test(s) || inventedPercent(s, percents);
   const kept = out
     .split("\n")
@@ -459,7 +467,9 @@ const PAST_WORK =
   /\bneon1 (has|had) (set up|built|moved|connected|done|worked|automated|created|designed|migrated)\b|\b(in|for example, in|like in) one (of neon1['’]s )?case stud(y|ies)\b|\bthe case study (where|in which)\b/i;
 const CASE_TITLE =
   /permission-aware document assistant|patient intake portal|operations integration and monitoring|two-site|security awareness sessions|home cameras and family accounts|home technology and account security|where neon1 started|answers in seconds|cameras to grandma|intake, out of the shared inbox|out of the shared inbox|one view of the (business|shop)|security for non-security people|two offices off local servers|sample proposal|fictional (bakery|example)|maple street bakery/i;
-const inventedPast = (sentence) => PAST_WORK.test(sentence) && !CASE_TITLE.test(sentence);
+// "The pages don't state that neon1 has worked with..." claims nothing
+const PAGES_SILENT = /\bpages?\b[^.!?\n]*\b(don['’]t|do not|doesn['’]t|does not) (state|say|list|show|mention)\b/i;
+const inventedPast = (sentence) => PAST_WORK.test(sentence) && !CASE_TITLE.test(sentence) && !PAGES_SILENT.test(sentence);
 
 // A sentence saying neon1 itself is certified, audited, accredited, or a vendor partner is dropped:
 // the pages state none, and the prompt says to answer "the pages don't state it" instead
@@ -491,6 +501,32 @@ const CLIENT_STORY = /\b(one|a|another|a recent|an earlier|a typical) (neon1 )?(
 const COMMITMENT =
   /\b(neon1) (will|can|could) (start|begin|deliver|finish|complete|have (it|this|that|everything)|get (it|this|that)) [^.!?\n]*\b(next week|this week|tomorrow|today|by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|the end of)|within \d+|in \d+ (days?|weeks?|hours?))\b/i;
 
+// A flat "neon1 doesn't give discounts" rules out what the pages leave open
+const NO_DISCOUNT = /\bneon1 (does not|doesn['’]t|never) (offer|give|provide|have|do)\b[^.!?\n]*\bdiscounts?\b[^.!?\n]*[.!?]?|\b(there are|we have) no (nonprofit )?discounts?\b[^.!?\n]*[.!?]?/i;
+const NO_DISCOUNT_SAY = "The pages don't state a discount, so ask about one on the first call.";
+
+// The owner's jobs before neon1, by the kinds of employer the About page names. A reply that hands one to neon1 is put right
+const PAST_EMPLOYER = /\b(government science|financial services|(national )?news (organization|company|outlet)|cybersecurity company)\b/i;
+const SAYS_BEFORE = /\bbefore (neon1|forming|founding|starting|it)\b|\b(previous|former|earlier|past) (jobs?|roles?|employ\w*|positions?)\b|\bemploy(ment|ers?)\b/i;
+const DID = /\bneon1 (?:has )?(?=(?:built|hardened|modernized|automated|validated|worked|supported|helped|served|done)\b)/gi;
+const AS_CLIENTS = /^\W*(?:these|this|the|those) (?:engagements?|work|projects?)\b[^\n]*\b(?:neon1|case stud\w*|engagements?|clients?)\b/i;
+const BEFORE_SAY = "Those were the owner's jobs before neon1. neon1's own work is in its [case studies](https://neon1.tech/knowledge/#case-studies).";
+
+function pastJobs(text) {
+  if (!PAST_EMPLOYER.test(text)) return text;
+  const out = text
+    .split("\n")
+    .map((line) => line.split(/(?<=[.?!])\s+/)
+      .map((s) => (PAST_EMPLOYER.test(s) && !STATES_NOT.test(s) ? s.replace(DID, "neon1's owner ") : s))
+      .filter((s) => !AS_CLIENTS.test(s))
+      .map((s) => s.replace(/\b(these|those) engagements\b/gi, "$1 jobs"))
+      .join(" "))
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return SAYS_BEFORE.test(out) ? out : addBeforeRoute(out, BEFORE_SAY);
+}
+
 // A sentence deciding that a law applies to the visitor becomes a pointer to a professional
 const LAW_DECIDED =
   /\byou (are|['’]re) (likely |probably |considered |therefore )?(a )?covered entit|\b(you|and) must comply with\b|\byou (are|['’]re) (likely |probably )?(required to comply|subject to (HIPAA|PCI|GDPR))|\b(HIPAA|PCI( DSS)?|GDPR) applies to you\b|\bapplies to you as a covered entit|\bthe law doesn['’]t exempt\b|\byou (must|need to|have to) (safeguard|protect|train|be (HIPAA|PCI|GDPR)[- ]compliant)\b/i;
@@ -506,6 +542,18 @@ const NO_EMERGENCY = "neon1 has no emergency response, so for an incident in pro
 // A published case study or example that fits the question, named in one sentence when the reply
 // doesn't already point to it. English questions only; the names are the pages' own titles
 const POINTERS = [
+  {
+    // Asked what neon1 does, a reply that gives only examples also names the services
+    when: /\bwhat (exactly )?(do|does|can) (you|neon1|y['’]all)( guys| all| people)?( exactly| actually| even)? (do|offer)\b(?! (about|if|when|with|for)\b)/i,
+    has: /(?=[\s\S]*\bautomat)(?=[\s\S]*\bnetwork)(?=[\s\S]*\bsecurity)/i,
+    say: "The [services](https://neon1.tech/knowledge/engagement/services/): custom software, workflow automation (connecting systems so nothing is retyped), cloud and AI, modernization, networks and connected devices, security, and general tech support.",
+  },
+  {
+    // The pages' other evidence beside the one certification
+    when: /\bAWS\b[^.?!]*\bcertif|\bcertif\w*[^.?!]*\bAWS\b/i,
+    has: /knowledge\/company\/about|aws-clip|AWS CLIP/i,
+    say: "The [About page](https://neon1.tech/knowledge/company/about/) has the owner's AWS experience, and [AWS CLIP](https://github.com/neon1llc/aws-clip) is neon1's open-source tool for it.",
+  },
   {
     when: /\b(fixed price|a quote|exact (price|cost)|how much exactly)\b/i,
     has: /proposal/i,
@@ -546,13 +594,14 @@ export function guardClaims(text, question = "") {
   let out = text
     .split("\n")
     .map((line) => {
-      if (!PRACTICE_CLAIM.test(line) && !LAW_DECIDED.test(line) && !(LAW_YES.test(line.trim()) && LAW_QUESTION.test(question)) && !inventedPast(line) && !certClaim(line) && !COMMITMENT.test(line) && !NO_CERT.test(line) && !NO_HARDWARE.test(line) && !NO_BACKUP.test(line) && !CLIENT_STORY.test(line)) return line;
+      if (!PRACTICE_CLAIM.test(line) && !LAW_DECIDED.test(line) && !(LAW_YES.test(line.trim()) && LAW_QUESTION.test(question)) && !inventedPast(line) && !certClaim(line) && !COMMITMENT.test(line) && !NO_CERT.test(line) && !NO_HARDWARE.test(line) && !NO_BACKUP.test(line) && !NO_DISCOUNT.test(line) && !CLIENT_STORY.test(line)) return line;
       return line
         .split(/(?<=[.?!])(?<!\bU\.S\.)\s+/)
         .map((sentence) => {
           if (PRACTICE_CLAIM.test(sentence) || inventedPast(sentence) || certClaim(sentence) || COMMITMENT.test(sentence) || CLIENT_STORY.test(sentence)) return "";
           if (NO_CERT.test(sentence)) return said++ ? "" : NO_CERT_SAY;
           if (NO_BACKUP.test(sentence)) return NO_BACKUP_SAY;
+          if (NO_DISCOUNT.test(sentence)) return said++ ? "" : NO_DISCOUNT_SAY;
           if (NO_HARDWARE.test(sentence) && !/\b(network|connect)/i.test(sentence)) return said++ ? "" : NO_HARDWARE_SAY;
           if (LAW_DECIDED.test(sentence) || (LAW_YES.test(sentence.trim()) && LAW_QUESTION.test(question))) {
             if (decided) return "";
@@ -567,6 +616,7 @@ export function guardClaims(text, question = "") {
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+  out = pastJobs(out);
   if (INCIDENT.test(question) && /[a-z]/i.test(out) && !/\bemergenc/i.test(out)) {
     out = addBeforeRoute(out, NO_EMERGENCY);
   }
