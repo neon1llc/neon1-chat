@@ -25,7 +25,7 @@ case "$2" in
 esac
 G
 chmod +x "$work/bin/gh"; cd "$work/repo"
-git init -q; git config user.name t; git config user.email t@example.com; git commit -q --allow-empty -m one; git tag v1.0.0
+git init -q; git config user.name t; git config user.email 16650553+pradeeptathineni@users.noreply.github.com; git commit -q --allow-empty -m one; git tag v1.0.0
 echo built > file; git add file; git commit -qm two
 GITHUB_SHA=$(git rev-parse HEAD)
 export PATH="$work/bin:$PATH" CALLS="$work/calls" GITHUB_SHA HEAD_OF_MAIN="$GITHUB_SHA" GITHUB_REF=refs/heads/main GITHUB_REPOSITORY=neon1llc/x GITHUB_RUN_ID=7
