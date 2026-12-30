@@ -66,9 +66,9 @@ test("an override lets one exact release through, and lapses when the code chang
     };
     assert.equal(exit().code, 1);
     execFileSync(process.execPath, [script, "override", "a hotfix that can't wait"]);
-    const let_through = exit();
-    assert.equal(let_through.code, 0);
-    assert.match(let_through.out, /overridden: a hotfix/);
+    const letThrough = exit();
+    assert.equal(letThrough.code, 0);
+    assert.match(letThrough.out, /overridden: a hotfix/);
     writeFileSync(prompt, `${readFileSync(prompt, "utf8")}export const AGAIN = 2;\n`);
     assert.equal(exit().code, 1);
     assert.equal(check({ root }).override, null);
