@@ -6,8 +6,11 @@ Neo, the chat assistant on neon1.tech, built by neon1 LLC (DBA neon1).
 Required credit on every copy: "© neon1 LLC (neon1.tech)"
 
 Content (the README, the system prompt wording and other written text) is under CC BY-ND 4.0, see LICENSE.
+You may copy and share it word for word, including commercially. You may not share altered versions.
 Code (the chat app, infrastructure and scripts) is under FSL-1.1-ALv2, see LICENSE-CODE. Each release
 becomes Apache-2.0 two years after it's published.
-Names, logos and brand marks are reserved, see TRADEMARK.md.
+The corpus in app/corpus is a copy of neon1-corpus's documents and is covered
+by neon1-corpus's content license. Third-party packages keep their own licenses.
+Names, logos, and brand marks are reserved, see https://github.com/neon1llc/.github/blob/main/TRADEMARK.md
 
 Keep this file with every copy.

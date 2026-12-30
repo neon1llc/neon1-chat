@@ -12,6 +12,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Neo prices larger work part by part, and no longer says phases.
 - Typical lengths match the Contact page: a few hours to about six weeks, with larger work split into parts.
 - Neo's own alarm on refused calls is gone: neon1-aws-core watches them for every function at once.
+- `LICENSE` is the exact license text, and `NOTICE` says what each license covers. No terms changed. Names and logos, and security reports, follow neon1's [shared pages](https://github.com/neon1llc/.github).
 - Neo says bright is open, with a link.
 - Neo says a certification, a degree, or a past job is the owner's, not neon1's. Jobs before neon1 are never told as neon1's work, a discount is neither promised nor ruled out, a broad "what do you do" always names the services, and a request to play a character gets a friendly no. The question set matches: bright is open, and one piece of work runs a few hours to about six weeks. Four new questions cover certifications, training, and past jobs, a run can carry its own dollar cap, and its results say what it cost.
 - Neo reads the public pages as they stand for the next release.

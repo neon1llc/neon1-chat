@@ -141,6 +141,6 @@ neon1-chat is source-available. You can read, run and change it, and every relea
 | Written text: README, system prompt wording | CC BY-ND 4.0. Share word for word with credit, no altered versions. | `LICENSE` |
 | The corpus in `app/corpus` | A copy of neon1-corpus's documents, under neon1-corpus's content license | |
 | Third-party packages | Their own licenses | |
-| The neon1, 1NEON, N1 Supply and Ready, Secure, Go names, logos and brand marks | Not licensed for reuse | `TRADEMARK.md` |
+| neon1's names, logos, and brand marks | Not licensed for reuse | [TRADEMARK.md](https://github.com/neon1llc/.github/blob/main/TRADEMARK.md) |
 
 Required credit on every copy: "© neon1 LLC (neon1.tech)". Keep the `NOTICE` file with every copy.
