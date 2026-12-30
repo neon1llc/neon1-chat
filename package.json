@@ -6,7 +6,7 @@
   "description": "The neon1.tech assistant: answers visitors from neon1's public pages.",
   "license": "SEE LICENSE IN LICENSE-CODE",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "test": "node --test app/test/*.test.mjs scripts/apply-stack.test.mjs && bash .github/release.test.sh",
