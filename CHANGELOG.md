@@ -57,6 +57,10 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - A new corpus release is offered to Neo within a day instead of the following Monday.
 - The README matches the current limits, prompt size, question set, and bot check.
 
+### Fixed
+- An answer Bedrock refused before running (its limits, or a model it couldn't reach) no longer uses up one of the site's answers for the day. A short outage could spend the whole day's cap on answers nobody got.
+
+
 ## v0.5.2 - 2026-12-28
 
 ### Fixed

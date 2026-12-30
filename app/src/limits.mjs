@@ -98,6 +98,32 @@ async function bump(client, table, pk, max, ttl, signal) {
   }
 }
 
+/**
+ * Give the day's count back one question, for a model call that failed before anything was billed. Without this a short
+ * outage at the model spends the whole site's day on answers nobody got. Best effort: a count that can't be given back stays spent.
+ * The visitor's own minute and hour counts are kept, so failures can't be used to ask without limit.
+ */
+export async function unspend({ table, client, signal, now = new Date() }) {
+  client ??= defaultClient ??= new DynamoDBClient(CLIENT);
+  try {
+    await client.send(
+      new UpdateItemCommand({
+        TableName: table,
+        Key: { pk: { S: `day#${now.toISOString().slice(0, 10)}` } },
+        UpdateExpression: "ADD n :back",
+        // Never below zero: just after midnight the count being given back belongs to yesterday
+        ConditionExpression: "n > :zero",
+        ExpressionAttributeValues: { ":back": { N: "-1" }, ":zero": { N: "0" } },
+      }),
+      { abortSignal: signal },
+    );
+    return true;
+  } catch (err) {
+    if (err.name === "ConditionalCheckFailedException") return false;
+    throw err;
+  }
+}
+
 // Add to a counter with no ceiling and return its new value
 async function count(client, table, pk, ttl, signal) {
   const res = await client.send(
