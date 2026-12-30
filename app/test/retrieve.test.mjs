@@ -100,3 +100,13 @@ test("every standing page is one of Neo's pages", () => {
 test("the search finds a right page in its top 8 for nine questions in ten", () => {
   execFileSync(process.execPath, [fileURLToPath(new URL("../eval/recall.mjs", import.meta.url)), "--floor", "0.9"], { stdio: "pipe" });
 });
+
+test("the page search switch is read from NEO_SOURCES", () => {
+  const out = execFileSync(process.execPath, ["-e", 'import("./app/src/retrieve.mjs").then((m) => console.log(m.SOURCES))'], { env: { ...process.env, NEO_SOURCES: "top:3" }, encoding: "utf8" });
+  assert.equal(out.trim(), "top:3");
+});
+
+test("a repair question brings the page that names repair shops", () => {
+  const picked = select(buildIndex(loadPages()), [{ role: "user", content: "Can you fix my cracked laptop screen?" }], "top:5");
+  assert.ok(picked.some((p) => p.name === "corpus-landscape-where-else-to-get-help.md"));
+});

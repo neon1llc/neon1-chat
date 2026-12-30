@@ -15,6 +15,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - A page search (BM25 over each page's sections, titles, and subject words) and a prompt layout with the rules after the pages, both off until an answer test has run with them. `node app/eval/recall.mjs` measures, free, whether the search finds the page that holds the answer.
 - A short rule list (about 1,000 words in place of 3,900), off until an answer test has run with it.
 - The grader knows the owner's postgraduate program and the quick-fix quote, which it had marked as unsupported.
+- Building Neo's pages writes each link between documents as that page's address (227 of 230; the three with no page keep their words). It takes effect at the next rebuild of the pages.
 - A lone dash before a new clause ends the sentence instead of becoming a comma splice.
 - A reply that names the first call links those words to the booking page instead of gaining a closing line, and a question that asks what something is gets no closing line.
 - "We helped" and a verb after "then" follow neon1 ("neon1 builds it, then hands it over").

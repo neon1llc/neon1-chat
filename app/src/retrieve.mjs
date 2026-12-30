@@ -37,7 +37,8 @@ const SUBJECTS = [
   ["bill bills paying spend", "cloud bills"],
   ["soc hipaa pci compliant compliance audit audited iso", "security readiness disclosure"],
   ["patient patients health medical baa hipaa therapy clinic dental", "business associate agreement"],
-  ["taxes tax bookkeeping lawyer lease legal contract repair", "services ways get work done"],
+  ["taxes tax bookkeeping lawyer lease legal contract", "services ways get work done"],
+  ["repair repairs repaired cracked shattered broke battery", "where else get help repair shops"],
   ["project step steps process phases runs run", "project runs"],
   ["call book booking email reach bug broken button", "contact"],
   ["1neon account project", "1neon help"],
@@ -167,7 +168,7 @@ export const ALWAYS = [
 // pages, so they get every page
 const rankable = (question) => (question.match(/[a-z]/gi) ?? []).length >= 0.6 * question.replace(/\s/g, "").length && !/[¿¡ñáéíóúàèùçâêîôû]/i.test(question);
 
-export const SOURCES = process.env.SOURCES ?? "all";
+export const SOURCES = process.env.NEO_SOURCES ?? "all";
 
 /**
  * The pages for one question, in the order they go into the prompt. "all": every page, as given.

@@ -78,6 +78,36 @@ function pageOf({ id = "", section = "" } = {}) {
   return section === "blog" ? `${HOME}blog/${slug}/` : `${HOME}knowledge/${section}/${slug}/`;
 }
 
+/**
+ * A corpus document with its links to other documents made whole. The documents link each other by file
+ * ("../engagement/pricing.md"), which Neo copies into replies where it leads nowhere. Each such link becomes the
+ * address of that document's page, with any "#section" kept. `pages` gives each document's address by its corpus
+ * path (pageAddresses). A link to a document with no page keeps its words and loses the link.
+ */
+export function wholeLinks(text, source = "", pages = {}) {
+  const folder = source.split("/").slice(0, -1);
+  return text.replace(/\[([^\]\n]+)\]\(((?:\.\.?\/)*(?:[a-z0-9-]+\/)*[a-z0-9-]+\.md)(#[\w-]+)?\)/g, (_, label, target, part = "") => {
+    const path = [...folder];
+    for (const step of target.split("/")) {
+      if (step === "..") path.pop();
+      else if (step !== ".") path.push(step);
+    }
+    const url = pages[path.join("/")];
+    return url ? `[${label}](${url}${part})` : label;
+  });
+}
+
+/**
+ * Each document's address by its corpus path. A document Neo carries has the address its title line names:
+ * where it is published, or its page on the site (which the site keeps even for a document that moved). The
+ * bundle's `pages` list adds the documents with a page that Neo doesn't carry, such as the templates.
+ */
+export function pageAddresses(bundle) {
+  const carried = bundle.files.filter((d) => d.source && d.type !== "directive");
+  const urls = (docs) => Object.fromEntries(docs.map(([source, doc]) => [source, doc.published ?? pageOf(doc)]).filter(([, url]) => url));
+  return { ...urls(Object.entries(bundle.pages ?? {})), ...urls(carried.map((d) => [d.source, d])) };
+}
+
 // All sources together, so the prompt (and its cost per question) stays bounded. Raised from 100,000
 // for corpus v0.23.0 (operational FAQ answers and fuller policies, about 110,000), then from 120,000
 // for corpus v0.35.1 (about 126,000, with the 1NEON help grown), then from 140,000 for the
@@ -204,11 +234,13 @@ export async function build({ fetch = globalThis.fetch, now = new Date(), log = 
     const bundle = JSON.parse(text);
     if (!Array.isArray(bundle.files) || !bundle.files.length) throw new Error(`${src.repo} ${tag}: the bundle lists no documents`);
 
+    const pages = pageAddresses(bundle);
+
     for (const doc of bundle.files) {
       const label = `${src.repo} ${tag} ${doc.file}`;
       if (!/^[a-z0-9-]+\.md$/.test(doc.file ?? "") || typeof doc.text !== "string") throw new Error(`${label}: not a corpus document`);
       if (sha256(doc.text) !== doc.sha256) throw new Error(`${label}: text doesn't match its digest`);
-      const body = doc.type === "post" ? postCard(doc) : doc.text.trim();
+      const body = wholeLinks(doc.type === "post" ? postCard(doc) : doc.text.trim(), doc.source, pages);
       if (body.length < src.min) throw new Error(`${label}: ${body.length} characters, expected at least ${src.min}`);
       if (body.length > src.max) throw new Error(`${label}: ${body.length} characters, over its bound of ${src.max}`);
       // The document's own title line names its live page, so the assistant can link to it
