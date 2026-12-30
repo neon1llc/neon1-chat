@@ -135,6 +135,11 @@ case "$ACTION" in
   *) fail "unknown action $ACTION" ;;
 esac
 
+# The version check the deploy makes, made before main moves, so main never holds a release that can't ship
+git checkout -q --detach "$release"
+restored=; if [ "$ACTION" = rollback ] && [ "$VERSIONED" != 1 ]; then restored=$TARGET; fi
+GITHUB_SHA=$release .github/release.sh next ${restored:+"$restored"} >/dev/null || fail "the version check refused ${release:0:7}. main has not moved."
+
 # A plain push: it fails if main moved meanwhile, and main's rules still apply
 git push -q origin "$release:refs/heads/main" || fail "main refused the push; it may have moved. Preview again."
 summary "main is now ${release:0:7}"
