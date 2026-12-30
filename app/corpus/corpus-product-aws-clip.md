@@ -23,9 +23,9 @@ Account guards and approval checks around the AWS CLI, for people with several A
 
 For example, `aws-clip --profile production exec -- ec2 terminate-instances ...` shows the target and `ec2:terminate-instances`, then waits for a yes. If the profile is bound to one account and resolves to another, it stops.
 
-## Current limits
+## Before you rely on it
 
-- **AWS output isn't filtered.** It can contain sensitive service data, so protect it as you would plain AWS CLI output.
+- **AWS output comes through as is.** Protect it as you would plain AWS CLI output, since it can hold sensitive data.
 - **A single command checks the account** only when the profile is bound to one, a policy lists allowed accounts, or you pass `--approve-account`. Reviewed workflows always check.
 
 ## Next step

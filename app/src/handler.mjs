@@ -11,7 +11,7 @@ import { BOOKING, HUMAN } from "./prompt.mjs";
 import { CODES, LIMITS, check } from "./contract.mjs";
 import { humanConfig, issuePass, validPass, verifyToken } from "./human.mjs";
 import { readCorpus } from "./corpus.mjs";
-import { allow, misuse, repeated } from "./limits.mjs";
+import { allow, misuse, repeated, unspend } from "./limits.mjs";
 import { recordUse } from "./meter.mjs";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { release } from "./release.mjs";
@@ -254,6 +254,9 @@ async function route(event, deps) {
   return answer(event, deps, { messages, settings, ip, deadline, verified, pass });
 }
 
+// Bedrock's refusals that come before any tokens are read or written: its limits, a model it can't reach, a call it won't accept
+const UNBILLED = new Set(["ThrottlingException", "ServiceQuotaExceededException", "ServiceUnavailableException", "ModelNotReadyException", "AccessDeniedException", "ResourceNotFoundException", "ValidationException"]);
+
 // The model call for a request that has passed every check, then what follows it: metering, a strike for a flagged
 // message, and a safe reply when the call fails
 async function answer(event, deps, { messages, settings, ip, deadline, verified, pass }) {
@@ -297,6 +300,11 @@ async function answer(event, deps, { messages, settings, ip, deadline, verified,
     return json(200, { reply: out.text, ...(sig && { sig }), ...(pass && { pass }), ...(!verified && { unchecked: true }) });
   } catch (err) {
     logError("chat_error", err);
+    // A call the model refused before running cost nothing, so it doesn't use up one of the site's answers for the day.
+    // A timeout may have been billed, and stays counted
+    if (UNBILLED.has(err?.name)) {
+      await before(deadline, (signal) => unspend({ table: settings.table, client: deps.dynamo, signal })).catch((e) => logError("unspend_error", e));
+    }
     if (err instanceof Timeout || err?.name === "AbortError" || err?.name === "TimeoutError") {
       return failure(504, "timeout", withHuman("Neo took too long. Try again in a moment."), 10);
     }

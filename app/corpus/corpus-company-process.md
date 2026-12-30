@@ -11,4 +11,4 @@ A project moves through four phases, N.E.O.N.
 
 [Walk through a fictional project](https://neon1.tech/1NEON/live) in 1NEON.
 
-To start one, [book a call](contact.md) or write it down in a [1NEON account](https://neon1.tech/1NEON/?signup=1).
+To start one, [book a call](https://neon1.tech/knowledge/engagement/contact/) or write it down in a [1NEON account](https://neon1.tech/1NEON/?signup=1).

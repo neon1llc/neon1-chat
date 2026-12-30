@@ -37,7 +37,7 @@ Getting ready for a security review or audit, and awareness sessions for teams a
 - **The audit opinion.** neon1 gets you ready, and an independent auditor, such as a CPA firm for SOC 2, gives the opinion.
 - **Ongoing evidence.** A compliance platform such as Vanta, Drata, or Secureframe can carry evidence collection across many controls, and neon1 helps set it up.
 - **Penetration tests.** neon1 brings in a specialist and turns the findings into fixes.
-- **Health information.** Work with it starts once a [business associate agreement](../templates/business-associate-agreement.md) is signed.
+- **Health information.** Work with it starts once a [business associate agreement](https://neon1.tech/knowledge/templates/business-associate-agreement/) is signed.
 
 ## Security awareness
 
@@ -63,8 +63,8 @@ The sessions are informational and hands-on.
 - Recover an account, or know who to call
 - Report something suspicious without feeling foolish
 
-To start on your own, see [a security baseline for a small office](security-baseline.md) and [a password manager for your family](password-manager-for-family.md).
+To start on your own, see [a security baseline for a small office](https://neon1.tech/knowledge/guides/security-baseline/) and [a password manager for your family](https://neon1.tech/knowledge/guides/password-manager-for-family/).
 
 ## Next step
 
-[Book a call](../engagement/contact.md) with what the review asks for and when it's due, or who a session is for.
+[Book a call](https://neon1.tech/knowledge/engagement/contact/) with what the review asks for and when it's due, or who a session is for.

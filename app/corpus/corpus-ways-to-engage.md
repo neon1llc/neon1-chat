@@ -8,7 +8,7 @@ Six ways to work with neon1, and when each one fits.
 - For a defined result, choose a project. Larger work is split into parts.
 - For a system that needs looking after, choose ongoing care.
 
-Start with a [first call](contact.md) or an outline in a [1NEON account](../guides/free-accounts.md). Either way, the work is scoped and priced in writing before it begins.
+Start with a [first call](https://neon1.tech/knowledge/engagement/contact/) or an outline in a [1NEON account](https://neon1.tech/knowledge/guides/free-accounts/). Either way, the work is scoped and priced in writing before it begins.
 
 ## Start wherever you are
 
@@ -70,7 +70,7 @@ Choose it when:
 
 ### Ongoing care
 
-Updates, checks, and set response times within neon1's working hours, under a monthly [care plan](../templates/care-plan.md).
+Updates, checks, and set response times within neon1's working hours, under a monthly [care plan](https://neon1.tech/knowledge/templates/care-plan/).
 
 Choose it when:
 
@@ -79,10 +79,10 @@ Choose it when:
 
 ## How each is priced
 
-A [quick fix](pricing.md#quick-fixes) gets one quote. Assessments, advisory work, and scoped projects each get an estimate, a project in parts is priced part by part, and ongoing care is monthly. [Pricing](pricing.md) has the detail.
+A [quick fix](https://neon1.tech/knowledge/engagement/pricing/#quick-fixes) gets one quote. Assessments, advisory work, and scoped projects each get an estimate, a project in parts is priced part by part, and ongoing care is monthly. [Pricing](https://neon1.tech/knowledge/engagement/pricing/) has the detail.
 
-A [first read](../guides/free-accounts.md#how-it-goes) of an outline in 1NEON is free: a short written reply with a likely approach and the first questions to settle. The [assessment](#assessment) is paid and goes deeper.
+A [first read](https://neon1.tech/knowledge/guides/free-accounts/#how-it-goes) of an outline in 1NEON is free: a short written reply with a likely approach and the first questions to settle. The [assessment](#assessment) is paid and goes deeper.
 
 ## Next step
 
-[Book a call](contact.md) or write it down in a [1NEON account](https://neon1.tech/1NEON/?signup=1).
+[Book a call](https://neon1.tech/knowledge/engagement/contact/) or write it down in a [1NEON account](https://neon1.tech/1NEON/?signup=1).

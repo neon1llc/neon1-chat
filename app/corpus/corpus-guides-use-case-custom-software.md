@@ -40,6 +40,6 @@ When building your own software is worth it, what you get, and what it takes fro
 
 ## Build only what's needed
 
-A product, a configuration change, or an [automation](use-case-workflows.md) is checked first. When building is right, neon1 chooses common, well-supported tools, so the code stays maintainable by you or another developer. You own the code, the accounts, and the data.
+A product, a configuration change, or an [automation](https://neon1.tech/knowledge/guides/use-case-workflows/) is checked first. When building is right, neon1 chooses common, well-supported tools, so the code stays maintainable by you or another developer. You own the code, the accounts, and the data.
 
-[Book a call](../engagement/contact.md) with what the software needs to do and who will use it.
+[Book a call](https://neon1.tech/knowledge/engagement/contact/) with what the software needs to do and who will use it.

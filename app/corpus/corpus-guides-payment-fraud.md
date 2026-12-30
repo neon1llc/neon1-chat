@@ -27,7 +27,7 @@ Add a second rule for larger amounts: two people approve, and one of them makes 
 
 - Put a second sign-in step on every mailbox. Many of these attacks start with a stolen email password.
 - Check mailbox rules monthly. Attackers add rules that forward or hide replies.
-- Protect your domain so others can't send as you. See [Stop others sending email as you](email-authentication.md).
+- Protect your domain so others can't send as you. See [Stop others sending email as you](https://neon1.tech/knowledge/guides/email-authentication/).
 - Ask your bank about payee confirmation, payment alerts, and dual approval.
 
 ## If money was sent
@@ -38,7 +38,7 @@ Add a second rule for larger amounts: two people approve, and one of them makes 
 4. **Warn the supplier or client.** Phone them, so they can check their own mailbox.
 5. **Tell your insurer.** Do this if you have cyber or crime coverage.
 
-If a computer or account was broken into as well, follow [the first hour after something goes wrong](first-hour.md).
+If a computer or account was broken into as well, follow [the first hour after something goes wrong](https://neon1.tech/knowledge/guides/first-hour/).
 
 ## Sources
 

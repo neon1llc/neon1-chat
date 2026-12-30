@@ -8,7 +8,7 @@ How neon1 decides to use AI, tests it, and keeps a person in charge.
 - Sending, spending, or deleting needs a person to review it first.
 - Releases go in stages, and the AI part can always be switched off.
 
-neon1 starts with AI a person can check and correct, and lets it do more only as the evidence supports it. How AI is used in neon1's own work is in [How neon1 uses AI](../policies/ai-use.md).
+neon1 starts with AI a person can check and correct, and lets it do more only as the evidence supports it. How AI is used in neon1's own work is in [How neon1 uses AI](https://neon1.tech/knowledge/policies/ai-use/).
 
 ## Decide and test
 

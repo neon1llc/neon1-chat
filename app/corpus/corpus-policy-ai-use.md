@@ -10,12 +10,14 @@ How neon1 works with AI, on its own systems and on yours.
 
 AI has a hand in every piece of neon1's work: research, planning, design, writing, code, tests, and operations. A person directs it and makes the decisions: what neon1 says, how its systems are built, and what ships.
 
-- **Research.** AI is the main tool for broad research. Facts, figures, and sources are checked against the original before they're used.
+- **Research.** AI covers ground no one person could. Facts, figures, and sources are checked against the original before they're used, because AI states a wrong one just as smoothly.
 - **Writing.** The ideas are neon1's own. AI drafts, reviews, and polishes the words.
-- **Building.** AI writes and checks the code, under a person's direction. Automated tests and scans run on every change.
+- **Building.** What done means is written first. AI writes the code, and automated tests and scans run on every change. A change counts as done once it has been opened and used, whatever the AI reports.
+- **Reviews.** Changes to sign-in, payments, privacy, and client data go to separate AI reviewers that don't see the builder's reasoning.
+- **Limits.** AI works alone only where a mistake can be undone. Text it finds in a page or an email never counts as permission.
 - **Releases.** Nothing reaches production without a person's approval.
 
-The [AI quality and oversight](../standards/ai-quality.md) standard sets how AI is tested and where a person stays in charge. [Autonomous engineering for the people](../blog/autonomous-engineering-for-the-people.md) is neon1's opinion on all of it, with some of the direction it gives.
+The [AI quality and oversight](https://neon1.tech/knowledge/standards/ai-quality/) standard sets how AI is tested and where a person stays in charge. [Autonomous engineering for the people](https://neon1.tech/blog/autonomous-engineering-for-the-people/) covers where agents go wrong, what neon1 does about it, and the direction it gives them.
 
 ## Neo
 
@@ -32,7 +34,7 @@ Where turned on, Neo's Project tab inside 1NEON is an automated assistant too.
 - **What it doesn't:** it suggests, can't change anything, and keeps neither your questions nor its answers.
 - **What it costs:** each answer is paid from your [AI credit](#ai-credit) and shows what it cost.
 
-What it sends to its model, and for how long its search index lasts, is in the [privacy policy](privacy.md).
+What it sends to its model, and for how long its search index lasts, is in the [privacy policy](https://neon1.tech/knowledge/policies/privacy/).
 
 ## AI credit
 
@@ -47,7 +49,7 @@ AI credit starts when the tools that use it are turned on. Where an AI tool asks
 
 ## AI in what neon1 builds for you
 
-AI features inside a system built for you are a separate matter. They're tested and released under the [AI quality and oversight](../standards/ai-quality.md) standard.
+AI features inside a system built for you are a separate matter. They're tested and released under the [AI quality and oversight](https://neon1.tech/knowledge/standards/ai-quality/) standard.
 
 ## Your information
 

@@ -40,7 +40,7 @@ Prices and terms change, so check each provider's quote before deciding.
 ## Things to watch for
 
 - **Freelancers:** quality, handover, and documentation vary. Keep accounts in your name.
-- **MSPs:** long contracts, tools and accounts in the provider's name, and exit fees. Ask what the monthly price includes, what costs extra, and how you'd leave before signing. [How to change IT providers](../guides/changing-it-providers.md) has the steps.
+- **MSPs:** long contracts, tools and accounts in the provider's name, and exit fees. Ask what the monthly price includes, what costs extra, and how you'd leave before signing. [How to change IT providers](https://neon1.tech/knowledge/guides/changing-it-providers/) has the steps.
 
 ## Where neon1 fits
 

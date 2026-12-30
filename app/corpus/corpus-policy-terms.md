@@ -24,7 +24,7 @@ neon1.tech describes neon1's services. The information is general and isn't prof
 
 - **Your account.** Sign in with a code sent to your email, or with a passkey.
 - Admin actions (inviting people, changing access or settings, and deleting a project or someone else's comment or file) also need a recent confirmation with a passkey, an authenticator app, or a text-message code.
-- Approving, signing, and accepting a handover need a confirmation from the last 10 minutes, which can also be a code sent to your email.
+- Approving, signing, and accepting a handover need a confirmation from the last 10 minutes. If your account has no passkey, a code sent to your email can be that confirmation.
 - Keep your sign-in methods secure and don't share your account.
 - Tell neon1 right away at the address below if you think someone else has used it.
 - **Your organization.** Your organization's administrators decide who can access its workspace and at what level, and they're responsible for the people they invite.
@@ -38,7 +38,7 @@ neon1.tech describes neon1's services. The information is general and isn't prof
 
 Anyone can make a free account from neon1.tech to describe their projects' needs before we work together.
 
-- **Who can sign up.** You must be at least 18 and sign up for yourself or an organization you're allowed to act for. Use your own email address, which the emailed code confirms. One account per person.
+- **Who can sign up.** For 1NEON, you must be at least 18 and sign up for yourself or an organization you're allowed to act for. Use your own email address, which the emailed code confirms. One account per person.
 - **What it's for.** Describing your needs and sharing files that help neon1 understand them, so it can advise you, suggest options, and propose a conversation. Nothing in it is an offer, a quote, or an agreement to any work until we sign an agreement or proposal.
 - **Limits.** A free account holds you and up to two more editors, up to five viewers, a few projects and items, and a small number of documents and pictures (sizes and kinds are shown when you upload). Some features, such as proposals and billing, open once we agree to work together. neon1 may change these limits.
 - **Who sees it.** Only you, the people you add, and neon1 see what you put in a free account.
@@ -55,10 +55,10 @@ neon1 works to keep the portal available and secure, but it's provided "as is" a
 ### 5. Ending access
 
 - Your organization can stop using 1NEON at any time, and anyone with a free account can ask neon1 to delete it.
-- An admin can download all of its data from Settings (Download everything) at any time, or ask neon1 for it. neon1 keeps access to your organization while work is under way; once every project is closed, an admin can remove that access from People, and give it back later.
+- An admin can download its data from Settings (Download everything) while the organization is open, and can ask neon1 for it at any time. The download leaves out private messages between someone else and neon1, and options and invoices neon1 hasn't shared yet. neon1 keeps access to your organization while work is under way; once every project is closed, an admin can remove that access from People, and give it back later.
 - neon1 may suspend or turn off an account that breaks these terms or puts others at risk, and will tell you why unless the law or a security reason prevents it.
 - Two suspensions happen automatically.
-- A client organization with no sign-in or change for 60 days is suspended, after reminder emails to its admins at 30, 45, and 53 days.
+- A client organization with no sign-in or change for 60 days is suspended, after reminder emails to its admins at 30, 45, and 53 days. A paused project, a care plan, or an invoice still owing holds that count.
 - Someone the chat has muted automatically three times in 30 days is suspended.
 - A suspended organization or person can still sign in, read everything, pay invoices, and change their profile, and nothing is deleted. **Ask to recommission** on the banner reaches neon1, which reviews each request.
 - Data is retained and deleted as described in the [privacy policy](https://neon1.tech/knowledge/policies/privacy/).

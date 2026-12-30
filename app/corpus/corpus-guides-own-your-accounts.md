@@ -33,7 +33,7 @@ One page, kept where two people can find it, and copied offline.
 |---|---|---|---|---|
 | ____ | ____ | ____ | ____ | ____ |
 
-Include the domain, email, website host, accounting, payroll, banking portals, the router and Wi-Fi, backups, and any software you pay for. The [service and recovery profile](../forms/service-and-recovery-profile.md) goes further for systems you'd need to restore.
+Include the domain, email, website host, accounting, payroll, banking portals, the router and Wi-Fi, backups, and any software you pay for. The [service and recovery profile](https://neon1.tech/knowledge/forms/service-and-recovery-profile/) goes further for systems you'd need to restore.
 
 ## If you've already lost access
 

@@ -18,4 +18,4 @@ neon1 is an independent engineering and technology consulting practice, for busi
 
 ## The line on the landing
 
-*1 is glad to be of service.* [Where it comes from](names.md).
+*1 is glad to be of service.* [Where it comes from](https://neon1.tech/knowledge/company/names/).

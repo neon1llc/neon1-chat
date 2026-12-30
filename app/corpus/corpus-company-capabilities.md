@@ -8,17 +8,17 @@ neon1 on one page for a buyer, partner, or procurement office.
 - Scope, acceptance criteria, and price are agreed before work starts.
 - New York LLC, formed in July 2025, working remotely across the US.
 
-neon1 is an independent engineering and technology consulting practice. Its [owner](../company/about.md) is a cloud and AI engineer with more than eight years in cloud infrastructure, automation, and software delivery, with recent work in AI evaluation and operations.
+neon1 is an independent engineering and technology consulting practice. Its [owner](https://neon1.tech/knowledge/company/about/) is a cloud and AI engineer with more than eight years in cloud infrastructure, automation, and software delivery, with recent work in AI evaluation and operations.
 
 ## What neon1 does
 
-- [Custom software](../guides/use-case-custom-software.md)
-- [Workflow automation](../guides/use-case-workflows.md)
-- [Cloud, DevOps, and AI](../guides/use-case-cloud.md)
-- [Modernization](../guides/use-case-modernization.md)
-- [Networks, connected devices, and IoT](../guides/use-case-networks.md)
-- Security [readiness](../guides/use-case-security-readiness.md) and [awareness](../guides/use-case-security-readiness.md#security-awareness)
-- [General tech support](../guides/use-case-tech-support.md)
+- [Custom software](https://neon1.tech/knowledge/guides/use-case-custom-software/)
+- [Workflow automation](https://neon1.tech/knowledge/guides/use-case-workflows/)
+- [Cloud, DevOps, and AI](https://neon1.tech/knowledge/guides/use-case-cloud/)
+- [Modernization](https://neon1.tech/knowledge/guides/use-case-modernization/)
+- [Networks, connected devices, and IoT](https://neon1.tech/knowledge/guides/use-case-networks/)
+- Security [readiness](https://neon1.tech/knowledge/guides/use-case-security-readiness/) and [awareness](https://neon1.tech/knowledge/guides/use-case-security-readiness/#security-awareness)
+- [General tech support](https://neon1.tech/knowledge/guides/use-case-tech-support/)
 
 ## How engagements work
 
@@ -31,11 +31,11 @@ neon1 is an independent engineering and technology consulting practice. Its [own
 
 | Client | Kind | Work | Result |
 |---|---|---|---|
-| Accounting firm | neon1 subcontracted engagement | [Permission-aware document assistant](../case-studies/answers-in-seconds.md) over the firm's Microsoft 365 documents, on Amazon Bedrock | Median lookup from about 5 minutes to 14 seconds, and recall from about 70% to over 90%, on an 80-question test set |
-| Dermatology practice | neon1 subcontracted engagement | [Patient intake portal](../case-studies/intake-out-of-the-inbox.md), serverless on AWS | Median intake from 2.6 days to 3.4 hours, and staff time from 24 to 8 minutes each |
-| Automotive business | neon1 engagement | [Two-site server migration](../case-studies/two-offices-off-local-servers.md) to AWS, with the client's technical lead | Both offices moved with no application rewrite |
-| Small local business | neon1 engagement | [Operations integration and monitoring](../case-studies/one-view-of-the-shop.md) on AWS | Point-of-sale and order tracking joined into one view, so the owner can act on problems without being on site |
-| Schools, families, and teams | Community education | [Security awareness sessions](../case-studies/security-for-non-security-people.md) | Practical online safety steps |
+| Accounting firm | neon1 subcontracted engagement | [Permission-aware document assistant](https://neon1.tech/knowledge/case-studies/answers-in-seconds/) over the firm's Microsoft 365 documents, on Amazon Bedrock | Median lookup from about 5 minutes to 14 seconds, and recall from about 70% to over 90%, on an 80-question test set |
+| Dermatology practice | neon1 subcontracted engagement | [Patient intake portal](https://neon1.tech/knowledge/case-studies/intake-out-of-the-inbox/), serverless on AWS | Median intake from 2.6 days to 3.4 hours, and staff time from 24 to 8 minutes each |
+| Automotive business | neon1 engagement | [Two-site server migration](https://neon1.tech/knowledge/case-studies/two-offices-off-local-servers/) to AWS, with the client's technical lead | Both offices moved with no application rewrite |
+| Small local business | neon1 engagement | [Operations integration and monitoring](https://neon1.tech/knowledge/case-studies/one-view-of-the-shop/) on AWS | Point-of-sale and order tracking joined into one view, so the owner can act on problems without being on site |
+| Schools, families, and teams | Community education | [Security awareness sessions](https://neon1.tech/knowledge/case-studies/security-for-non-security-people/) | Practical online safety steps |
 
 ## Company data
 
@@ -44,10 +44,10 @@ neon1 is an independent engineering and technology consulting practice. Its [own
 | **Legal name** | neon1 LLC, doing business as neon1 |
 | **Type** | Limited liability company |
 | **Formed** | July 24, 2025, in New York |
-| **New York DOS ID** | 7668765, active ([state registration](../company/registration.md)) |
+| **New York DOS ID** | 7668765, active ([state registration](https://neon1.tech/knowledge/company/registration/)) |
 | **Business address** | 418 Broadway, Ste R, Albany, NY 12207 |
 | **Service area** | Remote across the US, or on site by arrangement. Outside the US, ask |
-| **Credentials** | AWS Certified Cloud Practitioner (renewed November 2025), and a postgraduate program in AI and machine learning, University of Texas at Austin (completed October 2026) |
+| **Credentials** | AWS Certified Cloud Practitioner (renewed November 2025), and a postgraduate program in AI and machine learning, University of Texas at Austin (completed 2026) |
 | **Email** | hello@neon1.tech |
 | **Phone** | [(424) 32-neon1](tel:+14243263661), that's (424) 326-3661 |
 | **Website** | [neon1.tech](https://neon1.tech) |

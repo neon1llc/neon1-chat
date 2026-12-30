@@ -17,9 +17,9 @@ Start a project in 1NEON, neon1's client portal, before any call.
    - You agree to the [terms](https://neon1.tech/1NEON/terms) and must be at least 18.
 2. **Outline a project.** **Next step** on Home and the project's **Overview** show [six optional parts](#what-to-write), with a tip for each one missing.
 3. **Ask for a first read.** Under **Next step**, choose one to three projects and add a note of a sentence or two.
-   - The reply comes by email. It isn't a design, a proposal, or the paid [assessment](../engagement/ways-to-engage.md#assessment) with costed next steps.
+   - The reply comes by email. It isn't a design, a proposal, or the paid [assessment](https://neon1.tech/knowledge/engagement/ways-to-engage/#assessment) with costed next steps.
    - neon1 gets your request 30 minutes after your last change, so you can edit or withdraw it until then.
-4. **Talk, if you like.** Message neon1 in the chat (the round Neo button, then **neon1**), or book a call from **Next step** ([other ways and hours](../engagement/contact.md)). Options come afterward, in writing.
+4. **Talk, if you like.** Message neon1 in the chat (the round Neo button, then **neon1**), or book a call from **Next step** ([other ways and hours](https://neon1.tech/knowledge/engagement/contact/)). Options come afterward, in writing.
 5. **Become a client, if it fits.** You and neon1 agree on the work, and your account becomes a client account. Everything you wrote stays, and the outline becomes the plan.
 
 neon1 works remotely across the US, and on site by arrangement. Outside the US, ask.

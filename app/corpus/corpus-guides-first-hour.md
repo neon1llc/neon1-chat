@@ -11,7 +11,7 @@ Print this page and keep it somewhere you can reach without your computer.
 
 ## The first hour
 
-1. **If money moved, call your bank now.** Ask for a recall. [If money was sent](payment-fraud.md#if-money-was-sent) has the other steps.
+1. **If money moved, call your bank now.** Ask for a recall. [If money was sent](https://neon1.tech/knowledge/guides/payment-fraud/#if-money-was-sent) has the other steps.
 2. **Stop it spreading.** Unplug the network cable or turn off Wi-Fi on the affected computer. Don't turn it off, wipe it, or pay anyone yet. Evidence lives in memory and logs.
 3. **Start a note.** Write the time, what you saw, and who noticed. Photograph any ransom note or strange screen with a phone.
 4. **Secure email from a clean device.** Change the password on any account involved, sign out every session, and check for new forwarding rules.
@@ -34,9 +34,9 @@ Report crimes to the FBI at [ic3.gov](https://www.ic3.gov/). CISA also takes rep
 
 ## After the first hour
 
-- Restore from a backup you've tested, onto cleaned or new machines. See [Backups you can trust](backups-you-can-trust.md).
-- Record what happened, what you did, and what you'll change, on the [incident and restore record](../forms/incident-and-restore.md).
-- Practice once a year with a short tabletop exercise. [Incident response for small teams](../products/there-are-no-incidents.md) has free ones.
+- Restore from a backup you've tested, onto cleaned or new machines. See [Backups you can trust](https://neon1.tech/knowledge/guides/backups-you-can-trust/).
+- Record what happened, what you did, and what you'll change, on the [incident and restore record](https://neon1.tech/knowledge/forms/incident-and-restore/).
+- Practice once a year with a short tabletop exercise. [Incident response for small teams](https://neon1.tech/knowledge/products/there-are-no-incidents/) has free ones.
 
 ## Sources
 
