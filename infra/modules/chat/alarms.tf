@@ -41,8 +41,8 @@ resource "aws_budgets_budget" "bedrock" {
 
 # --- A few service alarms, emailed to the same address ---
 #
-# Five signals cover the ways the assistant goes wrong for visitors: a daily cap reached, answers that fail (store,
-# model, or deadline), crashes or timeouts, throttling, and slowness. Missing data counts as fine,
+# Four signals cover the ways the assistant goes wrong for visitors: a daily cap reached, answers that fail (store,
+# model, or deadline), crashes or timeouts, and slowness. Refused calls are neon1-aws-core's neon1-functions-throttled, one alarm for every function. Missing data counts as fine,
 # so a quiet day with no questions never alarms. Metrics carry counts and times only, never text.
 # The email subscription must be confirmed once from the inbox before alerts arrive.
 
@@ -95,7 +95,6 @@ locals {
   alarms = {
     failures = { namespace = "neon1-chat", metric = "Failures", stat = "Sum", threshold = 5, period = 900, periods = 1, about = "Five or more questions failed (store, model, bot check, or deadline) within 15 minutes." }
     errors   = { namespace = "AWS/Lambda", metric = "Errors", stat = "Sum", threshold = 3, period = 900, periods = 1, about = "The function crashed or timed out three or more times within 15 minutes." }
-    throttle = { namespace = "AWS/Lambda", metric = "Throttles", stat = "Sum", threshold = 5, period = 900, periods = 1, about = "Five or more requests were throttled within 15 minutes; expected while paused with concurrency = 0." }
     capped   = { namespace = "neon1-chat", metric = "CapReached", stat = "Sum", threshold = 1, period = 3600, periods = 1, about = "Neo reached a daily cap and is turning visitors away until midnight UTC. Raise per_day if the questions are real." }
     slow     = { namespace = "AWS/Lambda", metric = "Duration", stat = "p95", threshold = 12000, period = 300, periods = 3, about = "The slowest 5% of requests took over 12 seconds for 15 minutes, close to the 15-second deadline." }
   }
