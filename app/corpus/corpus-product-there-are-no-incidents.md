@@ -15,4 +15,4 @@ Incident response training for small businesses: a runbook, playbooks, tabletop 
 
 ## Next step
 
-For a tabletop exercise run with your team, [contact neon1](../engagement/contact.md). For SOC 2 evidence built on the same records, see [SOC 2 readiness, step by step](soc-it-2-me.md).
+For a tabletop exercise run with your team, [contact neon1](https://neon1.tech/knowledge/engagement/contact/). For SOC 2 evidence built on the same records, see [SOC 2 readiness, step by step](https://neon1.tech/knowledge/products/soc-it-2-me/).

@@ -13,4 +13,4 @@ A household tech handbook for the person who looks after a family's devices and 
 
 ## Next step
 
-Start with [a password manager for your family](../guides/password-manager-for-family.md) and [backups you can trust](../guides/backups-you-can-trust.md). For hands-on help at home, [contact neon1](../engagement/contact.md).
+Start with [a password manager for your family](https://neon1.tech/knowledge/guides/password-manager-for-family/) and [backups you can trust](https://neon1.tech/knowledge/guides/backups-you-can-trust/). For hands-on help at home, [contact neon1](https://neon1.tech/knowledge/engagement/contact/).

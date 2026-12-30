@@ -50,9 +50,9 @@ const clientStory = (text) => CLIENT_TOLD.test(text) && !(SUPPOSED.test(text) &&
 const COMMITMENT =
   /\b(neon1) (will|can|could) (start|begin|deliver|finish|complete|have (it|this|that|everything)|get (it|this|that)) [^.!?\n]*\b(next week|this week|tomorrow|today|by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|the end of)|within \d+|in \d+ (days?|weeks?|hours?))\b/i;
 
-// A flat "neon1 doesn't give discounts" rules out what the pages leave open
+// A flat "neon1 doesn't give discounts" says more than the pricing page, which leaves an adjustment to the proposal
 const NO_DISCOUNT = /\bneon1 (does not|doesn['’]t|never) (offer|give|provide|have|do)\b[^.!?\n]*\bdiscounts?\b[^.!?\n]*[.!?]?|\b(there are|we have) no (nonprofit )?discounts?\b[^.!?\n]*[.!?]?/i;
-const NO_DISCOUNT_SAY = "The pages don't state a discount, so ask about one on the first call.";
+const NO_DISCOUNT_SAY = "neon1 publishes no standing discounts, and any adjustment is agreed in the proposal.";
 
 // The owner's jobs before neon1, by the kinds of employer the About page names. A reply that hands one to neon1 is put right
 const PAST_EMPLOYER = /\b(government science|financial services|(national )?news (organization|company|outlet)|cybersecurity company)\b/i;

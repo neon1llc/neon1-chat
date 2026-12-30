@@ -342,9 +342,9 @@ test("a price said to ignore the type of organization doesn't rule a discount ou
   );
 });
 
-test("a discount is neither promised nor ruled out", () => {
+test("a flat no to discounts becomes what the pricing page says", () => {
   const said = guardClaims("neon1 doesn’t offer discounts based on organization type. The price comes in a proposal.", "Do you give discounts to nonprofits?");
-  assert.equal(said, "The pages don't state a discount, so ask about one on the first call. The price comes in a proposal.");
+  assert.equal(said, "neon1 publishes no standing discounts, and any adjustment is agreed in the proposal. The price comes in a proposal.");
 });
 
 test("what neon1 does names the services, and an AWS certification answer names the other evidence", () => {

@@ -15,18 +15,18 @@ neon1 as its own client, 2026
 | **Observe** | Live on 1NEON and bright. |
 | **Normalize** | Changes are tried on dev first. |
 
-A project in [how neon1 runs itself](neon1-runs-itself.md). neon1 is the client.
+A project in [how neon1 runs itself](https://neon1.tech/knowledge/case-studies/neon1-runs-itself/). neon1 is the client.
 
 ## Needs
 
 - No passwords to keep or lose.
-- One account for [1NEON](../products/1neon.md) and [bright](../products/bright.md).
+- One account for [1NEON](https://neon1.tech/1NEON/) and [bright](https://neon1.tech/knowledge/products/bright/).
 - A sign-in choice that resists phishing.
 - Sign-in tokens that page scripts can't read.
 
 ## Execute
 
-neon1 built [sign-in on Amazon Cognito](../company/architecture.md#signing-in-to-1neon), behind its own API.
+neon1 built [sign-in on Amazon Cognito](https://neon1.tech/knowledge/company/architecture/#signing-in-to-1neon), behind its own API.
 
 - Anyone with an account can sign in with a code sent to their email.
 - A passkey uses the device's face, fingerprint, or PIN instead, and works only on the real site.
@@ -39,4 +39,4 @@ Sign-in is live on [1NEON](https://neon1.tech/1NEON/) and [bright](https://neon1
 
 ## Normalize
 
-A change is [tried on dev](../company/architecture.md#trying-a-change-on-dev-first) before it ships. The steps for people are in [1NEON help](../faq/1neon-help.md).
+A change is [tried on dev](https://neon1.tech/knowledge/company/architecture/#trying-a-change-on-dev-first) before it ships. The steps for people are in [1NEON help](https://neon1.tech/1NEON/).

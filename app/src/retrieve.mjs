@@ -168,7 +168,7 @@ export const ALWAYS = [
 // pages, so they get every page
 const rankable = (question) => (question.match(/[a-z]/gi) ?? []).length >= 0.6 * question.replace(/\s/g, "").length && !/[¿¡ñáéíóúàèùçâêîôû]/i.test(question);
 
-export const SOURCES = process.env.NEO_SOURCES ?? "all";
+export const SOURCES = process.env.NEO_SOURCES ?? "top:8";
 
 /**
  * The pages for one question, in the order they go into the prompt. "all": every page, as given.

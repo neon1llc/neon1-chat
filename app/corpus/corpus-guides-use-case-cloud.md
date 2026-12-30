@@ -45,4 +45,4 @@ The work happens in your repositories, under your conventions and change process
 - **Larger migrations.** They run in parts you approve one at a time.
 - **AI work.** It includes evaluation, access control, and a named human owner before it ships.
 
-[Book a call](../engagement/contact.md) with the system, the decision or change ahead, and how your team will judge the result.
+[Book a call](https://neon1.tech/knowledge/engagement/contact/) with the system, the decision or change ahead, and how your team will judge the result.

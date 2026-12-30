@@ -43,4 +43,4 @@ From most to least involved. Most projects use one, and some combine several.
 
 Only what earns the change is changed. Data, behavior, and integrations that work stay as they are, and every step has a way back. You keep your systems, data, accounts, and the records of what changed.
 
-[Book a call](../engagement/contact.md) with the system, its age, and what's going wrong.
+[Book a call](https://neon1.tech/knowledge/engagement/contact/) with the system, its age, and what's going wrong.
