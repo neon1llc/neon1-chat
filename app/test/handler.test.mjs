@@ -36,12 +36,12 @@ test("health answers without touching AWS", async () => {
 test("a valid question gets a reply after one strike-record read and three counter writes", async () => {
   const dynamo = fake(() => ({}));
   const model = bedrock();
-  const res = await handler(event({ messages: [{ role: "user", content: "How does it work?" }] }), { dynamo, bedrock: model });
+  const res = await handler(event({ messages: [{ role: "user", content: "Is Neo free?" }] }), { dynamo, bedrock: model });
   assert.equal(res.statusCode, 200);
   assert.equal(JSON.parse(res.body).reply, "neon1 can help with that.");
-  // "How does it work?" is too short for the repeat check, so: strike record, minute, hour, site day
+  // "Is Neo free?" is too short for the repeat check, so: strike record, minute, hour, site day
   assert.equal(dynamo.calls.length, 4);
-  assert.equal(model.calls[0].messages[0].content[0].text, "How does it work?");
+  assert.equal(model.calls[0].messages[0].content[0].text, "Is Neo free?");
 });
 
 test("the handler defaults to 15 questions per visitor per hour and 60 per site per day", async () => {
