@@ -248,6 +248,12 @@ async function route(event, deps) {
     if (blocked.blocked === "unchecked") return failure(429, "unchecked", withHuman("Neo couldn't run its bot check and has no unchecked answers left today. Send it again, or reload the page."));
     return failure(429, "cooldown", cooldownText(blocked), blocked.retry);
   }
+  return answer(event, deps, { messages, settings, ip, question, asked, deadline, verified, pass });
+}
+
+// The model call for a request that has passed every check, then what follows it: metering, a strike for a flagged
+// message, and a safe reply when the call fails
+async function answer(event, deps, { messages, settings, ip, question, asked, deadline, verified, pass }) {
   // One model call; only sizes and timing go to the logs
   const started = Date.now();
   try {
