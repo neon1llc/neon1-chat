@@ -366,6 +366,8 @@ export function ownerName(text, question = "") {
 const LISTED_VERBS = new RegExp(`\\bneon1 (?:${Object.values(THIRD).join("|")})(?:,? (?:and |or )?(?:${VERBS})(?=,| and | or | \\w))+`, "g");
 const BARE_VERB = new RegExp(`(,? (?:and |or )|, )(${VERBS})\\b`, "g");
 
+// Sent with a request to write something, so what the visitor sends on says only what they said
+const DRAFT_NOTE = "(In what you write for me, use only the facts I gave. Where a date, a step, or a detail is missing, leave a short [bracket] for me to fill in.)";
 const DRAFT = /\b(write|draft|compose|reword|rephrase|rewrite|proofread|polish)\b[^.?!\n]*\b(emails?|messages?|notes?|letters?|memos?|polic(?:y|ies)|repl(?:y|ies)|texts?|notices?|announcements?|templates?|posts?|paragraphs?|checklists?)\b/i;
 
 // Rewrites first-person offers (English, Spanish, French, Chinese) to name neon1, and drops
@@ -683,7 +685,7 @@ export function buildRequest(messages, { corpus, directives = "", scope = SCOPE 
   return {
     modelId: MODEL_ID,
     system: [{ text: systemPrompt(corpus, directives, scope) }, ...(CACHE ? [{ cachePoint: { type: "default" } }] : [])],
-    messages: messages.map((m) => ({ role: m.role, content: [{ text: m.content }] })),
+    messages: messages.map((m, i) => ({ role: m.role, content: [{ text: i === messages.length - 1 && m.role === "user" && DRAFT.test(m.content) ? `${m.content}\n\n${DRAFT_NOTE}` : m.content }] })),
     inferenceConfig: { maxTokens: MAX_TOKENS, temperature: TEMPERATURE },
   };
 }

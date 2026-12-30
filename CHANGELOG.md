@@ -21,6 +21,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - When the model is busy, a question is sent once. The window had sent it three times, each counted against the visitor.
 - Neo leaves general advice as written: a customer's declined card, or protecting an API key, had its sentence dropped or swapped for a legal note. The line on emergencies stays out of questions about training and prevention, and a message drafted for a visitor says "we", not "neon1".
 - A price in euros, pounds, or Chinese is held to the published prices, as dollars are. Another site's address is no longer replaced with neon1's.
+- A message Neo drafts keeps to the facts given, with a bracket for anything missing.
 - Divider lines and code marks no longer show in an answer, and a signature keeps its own line.
 - A visitor turned away by the bot check's allowance can send again without reloading.
 - A new baseline for the 64-question set, `app/eval/baseline-2026-12-30.json`.

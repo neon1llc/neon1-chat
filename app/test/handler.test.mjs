@@ -226,3 +226,10 @@ test("rules, code marks, and a dash before a signature don't show in a reply", a
   assert.equal(await say("Send this:\n\n---\n\nThanks for keeping us safe.\n\u2014 [Your Name]\n\n---\n\nIt is short."), "Send this:\n\nThanks for keeping us safe.\n[Your Name]\n\nIt is short.");
   assert.equal(await say("The event is `charge.failed` \u2014 a decline."), "The event is charge.failed, a decline.");
 });
+
+test("a request to write something asks for the visitor's own facts only", async () => {
+  const { buildRequest } = await import("../src/chat.mjs");
+  const sent = (...turns) => buildRequest(turns.map((content, i) => ({ role: i % 2 ? "assistant" : "user", content })), { corpus: "c" }).messages.map((m) => m.content[0].text);
+  assert.match(sent("Draft an email to my staff about two-step sign-in.")[0], /only the facts I gave/);
+  assert.deepEqual(sent("Draft an email to my staff.", "Here it is.", "What is MFA?"), ["Draft an email to my staff.", "Here it is.", "What is MFA?"]);
+});
