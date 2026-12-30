@@ -69,13 +69,15 @@ export function clip(text, max = LIMITS.reply) {
   for (let i = room; i > 0; i--) {
     if (!free(i)) continue;
     const before = text[i - 1];
-    if (sentence < 0 && /[.!?]/.test(before) && (i === text.length || /\s/.test(text[i]))) sentence = i;
+    // Chinese puts no space after a sentence
+    if (sentence < 0 && (/[。！？]/.test(before) || (/[.!?]/.test(before) && (i === text.length || /\s/.test(text[i]))))) sentence = i;
     if (space < 0 && /\s/.test(text[i])) space = i;
     if (sentence >= 0) break;
   }
   // A sentence end in the back half reads best; otherwise the last word boundary will do
   if (sentence >= room / 2) return text.slice(0, sentence).trimEnd();
-  let cut = space > 0 ? space : room;
+  // A space far back, as in Chinese or before one long word, would throw most of the text away
+  let cut = space >= room / 2 ? space : (spans.find(([a, b]) => room > a && room < b)?.[0] ?? room);
   // A hard cut never splits a surrogate pair (an emoji, say) in two
   if (/[\uD800-\uDBFF]/.test(text[cut - 1] ?? "")) cut--;
   return `${text.slice(0, cut).trimEnd()}…`;

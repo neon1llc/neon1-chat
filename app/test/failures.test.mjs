@@ -59,7 +59,7 @@ const safe = (res, status) => {
 
 // ---- The counter store ----
 
-for (const failAt of [1, 2, 3, 4, 5]) {
+for (const failAt of [1, 2, 3, 4]) {
   test(`a store outage at store call ${failAt} returns 503 and never calls the model`, async () => {
     const m = model();
     const outage = () => {
@@ -79,8 +79,8 @@ test("every cap answers 429 before the model: a cooldown for the visitor's own c
   const capped = () => {
     throw Object.assign(new Error("cap"), { name: "ConditionalCheckFailedException" });
   };
-  // Call 1 reads the strike record; then the repeat, minute, hour, and site-day counters
-  for (const [failAt, code] of [[2, "cooldown"], [3, "cooldown"], [4, "cooldown"], [5, "daily"]]) {
+  // Call 1 reads the strike record; then the minute, hour, and site-day counters
+  for (const [failAt, code] of [[2, "cooldown"], [3, "cooldown"], [4, "daily"]]) {
     const m = model();
     const res = await handler(event(), { dynamo: store(failAt, capped), bedrock: m });
     assert.equal(safe(res, 429).code, code);
@@ -139,7 +139,7 @@ test("the deadline sits safely inside the function's 20-second timeout", () => {
 
 test("model throttling, an empty reply, and malformed output each return safe JSON", async () => {
   const cases = [
-    [async () => { throw Object.assign(new Error(`throttled: ${QUESTION}`), { name: "ThrottlingException", $metadata: { httpStatusCode: 429 } }); }, 503, "busy"],
+    [async () => { throw Object.assign(new Error(`throttled: ${QUESTION}`), { name: "ThrottlingException", $metadata: { httpStatusCode: 429 } }); }, 503, "overloaded"],
     [async () => ({ output: { message: { content: [{ text: "   " }] } }, stopReason: "end_turn" }), 502, "unavailable"],
     [async () => ({ output: null }), 502, "unavailable"],
     [async () => ({ output: { message: { content: "not a list" } } }), 502, "unavailable"],

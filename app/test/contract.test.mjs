@@ -111,6 +111,12 @@ test("text with no spaces is still cut to the limit without splitting an emoji",
   assert.ok(!/[\uD800-\uDBFF]…$/.test(out));
 });
 
+test("a long Chinese reply is cut at a sentence, not at its first line", () => {
+  const out = clip(`好的。\n${"这是一句话。".repeat(300)}`, 1200);
+  assert.ok(out.length > 1100 && out.length <= 1200, String(out.length));
+  assert.ok(out.endsWith("。"));
+});
+
 test("text within the limit is returned unchanged", () => {
   assert.equal(clip("Short.", 1200), "Short.");
   assert.equal(clip("x".repeat(1200), 1200), "x".repeat(1200));

@@ -39,7 +39,7 @@ test("a valid question gets a reply after one strike-record read and three count
   const res = await handler(event({ messages: [{ role: "user", content: "Is Neo free?" }] }), { dynamo, bedrock: model });
   assert.equal(res.statusCode, 200);
   assert.equal(JSON.parse(res.body).reply, "neon1 can help with that.");
-  // "Is Neo free?" is too short for the repeat check, so: strike record, minute, hour, site day
+  // The strike record, minute, hour, site day
   assert.equal(dynamo.calls.length, 4);
   assert.equal(model.calls[0].messages[0].content[0].text, "Is Neo free?");
 });

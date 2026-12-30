@@ -18,7 +18,8 @@ let defaultClient;
 
 // One retry at most, with short socket timeouts: the handler's deadline covers the whole request,
 // and a counter that can't be written means the request is refused, never let through
-const CLIENT = { maxAttempts: 2, requestHandler: { connectionTimeout: 1000, requestTimeout: 3000 } };
+// (without throwOnRequestTimeout the SDK only logs a slow call, and one that hangs uses up the whole deadline)
+const CLIENT = { maxAttempts: 2, requestHandler: { connectionTimeout: 1000, requestTimeout: 3000, throwOnRequestTimeout: true } };
 
 // ---- Policy ----
 
@@ -29,7 +30,7 @@ export const FORGIVE = 86400;
 // Tries during a cooldown before it counts as another strike (the window holds the send button,
 // so only a reload or a script gets this far)
 export const PUSHES = 3;
-// The same question this many times in ten minutes is a strike
+// The same question this many times in one conversation is a strike
 const REPEATS = 3;
 // Shorter messages ("thanks", "ok", "yes") are left out of the repeat check, since people say them often
 const REPEAT_MIN = 15;
@@ -58,12 +59,17 @@ export function visitorKey(ip, now = new Date(), salt = process.env.HASH_SALT ??
 // A visitor's strike record; not dated, so a cooldown and its strikes carry across midnight
 const penaltyKey = (ip, salt = process.env.HASH_SALT ?? "") => `pen#${hash(`${salt}|penalty|${network(ip)}`)}`;
 
-// One-way fingerprint of a question, kept for ten minutes only to notice the same text sent again;
-// null for short messages, which are never counted
-export function repeatKey(ip, question, now = new Date(), salt = process.env.HASH_SALT ?? "") {
-  const text = question.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  if (text.length < REPEAT_MIN) return null;
-  return `rep#${hash(`${salt}|${network(ip)}|${text}`)}#${Math.floor(now.getTime() / 600000)}`;
+// The question's words alone, so spacing, capitals, and punctuation don't make it a new one
+const wording = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/**
+ * Whether this conversation already answered the newest question REPEATS - 1 times. Read from the conversation
+ * itself, which holds answered turns only: counted by network, a question several people on one connection
+ * picked from the window's own suggestions read as one person repeating it.
+ */
+export function repeated(messages) {
+  const [newest, ...before] = messages.filter((m) => m.role === "user").map((m) => wording(m.content)).reverse();
+  return newest.length >= REPEAT_MIN && before.filter((t) => t === newest).length >= REPEATS - 1;
 }
 
 const misuseKey = (ip, now, salt = process.env.HASH_SALT ?? "") => `mis#${hash(`${salt}|misuse|${network(ip)}`)}#${now.toISOString().slice(0, 13)}`;
@@ -93,14 +99,14 @@ async function bump(client, table, pk, max, ttl, signal) {
 }
 
 // Add to a counter with no ceiling and return its new value
-async function count(client, table, pk, ttl, signal, by = 1) {
+async function count(client, table, pk, ttl, signal) {
   const res = await client.send(
     new UpdateItemCommand({
       TableName: table,
       Key: { pk: { S: pk } },
       UpdateExpression: "ADD n :one SET #ttl = if_not_exists(#ttl, :ttl)",
       ExpressionAttributeNames: { "#ttl": "ttl" },
-      ExpressionAttributeValues: { ":one": { N: String(by) }, ":ttl": { N: String(ttl) } },
+      ExpressionAttributeValues: { ":one": { N: "1" }, ":ttl": { N: String(ttl) } },
       ReturnValues: "UPDATED_NEW",
     }),
     { abortSignal: signal },
@@ -165,7 +171,7 @@ async function strike(client, table, pk, prior, epoch, signal, why) {
  * The writes are separate, not one transaction: a later refusal still spends the earlier counts,
  * which errs on the strict side.
  */
-export async function allow(ip, { table, perMinute, perHour, perDay, perDayUnchecked, question, human, client, signal, now = new Date() }) {
+export async function allow(ip, { table, perMinute, perHour, perDay, perDayUnchecked, again, human, client, signal, now = new Date() }) {
   client ??= defaultClient ??= new DynamoDBClient(CLIENT);
   const epoch = Math.floor(now.getTime() / 1000);
   const pen = penaltyKey(ip);
@@ -180,9 +186,8 @@ export async function allow(ip, { table, perMinute, perHour, perDay, perDayUnche
     return { blocked: "cooldown", reason: prior.why, waiting: true, level: prior.level, retry: prior.until - epoch };
   }
 
-  // The same words again and again, from the same network, within ten minutes
-  const rep = question ? repeatKey(ip, question, now) : null;
-  if (rep && !(await bump(client, table, rep, REPEATS - 1, epoch + 900, signal))) return cool("repeat")();
+  // The same words again and again in one conversation
+  if (again) return cool("repeat")();
 
   // A burst limit per minute keeps one visitor from flooding, and a generous hourly ceiling stops scripts
   if (!(await bump(client, table, visitorKey(ip, now, undefined, 16), perMinute, epoch + 300, signal))) return cool("burst")();
@@ -198,14 +203,6 @@ export async function allow(ip, { table, perMinute, perHour, perDay, perDayUnche
     return { blocked: "daily", retry: 86400 - (epoch % 86400) };
   }
   return null;
-}
-
-/** Take back one repeat count when Neo gave no answer, so asking again as told is not a strike */
-export async function unrepeat(ip, question, { table, client, signal, now }) {
-  const rep = repeatKey(ip, question, now);
-  if (!rep) return;
-  client ??= defaultClient ??= new DynamoDBClient(CLIENT);
-  await count(client, table, rep, Math.floor(now.getTime() / 1000) + 900, signal, -1);
 }
 
 /**

@@ -9,7 +9,7 @@ import { BOOKING, HUMAN, MODEL_ID, loadCorpus, loadDirectives, reply } from "./c
 import { CODES, LIMITS, check } from "./contract.mjs";
 import { humanConfig, issuePass, validPass, verifyToken } from "./human.mjs";
 import { readCorpus } from "./corpus.mjs";
-import { allow, misuse, unrepeat } from "./limits.mjs";
+import { allow, misuse, repeated } from "./limits.mjs";
 import { recordUse } from "./meter.mjs";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { release } from "./release.mjs";
@@ -199,7 +199,6 @@ async function route(event, deps) {
     return failure(503, "unavailable", withHuman("Neo is unavailable. Try again later."), 300);
   }
   const ip = viewerIp(event);
-  const question = messages.at(-1).content;
   // The bot check runs after the per-visitor caps, so a flood never reaches Cloudflare
   let verified = true;
   let pass;
@@ -232,10 +231,9 @@ async function route(event, deps) {
       }
     }
   }
-  const asked = new Date();
   let blocked;
   try {
-    blocked = await before(deadline, (signal) => allow(ip, { ...settings, question, human: verifier ? () => verified : isHuman && (() => isHuman(signal)), client: deps.dynamo, signal, now: asked }));
+    blocked = await before(deadline, (signal) => allow(ip, { ...settings, again: repeated(messages), human: verifier ? () => verified : isHuman && (() => isHuman(signal)), client: deps.dynamo, signal }));
   } catch (err) {
     logError("limit_error", err);
     return failure(503, "unavailable", withHuman("Neo is busy. Try again in a minute."), 60);
@@ -246,7 +244,8 @@ async function route(event, deps) {
     // A day's cap turns every visitor away until midnight, so the owner hears of it (the cap-reached alarm)
     if (blocked.blocked === "daily" || blocked.blocked === "unchecked") console.log(JSON.stringify({ event: "cap_reached", cap: blocked.blocked }));
     if (blocked.blocked === "daily") return failure(429, "daily", `Neo has answered all it can for today. Try again tomorrow, or [book a call](${BOOKING}).`, blocked.retry);
-    if (blocked.blocked === "unchecked") return failure(429, "unchecked", withHuman("Neo couldn't run its bot check and has no unchecked answers left today. Send it again, or reload the page."), blocked.retry);
+    // No wait is named: the window would hold its send button for it, and sending again is what may help
+    if (blocked.blocked === "unchecked") return failure(429, "unchecked", withHuman("Neo couldn't run its bot check and has no unchecked answers left today. Send it again, or reload the page."));
     return failure(429, "cooldown", cooldownText(blocked), blocked.retry);
   }
   // One model call; only sizes and timing go to the logs
@@ -288,17 +287,12 @@ async function route(event, deps) {
     return json(200, { reply: out.text, ...(pass && { pass }), ...(!verified && { unchecked: true }) });
   } catch (err) {
     logError("chat_error", err);
-    // Best effort, with a second of its own since the request's deadline may be spent
-    try {
-      await before(Date.now() + 1000, (signal) => unrepeat(ip, question, { table: settings.table, client: deps.dynamo, signal, now: asked }));
-    } catch (e) {
-      logError("limit_error", e);
-    }
     if (err instanceof Timeout || err?.name === "AbortError" || err?.name === "TimeoutError") {
       return failure(504, "timeout", withHuman("Neo took too long. Try again in a moment."), 10);
     }
     if (err?.name === "ThrottlingException" || err?.name === "ServiceQuotaExceededException") {
-      return failure(503, "busy", withHuman("Neo is busy. Try again in a minute."), 60);
+      // Not "busy": the window sends that again by itself, and each try would use up one of the visitor's questions
+      return failure(503, "overloaded", withHuman("Neo is busy. Try again in a minute."), 60);
     }
     return failure(502, "unavailable", withHuman("Neo couldn't answer. Try again in a moment."), 30);
   }

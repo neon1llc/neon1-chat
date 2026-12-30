@@ -3,7 +3,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { allow, misuse, network, repeatKey, LADDER, FORGIVE, PUSHES } from "../src/limits.mjs";
+import { allow, misuse, network, repeated, LADDER, FORGIVE, PUSHES } from "../src/limits.mjs";
 
 // ---- An in-memory table for the three UpdateItem shapes ----
 
@@ -34,9 +34,9 @@ const IP = "198.51.100.20";
 const caps = { table: "t", perMinute: 6, perHour: 60, perDay: 500 };
 // One visitor and fixed caps; at and ask pin the clock and question per call
 const at = (iso) => new Date(iso);
-const ask = (client, now, question = "What does a first project look like?", ip = IP) => allow(ip, { ...caps, client, now, question });
+const ask = (client, now, question = "What does a first project look like?", ip = IP) => allow(ip, { ...caps, client, now, again: repeated([{ role: "user", content: question }]) });
 
-// Questions that differ, so the repeat check stays out of the burst tests
+// Different questions, as a visitor would ask
 const q = (i) => `Tell me about service number ${i} please`;
 
 test("a burst earns 2 minutes, then 10, then an hour, then a day", async () => {
@@ -79,24 +79,31 @@ test("strikes are forgiven after a quiet day", async () => {
   assert.equal((await ask(db, now, q("next-x"))).level, 1);
 });
 
-test("the same question three times in ten minutes is a strike; short replies like thanks never are", async () => {
+// A conversation in which each question but the last was answered
+const talk = (...asked) => asked.flatMap((content, i) => [...(i ? [{ role: "assistant", content: "An answer." }] : []), { role: "user", content }]);
+
+test("the same question a third time in one conversation is a strike; short replies like thanks never are", async () => {
   const db = table();
   const now = at("2026-11-09T10:00:00Z");
   const same = "How much does a website cost with neon1?";
-  assert.equal(await ask(db, now, same), null);
-  assert.equal(await ask(db, now, `  how much does a WEBSITE cost with neon1  `), null);
-  const out = await ask(db, now, same);
+  assert.equal(repeated(talk(same)), false);
+  assert.equal(repeated(talk(same, "  how much does a WEBSITE cost with neon1  ")), false);
+  assert.equal(repeated(talk(same, "And how long does it take?", same.toUpperCase(), same)), true);
+  assert.equal(repeated(talk("ok thanks", "ok thanks", "ok thanks", "ok thanks")), false);
+  const out = await allow(IP, { ...caps, client: db, now, again: true });
   assert.deepEqual([out.blocked, out.reason], ["cooldown", "repeat"]);
+});
 
-  const other = table();
-  for (let i = 0; i < 5; i++) assert.equal(await ask(other, new Date(now.getTime() + i * 61000), "thanks"), null);
-  assert.equal(repeatKey(IP, "ok thanks"), null);
+test("people on one network who pick the same suggested question are never told they repeated it", async () => {
+  const db = table();
+  const now = at("2026-11-09T10:00:00Z");
+  for (let i = 0; i < caps.perMinute; i++) assert.equal(await ask(db, now, "What does neon1 do?"), null, `person ${i + 1}`);
 });
 
 test("the site's daily cap is not anyone's strike", async () => {
   const db = table();
   const now = at("2026-11-09T23:00:00Z");
-  const out = await allow(IP, { ...caps, perDay: 1, client: db, now, question: "first" }).then(() => allow("203.0.113.5", { ...caps, perDay: 1, client: db, now, question: "second" }));
+  const out = await allow(IP, { ...caps, perDay: 1, client: db, now }).then(() => allow("203.0.113.5", { ...caps, perDay: 1, client: db, now }));
   assert.deepEqual([out.blocked, out.retry], ["daily", 3600]);
   assert.ok(![...db.items.keys()].some((k) => k.startsWith("pen#") && db.items.get(k).until));
 });

@@ -1,7 +1,7 @@
 // app/test/voice.test.mjs - neon1's voice in replies: neon1 for the work, no invented clients.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ensureHuman, guardClaims, neon1Voice, ownerName, publishedPercents } from "../src/chat.mjs";
+import { cleanLinks, dollarFigures, ensureHuman, finish, guardClaims, neon1Voice, ownerName, publishedPercents } from "../src/chat.mjs";
 
 test("rewrites first person about neon1's work", () => {
   assert.equal(neon1Voice("Yes, I can help. I’ve set up workflows like this."), "Yes, neon1 can help. neon1 has set up workflows like this.");
@@ -350,4 +350,44 @@ test("what neon1 does names the services, and an AWS certification answer names 
 test("every verb in a list follows neon1", () => {
   assert.equal(neon1Voice("I design, build, or fix just enough to make it work."), "neon1 designs, builds, or fixes just enough to make it work.");
   assert.equal(neon1Voice("neon1 provides help with design and build work."), "neon1 provides help with design and build work.");
+});
+
+test("a reply stopped by the token cap keeps the list items and Chinese sentences it finished", () => {
+  assert.equal(finish("neon1 can help. Check:\n- the router\n- the switch\n- the cab", "max_tokens"), "neon1 can help. Check:\n- the router\n- the switch");
+  assert.equal(finish("第一段。\n\n第二段的第一句。第二句。第三句还没", "max_tokens"), "第一段。\n\n第二段的第一句。第二句。");
+  assert.equal(finish("It ends here. And here.", "max_tokens"), "It ends here. And here.");
+});
+
+test("a price in another currency is read as one", () => {
+  for (const [t, n] of [["environ 500 €", 500], ["£900", 900], ["大约500美元", 500], ["unos 750 euros", 750]]) assert.deepEqual(dollarFigures(t), [n], t);
+  assert.deepEqual(dollarFigures("5 eurozone banks"), []);
+});
+
+test("general advice about customers and keys is left as written", () => {
+  const stripe = "Stripe sends a webhook. If a customer paid with a card that was declined, you get an event.";
+  assert.equal(guardClaims(stripe, "How do Stripe webhooks work?"), stripe);
+  const key = "You need to protect the API key, since anyone who has it can spend your money.";
+  assert.equal(guardClaims(key, "How do I use a paid API?"), key);
+  // A story of neon1's, and a law, are still caught
+  assert.equal(guardClaims("It helps. When a client came to neon1 with this, it took a week.", "x"), "It helps.");
+  assert.match(guardClaims("You need to protect PHI.", "Does HIPAA apply to me?"), /^HIPAA usually applies/);
+});
+
+test("the emergency line is for an incident, not a question about preventing one", () => {
+  const t = "neon1 runs security awareness sessions.";
+  assert.equal(guardClaims(t, "Do you do phishing training for schools?"), t);
+  for (const q of ["I clicked a phishing link, how do I protect my email?", "We were hacked", "There's ransomware on our server"]) assert.match(guardClaims(t, q), /no emergency response/, q);
+});
+
+test("a message drafted for the visitor keeps the visitor's we", () => {
+  const draft = "We will turn on two-step sign-in on Monday. We use Microsoft 365.";
+  assert.equal(neon1Voice(draft, new Set(), "Can you draft an email to my staff about two-step sign-in?"), draft);
+  assert.match(neon1Voice(draft, new Set(), "Can you write software for us?"), /^neon1 will/);
+});
+
+test("another site's address is never replaced with neon1's", () => {
+  const allowed = new Set(["https://neon1.tech"]);
+  assert.equal(cleanLinks("I can't open acme.com/shop from here.", allowed), "I can't open that address from here.");
+  assert.equal(cleanLinks("Book: https://calendly.com/neon1/15min", allowed), "Book: [neon1's booking page](https://calendly.com/book-neon1/initial)");
+  assert.equal(cleanLinks("See https://neon1.tech/made-up now", allowed), "See [neon1.tech](https://neon1.tech) now");
 });

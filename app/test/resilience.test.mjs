@@ -47,7 +47,7 @@ test("a provider throttle returns a retryable 503 without leaking either message
     throw Object.assign(new Error(`throttled after ${QUESTION}`), { name: "ThrottlingException", $metadata: { httpStatusCode: 429 } });
   } };
   const { result, lines } = await logged(() => handler(event(), { dynamo: limits, bedrock: model }));
-  const body = expectSafe(result, 503, "busy");
+  const body = expectSafe(result, 503, "overloaded");
   assert.equal(result.headers["retry-after"], "60");
   assert.match(body.error, /neon1 can help directly/);
   assert.equal(model.calls, 1);

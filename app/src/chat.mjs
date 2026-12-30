@@ -123,8 +123,8 @@ const CACHE = /amazon\.|anthropic\./.test(MODEL_ID);
 
 let defaultClient;
 
-// One retry at most, and a socket timeout inside the handler's 15-second request deadline
-const CLIENT = { maxAttempts: 2, requestHandler: { connectionTimeout: 2000, requestTimeout: 12000 } };
+// One retry at most, for a call Bedrock refused. A slow one runs to the handler's 15-second deadline: asking again would pay twice
+const CLIENT = { maxAttempts: 2, requestHandler: { connectionTimeout: 2000 } };
 
 // Every link the sources contain, normalized without a trailing slash
 const URLS = /(?:https?:\/\/|mailto:)[^\s<>"'()\]]+[^\s<>"'().,;:!?\]]/g;
@@ -149,25 +149,27 @@ export function cleanLinks(text, allowed) {
   return text
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, url) => (known(url) ? keep(`[${text}](${full(url)})`) : text))
     .replace(/(?:https?:\/\/|mailto:)[^\s<>"'()\]]+[^\s<>"'().,;:!?\]]|\b[\w-]+\.(?:com|tech|io)\/[^\s<>"'()\]]*[^\s<>"'().,;:!?\]]/g, (url) =>
-      known(url) ? keep(`[${label(url)}](${full(url)})`) : keep("[neon1.tech](https://neon1.tech)"),
+      // An invented booking or neon1 address goes to the real one. Another site's, such as the visitor's own, is
+      // never passed off as neon1's
+      known(url) ? keep(`[${label(url)}](${full(url)})`) : /\bcalendly\.com\b/i.test(url) ? keep(`[neon1's booking page](${BOOKING})`) : /neon1/i.test(url) ? keep("[neon1.tech](https://neon1.tech)") : "that address",
     )
     .replace(/\u0000(\d+)\u0000/g, (_, i) => links[Number(i)]);
 }
 
-// A reply cut off by the token cap ends at its last complete sentence instead; with no complete
-// sentence at all, it ends at its last whole word with "…", so the cut is visible
+// A reply cut off by the token cap ends at its last complete sentence or line instead, so a list keeps the
+// items it finished; with neither, it ends at its last whole word with "…", so the cut is visible
 export function finish(text, stopReason) {
   if (stopReason !== "max_tokens") return text;
-  const end = Math.max(text.lastIndexOf(". "), text.lastIndexOf(".\n"), text.lastIndexOf("? "), text.lastIndexOf("! "));
-  if (end > 0) return text.slice(0, end + 1);
+  const end = Math.max(0, ...[...text.matchAll(/[.?!](?=\s|$)|[。？！]|\S(?=[ \t]*\n)/g)].map((m) => m.index + 1));
+  if (end > 0) return text.slice(0, end);
   const word = text.replace(/\s+\S*$/, "");
   return word && word !== text ? `${word}…` : text;
 }
 
 // ---- Prices: only the published ones ----
 
-// Dollar figures in the forms a reply might write them: $1,000, $1k, 1 000 $, 750 USD
-const DOLLARS = /\$\s?(\d[\d,]*(?:\.\d+)?)\s?([kK])?\b|(\d[\d,. \u00a0\u202f]*\d|\d)\s?(?:\$|USD|dollars|dólares)/gu;
+// Money in the forms a reply might write it: $1,000, $1k, 1 000 $, 750 USD, and other currencies, 500 € or 500美元
+const DOLLARS = /[$€£¥]\s?(\d[\d,]*(?:\.\d+)?)\s?([kK])?\b|(\d[\d,. \u00a0\u202f]*\d|\d)\s?(?:[$€£¥]|(?:USD|EUR|GBP|dollars|dólares|euros?|pesos)\b|美元|美金|欧元|元(?!素))/giu;
 
 export function dollarFigures(text) {
   const out = [];
@@ -364,12 +366,15 @@ export function ownerName(text, question = "") {
 const LISTED_VERBS = new RegExp(`\\bneon1 (?:${Object.values(THIRD).join("|")})(?:,? (?:and |or )?(?:${VERBS})(?=,| and | or | \\w))+`, "g");
 const BARE_VERB = new RegExp(`(,? (?:and |or )|, )(${VERBS})\\b`, "g");
 
+const DRAFT = /\b(write|draft|compose|reword|rephrase|rewrite|proofread|polish)\b[^.?!\n]*\b(emails?|messages?|notes?|letters?|memos?|polic(?:y|ies)|repl(?:y|ies)|texts?|notices?|announcements?|templates?|posts?|paragraphs?|checklists?)\b/i;
+
 // Rewrites first-person offers (English, Spanish, French, Chinese) to name neon1, and drops
 // sentences that claim client work or percentages the sources do not publish, unless nothing would be left
-export function neon1Voice(text, percents = new Set()) {
+export function neon1Voice(text, percents = new Set(), question = "") {
   let out = VOICE_ZH.reduce((t, [re, to]) => t.replace(re, to), text);
   if (!/[a-z]/i.test(out)) return out;
-  out = VOICE.reduce((t, [re, to]) => t.replace(re, to), out).replace(LISTED_VERBS, (all) => all.replace(BARE_VERB, (_, lead, verb) => lead + THIRD[verb]));
+  // In words written for the visitor to send, "we" is the visitor's own business
+  if (!DRAFT.test(question)) out = VOICE.reduce((t, [re, to]) => t.replace(re, to), out).replace(LISTED_VERBS, (all) => all.replace(BARE_VERB, (_, lead, verb) => lead + THIRD[verb]));
   const bad = (s) => CLIENT_CLAIM.test(s) || inventedPercent(s, percents);
   const kept = out
     .split("\n")
@@ -496,7 +501,10 @@ const NO_BACKUP =
 const NO_BACKUP_SAY = "neon1 sets up backups as part of general tech support, and covers backup and recovery in security readiness work.";
 // A story about a client ("one client had...") that no case study tells is dropped, with the outcome
 // it reports ("their audit passed on the first try")
-const CLIENT_STORY = /\b(one|a|another|a recent|an earlier|a typical) (neon1 )?(client|customer)\b[^.!?\n]*\b(had|needed|came|used|passed|saw|wanted|asked|was|were|got|found|cut)\b|\b(their|the) (audit|review|assessment)\b[^.!?\n]*\b(passed|cleared)\b/i;
+const CLIENT_TOLD = /\b(one|a|another|a recent|an earlier|a typical) (neon1 )?(client|customer)\b[^.!?\n]*\b(had|needed|came|used|passed|saw|wanted|asked|was|were|got|found|cut)\b|\b(their|the) (audit|review|assessment)\b[^.!?\n]*\b(passed|cleared)\b/i;
+// "If a customer paid with a card that was declined" explains how something works, and tells no story of neon1's
+const SUPPOSED = /\b(if|when|whenever|once|after|before|until|unless|whether|suppose|imagine|each time|every time|say)\b[^.!?\n]*\b(a|one|another) (client|customer)\b/i;
+const clientStory = (text) => CLIENT_TOLD.test(text) && !(SUPPOSED.test(text) && !/\bneon1\b/i.test(text));
 // A sentence committing neon1 to a start or finish date or a time frame is dropped
 const COMMITMENT =
   /\b(neon1) (will|can|could) (start|begin|deliver|finish|complete|have (it|this|that|everything)|get (it|this|that)) [^.!?\n]*\b(next week|this week|tomorrow|today|by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|the end of)|within \d+|in \d+ (days?|weeks?|hours?))\b/i;
@@ -537,14 +545,20 @@ function pastJobs(text) {
 
 // A sentence deciding that a law applies to the visitor becomes a pointer to a professional
 const LAW_DECIDED =
-  /\byou (are|['’]re) (likely |probably |considered |therefore )?(a )?covered entit|\b(you|and) must comply with\b|\byou (are|['’]re) (likely |probably )?(required to comply|subject to (HIPAA|PCI|GDPR))|\b(HIPAA|PCI( DSS)?|GDPR) applies to you\b|\bapplies to you as a covered entit|\bthe law doesn['’]t exempt\b|\byou (must|need to|have to) (safeguard|protect|train|be (HIPAA|PCI|GDPR)[- ]compliant)\b/i;
+  /\byou (are|['’]re) (likely |probably |considered |therefore )?(a )?covered entit|\b(you|and) must comply with\b|\byou (are|['’]re) (likely |probably )?(required to comply|subject to (HIPAA|PCI|GDPR))|\b(HIPAA|PCI( DSS)?|GDPR) applies to you\b|\bapplies to you as a covered entit|\bthe law doesn['’]t exempt\b|\byou (must|need to|have to) be (HIPAA|PCI|GDPR)[- ]compliant\b/i;
+// A duty is the law's only where a law is the subject: "you need to protect the API key" is plain advice
+const LAW_DUTY = /\byou (must|need to|have to) (safeguard|protect|train)\b/i;
 // "Yes, if you bill insurance..." to a question about a law answers for the visitor
 const LAW_YES = /^(generally,? |usually,? )?yes\b[^.!?]*\b(if|since|because) you\b/i;
 const LAW_QUESTION = /\b(HIPAA|PCI|GDPR|SOC ?2|the law|legally|compliant|compliance)\b/i;
+const decidesLaw = (text, question) => LAW_DECIDED.test(text) || (LAW_DUTY.test(text) && (LAW_QUESTION.test(question) || LAW_QUESTION.test(text)));
 const LAW_POINTER = "Whether it applies to you depends on your situation, and a lawyer or compliance advisor can confirm it.";
 const HIPAA_POINTER = "HIPAA usually applies to healthcare providers who bill insurance or send health information electronically, but whether it applies to your office depends on your situation, and a lawyer or compliance advisor can confirm it.";
 // An incident in progress: neon1 has no emergency response, and the reply says so
 const INCIDENT = /\b(clicked|hacked|breach\w*|ransomware|compromised|infected|malware|phish\w*)\b/i;
+// Asking how to prevent one isn't having one
+const PREVENTS = /\b(prevent\w*|avoid\w*|protect\w*|train\w*|teach\w*|learn\w*|awareness|simulat\w*)\b/i;
+const HAPPENED = /\b(clicked|just|right now|got (hacked|phished|breached|infected)|(was|were|been|is|are|am) (being )?(hacked|breached|compromised|infected|phished))\b/i;
 const NO_EMERGENCY = "neon1 has no emergency response, so for an incident in progress, contact your email, IT, or security provider first.";
 
 // A published case study or example that fits the question, named in one sentence when the reply
@@ -603,16 +617,16 @@ export function guardClaims(text, question = "") {
   let out = text
     .split("\n")
     .map((line) => {
-      if (!PRACTICE_CLAIM.test(line) && !LAW_DECIDED.test(line) && !(LAW_YES.test(line.trim()) && LAW_QUESTION.test(question)) && !inventedPast(line) && !certClaim(line) && !COMMITMENT.test(line) && !NO_CERT.test(line) && !NO_HARDWARE.test(line) && !NO_BACKUP.test(line) && !NO_DISCOUNT.test(line) && !CLIENT_STORY.test(line)) return line;
+      if (!PRACTICE_CLAIM.test(line) && !decidesLaw(line, question) && !(LAW_YES.test(line.trim()) && LAW_QUESTION.test(question)) && !inventedPast(line) && !certClaim(line) && !COMMITMENT.test(line) && !NO_CERT.test(line) && !NO_HARDWARE.test(line) && !NO_BACKUP.test(line) && !NO_DISCOUNT.test(line) && !clientStory(line)) return line;
       return line
         .split(/(?<=[.?!])(?<!\bU\.S\.)\s+/)
         .map((sentence) => {
-          if (PRACTICE_CLAIM.test(sentence) || inventedPast(sentence) || certClaim(sentence) || COMMITMENT.test(sentence) || CLIENT_STORY.test(sentence)) return "";
+          if (PRACTICE_CLAIM.test(sentence) || inventedPast(sentence) || certClaim(sentence) || COMMITMENT.test(sentence) || clientStory(sentence)) return "";
           if (NO_CERT.test(sentence)) return said++ ? "" : NO_CERT_SAY;
           if (NO_BACKUP.test(sentence)) return NO_BACKUP_SAY;
           if (NO_DISCOUNT.test(sentence)) return said++ ? "" : NO_DISCOUNT_SAY;
           if (NO_HARDWARE.test(sentence) && !/\b(network|connect)/i.test(sentence)) return said++ ? "" : NO_HARDWARE_SAY;
-          if (LAW_DECIDED.test(sentence) || (LAW_YES.test(sentence.trim()) && LAW_QUESTION.test(question))) {
+          if (decidesLaw(sentence, question) || (LAW_YES.test(sentence.trim()) && LAW_QUESTION.test(question))) {
             if (decided) return "";
             decided = true;
             return /HIPAA/i.test(sentence) || /HIPAA/i.test(question) ? HIPAA_POINTER : LAW_POINTER;
@@ -630,7 +644,7 @@ export function guardClaims(text, question = "") {
   if (/\bdiscounts?\b/i.test(question)) out = out.replace(/,? (?:and |but )?(?:not|regardless of|rather than)(?: on| by)? (?:the|your) (?:type|kind) of (?:organization|business|client|customer)\b/gi, "");
   // A program is finished, not held
   out = out.replace(/(\bholds\b[^.!?\n]*\bCloud Practitioner\b[^.!?\n]*?\band )(a postgraduate program\b)/g, "$1finished $2");
-  if (INCIDENT.test(question) && /[a-z]/i.test(out) && !/\bemergenc/i.test(out)) {
+  if (INCIDENT.test(question) && !(PREVENTS.test(question) && !HAPPENED.test(question)) && /[a-z]/i.test(out) && !/\bemergenc/i.test(out)) {
     out = addBeforeRoute(out, NO_EMERGENCY);
   }
   if (/[a-z]/i.test(question) && !/[\u4e00-\u9fff¿¡ñ]/.test(question)) {
@@ -700,8 +714,8 @@ export async function reply(messages, { corpus, directives = "", client, signal 
   // Prices and links are checked against the sources last, so nothing the model invents reaches
   // the visitor; then the contract's length, so a reply always fits back into the history
   const sources = `${directives}\n${corpus}`;
-  const voiced = neon1Voice(finish(plain, res.stopReason), publishedPercents(sources));
   const asked = messages.filter((m) => m.role === "user").at(-1)?.content ?? "";
+  const voiced = neon1Voice(finish(plain, res.stopReason), publishedPercents(sources), asked);
   const visitor = messages.filter((m) => m.role === "user").slice(-3).map((m) => m.content).join("\n");
   const guarded = guardClaims(ownerName(voiced, asked), asked);
   const priced = onlyPublishedPrices(unaskedPrices(guarded, visitor), publishedPrices(corpus), asked);

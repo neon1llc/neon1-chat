@@ -55,7 +55,7 @@ const run = async (body, { full = "", success = true } = {}) => {
     { rawPath: "/chat/api/chat", requestContext: { http: { method: "POST" } }, headers: { "content-type": "application/json", "cloudfront-viewer-address": "198.51.100.7:1" }, body: JSON.stringify({ messages: [{ role: "user", content: "Hi" }], ...body }) },
     { dynamo, bedrock, fetch },
   );
-  return { status: res.statusCode, out: JSON.parse(res.body), counted, asked };
+  return { status: res.statusCode, headers: res.headers, out: JSON.parse(res.body), counted, asked };
 };
 
 test("the handler: a token earns a pass, a pass skips Cloudflare, and unchecked questions have their own allowance", async (t) => {
@@ -79,6 +79,8 @@ test("the handler: a token earns a pass, a pass skips Cloudflare, and unchecked 
   const spent = await run({ check: "bad" }, { full: "anon", success: false });
   assert.equal(spent.status, 429);
   assert.equal(spent.out.code, "unchecked");
+  // The window rests its button for as long as this header says, which would stop the visitor sending it again
+  assert.equal(spent.headers["retry-after"], undefined);
   assert.match(spent.out.error, /hello@neon1\.tech/);
   assert.ok(!spent.counted.includes("day"), "a refused question doesn't use the day's cap");
 
