@@ -219,3 +219,10 @@ test("a question Neo failed to answer can be asked again without counting as a r
   await handler(ask, { dynamo, bedrock: down });
   assert.equal((await handler(ask, { dynamo, bedrock: bedrock() })).statusCode, 200);
 });
+
+test("rules, code marks, and a dash before a signature don't show in a reply", async () => {
+  const { reply } = await import("../src/chat.mjs");
+  const say = async (text) => (await reply([{ role: "user", content: "x" }], { corpus: "c", client: { send: async () => ({ output: { message: { content: [{ text }] } }, stopReason: "end_turn" }) } })).text;
+  assert.equal(await say("Send this:\n\n---\n\nThanks for keeping us safe.\n\u2014 [Your Name]\n\n---\n\nIt is short."), "Send this:\n\nThanks for keeping us safe.\n[Your Name]\n\nIt is short.");
+  assert.equal(await say("The event is `charge.failed` \u2014 a decline."), "The event is charge.failed, a decline.");
+});

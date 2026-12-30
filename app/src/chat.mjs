@@ -708,7 +708,14 @@ export async function reply(messages, { corpus, directives = "", client, signal 
     // Italics too: *word* and _word_ lose their marks, leaving list hyphens and plain asterisks alone
     .replace(/(^|[\s(])[*_](?![\s*_])([^*_\n]+?)[*_](?=[\s.,;:!?)]|$)/gm, "$1$2")
     .replace(/[\u2010\u2011]/g, "-")
-    .replace(/\s*[\u2014]\s*/g, ", ")
+    // A rule on its own line, and the marks around code, would show as typed
+    .replace(/^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$\n?/gm, "")
+    .replace(/^[ \t]*```.*$\n?/gm, "")
+    .replace(/`([^`\n]+)`/g, "$1")
+    // A dash that opens a line, as before a signature, or follows a finished sentence joins nothing
+    .replace(/^[ \t]*\u2014[ \t]*/gm, "")
+    .replace(/([.!?])[ \t]*\u2014[ \t]*/g, "$1 ")
+    .replace(/[ \t]*\u2014[ \t]*/g, ", ")
     .replace(/[ \t]+$/gm, "");
 
   // Prices and links are checked against the sources last, so nothing the model invents reaches
