@@ -13,7 +13,8 @@ echo "$*" >> "$CALLS"
 if [ -n "${GH_FAILS:-}" ]; then exit 1; fi
 case "$2" in
   */git/matching-refs/tags/*) want=${2##*/}; if grep -q "^$want " <<<"${TAGS:-}"; then echo "refs/tags/$want"; fi ;;
-  */commits/tags/*) grep "^${2##*/} " <<<"$TAGS" | cut -d' ' -f2 ;;
+  */commits/refs/tags/*) grep "^${2##*/} " <<<"$TAGS" | cut -d' ' -f2 ;;
+  */commits/tags/*) echo "No commit found for SHA" >&2; exit 1 ;;  # as GitHub answers
   */commits/main) echo "$HEAD_OF_MAIN" ;;
   */actions/runs/*) echo "$RUN" ;;
   */git/tags) echo tag-object ;;
@@ -44,6 +45,8 @@ no "a restore must match the changelog" TAGS="v1.0.0 bbb" "$r" version v1.0.0
 no "a restore needs a release" "$r" version v1.1.0
 no "a commit main has left behind is refused" HEAD_OF_MAIN=ccc "$r" version
 no "another branch is refused" GITHUB_REF=refs/heads/dev "$r" version
+yes "a commit main has yet to reach can be checked first" HEAD_OF_MAIN=ccc "$r" next
+no "one whose version is taken can't pass" HEAD_OF_MAIN=ccc TAGS="v1.1.0 bbb" "$r" next
 no "a failed read is not 'no tag'" GH_FAILS=1 "$r" version
 printf '## Unreleased\n\n- Waiting.\n\n## v1.1.0\n' > CHANGELOG.md; no "waiting entries stop a release" "$r" version
 printf '## v1.1.0 (unreleased)\n' > CHANGELOG.md; no "so does a version not yet dated" "$r" version
