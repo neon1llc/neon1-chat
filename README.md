@@ -91,7 +91,7 @@ The function's own timeout is 20 seconds, and each AWS client retries at most on
 - `npm run eval -- live <url>` grades a deployed endpoint. Against neon1.tech it waits at least 20 seconds between questions and stops at the first 429, so it never works around the limits.
 - `npm run eval -- bedrock` asks the model directly with this checkout's prompt. `--directives <file>` tries a draft of Neo's directives from neon1-corpus.
 
-Baselines are saved beside the set, such as `app/eval/baseline-2026-12-28.json`.
+Baselines are saved beside the set. The newest is `app/eval/baseline-2026-12-30.json`: one full run, 54 of 64 on the rubric and 61 of 64 on keywords, with two questions Bedrock never answered. Its misses were fixed afterward and asked again in `app/eval/runs/2026-12-30-dev-next-retest.json`; that retest is not counted in the baseline.
 
 ## Deploys
 
