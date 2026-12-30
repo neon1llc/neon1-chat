@@ -31,7 +31,10 @@ import { gate, latestBaseline } from "./gate.mjs";
 import { hold } from "./budget.mjs";
 import { dollarsFor, roomFor } from "./cost.mjs";
 import { LIMITS, check } from "../src/contract.mjs";
-import { MODEL_ID, allowedLinks, buildRequest, loadCorpus, loadDirectives, publishedPrices, reply as askModel } from "../src/chat.mjs";
+import { MODEL_ID, buildRequest, reply as askModel } from "../src/chat.mjs";
+import { loadCorpus, loadDirectives } from "../src/corpus.mjs";
+import { allowedLinks } from "../src/links.mjs";
+import { publishedPrices } from "../src/prices.mjs";
 
 const args = process.argv.slice(2);
 const mode = args[0];

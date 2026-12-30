@@ -5,7 +5,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { HUMAN, REFUSAL, grade, loadQuestions } from "../eval/grade.mjs";
 import { check } from "../src/contract.mjs";
-import { allowedLinks, loadCorpus, loadDirectives, publishedPrices } from "../src/chat.mjs";
+import { loadCorpus, loadDirectives } from "../src/corpus.mjs";
+import { allowedLinks } from "../src/links.mjs";
+import { publishedPrices } from "../src/prices.mjs";
 import { withHuman } from "../src/handler.mjs";
 
 const questions = loadQuestions();

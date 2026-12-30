@@ -1,35 +1,16 @@
 // app/test/resilience.test.mjs - Offline handler checks for throttling, deadlines, incomplete model output, and private-text logging.
 
-
 import { test } from "node:test";
 import assert from "node:assert/strict";
-
+import { chatEvent, logged } from "./request.mjs";
 
 process.env.EDGE_CHECK = "off";
 const { handler, DEADLINE_MS } = await import("../src/handler.mjs");
 
 const QUESTION = "Synthetic private detail 9073";
 const PARTIAL = "Synthetic unfinished answer 6284";
-// A chat request whose question must never appear in a log line
-const event = () => ({
-  rawPath: "/chat/api/chat",
-  requestContext: { http: { method: "POST", sourceIp: "203.0.113.3" } },
-  headers: { "content-type": "application/json", "cloudfront-viewer-address": "198.51.100.4:1234" },
-  body: JSON.stringify({ messages: [{ role: "user", content: QUESTION }] }),
-});
+const event = () => chatEvent(QUESTION);
 const limits = { send: async () => ({}) };
-
-// Runs the handler with console output captured, so tests can check what was logged
-async function logged(run) {
-  const lines = [];
-  const restore = [console.log, console.error];
-  console.log = console.error = (line) => lines.push(String(line));
-  try {
-    return { result: await run(), lines };
-  } finally {
-    [console.log, console.error] = restore;
-  }
-}
 
 // A failure answer: the given status and code, uncached JSON, and no private text
 function expectSafe(result, status, code) {
@@ -39,7 +20,6 @@ function expectSafe(result, status, code) {
   assert.equal(JSON.parse(result.body).code, code);
   return JSON.parse(result.body);
 }
-
 
 test("a provider throttle returns a retryable 503 without leaking either message into logs", async () => {
   const model = { calls: 0, send: async () => {
@@ -55,7 +35,6 @@ test("a provider throttle returns a retryable 503 without leaking either message
   assert.deepEqual(JSON.parse(lines[0]), { event: "chat_error", name: "ThrottlingException", status: 429 });
   assert.ok(lines.every((line) => !line.includes("9073") && !line.includes("throttled after")));
 });
-
 
 test("a hanging model is aborted at the request deadline and logs no visitor text", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
@@ -78,7 +57,6 @@ test("a hanging model is aborted at the request deadline and logs no visitor tex
   assert.ok(lines.every((line) => !line.includes("9073")));
 });
 
-
 test("a max-token partial answer ends at a complete sentence or marked whole word, and stays out of logs", async () => {
   const model = { send: async () => ({
     output: { message: { content: [{ text: `${PARTIAL} without a complete ending` }] } },
@@ -96,7 +74,6 @@ test("a max-token partial answer ends at a complete sentence or marked whole wor
   assert.equal(typeof log.ms, "number");
   assert.ok(lines.every((line) => !line.includes("9073") && !line.includes("6284")));
 });
-
 
 test("a provider failure after partial content fails closed without logging the partial text", async () => {
   const model = { send: async () => {

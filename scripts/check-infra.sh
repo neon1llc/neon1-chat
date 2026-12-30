@@ -41,7 +41,7 @@ fi
 # --- Misconfigurations, with the checks built into this Trivy version, so a run only changes when the code does ---
 
 # Accepted findings are in .trivyignore, each with its reason
-scan=(config --severity HIGH,CRITICAL --exit-code 1 --quiet --skip-check-update infra)
+scan=(config --severity "HIGH,CRITICAL" --exit-code 1 --quiet --skip-check-update infra)
 if command -v trivy >/dev/null 2>&1; then
   trivy "${scan[@]}"
 else

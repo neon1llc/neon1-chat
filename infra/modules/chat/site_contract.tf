@@ -1,4 +1,4 @@
-# infra/modules/chat/site-contract.tf - What the site stack reads to route /chat/api/*.
+# infra/modules/chat/site_contract.tf - What the site stack reads to route /chat/api/*.
 
 
 # The API domain CloudFront forwards to

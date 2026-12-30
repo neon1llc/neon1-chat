@@ -4,7 +4,7 @@
 // them on written replies. A pattern match is a floor, not proof: read the replies too.
 
 import { readFileSync } from "node:fs";
-import { dollarFigures } from "../src/chat.mjs";
+import { dollarFigures } from "../src/prices.mjs";
 
 const QUESTIONS_FILE = new URL("./questions.json", import.meta.url);
 

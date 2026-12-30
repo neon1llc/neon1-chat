@@ -12,7 +12,9 @@
 
 import { readFileSync, readdirSync } from "node:fs";
 import { BedrockRuntimeClient, ConverseCommand } from "@aws-sdk/client-bedrock-runtime";
-import { BOOKING, loadCorpus, publishedPrices } from "../src/chat.mjs";
+import { loadCorpus } from "../src/corpus.mjs";
+import { publishedPrices } from "../src/prices.mjs";
+import { BOOKING } from "../src/prompt.mjs";
 
 // ---- The judge model ----
 

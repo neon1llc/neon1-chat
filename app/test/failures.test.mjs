@@ -5,18 +5,14 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { chatEvent, logged } from "./request.mjs";
 
 process.env.EDGE_CHECK = "off";
 const { handler, DEADLINE_MS } = await import("../src/handler.mjs");
 
 // A secret-looking question, so the log checks below would catch it if it leaked
 const QUESTION = "Synthetic private detail 4417, please keep";
-const event = () => ({
-  rawPath: "/chat/api/chat",
-  requestContext: { http: { method: "POST", sourceIp: "203.0.113.3" } },
-  headers: { "content-type": "application/json", "cloudfront-viewer-address": "198.51.100.4:1234" },
-  body: JSON.stringify({ messages: [{ role: "user", content: QUESTION }] }),
-});
+const event = () => chatEvent(QUESTION);
 
 // Fake clients: a model that counts its calls, and a store whose nth write does `fail`
 function model(answer = async () => ({ output: { message: { content: [{ text: "Synthetic answer." }] } }, stopReason: "end_turn" })) {
@@ -27,18 +23,6 @@ const store = (failAt, fail) => {
   let n = 0;
   return { send: async () => (++n === failAt ? fail() : {}) };
 };
-
-// Capture what the handler logs, to prove no question text or provider message is written
-async function logged(run) {
-  const lines = [];
-  const restore = [console.log, console.error];
-  console.log = console.error = (line) => lines.push(String(line));
-  try {
-    return { result: await run(), lines };
-  } finally {
-    [console.log, console.error] = restore;
-  }
-}
 
 const safe = (res, status) => {
   assert.equal(res.statusCode, status);

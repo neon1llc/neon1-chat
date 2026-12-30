@@ -7,7 +7,8 @@ process.env.EDGE_CHECK = "off";
 import assert from "node:assert/strict";
 import { check } from "../src/contract.mjs";
 import { handler, viewerIp } from "../src/handler.mjs";
-import { systemPrompt, loadCorpus } from "../src/chat.mjs";
+import { loadCorpus } from "../src/corpus.mjs";
+import { systemPrompt } from "../src/prompt.mjs";
 import { visitorKey } from "../src/limits.mjs";
 
 // A fake AWS client: counts calls and answers like the real API would
@@ -147,7 +148,7 @@ test("the prompt carries the public sources and the grounding rules", () => {
 });
 
 test("links are real and labeled; invented ones lose the link", async () => {
-  const { cleanLinks, allowedLinks } = await import("../src/chat.mjs");
+  const { cleanLinks, allowedLinks } = await import("../src/links.mjs");
   const allowed = allowedLinks("book a call (https://calendly.com/x/neon1) or 1NEON (https://neon1.tech/1NEON/) or mail (mailto:hello@neon1.tech)");
   assert.equal(cleanLinks("See [contact](https://neon1.tech/contact).", allowed), "See contact.");
   assert.equal(cleanLinks("Book: [book a call](https://calendly.com/x/neon1).", allowed), "Book: [book a call](https://calendly.com/x/neon1).");
@@ -192,7 +193,7 @@ test("cooldown wording says roughly how long, never how many messages", async ()
 });
 
 test("Neo's directives are in the prompt, apart from the sources", async () => {
-  const { loadDirectives } = await import("../src/chat.mjs");
+  const { loadDirectives } = await import("../src/corpus.mjs");
   const prompt = systemPrompt("SOURCE TEXT", "DIRECTIVE TEXT");
   assert.ok(prompt.indexOf("DIRECTIVE TEXT") < prompt.indexOf("SOURCES:\n\nSOURCE TEXT"));
   assert.equal(typeof loadDirectives(), "string");

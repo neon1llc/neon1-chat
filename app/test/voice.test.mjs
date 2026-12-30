@@ -1,7 +1,12 @@
 // app/test/voice.test.mjs - neon1's voice in replies: neon1 for the work, no invented clients.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanLinks, dollarFigures, ensureHuman, finish, guardClaims, neon1Voice, ownerName, publishedPercents } from "../src/chat.mjs";
+import { finish } from "../src/chat.mjs";
+import { guardClaims } from "../src/claims.mjs";
+import { ensureHuman } from "../src/human-route.mjs";
+import { cleanLinks } from "../src/links.mjs";
+import { dollarFigures } from "../src/prices.mjs";
+import { neon1Voice, ownerName, publishedPercents } from "../src/voice.mjs";
 
 test("rewrites first person about neon1's work", () => {
   assert.equal(neon1Voice("Yes, I can help. I’ve set up workflows like this."), "Yes, neon1 can help. neon1 has set up workflows like this.");
@@ -241,7 +246,7 @@ test("a reply that names the free call gets the booking route, and a mid-sentenc
 });
 
 test("a price sentence is dropped unless the visitor raised cost, a rate, or how long a job takes", async () => {
-  const { unaskedPrices } = await import("../src/chat.mjs");
+  const { unaskedPrices } = await import("../src/prices.mjs");
   const reply = "neon1 can connect those. A small fix usually costs $150 to $750. Book the call.";
   assert.equal(unaskedPrices(reply, "I own a bakery. Can you help with orders?"), "neon1 can connect those. Book the call.");
   for (const q of ["How much would that cost?", "What's your hourly rate?", "Do you need money up front?", "What's the smallest job you'd take on?", "How long does a project take?"]) assert.equal(unaskedPrices(reply, q), reply, q);
@@ -258,7 +263,8 @@ test("a reply that offers neon1's work gets the route whatever the question, and
 });
 
 test("a reply cut at the limit with its contact line still ends with the route", async () => {
-  const { reply, BOOKING, EMAIL } = await import("../src/chat.mjs");
+  const { reply } = await import("../src/chat.mjs");
+  const { BOOKING, EMAIL } = await import("../src/prompt.mjs");
   const long = `${"neon1 can help with orders. ".repeat(50)}\n\nEmail ${EMAIL} or book ${BOOKING}.`;
   const client = { send: async () => ({ output: { message: { content: [{ text: long }] } }, stopReason: "end_turn", usage: {} }) };
   const out = await reply([{ role: "user", content: "Can you help with my orders?" }], { corpus: `${EMAIL} ${BOOKING}`, client });

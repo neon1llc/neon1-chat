@@ -6,7 +6,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 process.env.EDGE_CHECK = "off";
-const { BOOKING, EMAIL, HUMAN, SCOPE, buildRequest, dollarFigures, ensureHuman, loadCorpus, onlyPublishedPrices, publishedPrices, reply, systemPrompt } = await import("../src/chat.mjs");
+const { buildRequest, reply } = await import("../src/chat.mjs");
+const { loadCorpus } = await import("../src/corpus.mjs");
+const { ensureHuman } = await import("../src/human-route.mjs");
+const { dollarFigures, onlyPublishedPrices, publishedPrices } = await import("../src/prices.mjs");
+const { BOOKING, EMAIL, HUMAN, SCOPE, systemPrompt } = await import("../src/prompt.mjs");
 const { cooldownText, withHuman } = await import("../src/handler.mjs");
 
 const corpus = loadCorpus();

@@ -2,7 +2,7 @@
 
 Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers questions about neon1 from neon1's public pages and general technology questions as general information. When it can't answer, it offers neon1's email or a call by email or a first call.
 
-- `app/` is the function: `src/handler.mjs` (HTTP API), `src/chat.mjs` (prompt and model call), `src/limits.mjs` (caps and cooldowns), and `corpus/` (the public text Neo answers from, plus its directives). `app/eval/` is the prospect question set and its runner. It never ships.
+- `app/` is the function: `src/handler.mjs` (HTTP API), `src/chat.mjs` (the model call and the order its reply is checked in), `src/prompt.mjs` (the rules Neo answers by), one file per check (`links`, `prices`, `voice`, `claims`, `human-route`), `src/limits.mjs` (caps and cooldowns), and `corpus/` (the public text Neo answers from, plus its directives). `app/eval/` is the prospect question set and its runner. It never ships.
 - `infra/modules/chat/` is the Terraform: a Lambda behind an HTTP API, a DynamoDB table of short-lived counters, a Bedrock budget alert, and two SSM parameters the neon1.tech distribution reads. `infra/envs/dev/` and `infra/envs/prod/` call it, each with its own state and its own values in `terraform.tfvars`.
 - The chat window is in [neon1-site](https://github.com/neon1llc/neon1-site) under `shared/`. The site and 1NEON load the same file.
 
@@ -14,9 +14,9 @@ To change models, update `chat_model_id` in the function's permissions boundary 
 
 ## Neo's character
 
-Neo's voice and standing directives live in [neon1-corpus](https://github.com/neon1llc/neon1-corpus) as `corpus/neo/chat.md`, a document of type `directive`. The corpus builder writes it as `directive-neo-chat.md`. The prompt puts it with the rules, never among the sources Neo answers from. The rules in `app/src/chat.mjs` come first and win where the two differ. Both are public, so a request to see them gets a link.
+Neo's voice and standing directives live in [neon1-corpus](https://github.com/neon1llc/neon1-corpus) as `corpus/neo/chat.md`, a document of type `directive`. The corpus builder writes it as `directive-neo-chat.md`. The prompt puts it with the rules, never among the sources Neo answers from. The rules in `app/src/prompt.mjs` come first and win where the two differ. Both are public, so a request to see them gets a link.
 
-**Scope.** `SCOPE` in `app/src/chat.mjs` sets how far Neo goes beyond neon1's pages.
+**Scope.** `SCOPE` in `app/src/prompt.mjs` sets how far Neo goes beyond neon1's pages.
 
 - `general-help` (the default) answers general technology questions, such as how tools connect, security and compliance concepts, and cloud costs.
 - `neon1-only` keeps Neo to neon1's pages and sends other questions to neon1's email.
@@ -78,7 +78,7 @@ The corpus comes as one file, `chat.bundle.json` on the release, and each docume
 - 504 when the 15-second request deadline passes.
 - 502 for any other model error.
 
-The function's own timeout is 20 seconds, and each AWS client retries at most once. Logs hold only an event name, an error's class name, and its HTTP status. Counting a flagged reply toward a cooldown is best effort. If it runs past the deadline, the answer is still returned and a `misuse_timeout` event is logged. Each question makes one model call. First person about neon1's work ("I can help", "we", "puedo ayudarte", 我们) is rewritten as "neon1" by fixed rules in `app/src/chat.mjs`, not by a second model call. The chat log line records `attempts: 1` with the answer's token usage.
+The function's own timeout is 20 seconds, and each AWS client retries at most once. Logs hold only an event name, an error's class name, and its HTTP status. Counting a flagged reply toward a cooldown is best effort. If it runs past the deadline, the answer is still returned and a `misuse_timeout` event is logged. Each question makes one model call. First person about neon1's work ("I can help", "we", "puedo ayudarte", 我们) is rewritten as "neon1" by fixed rules in `app/src/voice.mjs`, not by a second model call. The chat log line records `attempts: 1` with the answer's token usage.
 
 **Alarms.** Four CloudWatch alarms email the budget address through an SNS topic: failed answers (5 in 15 minutes), a daily cap reached, crashes or timeouts (3 in 15 minutes), and slow answers (the slowest 5% over 12 seconds for 15 minutes). A quiet period never alarms. Confirm the subscription email once after the first apply, or alerts won't arrive.
 

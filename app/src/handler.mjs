@@ -5,7 +5,9 @@
 // error message, since a provider's message can echo part of the question.
 
 import { randomUUID, timingSafeEqual } from "node:crypto";
-import { BOOKING, HUMAN, MODEL_ID, loadCorpus, loadDirectives, reply } from "./chat.mjs";
+import { MODEL_ID, reply } from "./chat.mjs";
+import { loadCorpus, loadDirectives } from "./corpus.mjs";
+import { BOOKING, HUMAN } from "./prompt.mjs";
 import { CODES, LIMITS, check } from "./contract.mjs";
 import { humanConfig, issuePass, validPass, verifyToken } from "./human.mjs";
 import { readCorpus } from "./corpus.mjs";

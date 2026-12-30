@@ -1,10 +1,10 @@
-# .github/workflows/conventions.yml - Counts code convention misses and shows them on the run. Reports only: it never fails a change.
+# .github/workflows/conventions.yml - Counts code convention misses. Fails when a count rises above .conventions.json.
 
 name: conventions
 
 on:
   push:
-    branches: [main]
+    branches: [dev, main]
   pull_request:
 
 permissions:
@@ -25,3 +25,5 @@ jobs:
           persist-credentials: false
       # The rules and their settings live in neon1llc/.github, conventions/
       - uses: neon1llc/.github/conventions@835bcced3489c593c154c6e153047d396f83dea0 # v0.4.0
+        with:
+          strict: "true"
