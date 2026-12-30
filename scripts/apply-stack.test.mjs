@@ -129,6 +129,7 @@ function repository(planJson, { stored = true, config = {} } = {}) {
   writeFileSync(join(root, 'infra/deploy.json'), JSON.stringify({ stack: 'thing', privateFile: 'infra/envs/{env}/private.auto.tfvars', built: ['out'], cloud, ...config }));
   const script = (name, body) => { writeFileSync(join(bin, name), `#!/usr/bin/env bash\n${body}\n`); chmodSync(join(bin, name), 0o755); };
   script('terraform', `echo "$*" >> "${root}/calls"
+echo "\${TF_PLUGIN_CACHE_DIR:-shared}" >> "${root}/caches"
 case "$2" in
   init) if [ -f "${root}/init" ]; then cat "${root}/init" >> infra/envs/dev/.terraform.lock.hcl; fi ;;
   plan) if [ -f "${root}/broken" ]; then echo 'Error: bad ${kept}' >&2; exit 1; fi; for a in "$@"; do case "$a" in -var-file=*) cat "\${a#-var-file=}" > "${root}/values";; esac; done; echo "full plan with ${kept}" ;;
@@ -154,6 +155,11 @@ test('dev from GitHub applies in one run, with the stored values, and prints nob
     const { status, stdout, stderr } = repo.run(['dev'], github);
     assert.equal(status, 0, stderr);
     assert.ok(repo.applied());
+    // Its own folder of providers, gone afterward
+    const caches = [...new Set(readFileSync(join(repo.root, 'caches'), 'utf8').trim().split('\n'))];
+    assert.equal(caches.length, 1);
+    assert.match(caches[0], /apply-stack-.*providers$/);
+    assert.ok(!existsSync(caches[0]));
     assert.match(readFileSync(join(repo.root, 'values'), 'utf8'), /owner/);
     assert.doesNotMatch(stdout + stderr, new RegExp(kept));
     writeFileSync(join(repo.root, 'broken'), '');

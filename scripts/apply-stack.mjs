@@ -16,7 +16,7 @@
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
@@ -178,7 +178,7 @@ async function main() {
     console.log(cloudRun ? safeForLog(done, values.text) : done);
   };
   const terraform = (folder, ...args) => {
-    const run = spawnSync('terraform', [`-chdir=${folder}`, ...args], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024, stdio: ['ignore', 'pipe', cloudRun ? 'pipe' : 'inherit'] });
+    const run = spawnSync('terraform', [`-chdir=${folder}`, ...args], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024, stdio: ['ignore', 'pipe', cloudRun ? 'pipe' : 'inherit'], env: { ...process.env, ...ownCache } });
     // An apply that stops halfway still says what it changed
     if (run.status !== 0 && args[0] === 'apply') finished(run.stdout ?? '');
     if (run.status !== 0) stop(`terraform ${args[0]} failed${cloudRun ? `\n${safeForLog(run.stderr ?? '', values.text)}` : ''}`);
@@ -188,6 +188,9 @@ async function main() {
   // A saved plan holds every value, secrets too, so it lives in a private folder and goes when this ends
   const work = mkdtempSync(join(tmpdir(), 'apply-stack-'));
   process.on('exit', () => rmSync(work, { recursive: true, force: true }));
+  // The Mac's jobs share one folder of providers, and another job can be writing to it halfway through this one. A deploy keeps its own
+  const ownCache = cloudRun ? { TF_PLUGIN_CACHE_DIR: join(work, 'providers') } : {};
+  if (cloudRun) mkdirSync(ownCache.TF_PLUGIN_CACHE_DIR);
   const values = config.privateFile
     ? privateValues(config, env, cloudRun, work)
     : { option: `-var=expected_account_id=${quiet('aws', ['sts', 'get-caller-identity', '--query', 'Account', '--output', 'text']).trim()}` };
