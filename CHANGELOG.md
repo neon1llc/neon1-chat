@@ -5,6 +5,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Changed
+- `LICENSE` is the exact license text, and `NOTICE` says what each license covers. No terms changed. Names and logos, and security reports, follow neon1's [shared pages](https://github.com/neon1llc/.github).
 - Neo says bright is open, with a link.
 - Neo says visits are recorded by default, and how to turn that off.
 - Terraform: the assistant is one module in `infra/modules/chat`, called by `infra/envs/dev` and `infra/envs/prod`. Each has its own state and values file. Production is no longer the default of a shared folder, and no deployed resource changes.
