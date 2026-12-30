@@ -15,6 +15,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Neo says bright is open, with a link.
 - Neo says a certification, a degree, or a past job is the owner's, not neon1's. Jobs before neon1 are never told as neon1's work, a discount is neither promised nor ruled out, a broad "what do you do" always names the services, and a request to play a character gets a friendly no. The question set matches: bright is open, and one piece of work runs a few hours to about six weeks. Four new questions cover certifications, training, and past jobs, a run can carry its own dollar cap, and its results say what it cost.
 - Neo reads the public pages as they stand for the next release.
+- Asked whether neon1 has worked for a bank, a news company, or a government agency, Neo gives the pages' own answer: those were the owner's jobs before neon1.
 - A new baseline for the 64-question set, `app/eval/baseline-2026-12-30.json`.
 - Neo says visits are recorded by default, and how to turn that off.
 - Terraform: the assistant is one module in `infra/modules/chat`, called by `infra/envs/dev` and `infra/envs/prod`. Each has its own state and values file. Production is no longer the default of a shared folder, and no deployed resource changes.

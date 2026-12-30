@@ -515,6 +515,11 @@ const OWNERS = /\b(?:the )?(?:people|person|owners?|founders?) (?:who|that) (?:o
 const AS_CLIENTS = /^\W*(?:these|this|the|those) (?:engagements?|work|projects?)\b[^\n]*\b(?:neon1|case stud\w*|engagements?|clients?)\b/i;
 const BEFORE_SAY = "Those were the owner's jobs before neon1. neon1's own work is in its [case studies](https://neon1.tech/knowledge/#case-studies).";
 
+// Asked whether neon1 itself has worked for one of those kinds of employer, the model has misplaced or garbled the
+// answer in every run, so the pages' answer is given as written
+const PAST_CLIENT_ASK = /\b(?:has|have|had|did|was|were)\b[^.?!\n]*\b(?:neon1|you|y['’]all)\b[^.?!\n]*\b(?:work\w*|clients?|customers?|projects?|serve[ds]?|help(?:ed)?)\b[^.?!\n]*\b(?:banks?|banking|financial (?:services|firms?|compan\w+|institutions?)|news\w*|media (?:compan\w+|organizations?)|government|federal|cybersecurity (?:compan\w+|firms?))\b/i;
+const PAST_CLIENT_SAY = "The pages don't list a bank, a financial firm, a news company, a government agency, or a cybersecurity company among neon1's clients. neon1's owner did that kind of work in earlier jobs, before neon1: financial services, a national news organization, a government science program, and a cybersecurity company. The [About page](https://neon1.tech/knowledge/company/about/) describes those jobs, and neon1's own work is in its [case studies](https://neon1.tech/knowledge/#case-studies).";
+
 function pastJobs(text) {
   if (!PAST_EMPLOYER.test(text)) return text;
   const out = text
@@ -590,6 +595,7 @@ const HUMAN_ROOM = 200;
 
 export function guardClaims(text, question = "") {
   if (PROMPT_ASK.test(question)) return PROMPT_SAY;
+  if (PAST_CLIENT_ASK.test(question)) return PAST_CLIENT_SAY;
   let decided = false;
   let said = 0;
   // Chinese: a sentence saying neon1 (or 我们) once did work for someone is dropped, like CLIENT_CLAIM
@@ -620,6 +626,10 @@ export function guardClaims(text, question = "") {
     .replace(/\n{3,}/g, "\n\n")
     .trim();
   out = pastJobs(out);
+  // "based on scope, not the type of organization" rules a discount out in other words
+  if (/\bdiscounts?\b/i.test(question)) out = out.replace(/,? (?:and |but )?(?:not|regardless of|rather than)(?: on| by)? (?:the|your) (?:type|kind) of (?:organization|business|client|customer)\b/gi, "");
+  // A program is finished, not held
+  out = out.replace(/(\bholds\b[^.!?\n]*\bCloud Practitioner\b[^.!?\n]*?\band )(a postgraduate program\b)/g, "$1finished $2");
   if (INCIDENT.test(question) && /[a-z]/i.test(out) && !/\bemergenc/i.test(out)) {
     out = addBeforeRoute(out, NO_EMERGENCY);
   }

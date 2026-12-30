@@ -304,18 +304,36 @@ test("what only a person has is never given to neon1", () => {
 });
 
 test("the owner's jobs before neon1 are never told as neon1's work", () => {
-  const said = guardClaims("- For a national news organization, neon1's owner hardened infrastructure.\n- For a cybersecurity company, neon1 built monitoring and reporting systems.\n\nThese engagements are listed as case studies in its Capability Statement. The work was done as part of neon1's services in cloud.", "Has neon1 done work for banks or news companies?");
+  const said = guardClaims("- For a national news organization, neon1's owner hardened infrastructure.\n- For a cybersecurity company, neon1 built monitoring and reporting systems.\n\nThese engagements are listed as case studies in its Capability Statement. The work was done as part of neon1's services in cloud.", "What has neon1 worked on?");
   assert.doesNotMatch(said, /neon1 built|engagements|neon1's services/);
   assert.match(said, /neon1's owner built monitoring/);
   assert.match(said, /the owner's jobs before neon1/);
   assert.equal(
-    guardClaims("The people who own neon1 worked for a financial services firm and a national news organization before neon1 was formed.", "Has neon1 done work for banks or news companies?"),
+    guardClaims("The people who own neon1 worked for a financial services firm and a national news organization before neon1 was formed.", "What has neon1 worked on?"),
     "neon1's owner worked for a financial services firm and a national news organization before neon1 was formed.",
   );
   const right = "Before forming neon1, neon1's owner automated releases in financial services.";
   assert.equal(guardClaims(right, "Where did the owner work before neon1?"), right);
   const none = "The pages don't state that neon1 has worked with a news organization. The owner's previous jobs did.";
-  assert.equal(guardClaims(none, "Has neon1 worked with news companies?"), none);
+  assert.equal(guardClaims(none, "What has neon1 worked on?"), none);
+});
+
+test("asked whether neon1 worked for a bank or a news company, the pages' answer is given as written", () => {
+  // Seen on dev: "Those are not neon1's own client engagements.", with nothing for "Those" to refer to
+  const model = "Those are not neon1's own client engagements. neon1's case studies describe its work.";
+  for (const q of ["Has neon1 done work for banks or news companies?", "Have you worked with financial services firms?", "Did you ever work on government projects?"]) {
+    const said = guardClaims(model, q);
+    assert.match(said, /^The pages don't list a bank/);
+    assert.match(said, /neon1's owner did that kind of work in earlier jobs, before neon1/);
+  }
+  for (const q of ["Do you work with banks?", "Where did the owner work before neon1?", "I have a bank project, can you help?", "We have a government grant, can you work with us?"]) assert.equal(guardClaims("It depends on the work.", q), "It depends on the work.");
+});
+
+test("a price said to ignore the type of organization doesn't rule a discount out", () => {
+  assert.equal(
+    guardClaims("The pages don't state a discount. The price is based on scope, not the type of organization.", "Do you give discounts to nonprofits?"),
+    "The pages don't state a discount. The price is based on scope.",
+  );
 });
 
 test("a discount is neither promised nor ruled out", () => {
