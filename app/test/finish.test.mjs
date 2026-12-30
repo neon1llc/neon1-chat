@@ -30,6 +30,8 @@ test("a lone dash before a clause ends the sentence, and a pair stays an aside",
   assert.equal(splitAtDash("You can [book the call](https://calendly.com/book-neon1/initial) \u2014 it shows what's open."), "You can [book the call](https://calendly.com/book-neon1/initial). It shows what's open.");
   const aside = "A quick fix \u2014 a few hours on one thing \u2014 gets one quote.";
   assert.equal(splitAtDash(aside), aside);
+  // The name keeps its small n at the start of the sentence the dash made
+  assert.equal(splitAtDash("Yes \u2014 neon1 handles printers."), "Yes. neon1 handles printers.");
   const list = "Three parts \u2014 planning, testing, and cutover.";
   assert.equal(splitAtDash(list), list);
 });

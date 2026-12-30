@@ -57,7 +57,7 @@ neon1 uses only the access the job needs, keeps your information confidential, a
 
 ## Do you use AI?
 
-Yes, in every piece of the work: research, design, writing, code, and tests. A person decides what gets built and what done means, and approves every release. Work counts as done once it has been tested and used, whatever the AI says about it. Your confidential information stays out of AI services unless you approve one in writing. [How neon1 uses AI](https://neon1.tech/knowledge/policies/ai-use/) has the detail.
+Yes, in every piece of the work: research, design, writing, code, and tests. A person decides what gets built and what done means, and approves every release. AI works alone only where a mistake can be undone. Work counts as done once it has been tested and used, whatever the AI says about it. Your confidential information stays out of AI services unless you approve one in writing. [How neon1 uses AI](https://neon1.tech/knowledge/policies/ai-use/) has the detail.
 
 ## What if a project needs a specialist?
 

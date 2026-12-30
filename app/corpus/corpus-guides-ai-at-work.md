@@ -30,6 +30,7 @@ AI assistants save real time on drafting, summarizing, and research. They also i
 - A person reads and owns anything sent to a client, published, or used to decide something about someone.
 - Check names, numbers, dates, quotes, citations, and links against the source. Assistants make these up.
 - Don't paste AI-written code into production without the same review and tests as any other code.
+- An AI tool that can act, such as one that sends email, pays, or deletes, starts with read-only access. A person sees and approves each send, payment, and deletion.
 - Say AI helped when your client, school, or field expects it.
 
 ## One-page rules
@@ -41,8 +42,9 @@ Copy and adapt:
 > 2. Never enter passwords, keys, payment details, or personal information about clients or staff.
 > 3. A person checks every fact, figure, and link before anything leaves the business.
 > 4. The person who sends it owns it.
-> 5. Ask ____ before connecting an AI tool to email, files, or other systems.
-> 6. Report anything odd, such as a tool asking for access it doesn't need, to ____.
+> 5. Ask ____ before connecting an AI tool to email, files, or other systems. Give it read-only access first.
+> 6. A person approves anything an AI tool sends, pays, or deletes.
+> 7. Report anything odd, such as a tool asking for access it doesn't need, to ____.
 
 Review the list twice a year. Tools and terms change quickly.
 

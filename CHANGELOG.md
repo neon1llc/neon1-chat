@@ -59,6 +59,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ### Fixed
 - An answer Bedrock refused before running (its limits, or a model it couldn't reach) no longer uses up one of the site's answers for the day. A short outage could spend the whole day's cap on answers nobody got.
+- A sentence that begins with neon1 after a dash keeps the small n. It had come out as "Neon1".
 
 
 ## v0.5.2 - 2026-12-28
