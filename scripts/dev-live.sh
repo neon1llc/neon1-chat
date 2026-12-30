@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # scripts/dev-live.sh - Runs a hand deploy to dev only when it would not undo what dev is running.
 # The commit on dev is kept in SSM (/neon1/dev-live/<name>). HEAD must contain it, so a stale checkout
-# can't overwrite newer work. --rollback ships an older or side commit on purpose.
+# can't overwrite newer work. --rollback ships an older or side commit on purpose. A commit that only rollback branches hold
+# (rollback/..., release/rollback-...) is no newer work, so the next deploy may go past it. --plan-only among the command's options
+# plans, and keeps nothing.
 # Usage: scripts/dev-live.sh <name> [--rollback] -- <deploy command...>
 set -euo pipefail
 
@@ -41,13 +43,27 @@ else
   die "can't read $param: $(cat "$lock/err")"
 fi
 
+# Whether dev runs a rollback: every branch that holds its commit is a rollback branch
+rolled_back() {
+  local held
+  held=$(git branch -r --format='%(refname:lstrip=3)' --contains "$live" 2>/dev/null) || return 1
+  [ -n "$held" ] && ! grep -qvE '^(release/)?rollback[/-]' <<<"$held"
+}
+
 if [ -n "$live" ] && ! git merge-base --is-ancestor "$live" "$head" 2>/dev/null; then
   what=$(git log -1 --format='%h %s (%cr)' "$live" 2>/dev/null || echo "${live:0:7}, not in this clone")
-  if [ -z "$rollback" ]; then
+  if [ -z "$rollback" ] && rolled_back; then
+    echo "dev-live: going forward again from the rollback $what"
+  elif [ -z "$rollback" ]; then
     die "refused. ${head:0:7} doesn't contain what's $from: $what. Merge it first, or add --rollback to replace it on purpose."
+  else
+    echo "dev-live: rolling back past $what"
   fi
-  echo "dev-live: rolling back past $what"
 fi
+
+for option; do
+  if [ "$option" = --plan-only ]; then "$@"; exit; fi
+done
 
 "$@"
 
