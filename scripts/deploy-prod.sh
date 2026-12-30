@@ -17,6 +17,11 @@ want=origin/main; if [ -n "$tag" ]; then want="refs/tags/$tag^{commit}"; fi
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Uncommitted changes" >&2; exit 1; }
 [ "$(git rev-parse HEAD)" = "$(git rev-parse "$want")" ] || { echo "HEAD is not ${tag:-the newest commit on main}" >&2; exit 1; }
 git merge-base --is-ancestor HEAD origin/main || { echo "$tag is not on main" >&2; exit 1; }
+# The recorded answer test must cover this code and be no worse than the one before it (app/eval/release-check.mjs).
+# Putting an earlier release back isn't held: its version is already tagged on another commit
+version=$(grep -oE '^## v[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | head -1 | cut -c4-)
+at=$(git rev-parse -q --verify "refs/tags/$version^{commit}" || true)
+if [ -n "$tag" ] || { [ -n "$at" ] && [ "$at" != "$(git rev-parse HEAD)" ]; }; then echo "An earlier release, so the answer check is skipped"; else node app/eval/release-check.mjs; fi
 if [ -z "${PREBUILT:-}" ]; then npm ci --prefer-offline; npm test; node scripts/package.mjs; fi
 node scripts/apply-stack.mjs prod "$@"
 [[ " $* " != *" --plan-only "* ]] || exit 0

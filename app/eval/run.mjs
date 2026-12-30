@@ -31,7 +31,8 @@ import { gate, latestBaseline } from "./gate.mjs";
 import { hold } from "./budget.mjs";
 import { dollarsFor, roomFor } from "./cost.mjs";
 import { LIMITS, check } from "../src/contract.mjs";
-import { MODEL_ID, buildRequest, reply as askModel } from "../src/chat.mjs";
+import { MAX_TOKENS, MODEL_ID, TEMPERATURE, buildRequest, reply as askModel } from "../src/chat.mjs";
+import { fingerprint } from "./release-check.mjs";
 import { loadCorpus, loadDirectives } from "../src/corpus.mjs";
 import { allowedLinks } from "../src/links.mjs";
 import { publishedPrices } from "../src/prices.mjs";
@@ -154,6 +155,8 @@ async function asking() {
   const out = option("--out", null);
   const started = new Date().toISOString();
   const run = { mode, endpoint: url, started, finished: null, gapSeconds: gap, served: url ? await health(url) : "this checkout", stopped: null };
+  // What was tested, for the release check. Only this checkout asked as it is counts: not an endpoint, and not a draft of the directives
+  if (mode === "bedrock" && !draft) run.tested = fingerprint({ settings: { model: MODEL_ID, temperature: TEMPERATURE, maxTokens: MAX_TOKENS } });
   const results = [];
   const save = () => out && writeFileSync(out, `${JSON.stringify({ run, summary: summarize(results, questions.length), results }, null, 2)}\n`);
 

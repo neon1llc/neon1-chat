@@ -9,6 +9,7 @@
 // - every turn is 1 to `chars` characters after trimming, the visitor's and the assistant's alike
 // - all turns together are at most `total` characters
 // - a reply is at most `reply` characters, so it always fits back into the history as is
+// - a reply comes with `sig`, which the window sends back on that turn (turns.mjs)
 //
 // Characters are JavaScript string length (UTF-16 code units), which is also what a browser's
 // textarea maxlength counts, so an emoji is two on both sides.

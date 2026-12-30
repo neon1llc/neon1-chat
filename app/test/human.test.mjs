@@ -92,7 +92,7 @@ test("with the check off, nothing changes", async () => {
   process.env.TABLE_NAME = "t";
   const { status, out, counted, asked } = await run({});
   assert.equal(status, 200);
-  assert.deepEqual(Object.keys(out), ["reply"]);
+  assert.deepEqual(Object.keys(out), ["reply", "sig"]);
   assert.ok(!counted.includes("anon"));
   assert.equal(asked, 0);
 });

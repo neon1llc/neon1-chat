@@ -59,11 +59,12 @@ variable "max_tokens" {
 }
 
 
-# Some warmth so Neo words things freshly each time; the prompt, not a zero, keeps it grounded
+# Some warmth so Neo words things freshly each time; the prompt, not a zero, keeps it grounded. The same value
+# as the app's own default, which the answer test runs with (app/test/release-check.test.mjs holds them together)
 variable "temperature" {
   description = "Sampling temperature for replies, from 0 (always the same words) to 1."
   type        = number
-  default     = 0.7
+  default     = 0.3
 
   validation {
     condition     = var.temperature >= 0 && var.temperature <= 1

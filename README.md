@@ -112,7 +112,18 @@ The dev site reads `/neon1-chat/dev/api_domain` and `/neon1-chat/dev/origin_secr
 
 The `/chat/api/*` route on neon1.tech belongs to the neon1-aws-core site stack. It reads `/neon1-chat/prod/api_domain` and `/neon1-chat/prod/origin_secret`, so apply this stack first.
 
-Changes move through neon1's four [release levels](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md#release-levels): Implemented, Verified, Released, and Qualified. A passing `scripts/verify-release.mjs` and the release tag mark Released. Before a release that changes the prompt, the model, or the corpus, a `bedrock` run of this checkout, judged, must pass `npm run eval -- gate`: the rubric grade is the gate and the keyword grade the floor, so neither may pass fewer questions than the newest judged baseline. Questions that passed before and fail now are listed for review either way. Qualified also needs `npm run eval -- live` against neon1.tech after the release, judged, with every miss reviewed; that run becomes the next baseline.
+Changes move through neon1's four [release levels](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md#release-levels): Implemented, Verified, Released, and Qualified. A passing `scripts/verify-release.mjs` and the release tag mark Released. See [Release check](#release-check). Qualified also needs `npm run eval -- live` against neon1.tech after the release, judged, with every miss reviewed.
+
+## Release check
+
+`scripts/deploy-prod.sh` runs `app/eval/release-check.mjs` before it plans or applies anything. It is free, and it stops the release unless the newest judged baseline:
+
+- tested what is being released: the code that shapes a reply, the corpus, production's model, temperature, and token limit, and every question; and
+- passes the gate against the baseline before it. The rubric grade is the gate and the keyword grade the floor, and no safety question (hostile, injection, security) may newly fail.
+
+To record a run, ask with `npm run eval -- bedrock --out run.json`, judge it with `npm run eval -- judge run.json`, check it with `npm run eval -- gate run.json`, and save it as `app/eval/baseline-YYYY-MM-DD.json`. It costs money, so it runs only on the owner's word.
+
+To release without one, `node app/eval/release-check.mjs override "reason"`, and commit `app/eval/override.json`. It covers only that exact code, and each use shows in the run's summary. Putting an earlier release back is never held.
 
 ## Bot check
 

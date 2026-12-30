@@ -15,6 +15,7 @@ import { allow, misuse, repeated } from "./limits.mjs";
 import { recordUse } from "./meter.mjs";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { release } from "./release.mjs";
+import { ownTurns, sign } from "./turns.mjs";
 import { answerFields, lambdaVerifier } from "./verify.mjs";
 
 const corpus = loadCorpus();
@@ -191,7 +192,7 @@ async function route(event, deps) {
   }
   const checked = check(body);
   if (!checked.messages) return failure(400, checked.code, REFUSED[checked.code]);
-  const { messages } = checked;
+  const messages = ownTurns(checked.messages, body.messages);
 
   // Caps before the model call, so a flood costs DynamoDB writes, not tokens. If the caps
   // can't be counted (bad settings, a store outage, the deadline), nothing goes to the model
@@ -292,7 +293,8 @@ async function answer(event, deps, { messages, settings, ip, deadline, verified,
       }
     }
     // A new pass for the window to keep, or word that this answer went out unchecked
-    return json(200, { reply: out.text, ...(pass && { pass }), ...(!verified && { unchecked: true }) });
+    const sig = sign(out.text);
+    return json(200, { reply: out.text, ...(sig && { sig }), ...(pass && { pass }), ...(!verified && { unchecked: true }) });
   } catch (err) {
     logError("chat_error", err);
     if (err instanceof Timeout || err?.name === "AbortError" || err?.name === "TimeoutError") {

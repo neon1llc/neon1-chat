@@ -13,8 +13,8 @@ import { neon1Voice, ownerName, publishedPercents } from "./voice.mjs";
 // Defaults suit a short answer on a small model; the stack can override them. Some warmth in the
 // sampling lets Neo word things differently each time; grounding comes from the prompt, not from 0
 export const MODEL_ID = process.env.MODEL_ID ?? "qwen.qwen3-next-80b-a3b";
-const MAX_TOKENS = Number(process.env.MAX_TOKENS ?? 600);
-const TEMPERATURE = Number(process.env.TEMPERATURE ?? 0.3);
+export const MAX_TOKENS = Number(process.env.MAX_TOKENS ?? 600);
+export const TEMPERATURE = Number(process.env.TEMPERATURE ?? 0.3);
 
 // Amazon and Anthropic models on Bedrock cache the system prompt; others don't accept the marker
 const CACHE = /amazon\.|anthropic\./.test(MODEL_ID);
