@@ -1,6 +1,6 @@
 # Full context or retrieval
 
-Neo sends neon1's whole public corpus with every question. This page says why, and when a retrieval design (a vector index that sends only the matching passages) would serve neon1 better.
+Neo sends neon1's whole public corpus with every question, except that a blog post goes as its title, date, summary, and link. This page says why, and when a retrieval design (a vector index that sends only the matching passages) would serve neon1 better.
 
 ## Why full context today
 

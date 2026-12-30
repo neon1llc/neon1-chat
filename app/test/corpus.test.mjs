@@ -96,6 +96,43 @@ test("one document over its own bound, or all over the total, fails the build", 
   await assert.rejects(build({ fetch: internet({ "chat.bundle.json": answer(bundle(many)) }).fetch, log: quiet }), /over the total bound of 340000/);
 });
 
+// ---- Blog posts as cards ----
+
+const POST = "# A synthetic post\n\nWhat the post is about, in one line.\n\n**Summary**\n\n- The first point.\n- [The steps](#the-steps) come last.\n\nBODY opening paragraph.\n\n## The steps\n\n- BODY step.\n";
+const posts = (text, extra = {}) => {
+  const data = JSON.parse(bundle([...DOCS, ["blog-a-post.md", text]]));
+  Object.assign(data.files.at(-1), { id: "blog-a-post", section: "blog", type: "post", created: "2026-12-18", ...extra });
+  return JSON.stringify(data);
+};
+
+test("a blog post enters the corpus as its title, date, summary, and link, never its body", async () => {
+  const { files, manifest } = await build({ fetch: internet({ "chat.bundle.json": answer(posts(POST)) }).fetch, log: quiet });
+  const card = files.find((f) => f.name === "corpus-blog-a-post.md").text;
+  const url = "https://neon1.tech/blog/a-post/";
+  assert.equal(card, `# A synthetic post (${url})\n\n*Blog post, December 18, 2026. Only its summary is here; the full post is at ${url}*\n\nWhat the post is about, in one line.\n\n**Summary**\n\n- The first point.\n- [The steps](${url}#the-steps) come last.\n`);
+  assert.ok(files.every((f) => !f.text.includes("BODY")), "no file holds the body");
+  assert.equal(manifest.sources.find((s) => s.file === "corpus-blog-a-post.md").chars, card.length);
+});
+
+test("a blog post with no date still makes a card, and one with no Summary box fails the build", async () => {
+  const run = (text, extra) => build({ fetch: internet({ "chat.bundle.json": answer(posts(text, extra)) }).fetch, log: quiet });
+  const { files } = await run(POST, { created: undefined });
+  assert.match(files.find((f) => f.name === "corpus-blog-a-post.md").text, /\*Blog post\. Only its summary/);
+  await assert.rejects(run(`# A synthetic post\n\nBODY ${"words ".repeat(40)}`), /blog-a-post\.md: a blog post with no Summary box/);
+});
+
+test("the stored corpus holds each blog post as a card of a few lines", () => {
+  const { files } = readCorpus(new URL("../corpus/", import.meta.url));
+  const stored = files.filter((f) => (f.name ?? f).startsWith("corpus-blog-"));
+  assert.ok(stored.length, "there are posts to check");
+  for (const f of stored) {
+    const text = readFileSync(new URL(`../corpus/${f.name ?? f}`, import.meta.url), "utf8");
+    assert.match(text, /^# .+\n\n\*Blog post/, f.name ?? f);
+    assert.ok(/\n- [^\n]+\n$/.test(text), `${f.name ?? f} ends with its Summary box`);
+    assert.ok(text.length < 1500, `${f.name ?? f}: ${text.length}`);
+  }
+});
+
 // ---- A bundle from a file, before its release ----
 
 test("a bundle read from a file builds the same text and digest as the release that carries it", async () => {
