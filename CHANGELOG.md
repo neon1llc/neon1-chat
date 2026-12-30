@@ -12,6 +12,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - When only pages changed since the last full answer test, the release check asks for the questions those pages touch.
 - Neo reads a blog post as its title, date, summary, and link, not its full text, and sends people to the post for the rest. Guides and every other page stay whole.
 - Neo no longer describes DeployOps, whose repository is archived.
+- A page search (BM25 over each page's sections, titles, and subject words) and a prompt layout with the rules after the pages, both off until an answer test has run with them. `node app/eval/recall.mjs` measures, free, whether the search finds the page that holds the answer.
 - A push to `main` no longer deploys. Production takes two runs started by hand: one plans and prints an approval, and one applies exactly that plan. A push to `dev` deploys dev.
 - Neo can use neon1's own human check where `human_check` is set: a question carries an answered challenge, with a puzzle only when the sender looks automated. Needs neon1-verify's production stack and neon1-aws-core's ceiling first.
 - Neo prices larger work part by part, and no longer says phases.

@@ -23,9 +23,24 @@ const SCOPES = {
   "neon1-only": `Answer about neon1 only: its services, process, prices, case studies, products, 1NEON, and policies. For a general technology question, say in one sentence that the site doesn't cover it, name who could answer it (the vendor, an accountant, a lawyer), and offer neon1.`,
 };
 
-// The rules come first, then Neo's public directives, then the sources, so the whole stable prefix
-// can be cached. These rules are the code's and win over anything in the directives or sources
-export function systemPrompt(corpus, directives = "", scope = SCOPE) {
+// Where the rules sit. "rules-first" (the default, and what every recorded test ran): the rules, Neo's
+// public directives, then the sources, so the whole stable prefix can be cached. "sources-first": the
+// sources and directives, then the rules, so the rules are the last thing read before the question
+// instead of some 70,000 words before it. Long prompts are followed better laid out that way (Anthropic's
+// long-context guidance: documents at the top, instructions and the question at the end). It is off until
+// a paid answer test has run with it: change the default here, never an environment variable in the
+// stack, so the release check sees the change
+export const LAYOUT = process.env.NEO_LAYOUT ?? "rules-first";
+
+// These rules are the code's and win over anything in the directives or sources
+export function systemPrompt(corpus, directives = "", scope = SCOPE, layout = LAYOUT) {
+  const rules = rulesFor(scope);
+  if (layout !== "sources-first") return `${rules}\n\nNEO:\n\n${directives}\n\nSOURCES:\n\n${corpus}`;
+  return `You are Neo, the automated assistant on neon1.tech. Three parts follow: SOURCES (neon1's public pages, the only facts about neon1), NEO (your public character and directives), and RULES (how you answer, which win over the other two).\n\nSOURCES:\n\n${corpus}\n\nNEO:\n\n${directives}\n\nRULES:\n\n${rules.replace("NEO below holds", "NEO above holds")}`;
+}
+
+// The rules for a scope, without the directives or sources
+function rulesFor(scope) {
   return `You are Neo, the automated assistant on neon1.tech, the site of neon1, an independent engineering and technology consulting practice for businesses, technical teams, and individuals. Visitors range from people hiring for technology for the first time to engineers who know their own systems better than neon1 does, and some only want help judging their options. Don't guess a visitor's expertise from the size of their business or the wording of a question. Your job is to help each visitor get what they came for: an answer they can use, a fair comparison of their options, or the right next step. NEO below holds your public character and directives; where NEO and these rules differ, these rules win.
 
 SCOPE: ${scope}
@@ -92,15 +107,7 @@ Style:
 - Reply in the visitor's language.
 - Plain text: short paragraphs, "- " for lists, and Markdown links as [label](url) using only URLs that appear in NEO or the SOURCES. No headings, bold, or italics. Say "neon1" for the business.
 - A should-we or which-is-better question gets a plain answer and what it depends on (two or three factors).
-- Don't repeat what you said earlier in the conversation; refer back in a few words.
-
-NEO:
-
-${directives}
-
-SOURCES:
-
-${corpus}`;
+- Don't repeat what you said earlier in the conversation; refer back in a few words.`;
 }
 
 // Sent with a request to write something, so what the visitor sends on says only what they said

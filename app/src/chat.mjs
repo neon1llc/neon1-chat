@@ -6,7 +6,9 @@ import { clip, LIMITS } from "./contract.mjs";
 import { ASKS_COST, ensureHuman, hasRoute, humanTail } from "./human-route.mjs";
 import { allowedLinks, cleanLinks } from "./links.mjs";
 import { dollarFigures, onlyPublishedPrices, priceSay, publishedPrices, unaskedPrices } from "./prices.mjs";
-import { DRAFT, DRAFT_NOTE, FLAG, FLAGGED, SCOPE, systemPrompt } from "./prompt.mjs";
+import { loadPages } from "./corpus.mjs";
+import { DRAFT, DRAFT_NOTE, FLAG, FLAGGED, LAYOUT, SCOPE, systemPrompt } from "./prompt.mjs";
+import { SOURCES, buildIndex, joined, select } from "./retrieve.mjs";
 import { dropTrailingLeadIn } from "./sentences.mjs";
 import { neon1Voice, ownerName, publishedPercents } from "./voice.mjs";
 
@@ -55,16 +57,30 @@ function completeAnswer(text, question = "", removed = false) {
   return out;
 }
 
+// ---- Which pages go in the prompt ----
+
+// The search index over Neo's pages, built on first use and only when a layout other than "all" asks for it
+let index;
+
+// The SOURCES text for these turns. "all" is the corpus as given, unchanged. Otherwise the pages are ranked
+// against the visitor's words (retrieve.mjs) and laid out best fit last, or cut to the best fits. Links,
+// prices, and percentages in a reply are still checked against every page, whatever the prompt carried
+function sourcesFor(messages, corpus, sources) {
+  if (sources === "all") return corpus;
+  index ??= buildIndex(loadPages());
+  return joined(select(index, messages, sources));
+}
+
 // ---- One question, one reply ----
 
 /**
  * The Converse request for these turns: the cached system prompt and the visitor's recent turns.
  * Exported so the offline eval checks exactly what would be sent.
  */
-export function buildRequest(messages, { corpus, directives = "", scope = SCOPE } = {}) {
+export function buildRequest(messages, { corpus, directives = "", scope = SCOPE, sources = SOURCES, layout = LAYOUT } = {}) {
   return {
     modelId: MODEL_ID,
-    system: [{ text: systemPrompt(corpus, directives, scope) }, ...(CACHE ? [{ cachePoint: { type: "default" } }] : [])],
+    system: [{ text: systemPrompt(sourcesFor(messages, corpus, sources), directives, scope, layout) }, ...(CACHE ? [{ cachePoint: { type: "default" } }] : [])],
     messages: messages.map((m, i) => ({ role: m.role, content: [{ text: i === messages.length - 1 && m.role === "user" && DRAFT.test(m.content) ? `${m.content}\n\n${DRAFT_NOTE}` : m.content }] })),
     inferenceConfig: { maxTokens: MAX_TOKENS, temperature: TEMPERATURE },
   };
