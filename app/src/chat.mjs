@@ -40,7 +40,8 @@ export function splitAtDash(text) {
         .map((sentence) => {
           const [before, after, ...more] = sentence.split(/[ \t]*\u2014[ \t]*/);
           if (after === undefined || more.length || !before.trim() || !CLAUSE.test(after)) return sentence;
-          return `${before.replace(/[,;:]$/, "")}. ${after[0].toUpperCase()}${after.slice(1)}`;
+          // neon1 is written small wherever it stands, the start of a sentence included
+          return `${before.replace(/[,;:]$/, "")}. ${/^neon1\b/.test(after) ? after : `${after[0].toUpperCase()}${after.slice(1)}`}`;
         })
         .join(""),
     )
