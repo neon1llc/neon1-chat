@@ -234,3 +234,43 @@ test("a request to write something asks for the visitor's own facts only", async
   assert.match(sent("Draft an email to my staff about two-step sign-in.")[0], /only the facts I gave/);
   assert.deepEqual(sent("Draft an email to my staff.", "Here it is.", "What is MFA?"), ["Draft an email to my staff.", "Here it is.", "What is MFA?"]);
 });
+
+
+test("an answer the model refused before running doesn't use up one of the day's, and a timeout still does", async () => {
+  const seen = new Map();
+  const dynamo = fake((input) => {
+    const key = input.Key.pk.S, values = input.ExpressionAttributeValues ?? {};
+    if (values[":back"]) {
+      if (!((seen.get(key) ?? 0) > 0)) throw Object.assign(new Error("none"), { name: "ConditionalCheckFailedException" });
+      seen.set(key, seen.get(key) - 1);
+      return {};
+    }
+    const by = Number(values[":one"]?.N ?? 0), max = values[":max"]?.N;
+    if (max && (seen.get(key) ?? 0) >= Number(max)) throw Object.assign(new Error("full"), { name: "ConditionalCheckFailedException" });
+    seen.set(key, (seen.get(key) ?? 0) + by);
+    return {};
+  });
+  const day = () => [...seen].filter(([key]) => key.startsWith("day#")).reduce((sum, [, n]) => sum + n, 0);
+  const ask = (n) => event({ messages: [{ role: "user", content: `What does a care plan include each month, part ${n}?` }] });
+  const failing = (name) => fake(() => { throw Object.assign(new Error("no"), { name }); });
+
+  assert.equal((await handler(ask(1), { dynamo, bedrock: failing("ThrottlingException") })).statusCode, 503);
+  assert.equal(day(), 0);
+  assert.equal((await handler(ask(2), { dynamo, bedrock: failing("AccessDeniedException") })).statusCode, 502);
+  assert.equal(day(), 0);
+  // Something else went wrong mid-call: it may have been billed, so it stays counted
+  assert.equal((await handler(ask(3), { dynamo, bedrock: failing("ModelStreamErrorException") })).statusCode, 502);
+  assert.equal(day(), 1);
+  assert.equal((await handler(ask(4), { dynamo, bedrock: bedrock() })).statusCode, 200);
+  assert.equal(day(), 2);
+});
+
+test("a count that can't be given back doesn't change the answer", async () => {
+  const dynamo = fake((input) => {
+    if (input.ExpressionAttributeValues?.[":back"]) throw Object.assign(new Error("table down"), { name: "InternalServerError" });
+    return {};
+  });
+  const res = await handler(event({ messages: [{ role: "user", content: "Is Neo free to use today?" }] }), { dynamo, bedrock: fake(() => { throw Object.assign(new Error("busy"), { name: "ThrottlingException" }); }) });
+  assert.equal(res.statusCode, 503);
+  assert.equal(JSON.parse(res.body).code, "overloaded");
+});
