@@ -308,6 +308,10 @@ test("the owner's jobs before neon1 are never told as neon1's work", () => {
   assert.doesNotMatch(said, /neon1 built|engagements|neon1's services/);
   assert.match(said, /neon1's owner built monitoring/);
   assert.match(said, /the owner's jobs before neon1/);
+  assert.equal(
+    guardClaims("The people who own neon1 worked for a financial services firm and a national news organization before neon1 was formed.", "Has neon1 done work for banks or news companies?"),
+    "neon1's owner worked for a financial services firm and a national news organization before neon1 was formed.",
+  );
   const right = "Before forming neon1, neon1's owner automated releases in financial services.";
   assert.equal(guardClaims(right, "Where did the owner work before neon1?"), right);
   const none = "The pages don't state that neon1 has worked with a news organization. The owner's previous jobs did.";

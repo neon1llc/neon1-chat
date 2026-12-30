@@ -508,7 +508,10 @@ const NO_DISCOUNT_SAY = "The pages don't state a discount, so ask about one on t
 // The owner's jobs before neon1, by the kinds of employer the About page names. A reply that hands one to neon1 is put right
 const PAST_EMPLOYER = /\b(government science|financial services|(national )?news (organization|company|outlet)|cybersecurity company)\b/i;
 const SAYS_BEFORE = /\bbefore (neon1|forming|founding|starting|it)\b|\b(previous|former|earlier|past) (jobs?|roles?|employ\w*|positions?)\b|\bemploy(ment|ers?)\b/i;
-const DID = /\bneon1 (?:has )?(?=(?:built|hardened|modernized|automated|validated|worked|supported|helped|served|done)\b)/gi;
+// neon1 as the one doing it, at the start of a clause, so "the people who own neon1 worked" is left to OWNERS
+const DID = /(?<=^\W*|[,;:.?!)]\s+(?:and |but )?)neon1 (?:has )?(?=(?:built|hardened|modernized|automated|validated|worked|supported|helped|served|done)\b)/gi;
+// One person owns neon1
+const OWNERS = /\b(?:the )?(?:people|person|owners?|founders?) (?:who|that) (?:owns?|runs?|founded) neon1\b/gi;
 const AS_CLIENTS = /^\W*(?:these|this|the|those) (?:engagements?|work|projects?)\b[^\n]*\b(?:neon1|case stud\w*|engagements?|clients?)\b/i;
 const BEFORE_SAY = "Those were the owner's jobs before neon1. neon1's own work is in its [case studies](https://neon1.tech/knowledge/#case-studies).";
 
@@ -517,7 +520,7 @@ function pastJobs(text) {
   const out = text
     .split("\n")
     .map((line) => line.split(/(?<=[.?!])\s+/)
-      .map((s) => (PAST_EMPLOYER.test(s) && !STATES_NOT.test(s) ? s.replace(DID, "neon1's owner ") : s))
+      .map((s) => (PAST_EMPLOYER.test(s) && !STATES_NOT.test(s) ? s.replace(DID, "neon1's owner ").replace(OWNERS, "neon1's owner") : s))
       .filter((s) => !AS_CLIENTS.test(s))
       .map((s) => s.replace(/\b(these|those) engagements\b/gi, "$1 jobs"))
       .join(" "))
