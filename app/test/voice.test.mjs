@@ -237,11 +237,11 @@ test("a certification question gets the human route when the reply has none", ()
   assert.equal(ensureHuman("It is a fruit.", "Is a tomato a fruit?"), "It is a fruit.");
 });
 
-test("a reply that names the free call gets the booking route, and a mid-sentence offer is third person", () => {
+test("a reply that names the free call gets the booking link on those words, and a mid-sentence offer is third person", () => {
   const out = ensureHuman("I can't guarantee that. The exact timeline comes in a proposal after a free 30-minute call.", "Will you guarantee the project finishes on time?");
-  assert.match(out, /neon1 can help directly/);
+  assert.equal(out, "I can't guarantee that. The exact timeline comes in a proposal after a [free 30-minute call](https://calendly.com/book-neon1/initial).");
   assert.equal(ensureHuman("Usually a day.", "How long does a sync take?"), "Usually a day.");
-  assert.match(ensureHuman("Timing comes in a proposal after the first call.", "When could this start?"), /neon1 can help directly/);
+  assert.equal(ensureHuman("Timing comes in a proposal after the first call.", "When could this start?"), "Timing comes in a proposal after the [first call](https://calendly.com/book-neon1/initial).");
   assert.equal(neon1Voice("If you need one now, I can help design and build it."), "If you need one now, neon1 can help design and build it.");
 });
 

@@ -57,6 +57,7 @@ npm run eval:offline                       # the prospect question set, assemble
 npm run eval -- live https://neon1.tech/chat/api/chat --out results.json  # ask a deployed Neo, one question every 20 seconds
 AWS_PROFILE=neon1 AWS_REGION=us-east-1 npm run eval -- bedrock  # this checkout's prompt against the model (under a dollar)
 AWS_PROFILE=neon1 AWS_REGION=us-east-1 npm run eval -- judge results.json  # grade saved replies for meaning (under a dollar)
+node app/eval/recall.mjs                    # does the page search find the page with the answer? (no model call)
 npm run eval -- gate results.json            # the release check: a judged run against the newest judged baseline
 ```
 

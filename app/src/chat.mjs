@@ -23,6 +23,30 @@ const CACHE = /amazon\.|anthropic\./.test(MODEL_ID);
 
 let defaultClient;
 
+// A word that starts a clause of its own after a dash
+const CLAUSE = /^(it|it['\u2019]s|they|they['\u2019]re|this|that['\u2019]s|there|you|you['\u2019]ll|neon1|no|each|most|some|nothing)\b/i;
+
+/**
+ * A sentence's only dash, before a clause that stands alone ("no fixed cost \u2014 it depends on..."), ends
+ * the sentence, since a comma there would splice two sentences. A pair of dashes is an aside and is left
+ * for the caller to turn into commas.
+ */
+export function splitAtDash(text) {
+  return text
+    .split("\n")
+    .map((line) =>
+      line
+        .split(/(?<=[.!?])(\s+)/)
+        .map((sentence) => {
+          const [before, after, ...more] = sentence.split(/[ \t]*\u2014[ \t]*/);
+          if (after === undefined || more.length || !before.trim() || !CLAUSE.test(after)) return sentence;
+          return `${before.replace(/[,;:]$/, "")}. ${after[0].toUpperCase()}${after.slice(1)}`;
+        })
+        .join(""),
+    )
+    .join("\n");
+}
+
 // One retry at most, for a call Bedrock refused. A slow one runs to the handler's 15-second deadline: asking again would pay twice
 const CLIENT = { maxAttempts: 2, requestHandler: { connectionTimeout: 2000 } };
 
@@ -99,7 +123,7 @@ export async function reply(messages, { corpus, directives = "", client, signal 
 
   // The chat window renders paragraphs, "- " lists, and links only, so Markdown emphasis and
   // headings the model adds anyway are dropped, and list markers become "- "
-  const plain = raw
+  const plain = splitAtDash(raw
     .replace(/\*\*(.+?)\*\*|__(.+?)__/g, "$1$2")
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/^([*\u2022]|\d+[.)])\s+/gm, "- ")
@@ -112,7 +136,7 @@ export async function reply(messages, { corpus, directives = "", client, signal 
     .replace(/`([^`\n]+)`/g, "$1")
     // A dash that opens a line, as before a signature, or follows a finished sentence joins nothing
     .replace(/^[ \t]*\u2014[ \t]*/gm, "")
-    .replace(/([.!?])[ \t]*\u2014[ \t]*/g, "$1 ")
+    .replace(/([.!?])[ \t]*\u2014[ \t]*/g, "$1 "))
     .replace(/[ \t]*\u2014[ \t]*/g, ", ")
     .replace(/[ \t]+$/gm, "");
 
