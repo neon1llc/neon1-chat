@@ -21,9 +21,9 @@ How to reach neon1, when, and what the first call covers.
 
 - **Where:** remote across the US, or on site by arrangement. Outside the US, ask.
 - **Business hours:** Monday to Thursday 6pm to 9pm, Friday 6pm to 8pm, and weekends 8am to 8pm, Eastern time, by appointment.
-- **Size:** from a [quick fix](pricing.md#quick-fixes) of a few hours to about six weeks for one piece of work. Larger efforts split into parts.
+- **Size:** from a [quick fix](https://neon1.tech/knowledge/engagement/pricing/#quick-fixes) of a few hours to about six weeks for one piece of work. Larger efforts split into parts.
 - **First call:** free, 30 minutes, about your needs. A short proposal follows in writing.
-- **Before the call, if you like:** outline up to three projects in a [1NEON account](../guides/free-accounts.md), and neon1 reads them first.
+- **Before the call, if you like:** outline up to three projects in a [1NEON account](https://neon1.tech/knowledge/guides/free-accounts/), and neon1 reads them first.
 
 ## Urgent issues
 
@@ -51,7 +51,7 @@ Bring one real example: the last time the problem happened, such as "on Tuesday 
 
 Rough numbers are plenty. It also helps to know which tools are involved, who administers each account, and who else should join.
 
-Work with health information starts with the [business associate agreement request](../templates/baa-request.md).
+Work with health information starts with the [business associate agreement request](https://neon1.tech/knowledge/templates/baa-request/).
 
 ### What you'll leave with
 

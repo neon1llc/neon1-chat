@@ -48,4 +48,4 @@ When a network or connected devices need proper design, what you get, and who do
 
 neon1 arranges the installers around the design.
 
-[Book a call](../engagement/contact.md) with the sites, devices, and what has to stay running.
+[Book a call](https://neon1.tech/knowledge/engagement/contact/) with the sites, devices, and what has to stay running.

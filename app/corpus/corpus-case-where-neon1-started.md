@@ -29,4 +29,4 @@ That experience helped shape neon1: technology should be understandable, useful,
 
 ## Normalize
 
-Schools and community groups can [contact neon1](../engagement/contact.md).
+Schools and community groups can [contact neon1](https://neon1.tech/knowledge/engagement/contact/).

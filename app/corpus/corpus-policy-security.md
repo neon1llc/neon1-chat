@@ -8,7 +8,7 @@ How to report a security problem in neon1's site, portal, or code, and what happ
 - neon1 acknowledges reports within a few days and credits you if you want. There's no bug bounty.
 - Good-faith research that follows this policy won't bring legal action from neon1.
 
-If you think you've found a security problem in neon1.tech, the 1NEON portal, Neo, or any [neon1llc repository](https://github.com/neon1llc), thank you. Report it privately so it can be fixed first.
+If you think you've found a security problem in neon1.tech, the 1NEON portal, bright, Neo, or any [neon1llc repository](https://github.com/neon1llc), thank you. Report it privately so it can be fixed first.
 
 ## How to report
 
@@ -35,9 +35,9 @@ If you act in good faith and follow this policy, neon1 won't pursue legal action
 
 ## Scope
 
-- **In scope:** neon1.tech and its subpaths, including the 1NEON portal and Neo's chat, and the public neon1llc repositories.
+- **In scope:** neon1.tech and its subpaths, including the 1NEON portal, bright, and Neo's chat, and the public neon1llc repositories.
 - **Out of scope:** third-party services neon1 uses, such as Amazon Web Services, GitHub, Google, and Calendly. Please report those to their owners.
 
 ## Secure in the open
 
-neon1 publishes its standards, policies, and code. The secrets are keys, passwords, sign-in codes, and your information, and everything else is built to hold up when it's read. NIST's [server security guide](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf) calls this open design.
+neon1 publishes its standards, its policies, and most of its code. The secrets are keys, passwords, sign-in codes, and your information, and everything else is built to hold up when it's read. NIST's [server security guide](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf) calls this open design.

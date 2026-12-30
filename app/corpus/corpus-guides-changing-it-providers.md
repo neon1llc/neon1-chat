@@ -20,7 +20,7 @@ Sign in yourself to each of these, as an admin, from an account the business own
 - [ ] Backups. Restore one file from at least a month ago
 - [ ] The phone system, the internet account, and the website host
 
-If you can't get in, ask for admin access now, as an ordinary request. [Own your domain, accounts, and records](own-your-accounts.md) covers how each should be set up.
+If you can't get in, ask for admin access now, as an ordinary request. [Own your domain, accounts, and records](https://neon1.tech/knowledge/guides/own-your-accounts/) covers how each should be set up.
 
 Then read the contract for the notice period, the exit fees, and who owns the equipment and licenses. Some contracts renew by themselves on a set date.
 
@@ -76,11 +76,11 @@ Don't lock the provider out in anger. They may be the only one who can fix what 
 - If you have a security incident, how soon will you tell us?
 - What do we get on the day we leave, and what does it cost?
 
-Get the last answer into the contract. [Ways to get technology work done](../landscape/where-else-to-get-help.md) compares the kinds of help.
+Get the last answer into the contract. [Ways to get technology work done](https://neon1.tech/knowledge/landscape/where-else-to-get-help/) compares the kinds of help.
 
 ## Where neon1 fits
 
-neon1 can take stock before you give notice, plan the move, and carry out the parts that need care, such as the domain, email, and backups. It isn't a help desk and has no 24/7 coverage. See [Ways to engage](../engagement/ways-to-engage.md).
+neon1 can take stock before you give notice, plan the move, and carry out the parts that need care, such as the domain, email, and backups. For a daily help desk or someone to answer at 2 a.m., it can help you compare providers and check what they promise. See [Ways to engage](https://neon1.tech/knowledge/engagement/ways-to-engage/).
 
 ## Sources
 

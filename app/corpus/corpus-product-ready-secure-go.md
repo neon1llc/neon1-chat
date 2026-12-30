@@ -13,12 +13,12 @@ Security readiness for every space, in plain language.
 
 Five deeper guides sit alongside it, under the same licenses.
 
-- [SOC 2 readiness, step by step](soc-it-2-me.md): modules, starter controls, and evidence checklists for a company preparing for its first audit.
-- [Incident response for small teams](there-are-no-incidents.md): a runbook, playbooks, and tabletop exercises.
-- [Compliance basics for small businesses](you-have-20-seconds-to-comply.md): short explanations of HIPAA, PCI DSS, privacy, accessibility, and more, as a starting point.
-- [A phishing awareness session kit](phish-out-of-water.md): slides, exercises, and a one-page takeaway.
-- [A household tech handbook](home-is-where-the-smart-is.md): for the person who looks after a family's devices and accounts.
+- [SOC 2 readiness, step by step](https://neon1.tech/knowledge/products/soc-it-2-me/): modules, starter controls, and evidence checklists for a company preparing for its first audit.
+- [Incident response for small teams](https://neon1.tech/knowledge/products/there-are-no-incidents/): a runbook, playbooks, and tabletop exercises.
+- [Compliance basics for small businesses](https://neon1.tech/knowledge/products/you-have-20-seconds-to-comply/): short explanations of HIPAA, PCI DSS, privacy, accessibility, and more, as a starting point.
+- [A phishing awareness session kit](https://neon1.tech/knowledge/products/phish-out-of-water/): slides, exercises, and a one-page takeaway.
+- [A household tech handbook](https://neon1.tech/knowledge/products/home-is-where-the-smart-is/): for the person who looks after a family's devices and accounts.
 
 ## Next step
 
-[Security readiness and awareness](../engagement/index.md) sessions cover the same ground in person, and [a password manager for your family](../guides/password-manager-for-family.md) is a good first step. [Contact neon1](../engagement/contact.md) about a session.
+[Security awareness sessions](https://neon1.tech/knowledge/guides/use-case-security-readiness/#security-awareness) cover the same ground in person, and [a password manager for your family](https://neon1.tech/knowledge/guides/password-manager-for-family/) is a good first step. [Contact neon1](https://neon1.tech/knowledge/engagement/contact/) about a session.

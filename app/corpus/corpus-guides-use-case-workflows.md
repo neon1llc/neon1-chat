@@ -21,7 +21,7 @@ How to tell when automation is worth it, and what neon1 does and hands over.
 
 - **Integration.** APIs, webhooks, and event-driven sync between CRM, ERP, point-of-sale, accounting, scheduling, and document systems, with identifiers mapped and a clear source of truth for each record.
 - **Exception handling.** Retries, idempotency, reconciliation reports, and a queue for anything that needs a person, so failures are visible rather than silent.
-- **Custom pieces.** Small services and screens where configuration can't meet the requirement. Larger applications are [custom software](use-case-custom-software.md).
+- **Custom pieces.** Small services and screens where configuration can't meet the requirement. Larger applications are [custom software](https://neon1.tech/knowledge/guides/use-case-custom-software/).
 - **Reporting and visibility.** Data consolidated into dashboards and reports that people use.
 - **AI where it earns its place.** Document classification and extraction with review, measured against real samples.
 
@@ -50,4 +50,4 @@ The work starts with what you already own, then takes the lightest tool that cov
 
 Your working systems of record stay in place, and your accounts and data stay yours. Vendor API limits and data quality shape the design, so discovery checks both before the estimate is set.
 
-[Book a call](../engagement/contact.md) with the systems involved and where the process breaks.
+[Book a call](https://neon1.tech/knowledge/engagement/contact/) with the systems involved and where the process breaks.

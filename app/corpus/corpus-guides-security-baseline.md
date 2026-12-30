@@ -15,15 +15,15 @@ Most attacks on small offices are not clever. They use a reused password, an unp
 | # | Step | Why it matters | How |
 |---|---|---|---|
 | 1 | Turn on a second sign-in step for email, admin, banking, and remote access | Stolen passwords are one of the most common ways in | [Turning on MFA in a small office](https://neon1.tech/blog/mfa-in-a-small-office/) |
-| 2 | Give everyone a password manager and their own account | Shared and reused passwords spread one leak everywhere | [A password manager for your family](password-manager-for-family.md) works the same way for a team |
-| 3 | Back up, keep one copy offline, and test a restore | Ransomware and mistakes are survivable only with a working copy | [Backups you can trust](backups-you-can-trust.md) |
+| 2 | Give everyone a password manager and their own account | Shared and reused passwords spread one leak everywhere | [A password manager for your family](https://neon1.tech/knowledge/guides/password-manager-for-family/) works the same way for a team |
+| 3 | Back up, keep one copy offline, and test a restore | Ransomware and mistakes are survivable only with a working copy | [Backups you can trust](https://neon1.tech/knowledge/guides/backups-you-can-trust/) |
 | 4 | Turn on automatic updates for computers, phones, browsers, and the router | Many attacks use flaws that already have a fix | Each device's settings, then check monthly |
-| 5 | Call back on a known number before changing any bank details | Payment-change scams cause some of the largest losses the FBI sees | [Stop fake invoices and payment changes](payment-fraud.md) |
-| 6 | Keep a list of devices, accounts, and who has admin rights | You can't protect or recover what nobody knows exists | [Own your domain, accounts, and records](own-your-accounts.md) |
-| 7 | Set up and close accounts the same day people join or leave | Old accounts are open doors nobody watches | [When someone joins or leaves](joiners-and-leavers.md) |
-| 8 | Protect your email domain with SPF, DKIM, and DMARC | Stops others sending email that looks like yours | [Stop others sending email as you](email-authentication.md) |
+| 5 | Call back on a known number before changing any bank details | Payment-change scams cause some of the largest losses the FBI sees | [Stop fake invoices and payment changes](https://neon1.tech/knowledge/guides/payment-fraud/) |
+| 6 | Keep a list of devices, accounts, and who has admin rights | You can't protect or recover what nobody knows exists | [Own your domain, accounts, and records](https://neon1.tech/knowledge/guides/own-your-accounts/) |
+| 7 | Set up and close accounts the same day people join or leave | Old accounts are open doors nobody watches | [When someone joins or leaves](https://neon1.tech/knowledge/guides/joiners-and-leavers/) |
+| 8 | Protect your email domain with SPF, DKIM, and DMARC | Stops others sending email that looks like yours | [Stop others sending email as you](https://neon1.tech/knowledge/guides/email-authentication/) |
 | 9 | Turn on alerts for new sign-ins, forwarding rules, and large payments | Early warning turns a disaster into a fix | Your email and bank's security settings |
-| 10 | Write down who to call and what to do first | The first hour decides how bad it gets | [The first hour after something goes wrong](first-hour.md) |
+| 10 | Write down who to call and what to do first | The first hour decides how bad it gets | [The first hour after something goes wrong](https://neon1.tech/knowledge/guides/first-hour/) |
 
 ## Which doors are open?
 
@@ -77,7 +77,7 @@ An attack needs several things to go its way. Each one is a door, and one of the
 
 These steps follow the [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) in plain terms: decide who owns security (Govern), know what you have (Identify), protect it (Protect), notice trouble (Detect), act on it (Respond), and get back to work (Recover). They match the first group of the CIS Critical Security Controls, written for organizations without security staff.
 
-If a customer, insurer, or regulator is asking for proof, [security readiness](use-case-security-readiness.md) work turns these steps into evidence.
+If a customer, insurer, or regulator is asking for proof, [security readiness](https://neon1.tech/knowledge/guides/use-case-security-readiness/) work turns these steps into evidence.
 
 ## Sources
 
