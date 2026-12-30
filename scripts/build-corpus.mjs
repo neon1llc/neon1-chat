@@ -83,9 +83,29 @@ function pageOf({ id = "", section = "" } = {}) {
 // for corpus v0.35.1 (about 126,000, with the 1NEON help grown), then from 140,000 for the
 // commercial-positioning corpus, which adds where-else-to-get-help, the capability statement, and four
 // service pages (about 160,000, some 40,000 tokens); cached, so cost moves little. Doubled to 340,000
-// (December 2026) so Neo reads every guide and blog post in full and links it: about 290,000 characters
-// with the rules, some 73,000 tokens, about 1.1 cents a question at most at Qwen3 Next's price
+// (December 2026) so Neo reads every guide in full and links it: about 1.1 cents a question at most at Qwen3
+// Next's price. A blog post counts only as its card (postCard), so new posts barely move the total
 const TOTAL_MAX = 340000;
+
+// ---- Blog posts as cards ----
+
+/**
+ * What Neo reads of a blog post: its title, date, one-line summary, Summary box, and link, never its body.
+ * The date shows when the bundle gives one. A post with no Summary box fails the build, so a body can't slip in.
+ */
+export function postCard(doc) {
+  const text = doc.text.trim();
+  const box = /^(# .+\n\n(?:[^\n]+\n\n)?\*\*Summary\*\*\n\n(?:- .+(?:\n|$))+)/.exec(text);
+  if (!box) throw new Error(`${doc.file}: a blog post with no Summary box under its title`);
+  const url = pageOf(doc) ?? HOME;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(doc.created ?? "")
+    ? `, ${new Date(`${doc.created}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}`
+    : "";
+  const [title, ...rest] = box[1].trimEnd().split("\n");
+  // A link to one of the post's own sections has to name the post, since the section isn't here
+  const summary = rest.join("\n").replaceAll("](#", `](${url}#`);
+  return `${title}\n\n*Blog post${date}. Only its summary is here; the full post is at ${url}*${summary ? `\n${summary}` : ""}`;
+}
 
 // ---- Cutting long READMEs ----
 
@@ -188,7 +208,7 @@ export async function build({ fetch = globalThis.fetch, now = new Date(), log = 
       const label = `${src.repo} ${tag} ${doc.file}`;
       if (!/^[a-z0-9-]+\.md$/.test(doc.file ?? "") || typeof doc.text !== "string") throw new Error(`${label}: not a corpus document`);
       if (sha256(doc.text) !== doc.sha256) throw new Error(`${label}: text doesn't match its digest`);
-      const body = doc.text.trim();
+      const body = doc.type === "post" ? postCard(doc) : doc.text.trim();
       if (body.length < src.min) throw new Error(`${label}: ${body.length} characters, expected at least ${src.min}`);
       if (body.length > src.max) throw new Error(`${label}: ${body.length} characters, over its bound of ${src.max}`);
       // The document's own title line names its live page, so the assistant can link to it

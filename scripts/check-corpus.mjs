@@ -6,6 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { postCard } from "./build-corpus.mjs";
 
 const REPOSITORY = "https://github.com/neon1llc/neon1-corpus.git";
 const MANIFEST = new URL("../app/corpus/manifest.json", import.meta.url);
@@ -26,7 +27,7 @@ export function compareCorpus(bundle, corpusDir) {
     }
     const name = doc.type === "directive" ? `directive-${doc.file}` : `corpus-${doc.file}`;
     if (exported.has(name)) throw new Error(`corpus export lists ${name} more than once`);
-    exported.set(name, doc.text.trim());
+    exported.set(name, doc.type === "post" ? postCard(doc) : doc.text.trim());
   }
 
   const manifest = JSON.parse(readFileSync(join(corpusDir, "manifest.json"), "utf8"));

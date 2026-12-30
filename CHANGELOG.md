@@ -5,6 +5,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Changed
+- Neo reads a blog post as its title, date, summary, and link, not its full text, and sends people to the post for the rest. Guides and every other page stay whole.
 - Neo no longer describes DeployOps, whose repository is archived.
 - A push to `main` no longer deploys. Production takes two runs started by hand: one plans and prints an approval, and one applies exactly that plan. A push to `dev` deploys dev.
 - Neo can use neon1's own human check where `human_check` is set: a question carries an answered challenge, with a puzzle only when the sender looks automated. Needs neon1-verify's production stack and neon1-aws-core's ceiling first.

@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { postCard } from "../../scripts/build-corpus.mjs";
 import { compareCorpus } from "../../scripts/check-corpus.mjs";
 
 // Build a stored corpus fixture and compare it with an in-memory export fixture.
@@ -37,6 +38,14 @@ test("matching export and stored corpus pass", async () => {
     [about, directive],
   );
   assert.deepEqual(result, { added: [], missing: [], changed: [], exported: 2, stored: 2 });
+});
+
+// A post is stored as its card, so the card is what the check compares.
+test("a blog post matches by its card", async () => {
+  const post = { file: "blog-a-post.md", id: "blog-a-post", section: "blog", type: "post", created: "2026-12-18", text: "# A post\n\n**Summary**\n\n- One point.\n\nThe body.\n" };
+  const card = postCard(post).replace("# A post", "# A post (https://neon1.tech/blog/a-post/)");
+  const result = await compare([{ name: "corpus-blog-a-post.md", text: card }], [post]);
+  assert.deepEqual(result, { added: [], missing: [], changed: [], exported: 1, stored: 1 });
 });
 
 // Changed body text is reported without hiding the other documents that still match.
