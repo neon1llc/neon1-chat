@@ -10,6 +10,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Neo's temperature in production and dev is the 0.3 the answer test runs with.
 - Ten more questions in the answer test.
 - When only pages changed since the last full answer test, the release check asks for the questions those pages touch.
+- The release check names the file that picks Neo's pages and directives among the files it watches, stops if production sets a prompt switch a test run doesn't record, and a test fails when a new source file is neither watched nor listed as outside the reply.
 - Neo reads a blog post as its title, date, summary, and link, not its full text, and sends people to the post for the rest. Guides and every other page stay whole.
 - Neo no longer describes DeployOps, whose repository is archived.
 - A page search (BM25 over each page's sections, titles, and subject words) and a prompt layout with the rules after the pages, both off until an answer test has run with them. `node app/eval/recall.mjs` measures, free, whether the search finds the page that holds the answer.

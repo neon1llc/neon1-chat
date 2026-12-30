@@ -21,16 +21,44 @@ const read = (root, path) => readFileSync(join(root, path), "utf8");
 
 // ---- What a run tested, and what a release would ship ----
 
-// The files that shape a reply: chat.mjs and everything it imports from beside itself
+// Where the walk starts. chat.mjs builds the request and cleans the reply; corpus.mjs picks which pages and
+// directives are read, and handler.mjs hands them to chat.mjs, so it is named here and not left to an import
+export const ROOTS = ["chat.mjs", "corpus.mjs"];
+
+// Files in app/src that shape no prompt and no reply text, each with why. A file that is neither reached from
+// ROOTS nor listed here fails app/test/release-check.test.mjs, so a new file gets a decision
+export const OUTSIDE = {
+  "handler.mjs": "HTTP: checks the request, then passes the corpus and directives to reply() with nothing else",
+  "human.mjs": "the bot check",
+  "limits.mjs": "rate limits",
+  "meter.mjs": "the usage ledger",
+  "release.mjs": "the version the health check reports",
+  "turns.mjs": "signs Neo's turns so a visitor can't invent them; the test asks through chat.mjs, below it",
+  "verify.mjs": "the bot check's token",
+};
+
+// Any way one file can pull in another from beside itself: from "./x.mjs", import "./x.mjs", import("./x.mjs")
+const IMPORT = /(?:\bfrom\s*|\bimport\s*\(?\s*)["'`]\.\/([\w-]+\.mjs)["'`]/g;
+
+// The files that shape a reply: the roots and everything they import from beside themselves
 export function replyFiles(root = ROOT) {
   const seen = new Set();
   const walk = (name) => {
     if (seen.has(name)) return;
     seen.add(name);
-    for (const [, next] of read(root, `app/src/${name}`).matchAll(/from "\.\/([\w-]+\.mjs)"/g)) walk(next);
+    for (const [, next] of read(root, `app/src/${name}`).matchAll(IMPORT)) walk(next);
   };
-  walk("chat.mjs");
+  ROOTS.forEach(walk);
   return [...seen].sort();
+}
+
+// A run records the model, the temperature, and the token limit. Any other environment value the reply files
+// read (NEO_SOURCES, NEO_LAYOUT, NEO_RULES) changes the prompt unseen if production sets it, so it must not
+const RECORDED = ["MODEL_ID", "MAX_TOKENS", "TEMPERATURE"];
+export function unwatchedSettings(root = ROOT) {
+  const names = new Set(replyFiles(root).flatMap((name) => [...read(root, `app/src/${name}`).matchAll(/process\.env\.(\w+)/g)].map((m) => m[1])));
+  const infra = readdirSync(join(root, "infra"), { recursive: true }).filter((f) => /\.(tf|tfvars)$/.test(f)).map((f) => read(root, join("infra", f))).join("\n");
+  return [...names].filter((name) => !RECORDED.includes(name) && new RegExp(`\\b${name}\\b`).test(infra)).sort();
 }
 
 // Comment and blank lines change no answer, so they don't make a run old
@@ -134,6 +162,7 @@ export function check({ root = ROOT } = {}) {
   const texts = Object.fromEntries(readCorpus(pathToFileURL(join(root, "app/corpus/"))).files.map((f) => [f.name, f.text]));
   let why = reasons(runs, now, ids);
   let pages = null;
+  const unseen = unwatchedSettings(root).map((name) => `production sets ${name}, which changes the prompt and isn't part of what a run records: change the default in code`);
   const changed = pagesOnly(runs[0]?.run?.tested, now);
   if (changed) {
     const urls = Object.fromEntries(Object.entries({ ...runs[0].run.tested.pages, ...now.pages }).map(([name, page]) => [name, page.url]));
@@ -148,6 +177,7 @@ export function check({ root = ROOT } = {}) {
     why = [...full, ...smaller];
     pages = { changed, needed, skipped: ids.filter((id) => !needed.includes(id)), run: newest ?? null };
   }
+  why = [...why, ...unseen];
   const id = releaseId(now, files[0] ? basename(files[0]) : null);
   const saved = join(dir, "override.json");
   const override = existsSync(saved) ? JSON.parse(readFileSync(saved, "utf8")) : null;

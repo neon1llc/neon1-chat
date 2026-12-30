@@ -2,11 +2,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { changedPages, check, fingerprint, pageRunReasons, pagesOnly, prodSettings, reasons, replyFiles, touched } from "../eval/release-check.mjs";
+import { OUTSIDE, ROOTS, changedPages, check, fingerprint, pageRunReasons, pagesOnly, prodSettings, reasons, replyFiles, touched, unwatchedSettings } from "../eval/release-check.mjs";
 import { MAX_TOKENS, MODEL_ID, TEMPERATURE } from "../src/chat.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
@@ -26,8 +26,70 @@ test("production's settings are the ones the answer test runs with", () => {
 
 test("the reply code follows chat.mjs's imports and leaves the HTTP side out", () => {
   const files = replyFiles();
-  for (const name of ["chat.mjs", "prompt.mjs", "claims.mjs", "prices.mjs", "contract.mjs"]) assert.ok(files.includes(name), name);
+  for (const name of ["chat.mjs", "prompt.mjs", "claims.mjs", "prices.mjs", "contract.mjs", "corpus.mjs", "retrieve.mjs"]) assert.ok(files.includes(name), name);
   assert.ok(!files.includes("handler.mjs"));
+});
+
+// ---- No file that shapes the prompt is left out of what a run records ----
+
+const SRC = join(ROOT, "app/src");
+const sources = readdirSync(SRC).filter((name) => name.endsWith(".mjs"));
+const text = (name) => readFileSync(join(SRC, name), "utf8");
+
+test("every file in app/src is either watched or listed as outside the reply, never both", () => {
+  const watched = replyFiles();
+  for (const name of sources) {
+    assert.ok(watched.includes(name) !== name in OUTSIDE, `${name}: add it to ROOTS in app/eval/release-check.mjs if it shapes the prompt or the reply, or to OUTSIDE with why it doesn't`);
+  }
+  for (const name of Object.keys(OUTSIDE)) assert.ok(sources.includes(name), `${name} is listed as outside but is gone`);
+});
+
+test("a file that reads the pages, builds the prompt, or builds the request is watched", () => {
+  const watched = replyFiles();
+  const shapes = /corpus\/|manifest\.json|export (const|function) (systemPrompt|buildRequest|loadCorpus|loadPages|loadDirectives|readCorpus|select|rank)\b/;
+  for (const name of sources.filter((n) => shapes.test(text(n)))) assert.ok(watched.includes(name), `${name} shapes the prompt and isn't watched`);
+});
+
+test("a watched file reaches others only in ways the walk can follow", () => {
+  // Every relative specifier in a watched file is a sibling .mjs the walk found; anything else (a folder, a JSON
+  // file, a built path) would carry prompt text the fingerprint can't see
+  const watched = replyFiles();
+  for (const name of watched) {
+    for (const [, spec] of text(name).matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["'`](\.[^"'`]*)["'`]/g)) {
+      assert.match(spec, /^\.\/[\w-]+\.mjs$/, `${name} imports ${spec}`);
+      assert.ok(watched.includes(spec.slice(2)), `${name} imports ${spec}, which isn't watched`);
+    }
+    assert.doesNotMatch(text(name), /\bimport\s*\(\s*[^"'`\s]/, `${name} imports a path built at run time`);
+    assert.doesNotMatch(text(name), /\brequire\s*\(/, `${name} uses require`);
+  }
+});
+
+test("the walk follows every form of import, and starts at the pages as well as the reply", () => {
+  const root = mkdtempSync(join(tmpdir(), "neo-walk-"));
+  mkdirSync(join(root, "app/src"), { recursive: true });
+  const put = (name, body) => writeFileSync(join(root, "app/src", name), body);
+  put("chat.mjs", 'import { a } from "./a.mjs";\nimport "./b.mjs";\nconst c = await import("./c.mjs");\nexport { d } from \'./d.mjs\';\n');
+  for (const name of ["a.mjs", "b.mjs", "c.mjs", "d.mjs", "corpus.mjs", "unused.mjs"]) put(name, "");
+  assert.deepEqual(replyFiles(root), ["a.mjs", "b.mjs", "c.mjs", "chat.mjs", "corpus.mjs", "d.mjs"]);
+  assert.deepEqual(ROOTS, ["chat.mjs", "corpus.mjs"]);
+});
+
+test("the handler hands the reply code the pages and directives and nothing that changes the prompt", () => {
+  const calls = [...text("handler.mjs").matchAll(/\breply\(messages, \{([^}]*)\}\)/g)].map((m) => m[1].split(",").map((part) => part.trim().split(":")[0]));
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0].sort(), ["client", "corpus", "directives", "signal"]);
+  assert.doesNotMatch(text("handler.mjs"), /\b(systemPrompt|buildRequest)\b/);
+});
+
+test("production sets no prompt switch a run doesn't record", () => {
+  assert.deepEqual(unwatchedSettings(), []);
+  const root = mkdtempSync(join(tmpdir(), "neo-env-"));
+  mkdirSync(join(root, "app/src"), { recursive: true });
+  mkdirSync(join(root, "infra/modules/chat"), { recursive: true });
+  writeFileSync(join(root, "app/src/chat.mjs"), "const a = process.env.NEO_RULES, b = process.env.MODEL_ID;\n");
+  writeFileSync(join(root, "app/src/corpus.mjs"), "");
+  writeFileSync(join(root, "infra/modules/chat/main.tf"), 'MODEL_ID = var.model\nNEO_RULES = "lean"\n');
+  assert.deepEqual(unwatchedSettings(root), ["NEO_RULES"]);
 });
 
 test("a current run that holds up passes", () => {
