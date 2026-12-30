@@ -2,7 +2,7 @@
 
 neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.0 (see neon1's [versioning standard](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md)). Each release is tagged on the commit that shipped it, once it's live. A corpus refresh is a patch version.
 
-## Unreleased
+## v0.6.0 - 2026-12-30
 
 ### Changed
 - A production release now stops when the recorded answer test is older than the code or worse than the one before it, with a logged override.

@@ -21,12 +21,12 @@ Gmail and Yahoo require SPF or DKIM from every sender, and all three from anyone
 
 ## Turn it on safely
 
-1. **List everything that sends as you:** your mailbox provider, website forms, invoicing and payroll, newsletters, the copier that emails scans.
-2. **Set up SPF** with each of those services, in one record. More than one SPF record breaks it.
-3. **Turn on DKIM** in your mail provider and in each service that supports it.
-4. **Add DMARC in report-only mode** (`p=none`) with a reporting address. Read the reports for two to four weeks.
-5. **Fix each sender** the reports show failing.
-6. **Tighten** to `p=quarantine`, then `p=reject` once the reports are clean.
+1. **List everything that sends as you.** Include your mailbox provider, website forms, invoicing and payroll, newsletters, and the copier that emails scans.
+2. **Set up SPF.** Put each of those services in one record. More than one SPF record breaks it.
+3. **Turn on DKIM.** Do it in your mail provider and in each service that supports it.
+4. **Add DMARC in report-only mode.** Use `p=none` with a reporting address. Read the reports for two to four weeks.
+5. **Fix each failing sender.** The reports name them.
+6. **Tighten the policy.** Move to `p=quarantine`, then `p=reject` once the reports are clean.
 
 > [!warning]
 > Jumping straight to `p=reject` can silently drop your own invoices or payroll mail. Move one step at a time.

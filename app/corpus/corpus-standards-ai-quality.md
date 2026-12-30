@@ -8,7 +8,7 @@ How neon1 decides to use AI, tests it, and keeps a person in charge.
 - Sending, spending, or deleting needs a person to review it first.
 - Releases go in stages, and the AI part can always be switched off.
 
-neon1 uses AI when it makes a defined task better after counting errors, review time, privacy, cost, and upkeep. It starts with AI a person can check and correct, and earns autonomy with evidence. How AI is used in neon1's own work is in [How neon1 uses AI](../policies/ai-use.md).
+neon1 starts with AI a person can check and correct, and lets it do more only as the evidence supports it. How AI is used in neon1's own work is in [How neon1 uses AI](../policies/ai-use.md).
 
 ## Decide and test
 
@@ -20,9 +20,15 @@ neon1 uses the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-r
 
 ### One page on intended use
 
-Before choosing a model, neon1 writes down the user, task, approved data, output, allowed actions, forbidden decisions, reviewer, and fallback, and whether the output is a draft, a search aid, a recommendation, or an action, since each needs different checks.
+Before choosing a model, neon1 writes down:
 
-A document-search assistant can find an invoice or policy passage without being fit for accounting or legal conclusions, and the interface says so. neon1 also sets a spending limit, a response time, and acceptable review effort.
+- The user, the task, and the approved data.
+- The output, and whether it's a draft, a search aid, a recommendation, or an action, since each needs different checks.
+- The actions allowed and the decisions forbidden.
+- The reviewer and the fallback.
+- A spending limit, a response time, and the review effort that's acceptable.
+
+A document-search assistant can find an invoice or policy passage without being fit for accounting or legal conclusions, and the interface says so.
 
 ### A test set that looks like the real work
 
@@ -30,9 +36,12 @@ neon1 collects permitted examples and writes expected answers before tuning: ord
 
 ### Testing the whole task
 
-Correctness, evidence, access boundaries, refusals, actions, speed, cost, and human effort are checked separately, with the same cases run the old way. For search assistants neon1 compares what was retrieved with what was claimed, since a plausible citation isn't proof. Extraction is checked field by field against rules, and classification per category, since an overall score can hide failure on rare ones that matter.
+Correctness, evidence, access boundaries, refusals, actions, speed, cost, and human effort are checked separately, with the same cases run the old way.
 
-A model used as judge is checked against a small person-graded set.
+- **Search assistants.** What was retrieved is compared with what was claimed, since a plausible citation isn't proof.
+- **Extraction.** Checked field by field against rules.
+- **Classification.** Checked per category, since an overall score can hide failure on rare ones that matter.
+- **A model used as judge.** Checked against a small person-graded set.
 
 ## Set boundaries and release
 
@@ -51,7 +60,14 @@ Tools start read-only. Sending, spending, changing permissions, or deleting need
 
 ### When to stop
 
-Release is blocked by a serious unauthorized disclosure or action in testing, unresolved serious errors, no working recovery, or costs and review effort that cancel the benefit. The AI part can always be switched off while the essential task continues by hand or something simpler.
+Any of these blocks a release:
+
+- A serious unauthorized disclosure or action in testing.
+- Serious errors that aren't resolved.
+- No working recovery.
+- Costs and review effort that cancel the benefit.
+
+The AI part can always be switched off while the essential task continues by hand or something simpler.
 
 ## Monitor and communicate
 

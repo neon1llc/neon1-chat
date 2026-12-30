@@ -21,15 +21,7 @@ After the first call, you get a short proposal with what it covers, its upkeep, 
 
 ## When do you work?
 
-By appointment, Eastern time:
-
-| Days | Hours |
-| --- | --- |
-| Monday to Thursday | 6pm to 9pm |
-| Friday | 6pm to 8pm |
-| Saturday and Sunday | 8am to 8pm |
-
-The booking calendar shows what's open. A cutover is planned with your team ahead of time, with a rollback ready.
+Weekday evenings and weekends, Eastern time, by appointment. [Contact](../engagement/contact.md#hours-and-what-to-expect) lists the hours for each day, and the [booking calendar](https://calendly.com/book-neon1/initial) shows what's open. A cutover is planned with your team ahead of time, with a rollback ready.
 
 ## Do you come on site?
 
@@ -37,7 +29,7 @@ Yes, by arrangement, and remotely across the US. Outside the US, ask.
 
 ## What if something urgent comes up?
 
-A care plan sets response times in writing. For an outage or incident in progress, call a provider with emergency coverage first. neon1 takes it from there, with the cause, the fix, and what to change.
+For an outage or incident in progress, call a provider with emergency coverage first. neon1 takes it from there, with the cause, the fix, and what to change. A [care plan](../engagement/ways-to-engage.md#ongoing-care) sets response times in writing.
 
 ## How do you treat our data and accounts?
 
@@ -59,16 +51,14 @@ You keep working, because you hold what matters: accounts are in your name, outs
 
 neon1 tells you about any referral fee or benefit before you decide. Anything it buys for you is paid back at the receipt's amount.
 
-## Do you tutor?
-
-Yes, with [bright](../products/bright.md) for the sessions and lessons. neon1 tutors math, physics, electricity and magnetism, coding, and computer logic, one-on-one or in a small group, for any age. Children under 13 join through a parent's account. Sessions fit the [hours above](#when-do-you-work). [bright help](bright-help.md) answers more. To ask about tutoring, [book a first call](../engagement/contact.md).
-
-## Do you run security training?
-
-Yes, awareness sessions for groups, from parents and teachers to engineers and executives. For controls, evidence, and audit preparation, see [security readiness](../guides/use-case-security-readiness.md).
-
 ## Publishing client work
 
 neon1 publishes client work only with permission. Naming you, quoting you, or showing identifying material needs a separate yes. Your choices are in the [service agreement](../engagement/service-agreement.md#case-studies).
 
-Back to [About neon1](../company/about.md), or [contact neon1](../engagement/contact.md).
+## Do you tutor?
+
+Yes, with [bright](../products/bright.md) for the sessions and lessons. neon1 tutors math, physics, electricity and magnetism, coding, and computer logic, one-on-one or in a small group, for any age. Children under 13 join through a parent's account. Sessions fit the same [working hours](#when-do-you-work). [bright help](bright-help.md) answers more. To ask about tutoring, [book a first call](../engagement/contact.md).
+
+## Do you run security training?
+
+Yes, [awareness sessions for groups](../guides/use-case-security-readiness.md#security-awareness), from parents and teachers to engineers and executives. For controls, evidence, and audit preparation, see [security readiness](../guides/use-case-security-readiness.md).

@@ -11,9 +11,9 @@ Print this page and keep it somewhere you can reach without your computer.
 
 ## The first hour
 
-1. **Stay calm and start a note.** Write the time, what you saw, and who noticed. Photograph any ransom note or strange screen with a phone.
+1. **If money moved, call your bank now.** Ask for a recall. [If money was sent](payment-fraud.md#if-money-was-sent) has the other steps.
 2. **Stop it spreading.** Unplug the network cable or turn off Wi-Fi on the affected computer. Don't turn it off, wipe it, or pay anyone yet. Evidence lives in memory and logs.
-3. **If money moved, call your bank now.** See [Stop fake invoices and payment changes](payment-fraud.md).
+3. **Start a note.** Write the time, what you saw, and who noticed. Photograph any ransom note or strange screen with a phone.
 4. **Secure email from a clean device.** Change the password on any account involved, sign out every session, and check for new forwarding rules.
 5. **Call for help.** Your IT help first, then your insurer. Many cyber policies require notice before you hire anyone, and some name the firm to use.
 6. **Don't announce it yet.** Talk to your lawyer before telling clients or posting anything. Many states set notice rules and deadlines.
