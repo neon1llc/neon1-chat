@@ -7,7 +7,7 @@ Budgets, alerts, and a monthly check that catch runaway cloud and AI spend befor
 - Set a monthly budget with alerts at half, most, and all of it, and turn on anomaly alerts.
 - Tag what each thing is for, and look at the bill monthly for anything nobody owns. [See the checklist](#check-it-monthly).
 
-Cloud and AI services bill by use, so a forgotten test server or a looping script costs money every hour until someone notices. These steps make sure someone notices.
+Cloud and AI services bill by use, so a forgotten test server or a looping script costs money every hour until someone notices.
 
 ## Set up once
 

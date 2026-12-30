@@ -12,15 +12,15 @@ Start a project in 1NEON, neon1's client portal, before any call.
 
 ## How it goes
 
-1. **Sign up** with your email, your name, and which describes you best. A code emailed to you finishes it.
+1. **Sign up.** Give your email, your name, and which describes you best. A code emailed to you finishes it.
    - Organization name unless you're an individual (optional for "Something else"), and, if you like, a website or location.
    - You agree to the [terms](https://neon1.tech/1NEON/terms) and must be at least 18.
 2. **Outline a project.** **Next step** on Home and the project's **Overview** show [six optional parts](#what-to-write), with a tip for each one missing.
-3. **Ask for a first read** from **Next step**: choose one to three projects and add a note of a sentence or two.
-   - The reply comes by email. It isn't a design, a proposal, or the paid [assessment](../engagement/index.md) with costed next steps.
+3. **Ask for a first read.** Under **Next step**, choose one to three projects and add a note of a sentence or two.
+   - The reply comes by email. It isn't a design, a proposal, or the paid [assessment](../engagement/ways-to-engage.md#assessment) with costed next steps.
    - neon1 gets your request 30 minutes after your last change, so you can edit or withdraw it until then.
-4. **Talk,** if you like: message neon1 in the chat (the round Neo button, then **neon1**), or book a call from **Next step** ([other ways and hours](../engagement/contact.md)). Options come afterward, in writing.
-5. **If it fits,** we agree on the work and your account becomes a client account. Everything you wrote stays, and the outline becomes the plan.
+4. **Talk, if you like.** Message neon1 in the chat (the round Neo button, then **neon1**), or book a call from **Next step** ([other ways and hours](../engagement/contact.md)). Options come afterward, in writing.
+5. **Become a client, if it fits.** You and neon1 agree on the work, and your account becomes a client account. Everything you wrote stays, and the outline becomes the plan.
 
 neon1 works remotely across the US, and on site by arrangement. Outside the US, ask.
 
@@ -32,6 +32,7 @@ neon1 works remotely across the US, and on site by arrangement. Outside the US, 
 | Open items per project | 50 | No limit |
 | Largest file | 25 MB | 100 MB |
 | People | You, 2 editors, 5 viewers | Your whole team |
+| Invitations sent | 10 a day, 30 a month | No limit |
 | Proposals and invoices | Once we work together | Yes |
 | Who sees it | You, invitees, and neon1 | Your team and neon1 |
 

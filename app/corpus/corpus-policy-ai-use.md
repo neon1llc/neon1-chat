@@ -1,6 +1,6 @@
 # How neon1 uses AI (https://neon1.tech/knowledge/policies/ai-use/)
 
-Where the line sits between the tools and the person responsible.
+How neon1 works with AI, on its own systems and on yours.
 
 **Summary**
 

@@ -8,7 +8,7 @@ How to move a household onto a password manager, step by step, without locking a
 - Set up recovery first and keep it on paper at home, since most products can't let you back in without it.
 - Move email, banking, and the phone carrier first, and the rest over the following weeks. [Recovery by product](#recovery-by-product).
 
-A password manager remembers a different strong password for every account, so nobody reuses one, a common way accounts get taken over.
+A password manager remembers a different strong password for every account. Reused passwords are a common way accounts get taken over.
 
 ## Before you start
 
@@ -21,11 +21,11 @@ Choose a well-known manager with family sharing and apps for all your devices, i
 
 ## Set it up
 
-1. **The organizer creates the family account** and sets a long master password. Four or five random words are easy to remember and hard to guess.
-2. **Turn on two-step sign-in** for the manager itself.
-3. **Set up recovery now,** the way your product does it, and write anything it gives you on paper, kept at home with other important papers. Protect this most.
+1. **The organizer creates the family account.** Set a long master password. Four or five random words are easy to remember and hard to guess.
+2. **Turn on two-step sign-in.** Do it for the manager itself.
+3. **Set up recovery now.** Follow your product's way of doing it, and write anything it gives you on paper, kept at home with other important papers. Protect this most.
 4. **Invite each family member.** Each person gets their own vault and master password. Streaming and Wi-Fi go in a shared vault.
-5. **Install it on every device,** then turn on autofill in the phone's settings.
+5. **Install it on every device.** Then turn on autofill in the phone's settings.
 
 ## Move the important accounts first
 

@@ -8,7 +8,7 @@ Six ways to work with neon1, and when each one fits.
 - For a defined result, choose a project. Larger work is split into parts.
 - For a system that needs looking after, choose ongoing care.
 
-Every engagement starts with a [first call](contact.md) and is scoped and priced in writing before work begins.
+Start with a [first call](contact.md) or an outline in a [1NEON account](../guides/free-accounts.md). Either way, the work is scoped and priced in writing before it begins.
 
 ## Start wherever you are
 
@@ -81,4 +81,8 @@ Choose it when:
 
 A [quick fix](pricing.md#quick-fixes) gets one quote. Assessments, advisory work, and scoped projects each get an estimate, a project in parts is priced part by part, and ongoing care is monthly. [Pricing](pricing.md) has the detail.
 
-A first read, asked for from a [1NEON account](../guides/free-accounts.md), is free: a short written reply to your outline, with a likely approach and the first questions to settle. The assessment above is paid and goes deeper.
+A [first read](../guides/free-accounts.md#how-it-goes) of an outline in 1NEON is free: a short written reply with a likely approach and the first questions to settle. The [assessment](#assessment) is paid and goes deeper.
+
+## Next step
+
+[Book a call](contact.md) or write it down in a [1NEON account](https://neon1.tech/1NEON/?signup=1).
