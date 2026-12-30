@@ -40,6 +40,15 @@ test("matching export and stored corpus pass", async () => {
   assert.deepEqual(result, { added: [], missing: [], changed: [], exported: 2, stored: 2 });
 });
 
+// The builder stores a link between documents as that page's address, and the export still has the file's path.
+test("a link between documents matches by the page it leads to", async () => {
+  const linking = { file: "company-working.md", source: "company/working.md", section: "company", type: "page", text: "# Working\n\nSee [About](../company/about.md).\n" };
+  const linked = { ...about, source: "company/about.md", published: "https://neon1.tech/about/" };
+  const store = (to) => [{ name: "corpus-company-working.md", text: `# Working\n\nSee [About](${to}).\n` }, { name: "corpus-company-about.md", text: about.text }];
+  assert.deepEqual((await compare(store("https://neon1.tech/about/"), [linking, linked])).changed, []);
+  assert.deepEqual((await compare(store("https://neon1.tech/elsewhere/"), [linking, linked])).changed, ["corpus-company-working.md"]);
+});
+
 // A post is stored as its card, so the card is what the check compares.
 test("a blog post matches by its card", async () => {
   const post = { file: "blog-a-post.md", id: "blog-a-post", section: "blog", type: "post", created: "2026-12-18", text: "# A post\n\n**Summary**\n\n- One point.\n\nThe body.\n" };
