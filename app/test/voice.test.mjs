@@ -283,3 +283,22 @@ test("a reply names the owner only when the question asks who runs neon1", () =>
   for (const q of ["Who runs neon1?", "Is Pradeep the owner?", "¿Quién es el dueño?", "Do you do the work yourself?"])
     assert.equal(ownerName("Pradeep Tathineni owns neon1.", q), "Pradeep Tathineni owns neon1.", q);
 });
+
+test("what only a person has is never given to neon1", () => {
+  const cert = "Pradeep Tathineni holds AWS Certified Cloud Practitioner, renewed in November 2025.";
+  const said = "neon1's owner holds AWS Certified Cloud Practitioner, renewed in November 2025.";
+  assert.equal(ownerName(cert, "Do you have AWS certifications?"), said);
+  assert.equal(ownerName(cert, "Is Pradeep certified?"), cert);
+  assert.equal(ownerName(cert.replace("Tathineni", "Tathineni, neon1's owner,"), "Any AWS certs?"), said);
+  assert.equal(ownerName(`neon1's owner, ${cert.replace(" holds", ", holds")}`, "Any AWS certs?"), said);
+  // The model's own wording, whoever was asked about
+  for (const q of ["Do you have AWS certifications?", "Is the owner certified?"]) {
+    assert.equal(ownerName(said.replace("neon1's owner", "neon1"), q), said);
+    assert.equal(ownerName(said.replace("neon1's owner holds", "I hold"), q), said);
+  }
+  assert.equal(ownerName("Yes. Pradeep's certification is current. Pradeep can help with AWS.", "Any AWS certs?"), "Yes. neon1's owner's certification is current. neon1 can help with AWS.");
+  assert.equal(ownerName("Pradeep worked at a bank before neon1. Book a call with Pradeep.", "What experience do you have?"), "neon1's owner worked at a bank before neon1. Book a call with neon1.");
+  assert.equal(ownerName("Pradeep tiene la certificación AWS Certified Cloud Practitioner.", "¿Tienen certificaciones?"), "el propietario de neon1 tiene la certificación AWS Certified Cloud Practitioner.");
+  // Nothing personal, nothing changed
+  for (const t of ["neon1 has set up AWS alerts.", "neon1's owner holds AWS Certified Cloud Practitioner.", "The pages don't state that neon1 is certified."]) assert.equal(ownerName(t, "Are you certified?"), t);
+});
