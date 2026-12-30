@@ -21,7 +21,7 @@ neon1 monitors and records activity across its website and related services to p
 
 | Category | What it includes | Kept for |
 |---|---|---|
-| Visits | Pages viewed, clicks, scrolling, time on a page, load speed, errors, pointer movement, repeated or unanswered clicks, time away from the tab, idle time, that something was copied or pasted and how much was copied, which form fields were used, for how long, and whether they were filled in, and that a form was sent | 90 days |
+| Visits | Pages viewed, clicks, scrolling, time on a page, load speed, how quickly a page answers a press, how much it shifts while open, errors, pointer movement, repeated or unanswered clicks, time away from the tab, idle time, that something was copied or pasted and how much was copied, which form fields were used, for how long, and whether they were filled in, and that a form was sent | 90 days |
 | Activity (session recordings) | A replay of the pages as you use them, to find what's confusing, improve the site, and spot abuse | 30 days |
 | Device | Browser, operating system, language, time zone, screen and window size, the site or campaign that brought you, and similar details | 90 days |
 | Network and location | IP address, network, connection details including a technical signature of your browser's connection, and country, region, and city | 90 days |
@@ -37,7 +37,7 @@ neon1 monitors and records activity across its website and related services to p
 | Common paths, return visits, and unusual visits | Find what's confusing or broken |
 | Whether a connection is a hosting service, VPN, Tor, or automated | Tell people from bots |
 | Which organization a business network belongs to | Know who's interested |
-| Request logs, for signs of attack | Protect the site and its users |
+| Request logs, for signs of attack, and counted into totals that name no one, such as pages AI services read | Protect the site and its users, and see how it is read |
 | Daily totals that name no address or visitor | Follow trends |
 
 Daily totals are kept longer than the records above.

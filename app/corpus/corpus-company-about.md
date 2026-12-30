@@ -22,7 +22,7 @@ neon1 began with [work with a local school community](../company/history.md#wher
 
 ## Current work
 
-AI helps me research, polish, and review what I publish. I make the decisions and approve every release. [How neon1 uses AI](../policies/ai-use.md) has the detail.
+AI has a hand in every piece of what I make here. I direct it, make the decisions, and approve every release. [How neon1 uses AI](../policies/ai-use.md) has the detail, and [Autonomous engineering for the people](../blog/autonomous-engineering-for-the-people.md) has the opinion.
 
 When work calls for a contractor or specialist, I can help source and vet the best options. To start, [contact me](../engagement/contact.md).
 

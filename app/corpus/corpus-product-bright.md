@@ -12,18 +12,19 @@ neon1's place to learn and be tutored, for any age.
 
 | Area | What the learner gets |
 | --- | --- |
-| **Learning, free** | Every course, with guided lessons, a notebook for trying ideas, and self-checks, at your own pace. |
+| **Learning, free** | Every course, with guided lessons and self-checks, at your own pace. Every unit has a project to make. |
 | **Tutoring** | One-on-one or in a small group, such as a family or a team. Each session is planned, and ends with a short recap and one next step. Assignments come back with feedback. |
 | **For adults and teams** | Courses on staying safe, taken alone or run live for a team. The leader sees who joined and the totals, with no names beside answers. The first is Scams and phishing. |
+| **Notebook** | Notes, pages, drawing boards, and projects in one place, private until you show them. A portfolio gathers what you can do now, with the work behind it. |
 | **Practice that counts** | In Math, Electromagnetism, The invisible world, Robots, and Security, each skill has a level, from Not started to Mastered, that moves as you practice and pass quizzes and unit tests. |
 | **Messages and progress in one place** | You and your tutor see the same messages, sessions, assignments, and goals, and so does a parent of anyone under 18. |
 
 ## Families
 
 - **Under 13:** a child joins through a parent's own account, after the parent agrees to each use of their child's information. The parent can withdraw at any time.
-- **13 to 17:** teens can learn on their own. Tutoring starts once a parent is linked. The tutor and a linked parent see skill levels, and the notebook stays private.
+- **13 to 17:** teens can learn on their own. Tutoring starts once a parent is linked. The tutor and a linked parent see skill levels, practice time, and results, and the notebook stays private.
 - **Adults:** learn on your own, and accept an invitation to be tutored. You choose who else sees anything.
-- **Parents** see sessions, messages, and skill levels until the learner turns 18, can sit in on any session, and can get a weekly email of what moved.
+- **Parents** see sessions, messages, skill levels, and practice results until the learner turns 18, can sit in on any session, and can get a weekly email of what moved.
 
 [Privacy in bright](../policies/privacy-bright.md) has who sees what, how long it's kept, how AI is used, and every choice a parent, teen, or adult has.
 
@@ -33,4 +34,4 @@ Monday to Thursday 6pm to 9pm, Friday 6pm to 8pm, and weekends 8am to 8pm, Easte
 
 ## Next step
 
-Open [bright](https://neon1.tech/bright/) or read the [FAQs](../faq/bright-help.md). To ask about tutoring, [book a first call](../engagement/contact.md).
+Watch a [three-minute walkthrough](https://neon1.tech/bright/live) of a made-up family, open [bright](https://neon1.tech/bright/), or read the [FAQs](../faq/bright-help.md). To ask about tutoring, [book a first call](../engagement/contact.md).

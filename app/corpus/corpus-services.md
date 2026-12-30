@@ -24,6 +24,8 @@ neon1 is an independent engineering and technology consulting practice. It asses
 
 Pages: [custom software](../guides/use-case-custom-software.md), [workflow automation](../guides/use-case-workflows.md), [cloud, DevOps, and AI](../guides/use-case-cloud.md), [modernization](../guides/use-case-modernization.md), [networks, connected devices, and IoT](../guides/use-case-networks.md), [security readiness](../guides/use-case-security-readiness.md), [security awareness](../guides/use-case-security-readiness.md#security-awareness), and [general tech support](../guides/use-case-tech-support.md).
 
+neon1 also tutors, one-on-one or in a small group, with [bright](../products/bright.md).
+
 ## Ways to engage
 
 A quick fix, an assessment, advisory work, a scoped project, a project in parts, or ongoing care. [Ways to engage](ways-to-engage.md) says what each one is, when to choose it, and where to start from wherever you are. Each starts with a [first call](contact.md) and is [priced](pricing.md) in writing before it begins.

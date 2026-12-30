@@ -2,7 +2,7 @@
 
 
 env = "prod"
-# The ceiling shared with the deploy role; it does not allow the human check
+# The ceiling shared with the deploy role. Turn the human check on only once it allows neon1-verify-prod
 permissions_boundary = "neon1-boundary-chat"
 
 # Feature switches
@@ -19,5 +19,5 @@ per_day_unchecked = 10
 budget_usd        = 25
 concurrency       = 5
 
-# Production turns this on once its deploy role may set up log delivery
-access_log = false
+# Needs neon1-aws-core v0.18.0's github stack, which lets the deploy role set up log delivery
+access_log = true

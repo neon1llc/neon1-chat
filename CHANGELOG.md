@@ -1,10 +1,12 @@
 # Changelog
 
-neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.0 (see neon1's [versioning standard](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md)). Each release is tagged on the commit that shipped it, once it's live. Corpus refreshes that change no code ship under the current release.
+neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.0 (see neon1's [versioning standard](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md)). Each release is tagged on the commit that shipped it, once it's live. A corpus refresh is a patch version.
 
 ## Unreleased
 
 ### Changed
+- A push to `main` no longer deploys. Production takes two runs started by hand: one plans and prints an approval, and one applies exactly that plan. A push to `dev` deploys dev.
+- Neo can use neon1's own human check where `human_check` is set: a question carries an answered challenge, with a puzzle only when the sender looks automated. Needs neon1-verify's production stack and neon1-aws-core's ceiling first.
 - Neo prices larger work part by part, and no longer says phases.
 - Typical lengths match the Contact page: a few hours to about six weeks, with larger work split into parts.
 - Neo says bright is open, with a link.

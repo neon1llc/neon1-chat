@@ -1,24 +1,39 @@
-# .github/workflows/deploy.yml - Release main: every gate for one commit passes first, then a single locked job applies the stack and checks the live endpoint. Off until AWS_TERRAFORM_ROLE_ARN is set.
+# .github/workflows/deploy.yml - Deploys Neo: a push to dev goes to dev.neon1.tech, and a run started by hand on main goes to neon1.tech.
+# Production is two runs. The first checks, builds, and plans, changes nothing, and prints an approval. The second takes that approval and
+# applies that plan with those files, or stops, asks the live endpoint what it serves, and tags the version. A push to main deploys nothing.
+# Start a production run only on the owner's "deploy".
+# The job that installs and builds has no AWS right, and the job that has one installs nothing.
 
 name: deploy
+run-name: ${{ github.ref_name == 'main' && (inputs.approve != '' && 'prod, apply' || 'prod, plan') || github.ref_name }}
 
-# Pushes to main that change shipped app files, locked dependencies, the
-# packaging and verification scripts, or the infrastructure, or a manual run
 on:
   push:
-    branches: [main]
-    paths: ["app/src/**", "app/corpus/**", "infra/**", "package.json", "package-lock.json", "scripts/package.mjs", "scripts/verify-release.mjs"]
+    branches: [dev]
+    paths: ["app/src/**", "app/corpus/**", "infra/**", "package.json", "package-lock.json", "scripts/**", ".github/workflows/deploy.yml"]
   workflow_dispatch:
+    inputs:
+      approve:
+        description: "Production only. Empty plans. To apply, paste the approval that run printed"
+        type: string
+        default: ""
+      rollback:
+        description: "Going back on purpose. On main, the release tag whose files were restored. On dev, yes"
+        type: string
+        default: ""
 
-# Read-only by default; the release job adds the OIDC token it needs
 permissions:
   contents: read
 
-jobs:
-  # ---- Gates: nothing here touches AWS, so any of them can fail with production unchanged ----
+# One deploy per environment at a time; a started one is never cancelled halfway, and the newest waiting one goes next
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
 
+jobs:
   # Full history, so a secret in any commit stops the release. The image is pinned by digest
   secrets:
+    if: github.ref == 'refs/heads/main' && inputs.approve == ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,41 +44,51 @@ jobs:
 
       - run: docker run --rm -v "$PWD:/src" -w /src ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git --redact --no-banner .
 
-  # Tests, Terraform checks, and the production build for this commit. The build is uploaded, and
-  # the release job ships that artifact, not a rebuild
-  gate:
-    runs-on: ubuntu-latest
+  # The release folder Terraform zips (app/src, the listed corpus, the pinned SDK, and release.json), after the tests and the Terraform
+  # checks. No AWS here. On dev the checks run beside this, in ci.yml
+  build:
+    if: inputs.approve == '' || github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
-    permissions:
-      contents: read
     steps:
+      - if: inputs.approve != '' || (github.ref != 'refs/heads/dev' && github.ref != 'refs/heads/main')
+        run: echo "::error::Start this on dev, or on main. An approval is only for main"; exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
+      - name: Check the version
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED: ${{ inputs.rollback }}
+        run: .github/release.sh version "$RESTORED"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
+      - if: github.ref == 'refs/heads/main'
+        run: npm test
 
       # The same Terraform checks as CI, with no AWS access
-      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+      - if: github.ref == 'refs/heads/main'
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: 1.16.0
           terraform_wrapper: false
-      - run: scripts/check-infra.sh
+      - if: github.ref == 'refs/heads/main'
+        run: scripts/check-infra.sh
 
       # A CycloneDX inventory of what ships (production dependencies only), kept with the run
-      - run: npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - if: github.ref == 'refs/heads/main'
+        run: npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom-${{ github.sha }}
           path: sbom.cdx.json
           retention-days: 90
 
-      # The release folder Terraform zips: source, listed corpus, pinned SDK, and release.json
       - run: node scripts/package.mjs
 
       # The checksum of every file that ships, for the sign job, kept with the run longer than the files themselves
@@ -76,21 +101,20 @@ jobs:
           path: release-files.sha256
           retention-days: 90
 
-      # The folder is hidden (infra/.build), so it has to be included explicitly. Its release.json
-      # names the commit and lockfile digest the release job checks before applying
+      # One archive keeps file names and modes as built, so both runs hash the same files
+      - run: tar -cf "$RUNNER_TEMP/built.tar" infra/.build/app
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: release-${{ github.sha }}
-          path: infra/.build/app
-          include-hidden-files: true
-          if-no-files-found: error
+          name: built
+          path: ${{ runner.temp }}/built.tar
           retention-days: 14
+          if-no-files-found: error
 
   # A signed record of which commit and workflow built these files, in GitHub's public attestation log. Only this job can
   # sign, and it runs no code from the repository or its packages. Nothing waits on it: an outage there leaves the files
   # unsigned, nothing more
   sign:
-    needs: gate
+    needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -108,132 +132,114 @@ jobs:
       - if: failure()
         run: echo "::warning::The build record was not signed. The release goes on without it"
 
-  # ---- Release: one job, so one lock covers the apply and everything that ships with it ----
-
-  # Runs only after every gate passed on this same commit. The release group is shared by every
-  # run, and a running release is never cancelled, so two releases cannot interleave. (GitHub keeps
-  # one waiting run per group; a newer push replaces it, which is fine because the newest main
-  # commit contains the older one.)
-  release:
-    needs: [secrets, gate]
-    # Explicit switch: with no Terraform role configured the gates still run and nothing is applied
-    if: vars.AWS_TERRAFORM_ROLE_ARN != ''
-    runs-on: ubuntu-latest
+  # Plans or applies, with AWS rights and none of the packages the build installed
+  ship:
+    needs: [secrets, build]
+    if: ${{ !cancelled() && ((needs.build.result == 'success' && contains('success skipped', needs.secrets.result)) || (needs.build.result == 'skipped' && inputs.approve != '' && github.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
-      # write only to push the release tag once the release is verified live
-      contents: write
+      contents: read
+      actions: read
       id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: approved
+        if: inputs.approve != ''
+        env:
+          APPROVE: ${{ inputs.approve }}
+          GH_TOKEN: ${{ github.token }}
+        run: .github/release.sh approved "$APPROVE"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: built
+          path: ${{ runner.temp }}/built
+          run-id: ${{ steps.approved.outputs.run || github.run_id }}
+          github-token: ${{ github.token }}
+      # The archive comes from the job that ran other people's packages, so only these folders are taken from it, never a script or a link
+      - name: Put the built files in place
+        env:
+          BUILT: infra/.build/app
+        run: |
+          stop() { echo "::error::$1"; exit 1; }
+          files="$RUNNER_TEMP/files"
+          mkdir "$files"
+          tar -xf "$RUNNER_TEMP/built/built.tar" -C "$files"
+          find "$files" ! -type f ! -type d -delete
+          [ -z "$(find "$files" -type f -links +1)" ] || stop "The build holds linked files"
+          for path in $BUILT; do
+            [ -d "$files/$path" ] || stop "The build has no $path"
+            rm -rf "$path"
+            mkdir -p "$(dirname "$path")"
+            mv "$files/$path" "$path"
+          done
+          [ -z "$(find "$files" -type f)" ] || stop "The build holds files it shouldn't"
+          [ -z "$(git status --porcelain --untracked-files=all)" ] || stop "The build changed the checkout"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.16.0
+          terraform_wrapper: false
+      # Short-lived credentials through GitHub OIDC. The production role trusts only main and the dev role only dev (neon1-aws-core github/)
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ github.ref == 'refs/heads/main' && (secrets.AWS_TERRAFORM_ROLE_ARN || vars.AWS_TERRAFORM_ROLE_ARN) || secrets.AWS_DEV_DEPLOY_ROLE_ARN }}
+          mask-aws-account-id: true
+          aws-region: us-east-1
+      - name: Deploy dev
+        if: github.ref == 'refs/heads/dev'
+        env:
+          PREBUILT: "1"
+          ROLLBACK: ${{ inputs.rollback }}
+        run: scripts/deploy-dev.sh ${ROLLBACK:+--rollback} --yes
+      - name: Plan or apply production
+        id: prod
+        if: github.ref == 'refs/heads/main'
+        env:
+          PREBUILT: "1"
+          CODE: ${{ steps.approved.outputs.code }}
+        run: |
+          if [ -n "$CODE" ]; then scripts/deploy-prod.sh --approve "$CODE"; else scripts/deploy-prod.sh --plan-only; fi
+      - name: Offer the approval
+        if: steps.prod.outputs.code != ''
+        env:
+          CODE: ${{ steps.prod.outputs.code }}
+          CHANGES: ${{ steps.prod.outputs.changes }}
+        run: .github/release.sh offer "$CODE" "$CHANGES"
+      # release-control.yml reads it, for a release the owner confirmed in the admin portal
+      - if: steps.prod.outputs.code != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: approval
+          path: ${{ runner.temp }}/approval.txt
+          retention-days: 14
 
-    concurrency:
-      group: release-prod
-      cancel-in-progress: false
-
+  # Only what is live gets a tag. This job holds no AWS right
+  publish:
+    needs: ship
+    if: ${{ !cancelled() && needs.ship.result == 'success' && inputs.approve != '' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      # Starts dev's own deploy after main is merged into it
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      # A release that waited in the queue must not roll production back behind a newer commit:
-      # if main has moved on, this one stops, and the newer run ships everything it contains
-      - name: Stop if main has moved on
-        if: github.event_name == 'push'
-        run: |
-          head=$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)
-          [ -n "$head" ] || { echo "::error::could not read the head of main"; exit 1; }
-          if [ "$head" != "$GITHUB_SHA" ]; then
-            echo "::notice::main is now ${head::7}; this release (${GITHUB_SHA::7}) is superseded"
-            echo "superseded=yes" >> "$GITHUB_ENV"
-          fi
-
-      - if: env.superseded != 'yes'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-${{ github.sha }}
-          path: infra/.build/app
-
-      # Record and check the identity of what is about to ship: the artifact was built from this
-      # commit and this lockfile, not another run's
-      - name: Check the artifact
-        if: env.superseded != 'yes'
-        run: |
-          lock="sha256:$(sha256sum package-lock.json | cut -d' ' -f1)"
-          node -e '
-            const r = JSON.parse(require("fs").readFileSync("infra/.build/app/release.json", "utf8"));
-            const [sha, lock] = process.argv.slice(1);
-            if (r.commit !== sha || r.lock !== lock) {
-              console.error("::error::artifact is for " + r.commit + " / " + r.lock + ", expected " + sha + " / " + lock);
-              process.exit(1);
-            }
-          ' "$GITHUB_SHA" "$lock"
-          echo "release ${GITHUB_SHA::7}, lockfile $lock" >> "$GITHUB_STEP_SUMMARY"
-
-      - if: env.superseded != 'yes'
-        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
-        with:
-          terraform_version: 1.16.0
-          terraform_wrapper: false
-
-      - if: env.superseded != 'yes'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-
-      # Short-lived credentials through GitHub OIDC; the role trusts only this repo's main branch
-      - if: env.superseded != 'yes'
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
-        with:
-          role-to-assume: ${{ vars.AWS_TERRAFORM_ROLE_ARN }}
-          aws-region: us-east-1
-
-      # Apply exactly the plan that was printed, against the downloaded build
-      # The account comes from the role this repository is configured with, never from the credentials in hand
-      - name: Plan
-        if: env.superseded != 'yes'
-        env:
-          ROLE_ARN: ${{ vars.AWS_TERRAFORM_ROLE_ARN }}
-        run: |
-          TF_VAR_expected_account_id=$(cut -d: -f5 <<<"$ROLE_ARN"); export TF_VAR_expected_account_id
-          terraform -chdir=infra/envs/prod init -input=false
-          terraform -chdir=infra/envs/prod plan -input=false -no-color -out=tfplan
-      - name: Apply
-        if: env.superseded != 'yes'
-        run: terraform -chdir=infra/envs/prod apply -input=false -no-color tfplan
-
-      # The live assistant answers its health check through neon1.tech with this commit, corpus,
-      # and lockfile; anything else (an old version still serving, say) fails the job
-      - name: Verify
-        if: env.superseded != 'yes'
-        run: node scripts/verify-release.mjs https://neon1.tech/chat/api/health
-
-      # Every released version gets an annotated tag on the commit that shipped it, once it's live.
-      # The version is the changelog's top entry; a push that doesn't add one ships under the last tag
-      - name: Tag the release
-        if: env.superseded != 'yes'
+      - name: Tag the release and publish its notes
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(sed -n 's/^## v\([0-9][0-9.]*[0-9a-z.-]*\).*/\1/p' CHANGELOG.md | head -1)
-          [ -n "$version" ] || { echo "::error::CHANGELOG.md names no version"; exit 1; }
-          if git ls-remote --exit-code --tags "https://github.com/${GITHUB_REPOSITORY}.git" "refs/tags/v$version" >/dev/null; then
-            echo "v$version is already tagged"
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git tag -a "v$version" -m "v$version" "$GITHUB_SHA"
-            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "v$version"
-            echo "tagged v$version" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      # The release's notes on GitHub are its changelog entry, so the Releases page reads newest first.
-      # A failure here only warns: the release is already live and tagged
-      - name: Publish the release notes
-        if: env.superseded != 'yes'
+        run: .github/release.sh publish
+      # Production is live by now, so a conflict with dev is reported and nothing else
+      - name: Merge main into dev
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(sed -n 's/^## v\([0-9][0-9.]*[0-9a-z.-]*\).*/\1/p' CHANGELOG.md | head -1)
-          if gh release view "v$version" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "v$version already has release notes"; exit 0; fi
-          awk -v v="v$version" '$0 ~ "^## "v"( |$)" {f=1; if ($4) print "Released "$4"."; next} /^## / {f=0} f' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-          gh release create "v$version" -R "$GITHUB_REPOSITORY" --verify-tag --title "v$version" --notes-file "$RUNNER_TEMP/notes.md" \
-            || echo "::warning::v$version has no release notes yet"
+        run: .github/release.sh sync deploy
