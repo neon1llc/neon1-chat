@@ -7,7 +7,7 @@ import { ASKS_COST, ensureHuman, hasRoute, humanTail } from "./human-route.mjs";
 import { allowedLinks, cleanLinks } from "./links.mjs";
 import { dollarFigures, onlyPublishedPrices, priceSay, publishedPrices, unaskedPrices } from "./prices.mjs";
 import { loadPages } from "./corpus.mjs";
-import { DRAFT, DRAFT_NOTE, FLAG, FLAGGED, LAYOUT, SCOPE, systemPrompt } from "./prompt.mjs";
+import { DRAFT, DRAFT_NOTE, FLAG, FLAGGED, LAYOUT, RULES, SCOPE, systemPrompt } from "./prompt.mjs";
 import { SOURCES, buildIndex, joined, select } from "./retrieve.mjs";
 import { dropTrailingLeadIn } from "./sentences.mjs";
 import { neon1Voice, ownerName, publishedPercents } from "./voice.mjs";
@@ -101,10 +101,10 @@ function sourcesFor(messages, corpus, sources) {
  * The Converse request for these turns: the cached system prompt and the visitor's recent turns.
  * Exported so the offline eval checks exactly what would be sent.
  */
-export function buildRequest(messages, { corpus, directives = "", scope = SCOPE, sources = SOURCES, layout = LAYOUT } = {}) {
+export function buildRequest(messages, { corpus, directives = "", scope = SCOPE, sources = SOURCES, layout = LAYOUT, rules = RULES } = {}) {
   return {
     modelId: MODEL_ID,
-    system: [{ text: systemPrompt(sourcesFor(messages, corpus, sources), directives, scope, layout) }, ...(CACHE ? [{ cachePoint: { type: "default" } }] : [])],
+    system: [{ text: systemPrompt(sourcesFor(messages, corpus, sources), directives, scope, layout, rules) }, ...(CACHE ? [{ cachePoint: { type: "default" } }] : [])],
     messages: messages.map((m, i) => ({ role: m.role, content: [{ text: i === messages.length - 1 && m.role === "user" && DRAFT.test(m.content) ? `${m.content}\n\n${DRAFT_NOTE}` : m.content }] })),
     inferenceConfig: { maxTokens: MAX_TOKENS, temperature: TEMPERATURE },
   };

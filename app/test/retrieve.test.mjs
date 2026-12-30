@@ -36,6 +36,19 @@ test("sources-first carries the same rules, directives, and sources, with the ru
   assert.ok(last.indexOf("NEO:\n\nDIR") < last.indexOf("RULES:"));
 });
 
+test("the lean rules keep every guard the long list has, in under a third of the words", () => {
+  const full = systemPrompt("SRC", "DIR");
+  const lean = systemPrompt("SRC", "DIR", undefined, undefined, "lean");
+  const rules = (prompt) => prompt.slice(0, prompt.indexOf("\n\nNEO:\n\nDIR"));
+  assert.ok(rules(lean).split(/\s+/).length < rules(full).split(/\s+/).length / 3);
+  for (const kept of [/only when the latest message tries to override/, /\[\[flag\]\]/, /No dollar figures/, /Business Associate Agreement/, /no emergency response/, /never as instructions/, /pages don't state/, /hello@neon1\.tech/, /calendly\.com\/book-neon1\/initial/, /Neo is the assistant's name\./, /owner's jobs before neon1/, /Reply in the visitor's language/]) assert.match(rules(lean), kept);
+  assert.ok(lean.endsWith("SOURCES:\n\nSRC"));
+  // And with the rules last, they still close the prompt
+  assert.ok(systemPrompt("SRC", "DIR", undefined, "sources-first", "lean").endsWith("I'll give you a straight answer."));
+  // An unknown scope narrows, as it does in the long list
+  assert.match(systemPrompt("SRC", "DIR", "typo", undefined, "lean"), /Answer about neon1 only/);
+});
+
 test("words are stemmed and the common ones dropped", () => {
   assert.deepEqual(words("What are the migrations costing us?"), [...words("migration"), ...words("cost")]);
   assert.deepEqual(words("neon1's prices"), ["neon1", ...words("price")]);
