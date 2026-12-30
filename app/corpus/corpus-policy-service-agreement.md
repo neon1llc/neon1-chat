@@ -189,7 +189,7 @@ Each proposal lists its own responsibilities. On every project:
 
 | You will | neon1 will |
 |---|---|
-| Name one person who can make decisions, and answer questions within two business days | Say when it is working and what it will do, and answer questions in its working hours (Monday to Thursday 6pm to 9pm, Friday 6pm to 8pm, and weekends 8am to 8pm, Eastern time), usually within a day |
+| Name one person who can make decisions, and answer questions within two business days | Say when neon1 is working and what it will do, and answer questions in its working hours (Monday to Thursday 6pm to 9pm, Friday 6pm to 8pm, and weekends 8am to 8pm, Eastern time), usually within a day |
 | Give the access the work needs, in your own accounts | Use only that access, keep it confidential, and remove it at handover |
 | Make time for testing and training | Test against the agreed checks, show you the result, and train your team |
 | Buy outside accounts and subscriptions in your name, unless a proposal says neon1 buys them for you | Keep every account, login, and record in your name |

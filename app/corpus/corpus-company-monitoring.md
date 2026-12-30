@@ -6,7 +6,7 @@ What neon1 monitors and records on its website, what it never records, and how t
 
 - neon1.tech monitors and records visits to its public pages, with its own code. You can turn it off in your privacy choices, linked from the foot of a page.
 
-neon1 monitors and records activity across its website and related services to protect users, maintain the security and integrity of our systems, and improve your experience. This page explains it. The [Privacy Policy](https://neon1.tech/knowledge/policies/privacy/) is the full statement.
+neon1 monitors and records activity across its website and related services to protect users, maintain the security and integrity of its systems, and improve your experience. This page explains it. The [Privacy Policy](https://neon1.tech/knowledge/policies/privacy/) is the full statement.
 
 ## Where it happens
 

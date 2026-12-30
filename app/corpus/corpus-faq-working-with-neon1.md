@@ -9,7 +9,7 @@ What people ask before they start.
 
 ## Can I start without a call?
 
-Yes. [Start a 1NEON account](https://neon1.tech/1NEON/?signup=1), outline up to three projects, and ask for an assessment. neon1 replies by email. [How 1NEON accounts work](https://neon1.tech/knowledge/guides/free-accounts/).
+Yes. [Start a 1NEON account](https://neon1.tech/1NEON/?signup=1), outline up to three projects, and ask for a first read. neon1 replies by email. [How 1NEON accounts work](https://neon1.tech/knowledge/guides/free-accounts/).
 
 Rather talk? [Book a call](https://calendly.com/book-neon1/initial).
 
@@ -50,6 +50,10 @@ Yes, in every piece of the work: research, design, writing, code, and tests. A p
 ## What if a project needs a specialist?
 
 neon1 helps source and vet the right one, such as a licensed installer, an independent auditor, or a penetration tester, and their role goes into the proposal. neon1 also works with your lawyer, accountant, or auditor on the technical side.
+
+## What if neon1 becomes unavailable partway through?
+
+You keep working, because you hold what matters: accounts are in your name, outside vendors bill you, and the work and its records are yours as they stand. If a project ends early, neon1 returns your access and credentials, hands over what is done with its records, and refunds any unearned balance. The [service agreement](../engagement/service-agreement.md) has the terms.
 
 ## Do you earn anything from what you recommend?
 

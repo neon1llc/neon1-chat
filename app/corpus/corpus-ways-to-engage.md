@@ -81,4 +81,4 @@ Choose it when:
 
 A [quick fix](pricing.md#quick-fixes) gets one quote. Assessments, advisory work, and scoped projects each get an estimate, a project in parts is priced part by part, and ongoing care is monthly. [Pricing](pricing.md) has the detail.
 
-An assessment asked for from a [1NEON account](../guides/free-accounts.md) is free and lighter: a written read of your outline, with a likely approach and the first questions to settle.
+A first read, asked for from a [1NEON account](../guides/free-accounts.md), is free: a short written reply to your outline, with a likely approach and the first questions to settle. The assessment above is paid and goes deeper.

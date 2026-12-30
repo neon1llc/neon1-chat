@@ -2,10 +2,10 @@
 
 *Blog post, November 15, 2026. Only its summary is here; the full post is at https://neon1.tech/blog/why-neon1/*
 
-What neon1 is for, and what working with it is like.
+For the problems that sit between two systems, where nobody is looking.
 
 **Summary**
 
-- The hard part is usually where systems meet. neon1 exists to work there.
-- Every project runs through four phases, and you choose from a few options.
-- You can now open a free 1NEON account and write down what you need, whenever you have the time. [Start one](https://neon1.tech/blog/why-neon1/#starting-is-now-free).
+- Technology trouble often sits between systems that each work fine alone.
+- You can find most of it yourself by following one order, one patient, or one file from start to finish.
+- [Find your own gap](https://neon1.tech/blog/why-neon1/#find-your-own-gap) with a pencil in half an hour.

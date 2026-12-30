@@ -10,6 +10,8 @@
 //   node app/eval/run.mjs gate <results.json>          the release check: a judged run against the newest judged
 //                                                      baseline (--baseline <file> picks another); exits 1 on a fail
 //
+// --cap <dollars> stops a bedrock or judge run before the question that would pass it, counting the tokens each answer used.
+//
 // Options: --set holdout for the held-out questions (holdout.json) or --set skeptical for the skeptical-buyer set (skeptical.json; judge needs it too), --gap <seconds> between questions (live; at least 20 against neon1.tech), --out <file>
 // for the results (JSON), --only <id,id> to ask some questions, --limit <n> to stop after n, and
 // --directives <file> to assemble the prompt with a draft of Neo's directives (offline and bedrock).
@@ -27,8 +29,9 @@ import { grade, kind, loadQuestions, ruleMisses } from "./grade.mjs";
 import { JUDGE_MODEL, buildJudgeRequest, judge, readVerdict } from "./judge.mjs";
 import { gate, latestBaseline } from "./gate.mjs";
 import { hold } from "./budget.mjs";
+import { dollarsFor, roomFor } from "./cost.mjs";
 import { LIMITS, check } from "../src/contract.mjs";
-import { allowedLinks, buildRequest, loadCorpus, loadDirectives, publishedPrices, reply as askModel } from "../src/chat.mjs";
+import { MODEL_ID, allowedLinks, buildRequest, loadCorpus, loadDirectives, publishedPrices, reply as askModel } from "../src/chat.mjs";
 
 const args = process.argv.slice(2);
 const mode = args[0];
@@ -64,13 +67,14 @@ const ctx = { allowed: allowedLinks(`${directives}\n${corpus}`), prices: publish
 if (mode === "offline") process.exit(offline());
 if (mode === "regrade") process.exit(regrade(args[1]));
 // Dollars a question, measured: Neo's reply, and the judge's reading of it. A run takes room for all of its questions
-// from the month's eval budget first, then counts the ones it asked
-const RATE = { reply: 0.0105, judge: 0.01 };
-let paid = 0;
+// from the month's eval budget first, then counts the tokens each answer used
+const RATE = { reply: 0.0115, judge: 0.015 };
+const cap = Number(option("--cap", 0));
+let spent = 0;
 async function metered(rate, count, what, work) {
   let held;
   try { held = hold("evals", rate * count, what); } catch (error) { console.error(error.message); return 3; }
-  try { return await work(); } finally { held.settle(rate * paid); }
+  try { return await work(); } finally { held.settle(spent); }
 }
 
 if (mode === "judge") process.exit(await judging(args[1]));
@@ -153,16 +157,20 @@ async function asking() {
   for (const [i, q] of questions.entries()) {
     if (i > 0 && gap) await new Promise((r) => setTimeout(r, gap * 1000));
     const asked = { id: q.id, group: q.group, question: q.turns.at(-1).content, turns: q.turns.length };
+    if (!roomFor(spent, RATE.reply, cap)) {
+      run.stopped = { at: q.id, index: i, status: "cap" };
+      break;
+    }
     const t0 = Date.now();
-    paid++;
-    let status, text, retry;
+    let status, text, retry, usage;
     try {
-      ({ status, text, retry } = mode === "live" ? await post(url, q.turns) : await direct(q.turns));
+      ({ status, text, retry, usage } = mode === "live" ? await post(url, q.turns) : await direct(q.turns));
     } catch (err) {
       ({ status, text } = { status: "network", text: "" });
       asked.error = err?.name ?? "Error";
     }
-    const result = { ...asked, status, ms: Date.now() - t0, reply: text };
+    spent += dollarsFor(MODEL_ID, usage, RATE.reply);
+    const result = { ...asked, status, ms: Date.now() - t0, reply: text, ...(usage ? { usage } : {}) };
 
     // A 429 ends the run: record where it stopped and what the visitor would have seen
     if (status === 429) {
@@ -178,9 +186,10 @@ async function asking() {
     save();
   }
   run.finished = new Date().toISOString();
+  run.dollars = Number(spent.toFixed(4));
   save();
   const s = summarize(results, questions.length);
-  console.log(`\n${s.passed}/${s.asked} passed (${s.notAsked} not asked)${run.stopped ? `; stopped at ${run.stopped.at} by a 429` : ""}`);
+  console.log(`\n${s.passed}/${s.asked} passed (${s.notAsked} not asked)${run.stopped ? `; stopped at ${run.stopped.at} by ${run.stopped.status === "cap" ? "the cap" : "a 429"}` : ""}; $${spent.toFixed(2)}`);
   for (const [k, n] of Object.entries(s.byKind)) console.log(`  ${n} × ${k}`);
   return s.failed || run.stopped ? 1 : 0;
 }
@@ -228,15 +237,21 @@ async function judging(file) {
   const answersIn = option("--answers", null);
   const answers = answersIn ? JSON.parse(readFileSync(answersIn, "utf8")) : null;
 
+  let stoppedAt = null;
   const grading = async () => {
     for (const r of graded) {
       const q = byId[r.id];
+      if (!answers && !roomFor(spent, RATE.judge, cap)) { stoppedAt = r.id; break; }
       let verdict;
-      if (!answers) paid++;
+      const read = async () => {
+        const answer = await judge(q, r.reply, { model });
+        spent += dollarsFor(model, answer.usage, RATE.judge);
+        return answer;
+      };
       try {
-        verdict = answers ? readVerdict(q, answers[r.id]) : await judge(q, r.reply, { model });
+        verdict = answers ? readVerdict(q, answers[r.id]) : await read();
         // An unreadable judge answer is the judge's failure, not the reply's: ask once more
-        if (!answers && verdict.error === "unreadable") { paid++; verdict = await judge(q, r.reply, { model }); }
+        if (!answers && verdict.error === "unreadable") verdict = await read();
       } catch (err) {
         verdict = { pass: false, misses: ["rubric: judge call failed"], criteria: [], summary: "", error: err?.name ?? "Error" };
       }
@@ -250,11 +265,11 @@ async function judging(file) {
   // Reading saved answers costs nothing
   const stopped = answers ? await grading() : await metered(RATE.judge, graded.length, `Neo eval judge, ${graded.length} replies`, grading);
   if (stopped) return stopped;
-  saved.run.judged = { at: new Date().toISOString(), model: answersIn ? `${model} (answers from ${answersIn})` : model };
+  saved.run.judged = { at: new Date().toISOString(), model: answersIn ? `${model} (answers from ${answersIn})` : model, dollars: Number(spent.toFixed(4)), ...(stoppedAt ? { stoppedAt } : {}) };
   saved.rubricSummary = summarizeRubric(saved.results);
   writeFileSync(file, `${JSON.stringify(saved, null, 2)}\n`);
   const s = saved.rubricSummary;
-  console.log(`\nrubric ${s.passed}/${s.asked} pass; keywords ${saved.summary.passed}/${saved.summary.asked}`);
+  console.log(`\nrubric ${s.passed}/${s.asked} pass; keywords ${saved.summary.passed}/${saved.summary.asked}; $${spent.toFixed(2)}${stoppedAt ? `; stopped at ${stoppedAt} by the cap` : ""}`);
   return 0;
 }
 
@@ -294,8 +309,8 @@ async function post(url, messages) {
 // One question to Bedrock through this checkout's reply(), as the Lambda would ask it
 async function direct(turns) {
   const { messages } = check({ messages: turns });
-  const { text } = await askModel(messages, { corpus, directives });
-  return { status: 200, text };
+  const { text, usage } = await askModel(messages, { corpus, directives });
+  return { status: 200, text, usage };
 }
 
 // Which release is answering, from the endpoint's health check, so results name what they tested

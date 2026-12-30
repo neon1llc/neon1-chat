@@ -35,19 +35,19 @@ Open your profile and find **Your devices**. Sign out one or all. A new browser 
 1NEON signs you out after 14 days without use, or after 4 hours if **remember me** is off. A page left open doesn't count as use. Either way, a sign-in lasts 30 days at most.
 
 ### What do I do first in a new account?
-Outline up to three projects, then ask for an assessment under **Next step** on Home. **Get to know 1NEON** links to a sample project, a walkthrough, the demo, and these FAQs. [Watch it](https://neon1.tech/1NEON/live?play=free).
+Outline up to three projects, then ask for a first read under **Next step** on Home. **Get to know 1NEON** links to a sample project, a walkthrough, the demo, and these FAQs. [Watch it](https://neon1.tech/1NEON/live?play=free).
 
 ### What is an outline?
 What you write about a project before neon1 assesses it, in six parts: what it is, how it works today, what done looks like, who and what it touches, a measure, and timing and limits. Every part is optional. **Next step** on Home and the project's **Overview** show what's written, with a tip for each missing part. [What to write](https://neon1.tech/knowledge/guides/free-accounts/#what-to-write) has examples.
 
 ### What is Ready for Execute?
-The meter on a project's **Overview**, before the work starts. It fills as you write the six optional outline sections, ask for an assessment, compare options, and approve one. The outline then carries into the work. [Watch it](https://neon1.tech/1NEON/live?play=free).
+The meter on a project's **Overview**, before the work starts. It fills as you write the six optional outline sections, ask for a first read, compare options, and approve one. The outline then carries into the work. [Watch it](https://neon1.tech/1NEON/live?play=free).
 
-### How do I ask for an assessment?
-Under **Next step** on Home, write the note (required, a sentence or two), choose one to three projects, and choose **Request assessment**, then **Submit request**. neon1 gets it 30 minutes after your last change, so you can **Edit** or **Withdraw** it until then. An edit after that goes out as an update. neon1 replies by email.
+### How do I ask for a first read?
+Under **Next step** on Home, write the note (required, a sentence or two), choose one to three projects, and choose **Request a first read**, then **Submit request**. neon1 gets it 30 minutes after your last change, so you can **Edit** or **Withdraw** it until then. An edit after that goes out as an update. neon1 replies by email.
 
 ### Do I need a call first?
-No. The assessment and the call are separate ways in. **Next step** has **Book a 30-minute call**, or **ask for an email** (once a week).
+No. The first read and the call are separate ways in. **Next step** has **Book a 30-minute call**, or **ask for an email** (once a week).
 
 ### Will I get emails about my outline?
 In a new account, yes: while an outline is unfinished and nothing is waiting on neon1, tips arrive about 3 and 7 days after your last change, then no more. Turn them off under **Outline tips** in your profile's **Notifications**. Clients don't get them unless they turn them on.
@@ -69,7 +69,7 @@ Open an item. Labels group work, and one can sit under another. Relations say wh
 ### What happens to a request?
 neon1, or your decision maker (your admins when none is named), accepts it, snoozes it to a day, marks it a duplicate, or declines it with a reason. You see the answer on the request.
 ### What can search find?
-Projects, work items such as tasks and risks by title or details, people, and files in your organization, and any page of 1NEON. Choose search in the top bar, or press **Ctrl K** or **⌘K**, and type two letters or more.
+Projects, work items such as tasks and risks by title or details, people, and files in your organization, and any page of 1NEON. Choose search in the top bar, or press **Ctrl K** or **⌘K**, and type two letters or more. On an open item or project, it also lists what you can do there, such as set the status or due date.
 
 ### Where is a status report?
 On a project's **Overview**, under Status. It's one page you can print or download as Word: where the project stands, what was done, what's past due, what's next, and what's needed from you.
@@ -137,7 +137,7 @@ Comment on an option, or mark up the Word download and upload it to **Files**. W
 You do, in your organization's name, unless you agree neon1 does. Expected purchases appear under **Purchases** in Execute once you approve. Mark each bought and **Attach the receipt**. neon1 buys only with initials from the decision maker, or someone whose limit covers it, and is paid back at cost, with the receipt. [Watch it](https://neon1.tech/1NEON/live?play=build).
 
 ### What if we need something new after approving?
-Add it as a request. If it changes the agreed scope, it waits for the next revision with its own price, so no work or cost is added without a written change. A next phase can add to what you approved: each phase keeps its own price, deposit, and signature.
+Add it as a request. If it changes the agreed scope, it waits for the next revision with its own price, so no work or cost is added without a written change. A new piece of work can add to what you approved: each keeps its own price, deposit, and signature.
 
 ### What if a change is edited after I approve it?
 If its time or cost moves, your approval ends and neon1 asks you again. You're told what you had approved, and that approval stays on record. Rewording it keeps your approval, with the words you approved shown.

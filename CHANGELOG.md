@@ -12,7 +12,8 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - Neo prices larger work part by part, and no longer says phases.
 - Typical lengths match the Contact page: a few hours to about six weeks, with larger work split into parts.
 - Neo says bright is open, with a link.
-- Neo says a certification, a degree, or a past job is the owner's, not neon1's. The question set matches: bright is open, and one piece of work runs a few hours to about six weeks.
+- Neo says a certification, a degree, or a past job is the owner's, not neon1's. The question set matches: bright is open, and one piece of work runs a few hours to about six weeks. Four new questions cover certifications, training, and past jobs, a run can carry its own dollar cap, and its results say what it cost.
+- Neo reads the public pages as they stand for the next release.
 - Neo says visits are recorded by default, and how to turn that off.
 - Terraform: the assistant is one module in `infra/modules/chat`, called by `infra/envs/dev` and `infra/envs/prod`. Each has its own state and values file. Production is no longer the default of a shared folder, and no deployed resource changes.
 - Terraform checks run from `scripts/check-infra.sh`, now with tflint.

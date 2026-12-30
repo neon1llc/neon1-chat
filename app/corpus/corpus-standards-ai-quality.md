@@ -20,13 +20,13 @@ neon1 uses the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-r
 
 ### One page on intended use
 
-Before choosing a model we write down the user, task, approved data, output, allowed actions, forbidden decisions, reviewer, and fallback, and whether the output is a draft, a search aid, a recommendation, or an action, since each needs different checks.
+Before choosing a model, neon1 writes down the user, task, approved data, output, allowed actions, forbidden decisions, reviewer, and fallback, and whether the output is a draft, a search aid, a recommendation, or an action, since each needs different checks.
 
-A document-search assistant can find an invoice or policy passage without being fit for accounting or legal conclusions, and the interface says so. We also set a spending limit, a response time, and acceptable review effort.
+A document-search assistant can find an invoice or policy passage without being fit for accounting or legal conclusions, and the interface says so. neon1 also sets a spending limit, a response time, and acceptable review effort.
 
 ### A test set that looks like the real work
 
-We collect permitted examples and write expected answers before tuning: ordinary and vague requests, missing information, outdated documents, conflicting sources, odd formats, and cases to refuse or send to a person. Building examples stay separate from final-check examples.
+neon1 collects permitted examples and writes expected answers before tuning: ordinary and vague requests, missing information, outdated documents, conflicting sources, odd formats, and cases to refuse or send to a person. Building examples stay separate from final-check examples.
 
 ### Testing the whole task
 
@@ -45,7 +45,7 @@ Tools start read-only. Sending, spending, changing permissions, or deleting need
 ### Releasing in stages
 
 1. **Offline.** Tested on permitted examples, away from live data.
-2. **Shadow.** Runs alongside the normal process without changing anything, so we can compare.
+2. **Shadow.** Runs alongside the normal process without changing anything, so the two can be compared.
 3. **Assisted pilot.** Named people use the output on a limited task, with a fallback and a way to report problems.
 4. **Controlled use.** Expanded only when you accept the evidence, the remaining risks, and the running cost.
 
@@ -57,7 +57,7 @@ Release is blocked by a serious unauthorized disclosure or action in testing, un
 
 ### After launch
 
-We track task success, corrections, review minutes, cost per success, and speed, and look for groups it might be failing. Any change to the model, prompt, documents, or permissions reruns the test set. A provider's benchmark says nothing about your documents.
+neon1 tracks task success, corrections, review minutes, cost per success, and speed, and looks for groups it might be failing. Any change to the model, prompt, documents, or permissions reruns the test set. A provider's benchmark says nothing about your documents.
 
 ### What neon1 will say publicly
 
