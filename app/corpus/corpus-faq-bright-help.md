@@ -36,7 +36,7 @@ Math, electromagnetism, physics, coding, computer logic, robots, security, and m
 
 ### What do the levels mean?
 
-In Math, Electromagnetism, The invisible world, Robots, and Security, each skill is Not started, Attempted, Familiar, Proficient, or Mastered. Practice, quizzes, and unit tests move it.
+In Math, Electromagnetism, The invisible world, Robots, Security, and Study skills, each skill is Not started, Attempted, Familiar, Proficient, or Mastered. Practice, quizzes, and unit tests move it.
 
 ### Can I print a lesson's questions?
 
