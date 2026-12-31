@@ -12,6 +12,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 
 ### Changed
 - One network can ask 25 questions a day (`per_day_each`), so one visitor can't use up the day for everyone. Reaching it is a wait until midnight, not a strike. Of the questions sent without the human check, one network can use ten.
+- Neo checks in the background that a person is asking, through neon1-verify. When it isn't sure, it asks for a short puzzle or an emailed code.
 - A pause says how long Neo will rest, where it said Neo "will be back for about 10 hours".
 - A production release now stops when the recorded answer test is older than the code or worse than the one before it, with a logged override.
 - Neo signs its replies and the chat window sends the signature back with them.

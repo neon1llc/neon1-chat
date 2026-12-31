@@ -26,7 +26,7 @@ neon1 built [1NEON](https://neon1.tech/1NEON/) to keep them together from the fi
 - **A look before signing up.** The [walkthrough](https://neon1.tech/1NEON/live), a [sample project](https://neon1.tech/1NEON/example), and the [demo](https://neon1.tech/1NEON/demo/) open without an account.
 - **The code.** It's [public](https://github.com/neon1llc/neon1-1NEON) under the MIT license, so anyone can read how it handles their information, or run their own.
 
-The portal itself is not what a client pays for. [What neon1 gives away, and why](https://neon1.tech/knowledge/company/gives-away/) has the reasoning.
+The portal itself is not what a client pays for.
 
 ## What is paid
 

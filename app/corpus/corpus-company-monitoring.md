@@ -61,7 +61,7 @@ Each has an automated test, and a release fails if one breaks.
 | What you type is never recorded | From your first keystroke, paste, or chosen file, the recording of that page keeps movement at most, and no field's contents are ever sent |
 | Inside 1NEON only the shape of a screen is kept | The page removes every word, name, image, and record ID, and the server removes them again |
 | With returns off, a visit is never linked to another | No shared ID or connection is used to join it |
-| In the EU, EEA, UK, Switzerland, and unknown countries, nothing is kept before a yes | Your browser sends no activity, and the server refuses it. Security logs and the human check on forms are separate |
+| In the EU, EEA, UK, Switzerland, and unknown countries, nothing is kept before a yes | Your browser sends no activity, and the server refuses it. Security logs and the human check on forms and Neo are separate |
 | In California and unknown regions, no recording or finer detail before a yes | These and sources wait until you press OK or turn on activity or sources. Visit statistics are on |
 | Closing the notice is not agreement | Only OK, Allow, or turning an item on counts |
 | With visits and activity off, the page sends nothing about the visit | Your choice is saved in your browser and in a cookie until you clear them, or 400 days after your last visit |
