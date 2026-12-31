@@ -23,7 +23,7 @@ Your organization's members, the people you invite, and neon1. [Privacy in 1NEON
 ### Can I try it first?
 Yes, without signing in: the [guided walkthrough](https://neon1.tech/1NEON/live) (about four minutes; the full story takes 20), the [sample project](https://neon1.tech/1NEON/example), and the [interactive demo](https://neon1.tech/1NEON/demo/), where changes stay in your browser.
 
-Short walkthroughs cover [sign-up to client](https://neon1.tech/1NEON/live?play=free), [invitations](https://neon1.tech/1NEON/live?play=invite), [passkeys](https://neon1.tech/1NEON/live?play=passkey), [authenticator apps](https://neon1.tech/1NEON/live?play=authenticator), [texts](https://neon1.tech/1NEON/live?play=texts), the [calendar](https://neon1.tech/1NEON/live?play=calendar), and [Neo's Project tab](https://neon1.tech/1NEON/live?play=trin).
+Short walkthroughs cover [sign-up to client](https://neon1.tech/1NEON/live?play=free), [invitations](https://neon1.tech/1NEON/live?play=invite), [passkeys](https://neon1.tech/1NEON/live?play=passkey), [authenticator apps](https://neon1.tech/1NEON/live?play=authenticator), [texts](https://neon1.tech/1NEON/live?play=texts), the [calendar](https://neon1.tech/1NEON/live?play=calendar), [playing a project back](https://neon1.tech/1NEON/live?play=playback), [a project's page](https://neon1.tech/1NEON/live?play=page), and [Neo's Project tab](https://neon1.tech/1NEON/live?play=trin).
 
 ### How do I get in?
 When sign-up is open, choose **Create an account** on the sign-in screen. Otherwise, open the link in an invite email. Sign in with a code sent to your email, or with a passkey. There's no password. Watch [creating an account](https://neon1.tech/1NEON/live?play=free) or [joining from an invite](https://neon1.tech/1NEON/live?play=invite).
@@ -32,7 +32,7 @@ When sign-up is open, choose **Create an account** on the sign-in screen. Otherw
 Check spam or promotions, wait a minute, then choose **Send a new code**. A code works for a few minutes, in the browser that asked. [Watch it](https://neon1.tech/1NEON/live?play=invite).
 
 ### How do I see where I'm signed in?
-Open your profile and find **Your devices**. Sign out one or all. A new browser emails you; choose **This wasn't me** to sign every device out and remove any sign-in method or phone number for texts added in the last 7 days. After that, changes to agreements, payments, and people wait 24 hours, or until you use a passkey you added at least 7 days before.
+Open your profile and find **Your devices**. Sign out one or all. A private calendar address is listed there too, with **Turn off**. A new browser emails you; choose **This wasn't me** to sign every device out and remove any sign-in method or phone number for texts added in the last 7 days. After that, changes to agreements, payments, and people wait 24 hours, or until you use a passkey you added at least 7 days before.
 
 ### Why was I signed out?
 1NEON signs you out after 14 days without use, or after 4 hours if **remember me** is off. A page left open doesn't count as use. Either way, a sign-in lasts 30 days at most.
@@ -92,6 +92,21 @@ They're the project's health, as the team sets it. A new project is **Not assess
 ### How do I know when something changes?
 The bell glows. Tap it to see what changed and who changed it. Important changes also email you, and you choose which under **Notifications** in your profile. [Watch it](https://neon1.tech/1NEON/live?play=listen).
 
+### Can I put a date in my own calendar?
+Yes. Open a task or other card with a due date and choose **Add to calendar** under **Due**. Or on Home's calendar, choose a day, then **Add to calendar** beside a date. You get a calendar file (.ics), the kind Google Calendar, Outlook, and Apple Calendar import, with a title, the day or the time in your organization's time zone, and a link back to 1NEON. An invoice is named by its number, never its amount. The file is a copy: if the date moves in 1NEON, your calendar keeps the old one.
+
+### Can my own calendar keep 1NEON's dates current?
+Yes, if you're on a client's team. On Home's calendar, choose **Subscribe**, then **Get the address**, and paste it where your calendar app adds a calendar by address. It shows the dates you can see in 1NEON, from a month back to a year ahead and anything overdue, as a title and a day or time, with a link back, and no amounts. Calendar apps look for changes on their own schedule, from minutes to more than a day.
+
+Where to paste it:
+
+- **Google Calendar**, on a computer: beside **Other calendars**, choose **Add other calendars**, then **From URL**.
+- **Outlook**: in the calendar, choose **Add calendar**, then **Subscribe from web**.
+- **iPhone or iPad**: in Calendar, choose **Calendars**, **Add Calendar**, then **Add Subscription Calendar**.
+- **Mac**: in Calendar, choose **File**, then **New Calendar Subscription**.
+
+The address is private. Anyone holding it can read those dates, so don't forward it. Making one takes a second step, such as a passkey. It's shown once. **Replace** makes a new one and stops the old one at once, and **Turn off** ends it. It also ends when you sign out everywhere or leave the organization. Your profile lists each address under **Your devices**.
+
 ### How do I check something off?
 Tick the box beside it. A choice between options counts once one is approved, and a measure at its target. Status updates, decisions, and uploaded files don't count, but a **File needed** does, ticked when you send it. [Watch it](https://neon1.tech/1NEON/live?play=handover).
 
@@ -100,6 +115,11 @@ On a project's **Overview**, under Status. It's one page you can print or downlo
 
 ### What does the timeline show?
 Under **Projects**, **Timeline** draws each project from start to target date. The line is today, the diamond the target, and the red stretch time past it. In a project, **Work** has a Timeline of its items. [Watch it](https://neon1.tech/1NEON/live?play=care).
+
+### Can I see how a project got here?
+Yes. In a project's **Work**, choose **Play it back**. A date line opens under the board. Drag it, or on a computer press Play, and the board shows each past day: which cards existed, where each stood, and who had it. The marks on the line are decisions, approvals, deliveries, and dates that moved, each in the words recorded then. A phone shows one line of what changed that day, and a tap opens the rest. Nothing can be changed while a past day shows, and **Back to today** returns. [Watch it](https://neon1.tech/1NEON/live?play=playback).
+
+It is read from the activity 1NEON already records, so the line starts where that record does. You see only work you can open today, and no amounts.
 
 ### What can search find?
 Projects, work items such as tasks and risks by title or details, people, and files in your organization, and any page of 1NEON. Choose search in the top bar, or press **Ctrl K** or **⌘K**, and type two letters or more. On an open item or project, it also lists what you can do there, such as set the status or due date.

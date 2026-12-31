@@ -31,7 +31,7 @@ neon1 wrote [its own monitoring](https://neon1.tech/knowledge/company/architectu
 
 - The page checks the visitor's choice, and the server checks it again before keeping anything.
 - It starts on, and anyone can turn it off. Where the law calls for it, it starts off and asks first.
-- A recording stops once someone types, pastes, or chooses a file.
+- Once someone types, pastes, or chooses a file, the recording keeps no words.
 - Records expire on their own.
 
 ## Observe

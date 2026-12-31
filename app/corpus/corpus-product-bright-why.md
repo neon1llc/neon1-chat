@@ -33,11 +33,10 @@ bright copies only from books whose licenses allow it. Each reading ends with it
 
 | Source | By | License |
 | --- | --- | --- |
-| Prealgebra 2e, Physics, and Statistics | OpenStax | CC BY 4.0 |
+| Prealgebra 2e and Statistics | OpenStax | CC BY 4.0 |
 | IM 6–8 Math | Illustrative Mathematics, originally developed by Open Up Resources | CC BY 4.0 |
 | Modular Electronics Learning (ModEL) | Tony R. Kuphaldt | CC BY 4.0 |
 | OpenIntro Statistics, 4th edition | Diez, Çetinkaya-Rundel, and Barr | CC BY-SA 3.0 |
-| Electromagnetics, Volume 1 | Steven W. Ellingson, Virginia Tech Publishing | CC BY-SA 4.0 |
 | Non-Programmer's Tutorial for Python 3 | Wikibooks contributors | CC BY-SA 4.0 |
 
 ## What is paid
