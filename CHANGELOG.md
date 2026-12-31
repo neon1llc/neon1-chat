@@ -2,11 +2,13 @@
 
 neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.0 (see neon1's [versioning standard](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md)). Each release is tagged on the commit that shipped it, once it's live. A corpus refresh is a patch version.
 
-## Unreleased
+## v0.6.1 - 2027-01-01
 
 ### Changed
 - When five questions fail in 15 minutes, neon1's phone gets a push with the email. The other alarms stay email only.
 - The human check is told the browser's name with each question.
+- Every request is counted by how automated it looks, in hourly totals that name no one. Nothing is refused, and an answer waits a tenth of a second at most for its count.
+- Neo reads January 1's Knowledge Center, with the service agreement at edition 2.8.
 
 ## v0.6.0 - 2026-12-31
 
@@ -65,7 +67,6 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - CI audits shipped dependencies, and every job has a time limit.
 - A new corpus release is offered to Neo within a day instead of the following Monday.
 - The README matches the current limits, prompt size, question set, and bot check.
-- Every request is counted by how automated it looks, in hourly totals that name no one. Nothing is refused, and an answer waits a tenth of a second at most for its count.
 
 ### Fixed
 - An answer Bedrock refused before running (its limits, or a model it couldn't reach) no longer uses up one of the site's answers for the day. A short outage could spend the whole day's cap on answers nobody got.
