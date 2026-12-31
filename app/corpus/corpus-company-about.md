@@ -28,6 +28,5 @@ When work calls for a contractor or specialist, I can help source and vet the be
 
 ## More about neon1
 
-- [What neon1 gives away, and why](https://neon1.tech/knowledge/company/gives-away/): what costs nothing, what is paid, and the reasoning
 - [Capability statement](https://neon1.tech/knowledge/engagement/capabilities/): services, experience, and credentials on one page
 - [How neon1 is built](https://neon1.tech/knowledge/company/architecture/): the systems behind this site and 1NEON

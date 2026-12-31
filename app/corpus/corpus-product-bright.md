@@ -15,8 +15,8 @@ neon1's place to learn and be tutored, for any age.
 | **Learning, free** | Every course, with guided lessons and self-checks, at your own pace. Every unit has a project to make. |
 | **Tutoring** | One-on-one or in a small group, such as a family or a team. Each session is planned, and ends with a short recap and one next step. Assignments come back with feedback. |
 | **For adults and teams** | Courses on staying safe, taken alone or run live for a team. The leader sees who joined and the totals, with no names beside answers. The first is Scams and phishing. |
-| **Notebook** | Notes, pages, drawing boards, and projects in one place, private until you show them. A portfolio gathers what you can do now, with the work behind it. |
-| **Practice that counts** | In Math, Electromagnetism, The invisible world, Robots, and Security, each skill has a level, from Not started to Mastered, that moves as you practice and pass quizzes and unit tests. |
+| **Notebook** | Notes, pages, whiteboards, and projects in one place, private until you show them. A table can draw its own graph, and work kept from a simulation opens again on the page. A portfolio gathers what you can do now, with the work behind it. |
+| **Practice that counts** | In Math, Electromagnetism, The invisible world, Robots, Security, and Study skills, each skill has a level, from Not started to Mastered, that moves as you practice and pass quizzes and unit tests. |
 | **Messages and progress in one place** | You and your tutor see the same messages, sessions, assignments, and goals, and so does a parent of anyone under 18. |
 
 ## Families

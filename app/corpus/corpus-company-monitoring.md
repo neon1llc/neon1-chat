@@ -37,7 +37,7 @@ neon1 monitors and records activity across its website and related services to p
 | Common paths, return visits, and unusual visits | Find what's confusing or broken |
 | Whether a connection is a hosting service, VPN, Tor, or automated | Tell people from bots |
 | Which organization a business network belongs to | Know who's interested |
-| Request logs, for signs of attack, and counted into totals that name no one, such as pages AI services read | Protect the site and its users, and see how it is read |
+| Request logs, for signs of attack, and counted into totals that name no one, such as requests by hour and pages AI services read | Protect the site and its users, and see how it is read |
 | Daily totals that name no address or visitor | Follow trends |
 
 Daily totals are kept longer than the records above.
@@ -59,7 +59,7 @@ Each has an automated test, and a release fails if one breaks.
 |---|---|
 | What you type is never recorded | Recording stops at your first keystroke, paste, or dropped file, and no field's contents are sent |
 | With returns off, a visit is never linked to another | No shared ID or connection is used to join it |
-| In the EU, EEA, UK, Switzerland, and unknown countries, nothing is kept before a yes | Your browser sends no activity, and the server refuses it. Security logs and the human check on forms are separate |
+| In the EU, EEA, UK, Switzerland, and unknown countries, nothing is kept before a yes | Your browser sends no activity, and the server refuses it. Security logs and the human check on forms and Neo are separate |
 | In California and unknown regions, no recording or finer detail before a yes | These and sources wait until you press OK or turn on activity or sources. Visit statistics are on |
 | Closing the notice is not agreement | Only OK, Allow, or turning an item on counts |
 | With visits and activity off, the page sends nothing about the visit | Your choice is saved in your browser and in a cookie until you clear them |
