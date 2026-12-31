@@ -56,6 +56,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - CI audits shipped dependencies, and every job has a time limit.
 - A new corpus release is offered to Neo within a day instead of the following Monday.
 - The README matches the current limits, prompt size, question set, and bot check.
+- Every request is counted by how automated it looks, in hourly totals that name no one. Nothing is refused or slowed.
 
 ### Fixed
 - An answer Bedrock refused before running (its limits, or a model it couldn't reach) no longer uses up one of the site's answers for the day. A short outage could spend the whole day's cap on answers nobody got.

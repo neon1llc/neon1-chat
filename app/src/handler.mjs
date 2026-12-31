@@ -15,6 +15,7 @@ import { allow, misuse, repeated, unspend } from "./limits.mjs";
 import { recordUse } from "./meter.mjs";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { release } from "./release.mjs";
+import { counted } from "./signs.mjs";
 import { ownTurns, sign } from "./turns.mjs";
 import { answerFields, lambdaVerifier } from "./verify.mjs";
 
@@ -141,7 +142,10 @@ async function before(deadline, work) {
   }
 }
 
-export async function handler(event, deps = {}) {
+// Every request is counted by how automated it looks, whichever route answers it
+export const handler = counted(respond);
+
+async function respond(event, deps = {}) {
   // Everything below answers with safe JSON; nothing reaches the gateway as a raw failure
   try {
     return await route(event, deps);

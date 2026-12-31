@@ -17,6 +17,9 @@ locals {
   region     = data.aws_region.current.region
   api_domain = replace(aws_apigatewayv2_api.chat.api_endpoint, "https://", "")
 
+  # Where the private rules for counting requests are kept, put in by neon1-app-core's scripts/request-signs.sh
+  request_signs_param = "/neon1-chat/${var.env}/request_signs"
+
   # A "us." profile may route to any US region's copy of the model; a plain ID stays here
   profile  = startswith(var.model, "us.")
   model_id = trimprefix(var.model, "us.")
@@ -129,6 +132,7 @@ resource "aws_lambda_function" "chat" {
       TURNSTILE_HOSTS        = var.turnstile_hosts
       PER_DAY_UNCHECKED      = tostring(var.per_day_unchecked)
       VERIFY_FUNCTION        = local.verify_function_arn
+      REQUEST_SIGNS_PARAM    = local.request_signs_param
     }
   }
 

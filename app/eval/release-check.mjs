@@ -32,6 +32,7 @@ export const OUTSIDE = {
   "human.mjs": "the bot check",
   "limits.mjs": "rate limits",
   "meter.mjs": "the usage ledger",
+  "signs.mjs": "counts requests; it never sees the reply",
   "release.mjs": "the version the health check reports",
   "turns.mjs": "signs Neo's turns so a visitor can't invent them; the test asks through chat.mjs, below it",
   "verify.mjs": "the bot check's token",

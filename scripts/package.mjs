@@ -48,7 +48,7 @@ run("npm", ["ci", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund"], 
 // The shipped SDK clients are the versions the lockfile pins (and the tests installed)
 const pinned = JSON.parse(lock.toString()).packages;
 const shipped = {};
-for (const name of ["@aws-sdk/client-bedrock-runtime", "@aws-sdk/client-dynamodb", "@aws-sdk/client-lambda"]) {
+for (const name of ["@aws-sdk/client-bedrock-runtime", "@aws-sdk/client-dynamodb", "@aws-sdk/client-lambda", "@aws-sdk/client-ssm"]) {
   const { version } = JSON.parse(await readFile(new URL(`node_modules/${name}/package.json`, OUT), "utf8"));
   if (version !== pinned[`node_modules/${name}`]?.version) throw new Error(`${name} ${version} differs from the lockfile`);
   shipped[name] = version;

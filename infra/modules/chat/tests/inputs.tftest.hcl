@@ -172,6 +172,16 @@ run "human_check_off" {
   }
 }
 
+# The function is told where the rules are, never what they are: this repository's plans are public
+run "request_signs" {
+  command = plan
+
+  assert {
+    condition     = one(aws_lambda_function.chat.environment).variables.REQUEST_SIGNS_PARAM == "/neon1-chat/prod/request_signs"
+    error_message = "the rules come from Neo's own folder in SSM"
+  }
+}
+
 run "unknown_env" {
   command = plan
   variables { env = "staging" }

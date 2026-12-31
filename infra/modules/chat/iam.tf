@@ -41,6 +41,13 @@ data "aws_iam_policy_document" "chat" {
     resources = [aws_dynamodb_table.counters.arn]
   }
 
+  # The private rules for counting requests by how automated they look (app/src/signs.mjs)
+  statement {
+    sid       = "RequestSigns"
+    actions   = ["ssm:GetParameter"]
+    resources = ["arn:aws:ssm:${local.region}:${local.account}:parameter${local.request_signs_param}"]
+  }
+
   # The human check (neon1-verify): this one function, nothing else
   dynamic "statement" {
     for_each = local.verify_function_arn == "" ? [] : [local.verify_function_arn]
