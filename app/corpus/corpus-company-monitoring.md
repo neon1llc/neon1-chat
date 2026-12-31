@@ -37,7 +37,7 @@ neon1 monitors and records activity across its website and related services to p
 | Common paths, return visits, and unusual visits | Find what's confusing or broken |
 | Whether a connection is a hosting service, VPN, Tor, or automated | Tell people from bots |
 | Which organization a business network belongs to | Know who's interested |
-| Request logs, for signs of attack, and counted into totals that name no one, such as pages AI services read | Protect the site and its users, and see how it is read |
+| Request logs, for signs of attack, and counted into totals that name no one, such as requests by hour and pages AI services read | Protect the site and its users, and see how it is read |
 | Daily totals that name no address or visitor | Follow trends |
 
 Daily totals are kept longer than the records above.

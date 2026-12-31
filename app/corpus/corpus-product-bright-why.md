@@ -27,17 +27,16 @@ The courses are open to anyone, tutored or not.
 
 The courses come from three places: neon1's own lessons, open textbooks, and AI, which helps write lessons under a person's direction. Automated tests recheck the sums.
 
-The textbooks were written to be shared, and the subjects belong to everyone, so neon1 doesn't charge for them. [What neon1 gives away, and why](https://neon1.tech/knowledge/company/gives-away/) has the reasoning.
+The textbooks were written to be shared, and the subjects belong to everyone, so neon1 doesn't charge for them.
 
 bright copies only from books whose licenses allow it. Each reading ends with its credit: the book, its authors, the license, and what bright changed.
 
 | Source | By | License |
 | --- | --- | --- |
-| Prealgebra 2e, Physics, and Statistics | OpenStax | CC BY 4.0 |
+| Prealgebra 2e and Statistics | OpenStax | CC BY 4.0 |
 | IM 6–8 Math | Illustrative Mathematics, originally developed by Open Up Resources | CC BY 4.0 |
 | Modular Electronics Learning (ModEL) | Tony R. Kuphaldt | CC BY 4.0 |
 | OpenIntro Statistics, 4th edition | Diez, Çetinkaya-Rundel, and Barr | CC BY-SA 3.0 |
-| Electromagnetics, Volume 1 | Steven W. Ellingson, Virginia Tech Publishing | CC BY-SA 4.0 |
 | Non-Programmer's Tutorial for Python 3 | Wikibooks contributors | CC BY-SA 4.0 |
 
 ## What is paid
