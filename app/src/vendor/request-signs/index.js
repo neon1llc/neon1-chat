@@ -1,7 +1,7 @@
 // packages/request-signs/src/index.js - Scores each API request for signs of automation and keeps hourly totals of the scores.
 //
-// Count only: it never refuses, delays, or asks anything, and a fault in here never reaches the request. What counts as
-// a sign, and for how much, is private and comes in as rules; nothing in this file says. Kept: how many requests an API had
+// Count only: it never refuses or asks anything, a finished answer waits WAIT_MS for its count at most, and a fault in here
+// never reaches the request. Which signs count, and for how much, is private and comes in as rules. Kept: how many requests an API had
 // at each score, by hour. Never kept or logged: an address, a header, a path, or who asked.
 // Plain JavaScript with nothing to install, so every API can carry the same copy.
 
@@ -18,8 +18,12 @@ export const WAIT_MS = 100;
 const PLAIN_MS = 10_000;
 const SCORED_MS = 1_000;
 const TOGETHER = 25;
-// How soon rules that couldn't be read are read again
-const RETRY_MS = 60_000;
+// How soon rules that couldn't be read are read again. Short, since a copy paused between requests can lose a read to its time limit
+const RETRY_MS = 5_000;
+// How often one kind of fault is said
+const SAY_MS = 60_000;
+// The longest a read of the rules may take, whatever the API's own client allows
+const READ_MS = 2_000;
 // What one sender did in the last minute, for this copy of the function only
 const WINDOW_MS = 60_000;
 const SENDERS = 2_000;
@@ -50,8 +54,8 @@ export function readRules(text, api) {
 }
 
 
-/** 0 to 100, or "named" for a service that says who it is (a health check, Stripe). A header the
- * edge never passes on says nothing about the caller, so only one it does pass on can be missed */
+/** 0 to 100, or "named" for a service that says who it is. A header the edge never passes on says
+ * nothing about the caller, so only one it does pass on can be missed */
 export function score(rules, { headers, method, minute }) {
   const read = (name) => (headers[name] ?? "").slice(0, LONGEST);
   if (rules.named?.test(read("user-agent"))) return "named";
@@ -69,22 +73,28 @@ export function score(rules, { headers, method, minute }) {
 }
 
 
-/** What each sender did in the last minute, held in memory under a code made with a salt that dies with this copy of the
- * function, so the code means nothing anywhere else */
+/** What each sender did in the last minute, held in memory only. Sender and path are codes made with a salt that dies with this
+ * copy of the function, so they mean nothing anywhere else, and each is short however long the path was */
 function senders(now) {
   const salt = randomBytes(32);
+  const code = (...parts) => createHash("sha256").update(salt).update(parts.join("\0")).digest("base64url").slice(0, 16);
   const seen = new Map();
-  return (headers, address) => {
+  return (headers, address, what) => {
     const at = now();
-    const id = createHash("sha256").update(salt).update(network(address)).update("\0").update(headers["user-agent"] ?? "").digest("base64url");
-    let row = seen.get(id);
-    if (!row || at - row.from >= WINDOW_MS) {
+    // Whoever's minute is over is forgotten. A map keeps the order things were put in, so they stand first
+    for (const [id, { from }] of seen) {
+      if (at - from < WINDOW_MS) break;
       seen.delete(id);
-      // The oldest goes first, since a map keeps the order things were put in
+    }
+    const id = code(network(address), headers["user-agent"] ?? "");
+    let row = seen.get(id);
+    if (!row) {
       if (seen.size >= SENDERS) seen.delete(seen.keys().next().value);
       seen.set(id, row = { from: at, asked: 0, refused: 0, paths: new Map() });
     }
-    return row;
+    const path = code(what), repeated = (row.paths.get(path) ?? 0) + 1;
+    if (row.paths.has(path) || row.paths.size < PATHS) row.paths.set(path, repeated);
+    return { row, minute: { asked: ++row.asked, repeated, refused: row.refused } };
   };
 }
 
@@ -139,28 +149,30 @@ export function requestSigns({ api, rules, write, now = () => Date.now(), wait =
   const said = new Map();
   // A fault is said once a minute, by kind only
   const say = (what, error) => {
-    if (now() - (said.get(what) ?? -Infinity) < RETRY_MS) return;
+    if (now() - (said.get(what) ?? -Infinity) < SAY_MS) return;
     said.set(what, now());
     console.warn(JSON.stringify({ level: "warn", message: `request signs: ${what}`, api, error: error?.name ?? "Error" }));
   };
   async function load() {
     if (ready) return ready;
-    if (!reading && now() - triedAt < RETRY_MS) return undefined;
+    if (reading) return reading;
+    if (now() - triedAt < RETRY_MS) return undefined;
     triedAt = now();
-    reading ??= (async () => readRules(typeof rules === "function" ? await rules() : rules, api))()
-      .then((found) => (ready = found), (error) => { say("rules not readable", error); return undefined; })
-      .finally(() => { reading = undefined; });
+    let timer;
+    const late = new Promise((_, fail) => { timer = setTimeout(() => fail(new Error("late")), READ_MS); });
+    // One that comes after that still counts: a copy paused between requests wakes with the time already over
+    const read = async () => (ready = readRules(typeof rules === "function" ? await rules() : rules, api));
+    reading = Promise.race([read(), late])
+      .catch((error) => { say("rules not readable", error); return undefined; })
+      .finally(() => { clearTimeout(timer); reading = undefined; });
     return reading;
   }
 
   function start(event) {
     const headers = Object.fromEntries(Object.entries(event.headers ?? {}).map(([name, value]) => [name.toLowerCase(), String(value ?? "")]));
     const { method, sourceIp = "" } = event.requestContext.http;
-    const row = sender(headers, headers["cloudfront-viewer-address"]?.replace(/:\d+$/, "") || sourceIp);
-    const what = `${method} ${event.rawPath}`;
-    const times = (row.paths.get(what) ?? 0) + 1;
-    if (row.paths.has(what) || row.paths.size < PATHS) row.paths.set(what, times);
-    const minute = { asked: ++row.asked, repeated: times, refused: row.refused };
+    const address = headers["cloudfront-viewer-address"]?.replace(/:\d+$/, "") || sourceIp;
+    const { row, minute } = sender(headers, address, `${method} ${event.rawPath}`);
     const counted = (async () => {
       const found = await load();
       const result = found ? score(found, { headers, method, minute }) : "unread";
