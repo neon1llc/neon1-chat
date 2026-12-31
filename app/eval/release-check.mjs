@@ -28,6 +28,7 @@ export const ROOTS = ["chat.mjs", "corpus.mjs"];
 // Files in app/src that shape no prompt and no reply text, each with why. A file that is neither reached from
 // ROOTS nor listed here fails app/test/release-check.test.mjs, so a new file gets a decision
 export const OUTSIDE = {
+  "canary.mjs": "the hourly check that the model answers; it sends its own one word, and nothing reads the reply",
   "handler.mjs": "HTTP: checks the request, then passes the corpus and directives to reply() with nothing else",
   "human.mjs": "the bot check",
   "limits.mjs": "rate limits",

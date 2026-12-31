@@ -19,11 +19,12 @@ want=origin/main; if [ -n "$tag" ]; then want="refs/tags/$tag^{commit}"; fi
 git merge-base --is-ancestor HEAD origin/main || { echo "$tag is not on main" >&2; exit 1; }
 # The recorded answer test must cover this code and be no worse than the one before it (app/eval/release-check.mjs).
 # Putting an earlier release back isn't held: its version is already tagged on another commit
+canary=neon1-chat-prod
 version=$(grep -oE '^## v[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | head -1 | cut -c4-)
 at=$(git rev-parse -q --verify "refs/tags/$version^{commit}" || true)
-if [ -n "$tag" ] || { [ -n "$at" ] && [ "$at" != "$(git rev-parse HEAD)" ]; }; then echo "An earlier release, so the answer check is skipped"; else node app/eval/release-check.mjs; fi
+if [ -n "$tag" ] || { [ -n "$at" ] && [ "$at" != "$(git rev-parse HEAD)" ]; }; then canary=; echo "An earlier release, so the answer and model checks are skipped"; else node app/eval/release-check.mjs; fi
 if [ -z "${PREBUILT:-}" ]; then npm ci --prefer-offline; npm test; node scripts/package.mjs; fi
 node scripts/apply-stack.mjs prod "$@"
 [[ " $* " != *" --plan-only "* ]] || exit 0
 # The live assistant reports this commit, corpus, and lockfile; an old version still serving fails here
-node scripts/verify-release.mjs https://neon1.tech/chat/api/health
+node scripts/verify-release.mjs https://neon1.tech/chat/api/health ${canary:+"$canary"}

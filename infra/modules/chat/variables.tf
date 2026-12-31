@@ -215,3 +215,16 @@ variable "access_log" {
   type        = bool
   default     = false
 }
+
+variable "canary" {
+  description = "Call the model every hour, so a retired model or a lost permission is noticed. The role that applies this must be allowed to manage its EventBridge rule."
+  type        = bool
+  default     = false
+}
+
+variable "job_reports_url" {
+  description = "Where the hourly model check reports, so a failure or silence is noticed. It holds a key. Empty turns reporting off."
+  type        = string
+  default     = ""
+  sensitive   = true
+}

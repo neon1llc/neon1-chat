@@ -5,6 +5,7 @@
 // error message, since a provider's message can echo part of the question.
 
 import { randomUUID, timingSafeEqual } from "node:crypto";
+import { ping, reportIn } from "./canary.mjs";
 import { MODEL_ID, reply } from "./chat.mjs";
 import { loadCorpus, loadDirectives } from "./corpus.mjs";
 import { BOOKING, HUMAN } from "./prompt.mjs";
@@ -148,7 +149,25 @@ async function before(deadline, work) {
 // Every request is counted by how automated it looks, whichever route answers it
 export const handler = counted(respond);
 
+// The hourly schedule and the release check invoke the function directly with { canary: true }. An API Gateway
+// event always has a requestContext, and what a visitor sends stays inside its body or query, never at this top level
+async function canary(event, deps) {
+  const started = Date.now();
+  let out;
+  try {
+    await ping({ client: deps.bedrock });
+    out = { canary: "ok", ms: Date.now() - started };
+  } catch (err) {
+    logError("canary_error", err);
+    // Returned, not thrown, so Lambda doesn't run it again
+    out = { canary: "failed", name: err?.name ?? "Error" };
+  }
+  if (event.report === true) await reportIn(out.canary !== "ok", { send: deps.fetch });
+  return out;
+}
+
 async function respond(event, deps = {}) {
+  if (event?.canary === true && !event.requestContext) return canary(event, deps);
   // Everything below answers with safe JSON; nothing reaches the gateway as a raw failure
   try {
     return await route(event, deps);

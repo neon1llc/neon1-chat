@@ -114,7 +114,7 @@ resource "aws_lambda_function" "chat" {
   source_code_hash               = data.archive_file.app.output_base64sha256
 
   environment {
-    variables = {
+    variables = merge({
       MODEL_ID      = var.model
       MAX_TOKENS    = tostring(var.max_tokens)
       TEMPERATURE   = tostring(var.temperature)
@@ -134,7 +134,7 @@ resource "aws_lambda_function" "chat" {
       PER_DAY_UNCHECKED      = tostring(var.per_day_unchecked)
       VERIFY_FUNCTION        = local.verify_function_arn
       REQUEST_SIGNS_PARAM    = local.request_signs_param
-    }
+    }, nonsensitive(var.job_reports_url != "") ? { JOB_REPORTS_URL = var.job_reports_url } : {})
   }
 
   depends_on = [aws_cloudwatch_log_group.chat, aws_iam_role_policy.chat]

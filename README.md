@@ -73,6 +73,8 @@ The corpus comes as one file, `chat.bundle.json` on the release, and each docume
 
 ## Operating it
 
+**Model check.** In production, an hourly schedule invokes the function directly to ask the model for one token. It counts against no cap, and it reports success or failure to the outside watcher when `JOB_REPORTS_URL` is set, so silence is noticed too. The release check makes the same call, except when an earlier release is put back.
+
 **Failures.** Every failure returns uncached JSON with a `code`, a `retry-after`, and words that offer neon1's email by email and a first call:
 
 - 503 when the counters can't be written or the settings are invalid (the model isn't called), or when Bedrock throttles.

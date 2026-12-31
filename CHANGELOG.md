@@ -7,6 +7,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ### Changed
 - When five questions fail in 15 minutes, neon1's phone gets a push with the email. The other alarms stay email only.
 - The human check is told the browser's name with each question.
+- Every hour, production checks that Neo's model still answers and reports it to the outside watcher. The release check makes the same call.
 
 ## v0.6.0 - 2026-12-31
 
