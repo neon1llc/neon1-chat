@@ -8,9 +8,9 @@ How work is agreed, paid for, accepted, and ended.
 - A deposit is usually due before work begins. Other invoices are due in 15 days, or charged to a saved card or bank account.
 - You accept the work yourself. Silence never counts as acceptance.
 
-*Reading note: The text below up to the heading The blank agreement (template) is the service agreement, edition 2.7, that a client signs in 1NEON. Quote it as the signed agreement.*
+*Reading note: The text below up to the heading The blank agreement (template) is the service agreement, edition 2.8, that a client signs in 1NEON. Quote it as the signed agreement.*
 
-Edition 2.7
+Edition 2.8
 
 This agreement is between neon1 LLC, doing business as neon1 ("neon1"), 418 Broadway, Ste R, Albany, NY 12207, and the organization named where it is signed in 1NEON ("you"), at the legal name and mailing address recorded with the signature. It covers every project neon1 does for you while it is in effect.
 
