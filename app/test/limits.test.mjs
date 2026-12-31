@@ -129,6 +129,37 @@ test("15 questions per visitor per hour and 60 questions per site per day are en
   assert.deepEqual([dailyBlock.blocked, dailyBlock.retry], ["daily", 50_400]);
 });
 
+test("one network gets its share of the day, without a strike, and the rest of the site still asks", async () => {
+  const db = table();
+  const settings = { table: "t", perMinute: 6, perHour: 15, perDay: 60, perDayEach: 25, client: db };
+  const start = at("2026-11-09T02:00:00Z");
+  // 25 questions over three hours, inside the minute and hour caps
+  for (let i = 0; i < 25; i++) {
+    const now = new Date(start.getTime() + Math.floor(i / 10) * 3_600_000 + (i % 10) * 20_000);
+    assert.equal(await allow(IP, { ...settings, now }), null, `question ${i + 1}`);
+  }
+  const later = at("2026-11-09T06:00:00Z");
+  const out = await allow(IP, { ...settings, now: later });
+  assert.deepEqual([out.blocked, out.reason, out.waiting, out.retry], ["cooldown", "day", true, 18 * 3600]);
+  assert.ok(![...db.items.keys()].some((k) => k.startsWith("pen#") && db.items.get(k).until), "no strike");
+  // The refused question spent none of the site's day, another network asks, and the first asks again tomorrow
+  assert.equal(db.items.get("day#2026-11-09").n.N, "25");
+  assert.equal(await allow("203.0.113.5", { ...settings, now: later }), null);
+  assert.equal(await allow(IP, { ...settings, now: at("2026-11-10T00:00:05Z") }), null);
+});
+
+test("one network gets only part of the unchecked questions, so another can still ask without the check", async () => {
+  const db = table();
+  const settings = { table: "t", perMinute: 6, perHour: 15, perDay: 60, perDayEach: 25, perDayUnchecked: 15, perDayUncheckedEach: 10, human: async () => false, client: db };
+  const ask = (ip, i) => allow(ip, { ...settings, now: new Date(at("2026-11-09T02:00:00Z").getTime() + i * 20_000) });
+  for (let i = 0; i < 10; i++) assert.equal(await ask(IP, i), null, `question ${i + 1}`);
+  const out = await ask(IP, 10);
+  assert.deepEqual([out.blocked, out.share], ["unchecked", true]);
+  // The refused one took nothing from the shared allowance: five are left for others, then it ends
+  for (let i = 0; i < 5; i++) assert.equal(await ask("203.0.113.5", i), null);
+  assert.equal((await ask("203.0.113.5", 6)).blocked, "unchecked");
+});
+
 test("every third flagged message in an hour starts a cooldown from the next message", async () => {
   const db = table();
   const now = at("2026-11-09T10:00:00Z");

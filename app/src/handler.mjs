@@ -40,8 +40,11 @@ const config = () => ({
   perMinute: whole(process.env.PER_MINUTE, 6),
   perHour: whole(process.env.PER_HOUR, 15),
   perDay: whole(process.env.PER_DAY, 60),
-  // Of the day's questions, how many may come without the bot check
+  // Of the day's questions, how many one network may ask
+  perDayEach: whole(process.env.PER_DAY_EACH, 25),
+  // Of the day's questions, how many may come without the bot check, and how many of those from one network
   perDayUnchecked: whole(process.env.PER_DAY_UNCHECKED, 10),
+  perDayUncheckedEach: 10,
   // Where each answered question's cost is metered, never billed; unset, nothing is written
   creditsTable: process.env.CREDITS_TABLE || null,
 });
@@ -112,7 +115,7 @@ export function cooldownText({ retry, reason }) {
   if (reason === "repeat") return withHuman(`That's the same question again. Neo will pause ${wait}. The earlier answer is above.`);
   if (reason === "misuse") return withHuman(`Neo is pausing this conversation ${wait}.`);
   // Volume limits count a whole network, so on shared Wi-Fi someone else may have used them up
-  return withHuman(`Neo has had too many messages from your network and will be back ${wait}. On shared Wi-Fi, other people's messages count too.`);
+  return withHuman(`Neo has had too many messages from your network and will rest ${wait}. On shared Wi-Fi, other people's messages count too.`);
 }
 
 let defaultLedger;
@@ -197,7 +200,7 @@ async function route(event, deps) {
   // Caps before the model call, so a flood costs DynamoDB writes, not tokens. If the caps
   // can't be counted (bad settings, a store outage, the deadline), nothing goes to the model
   const settings = config();
-  if (!settings.perMinute || !settings.perHour || !settings.perDay || !settings.perDayUnchecked) {
+  if (!settings.perMinute || !settings.perHour || !settings.perDay || !settings.perDayEach || !settings.perDayUnchecked) {
     logError("config_error", { name: "InvalidCaps" });
     return failure(503, "unavailable", withHuman("Neo is unavailable. Try again later."), 300);
   }
@@ -245,7 +248,7 @@ async function route(event, deps) {
     // Strikes are logged by level and reason only, so alarms and reviews can see abuse without an address
     if (blocked.reason && !blocked.waiting) console.log(JSON.stringify({ event: "strike", reason: blocked.reason, level: blocked.level }));
     // A day's cap turns every visitor away until midnight, so the owner hears of it (the cap-reached alarm)
-    if (blocked.blocked === "daily" || blocked.blocked === "unchecked") console.log(JSON.stringify({ event: "cap_reached", cap: blocked.blocked }));
+    if (blocked.blocked === "daily" || (blocked.blocked === "unchecked" && !blocked.share)) console.log(JSON.stringify({ event: "cap_reached", cap: blocked.blocked }));
     if (blocked.blocked === "daily") return failure(429, "daily", `Neo has answered all it can for today. Try again tomorrow, or [book a call](${BOOKING}).`, blocked.retry);
     // No wait is named: the window would hold its send button for it, and sending again is what may help
     if (blocked.blocked === "unchecked") return failure(429, "unchecked", withHuman("Neo couldn't run its bot check and has no unchecked answers left today. Send it again, or reload the page."));

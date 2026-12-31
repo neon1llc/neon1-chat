@@ -15,7 +15,7 @@ credits_table      = ""
 model   = "qwen.qwen3-next-80b-a3b"
 per_day = 70
 # Of the daily cap, questions that may come without passing the bot check
-per_day_unchecked = 10
+per_day_unchecked = 30
 budget_usd        = 25
 concurrency       = 5
 
