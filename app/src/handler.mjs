@@ -88,8 +88,8 @@ export function viewerIp(event) {
   return event.requestContext?.http?.sourceIp ?? "unknown";
 }
 
-// The viewer's address, as neon1-verify takes it
-const known = (event) => (viewerIp(event) === "unknown" ? {} : { ip: viewerIp(event) });
+// The viewer's address and the browser's name, as neon1-verify takes them
+const known = (event) => ({ ...(viewerIp(event) === "unknown" ? {} : { ip: viewerIp(event) }), agent: event.headers?.["user-agent"] ?? "" });
 
 // The passes 1NEON sets when this browser proves an email address, so someone who did that in place of the
 // puzzle isn't asked it again. The check reads and limits them; nothing here opens or keeps them

@@ -1,0 +1,111 @@
+{
+  "source": "neon1-chat contracts/neo-verify.json",
+  "caller": "Neo",
+  "service": "neon1-verify",
+  "asks": [
+    {
+      "name": "a challenge for the next question",
+      "request": {
+        "action": "neo",
+        "ip": "203.0.113.7",
+        "agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1",
+        "op": "gate.issue"
+      },
+      "response": {
+        "ok": true,
+        "challenge": {
+          "id": "<any>",
+          "bits": "<any>"
+        }
+      }
+    },
+    {
+      "name": "a solved question goes on",
+      "request": {
+        "id": "<solved neo id>",
+        "nonce": "<solved neo nonce>",
+        "signals": {
+          "keys": 40,
+          "pointers": 3,
+          "touches": 0,
+          "webdriver": false
+        },
+        "action": "neo",
+        "ip": "203.0.113.7",
+        "agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1",
+        "op": "gate.verify"
+      },
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "name": "an old challenge gets a new one",
+      "request": {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nonce": "1",
+        "signals": {
+          "keys": 40,
+          "pointers": 3,
+          "touches": 0,
+          "webdriver": false
+        },
+        "action": "neo",
+        "ip": "203.0.113.7",
+        "agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1",
+        "op": "gate.verify"
+      },
+      "response": {
+        "ok": false,
+        "challenge": {
+          "id": "<any>"
+        }
+      }
+    },
+    {
+      "name": "a flagged network gets a puzzle, never an email step",
+      "given": "the network is flagged",
+      "request": {
+        "id": "<solved neo id>",
+        "nonce": "<solved neo nonce>",
+        "signals": {
+          "keys": 40,
+          "pointers": 3,
+          "touches": 0,
+          "webdriver": false
+        },
+        "action": "neo",
+        "ip": "203.0.113.7",
+        "agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1",
+        "op": "gate.verify"
+      },
+      "response": {
+        "ok": false,
+        "reason": "ask",
+        "challenge": {
+          "id": "<any>",
+          "puzzle": "<any>"
+        }
+      }
+    },
+    {
+      "name": "the service has lost its table",
+      "given": "the table is down",
+      "request": {
+        "id": "<solved neo id>",
+        "nonce": "<solved neo nonce>",
+        "signals": {
+          "keys": 40,
+          "pointers": 3,
+          "touches": 0,
+          "webdriver": false
+        },
+        "action": "neo",
+        "ip": "203.0.113.7",
+        "agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1",
+        "op": "gate.verify"
+      },
+      "response": "<throws>"
+    }
+  ]
+}
