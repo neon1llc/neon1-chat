@@ -23,7 +23,6 @@ Before neon1 LLC was formed, its founder helped people whose technology was fail
 
 | When | Who | What was done |
 |---|---|---|
-| August 2024 | A farm, in a dry season | Soil moisture and pump monitoring across three crops |
 | September 2024 | A school tutoring program | Moved it online |
 | October 2024 | A family business | Moved it off paper and spreadsheets |
 | November 2024 | A veteran living at home | Replaced a failing landline alert with a wearable that alerts his family |

@@ -122,6 +122,7 @@ resource "aws_lambda_function" "chat" {
       PER_MINUTE    = tostring(var.per_minute)
       PER_HOUR      = tostring(var.per_hour)
       PER_DAY       = tostring(var.per_day)
+      PER_DAY_EACH  = tostring(var.per_day_each)
       ORIGIN_SECRET = random_password.origin_secret.result
       # Set only while rotating (README): the value CloudFront still sends until the site applies
       ORIGIN_SECRET_PREVIOUS = var.origin_secret_previous

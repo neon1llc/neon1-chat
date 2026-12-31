@@ -12,7 +12,7 @@ const run = async (verify, body = {}, { full = "", verifyMs } = {}) => {
   const dynamo = { send: async (cmd) => { const pk = cmd.input.Key.pk.S; counted.push(pk.split("#")[0]); if (full && pk.startsWith(full)) throw Object.assign(new Error("full"), { name: "ConditionalCheckFailedException" }); return { Attributes: {} }; } };
   const bedrock = { send: async () => (models++, { output: { message: { content: [{ text: "Hello." }] } }, stopReason: "end_turn" }) };
   const res = await handler({ rawPath: "/chat/api/chat", requestContext: { http: { method: "POST" } }, headers, body: JSON.stringify({ messages: [{ role: "user", content: "Hi" }], ...body }) }, { dynamo, bedrock, verify, verifyMs });
-  return { status: res.statusCode, out: JSON.parse(res.body), counted, models };
+  return { status: res.statusCode, headers: res.headers, out: JSON.parse(res.body), counted, models };
 };
 const answer = { id: "a".repeat(32), nonce: "1" };
 
@@ -71,4 +71,10 @@ test("the log says which daily cap was reached", async (t) => {
   const r = await run(async () => { throw new Error("down"); }, { verify: answer }, { full: "anon" });
   assert.equal(r.status, 429);
   assert.ok(lines.some((line) => line.includes('"cap_reached"')), lines.join());
+
+  // One network's share running out is its own, so it sets off no alarm and names no wait
+  lines.length = 0;
+  const one = await run(async () => { throw new Error("down"); }, { verify: answer }, { full: "open" });
+  assert.deepEqual([one.status, one.out.code, one.headers["retry-after"]], [429, "unchecked", undefined]);
+  assert.ok(!lines.some((line) => line.includes('"cap_reached"')), lines.join());
 });

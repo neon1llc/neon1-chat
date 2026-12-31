@@ -18,7 +18,7 @@ Yes. There is [a three-minute walkthrough](https://neon1.tech/bright/live) and [
 
 ### What can I use without signing in?
 
-Every [course](https://neon1.tech/bright/courses/), unit, worksheet, and lesson, and the [tutoring page](https://neon1.tech/bright/tutor/). Answers are marked, but levels aren't kept.
+Every [course](https://neon1.tech/bright/courses/), unit, worksheet, and lesson, the [tutoring page](https://neon1.tech/bright/tutor/), and [Scam or not?](https://neon1.tech/bright/scam/), a ten-minute course on one habit for worrying calls and messages. Answers are marked, but levels aren't kept.
 
 ### What does signing in add?
 
@@ -34,9 +34,13 @@ Math, electromagnetism, physics, coding, computer logic, robots, security, and m
 
 **Learn** takes one idea at a time, **Explore** gives you a simulation you control, and **Practice** asks questions with answers. [Watch it](https://neon1.tech/bright/live?play=learn).
 
+### Can bright read a lesson to me?
+
+Yes. Press the speaker button on a lesson step, a question, a hint, or an explanation, and press it again to stop. It reads with your device's own voice, so nothing you read is sent anywhere. **Preferences**, under reading, has a slower pace and can start each step by itself. A browser with no voice of its own shows no button.
+
 ### What do the levels mean?
 
-In Math, Electromagnetism, The invisible world, Robots, and Security, each skill is Not started, Attempted, Familiar, Proficient, or Mastered. Practice, quizzes, and unit tests move it.
+In Math, Electromagnetism, The invisible world, Robots, Security, and Study skills, each skill is Not started, Attempted, Familiar, Proficient, or Mastered. Practice, quizzes, and unit tests move it.
 
 ### Can I print a lesson's questions?
 
@@ -54,7 +58,7 @@ One thing to make with what the unit taught: a few steps, things to have, and ho
 
 ### Who can create an account?
 
-Anyone 13 and up. A child under 13 joins through a parent's account. [Watch it](https://neon1.tech/bright/live?play=signup).
+Anyone 13 and up. Accounts for children under 13 aren't open yet. When they are, a child joins through a parent's account. [Watch it](https://neon1.tech/bright/live?play=signup).
 
 ### How do I sign in?
 
@@ -68,7 +72,7 @@ By email or with a passkey. There's no password. It's the same neon1 account as 
 
 ### How do I add my child?
 
-Create your own account, open **Family**, and add your child. You read the notice and agree before anything about a child under 13 is used. [Watch it](https://neon1.tech/bright/live?play=child).
+Accounts for children under 13 aren't open yet. When they are, you create your own account, open **Family**, and add your child. You read the notice and agree before anything about a child under 13 is used. [Watch it](https://neon1.tech/bright/live?play=child).
 
 ### How does my child sign in?
 
