@@ -51,7 +51,7 @@ export function network(ip) {
 
 const hash = (text) => createHash("sha256").update(text).digest("hex").slice(0, 16);
 
-// A short, one-way key per visitor and time window: "16" is the minute, "13" the hour
+// A short, one-way key per visitor and time window: "16" is the minute, "13" the hour, "10" the day
 export function visitorKey(ip, now = new Date(), salt = process.env.HASH_SALT ?? "", width = 13) {
   return `ip#${hash(`${salt}|${network(ip)}|${now.toISOString().slice(0, 10)}`)}#${now.toISOString().slice(0, width)}`;
 }
@@ -192,12 +192,12 @@ async function strike(client, table, pk, prior, epoch, signal, why) {
  * Whether this visitor may ask now. Returns null when the question may go to the model, or
  * { blocked, retry, level, reason, waiting } where blocked is "cooldown" (retry seconds left; reason
  * says what earned it, and waiting is true when the strike came earlier rather than with this message)
- * or "daily" (the whole site's cap), or "unchecked" (the allowance for questions without the bot check).
+ * (reason "day" is this network's own share of the day, a wait with no strike), or "daily" (the whole site's cap), or "unchecked" (the allowance for questions without the bot check).
  *
  * The writes are separate, not one transaction: a later refusal still spends the earlier counts,
  * which errs on the strict side.
  */
-export async function allow(ip, { table, perMinute, perHour, perDay, perDayUnchecked, again, human, client, signal, now = new Date() }) {
+export async function allow(ip, { table, perMinute, perHour, perDay, perDayEach, perDayUnchecked, perDayUncheckedEach, again, human, client, signal, now = new Date() }) {
   client ??= defaultClient ??= new DynamoDBClient(CLIENT);
   const epoch = Math.floor(now.getTime() / 1000);
   const pen = penaltyKey(ip);
@@ -219,9 +219,21 @@ export async function allow(ip, { table, perMinute, perHour, perDay, perDayUnche
   if (!(await bump(client, table, visitorKey(ip, now, undefined, 16), perMinute, epoch + 300, signal))) return cool("burst")();
   if (!(await bump(client, table, visitorKey(ip, now), perHour, epoch + 2 * 3600, signal))) return cool("hourly")();
 
-  // Questions that fail the bot check share a small allowance of the day's, so they can't use it up
-  if (human && !(await human()) && !(await bump(client, table, `anon#${now.toISOString().slice(0, 10)}`, perDayUnchecked, epoch + 3 * 86400, signal))) {
-    return { blocked: "unchecked", retry: 86400 - (epoch % 86400) };
+  // One network's share of the day, so a single visitor can't use up the whole site's. Not a strike: asking a lot
+  // over a day isn't abuse. The wait runs to midnight, in the words of a cooldown the window already knows
+  if (perDayEach && !(await bump(client, table, visitorKey(ip, now, undefined, 10), perDayEach, epoch + 2 * 86400, signal))) {
+    return { blocked: "cooldown", reason: "day", waiting: true, level: prior.level, retry: 86400 - (epoch % 86400) };
+  }
+
+  // Questions that fail the bot check share a small allowance of the day's, so they can't use it up, and one network gets
+  // only part of that. A checked question still goes through, so this names no wait
+  if (human && !(await human())) {
+    if (perDayUncheckedEach && !(await bump(client, table, `open#${visitorKey(ip, now, undefined, 10)}`, perDayUncheckedEach, epoch + 2 * 86400, signal))) {
+      return { blocked: "unchecked", share: true, retry: 86400 - (epoch % 86400) };
+    }
+    if (!(await bump(client, table, `anon#${now.toISOString().slice(0, 10)}`, perDayUnchecked, epoch + 3 * 86400, signal))) {
+      return { blocked: "unchecked", retry: 86400 - (epoch % 86400) };
+    }
   }
 
   // The site-wide daily cap bounds spend; it's nobody's fault, so it's not a strike

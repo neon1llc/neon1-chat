@@ -182,6 +182,17 @@ variable "turnstile_hosts" {
   default     = "neon1.tech,www.neon1.tech"
 }
 
+variable "per_day_each" {
+  description = "Questions one network may ask in a day, out of per_day, so one visitor can't use up the whole site's day."
+  type        = number
+  default     = 25
+
+  validation {
+    condition     = floor(var.per_day_each) == var.per_day_each && var.per_day_each >= 1
+    error_message = "per_day_each must be a whole number of at least 1."
+  }
+}
+
 variable "per_day_unchecked" {
   description = "Of the daily cap, how many questions may come without passing the bot check."
   type        = number

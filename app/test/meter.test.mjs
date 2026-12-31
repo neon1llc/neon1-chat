@@ -77,7 +77,7 @@ test("an answered question is metered into the configured table, once, with the 
 test("without CREDITS_TABLE the handler writes only its counters", async () => {
   const dynamo = fake(() => ({}));
   await handler(event(ask), { dynamo, bedrock: bedrock() });
-  assert.equal(dynamo.calls.length, 4);
+  assert.equal(dynamo.calls.length, 5);
   assert.ok(dynamo.calls.every((c) => c.Item === undefined));
 });
 
