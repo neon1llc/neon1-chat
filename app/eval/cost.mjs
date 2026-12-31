@@ -1,8 +1,9 @@
 // app/eval/cost.mjs - What a test run cost, from the tokens Bedrock counted for each answer, and when to stop.
 
-import { PRICES } from "../src/meter.mjs";
+// Micro-dollars per million tokens: Neo's model at Bedrock's list price
+const PRICES = { "qwen.qwen3-next-80b-a3b": { input: 140_000, output: 1_200_000 } };
 
-// Micro-dollars per million tokens. Claude's are for the US inference profile the judge calls
+// Claude's are for the US inference profile the judge calls
 const JUDGES = { "us.anthropic.claude-sonnet-4-6": { input: 3_300_000, output: 16_500_000 } };
 
 /** Dollars for one answer, or `fallback` when the model has no price here or the answer came without token counts */

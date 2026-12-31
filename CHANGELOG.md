@@ -2,6 +2,11 @@
 
 neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.0 (see neon1's [versioning standard](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md)). Each release is tagged on the commit that shipped it, once it's live. A corpus refresh is a patch version.
 
+## Unreleased
+
+### Removed
+- Neo can no longer write its cost to the AI credit ledger, which is gone. It was off in dev and production, so nothing visitors see changes.
+
 ## v0.6.1 - 2027-01-01
 
 ### Changed
