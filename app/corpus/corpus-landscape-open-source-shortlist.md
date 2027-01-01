@@ -109,7 +109,7 @@ Left off: projects that cost more to run than they save at small-business scale,
 4. Count the hours to run it, not only the price.
 5. Write down who owns it and how you'd leave.
 
-The [tool decision form](https://neon1.tech/knowledge/templates/decision-review/#tool-and-architecture-decision) is the record kept for each one.
+The tool decision form is the record kept for each one.
 
 ## Sources
 

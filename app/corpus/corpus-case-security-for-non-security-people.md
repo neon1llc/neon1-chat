@@ -31,4 +31,4 @@ Practical online safety steps, for any level of experience.
 
 ## Normalize
 
-Controls and audit preparation are [security readiness](https://neon1.tech/knowledge/guides/use-case-security-readiness/) work. [Contact neon1](https://neon1.tech/knowledge/engagement/contact/) about a session for your group.
+Controls and audit preparation are security readiness work. [Contact neon1](https://neon1.tech/knowledge/engagement/contact/) about a session for your group.

@@ -76,7 +76,7 @@ Four mornings, by the clock. At each moment, decide what you would do before you
 ## After the first hour
 
 - Restore from a backup you've tested, onto cleaned or new machines. See [Backups you can trust](https://neon1.tech/knowledge/guides/backups-you-can-trust/).
-- Record what happened, what you did, and what you'll change, on the [incident and restore record](https://neon1.tech/knowledge/forms/incident-and-restore/).
+- Record what happened, what you did, and what you'll change, on the incident and restore record.
 - Practice once a year with a short tabletop exercise. [Incident response for small teams](https://neon1.tech/knowledge/products/there-are-no-incidents/) has free ones.
 
 ## Sources

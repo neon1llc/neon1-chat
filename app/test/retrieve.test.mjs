@@ -56,10 +56,9 @@ test("words are stemmed and the common ones dropped", () => {
 });
 
 test("a visitor's own words find the page that uses the pages' words", () => {
-  assert.ok(top("Our office wifi keeps dropping. Is that something you'd handle?").includes("corpus-guides-use-case-networks.md"));
+  assert.ok(top("Our office wifi keeps dropping. Is that something you'd handle?").includes("corpus-services.md"));
   assert.ok(top("What's your hourly rate?").includes("corpus-company-pricing.md"));
-  assert.ok(top("Can you get our Square sales into QuickBooks automatically?").includes("corpus-guides-use-case-workflows.md"));
-  assert.ok(top("Could we just use Zapier or Make for this instead of paying you?").includes("corpus-landscape-where-else-to-get-help.md"));
+  assert.ok(top("Can you get our Square sales into QuickBooks automatically?").includes("corpus-company-capabilities.md"));
 });
 
 test("a long page doesn't win on length alone", () => {
@@ -83,7 +82,7 @@ test("top:N carries the standing pages and the best fits, best last", () => {
 
 test("a follow-up is ranked with the message before it", () => {
   const turns = [{ role: "user", content: "Our Wi-Fi doesn't reach the back room of the office." }, { role: "assistant", content: "That's the networks work." }, { role: "user", content: "And how would that go?" }];
-  assert.ok(select(index, turns, "top:3").some((p) => p.name === "corpus-guides-use-case-networks.md"));
+  assert.ok(select(index, turns, "top:3").some((p) => p.name === "corpus-services.md"));
 });
 
 test("a question the search can't rank gets every page in the usual order", () => {
@@ -108,5 +107,5 @@ test("the page search switch is read from NEO_SOURCES", () => {
 
 test("a repair question brings the page that names repair shops", () => {
   const picked = select(buildIndex(loadPages()), [{ role: "user", content: "Can you fix my cracked laptop screen?" }], "top:5");
-  assert.ok(picked.some((p) => p.name === "corpus-landscape-where-else-to-get-help.md"));
+  assert.ok(picked.some((p) => p.name === "corpus-services.md"));
 });

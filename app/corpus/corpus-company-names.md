@@ -12,8 +12,8 @@ The slogan nods to Robin Williams' Andrew from *Bicentennial Man*, a machine who
 
 ## The legal names
 
-- **neon1 LLC**, a New York limited liability company, does business as **neon1**, a registered assumed name (see the [state registration](https://neon1.tech/knowledge/company/registration/)).
-- **N1 Supply LLC** does business as **N1 Supply**. It is an affiliate of neon1 LLC.
+- **neon1 LLC**, a New York limited liability company, does business as **neon1**, a registered assumed name (see the state registration).
+- **N1 Supply LLC** does business as **N1 Supply**. It is owned by neon1 LLC.
 
 ## How they fit
 

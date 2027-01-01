@@ -9,6 +9,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - The human check is told the browser's name with each question.
 - Every request is counted by how automated it looks, in hourly totals that name no one. Nothing is refused, and an answer waits a tenth of a second at most for its count.
 - Neo reads January 1's Knowledge Center, with the service agreement at edition 2.8.
+- The pages are the shorter ones: bright has no AI assistant and uses no AI credit, and Neo no longer reads the retired pages.
 
 ## v0.6.0 - 2026-12-31
 

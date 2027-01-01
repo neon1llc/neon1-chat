@@ -21,4 +21,4 @@ Five deeper guides sit alongside it, under the same licenses.
 
 ## Next step
 
-[Security awareness sessions](https://neon1.tech/knowledge/guides/use-case-security-readiness/#security-awareness) cover the same ground in person, and [a password manager for your family](https://neon1.tech/knowledge/guides/password-manager-for-family/) is a good first step. [Contact neon1](https://neon1.tech/knowledge/engagement/contact/) about a session.
+Security awareness sessions cover the same ground in person, and [a password manager for your family](https://neon1.tech/knowledge/guides/password-manager-for-family/) is a good first step. [Contact neon1](https://neon1.tech/knowledge/engagement/contact/) about a session.

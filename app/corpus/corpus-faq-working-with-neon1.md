@@ -81,4 +81,4 @@ Yes, with [bright](https://neon1.tech/knowledge/products/bright/) for the sessio
 
 ## Do you run security training?
 
-Yes, [awareness sessions for groups](https://neon1.tech/knowledge/guides/use-case-security-readiness/#security-awareness), from parents and teachers to engineers and executives. For controls, evidence, and audit preparation, see [security readiness](https://neon1.tech/knowledge/guides/use-case-security-readiness/).
+Yes, awareness sessions for groups, from parents and teachers to engineers and executives. For controls, evidence, and audit preparation, see security readiness.

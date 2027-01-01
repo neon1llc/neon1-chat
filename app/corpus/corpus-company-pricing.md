@@ -41,7 +41,7 @@ A price covers the whole result:
 
 Subscriptions and hardware are listed in the proposal and billed to you by the vendor where possible. Anything neon1 buys for you, with your agreement, is paid back at the receipt's amount.
 
-After a project, an optional [care plan](https://neon1.tech/knowledge/templates/care-plan/) covers updates, checks, and a set response time.
+After a project, an optional care plan covers updates, checks, and a set response time.
 
 ## When the price can change
 
