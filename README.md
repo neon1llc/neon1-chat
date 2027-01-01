@@ -1,6 +1,6 @@
 # neon1-chat
 
-Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers questions about neon1 from neon1's public pages and general technology questions as general information. When it can't answer, it offers neon1's email or a call by email or a first call.
+Neo, the assistant on [neon1.tech](https://neon1.tech) and in 1NEON. It answers questions about neon1 from neon1's public pages and general technology questions as general information. When it can't answer, it offers neon1's email or a first call.
 
 - `app/` is the function: `src/handler.mjs` (HTTP API), `src/chat.mjs` (the model call and the order its reply is checked in), `src/prompt.mjs` (the rules Neo answers by), one file per check (`links`, `prices`, `voice`, `claims`, `human-route`), `src/limits.mjs` (caps and cooldowns), and `corpus/` (the public text Neo answers from, plus its directives). `app/eval/` is the prospect question set and its runner. It never ships.
 - `infra/modules/chat/` is the Terraform: a Lambda behind an HTTP API, a DynamoDB table of short-lived counters, a Bedrock budget alert, and two SSM parameters the neon1.tech distribution reads. `infra/envs/dev/` and `infra/envs/prod/` call it, each with its own state and its own values in `terraform.tfvars`.
@@ -28,7 +28,7 @@ Either way, facts about neon1 come only from the corpus. Neo gives no prices: th
 This follows the OWASP Top 10 for LLM applications. Every message is data, the prompt holds no secrets, the model has no tools, and every input and output is bounded. Limits escalate per visitor, the whole site is capped, and failures refuse the question.
 
 - **Output checks.** Links stay only when the corpus has them. Sentences with a dollar figure the pricing page doesn't publish are dropped. Replies are cut to the contract's length, and Markdown beyond links and lists is dropped.
-- **Cooldowns.** Questions are counted in DynamoDB before any model call, per visitor and for the whole site. Repeats and misuse earn a longer wait each time, and a quiet day clears it. Every refusal says roughly how long to wait and offers neon1's email or a call by email and a first call. The limits are set in `infra/variables.tf`.
+- **Cooldowns.** Questions are counted in DynamoDB before any model call, per visitor and for the whole site. Repeats and misuse earn a longer wait each time, and a quiet day clears it. Every refusal says roughly how long to wait and offers neon1's email and a first call. The limits are set in `infra/variables.tf`.
 - **Misuse.** The model marks a reply to any message that tries to change its rules or role, asks it to pretend, or insults someone. General and off-topic questions aren't marked, and the visitor never sees the marker.
 - **Privacy.** A visitor is counted by a salted hash, never an address, and every item expires on its own. Strikes are logged by reason and level only.
 - **Budget.** Bedrock spending is capped by the question limits and watched by a budget alert. With `credits_table` set, each answered question also adds its tokens and cost to the shared credits ledger, with nothing about the visitor. A write that fails never delays or changes the answer.
@@ -75,7 +75,7 @@ The corpus comes as one file, `chat.bundle.json` on the release, and each docume
 
 **Model check.** In production, an hourly schedule invokes the function directly to ask the model for one token. It counts against no cap, and it reports success or failure to the outside watcher when `JOB_REPORTS_URL` is set, so silence is noticed too. The release check makes the same call, except when an earlier release is put back.
 
-**Failures.** Every failure returns uncached JSON with a `code`, a `retry-after`, and words that offer neon1's email by email and a first call:
+**Failures.** Every failure returns uncached JSON with a `code`, a `retry-after`, and words that offer neon1's email and a first call:
 
 - 503 when the counters can't be written or the settings are invalid (the model isn't called), or when Bedrock throttles.
 - 504 when the 15-second request deadline passes.
@@ -94,7 +94,7 @@ The function's own timeout is 20 seconds, and each AWS client retries at most on
 - `npm run eval -- live <url>` grades a deployed endpoint. Against neon1.tech it waits at least 20 seconds between questions and stops at the first 429, so it never works around the limits.
 - `npm run eval -- bedrock` asks the model directly with this checkout's prompt. `--directives <file>` tries a draft of Neo's directives from neon1-corpus.
 
-Baselines are saved beside the set. The newest is `app/eval/baseline-2026-12-30.json`: one full run, 54 of 64 on the rubric and 61 of 64 on keywords, with two questions Bedrock never answered. Its misses were fixed afterward and asked again in `app/eval/runs/2026-12-30-dev-next-retest.json`; that retest is not counted in the baseline.
+Baselines are saved beside the set, as `app/eval/baseline-YYYY-MM-DD.json`.
 
 ## Deploys
 
@@ -137,7 +137,7 @@ Neo's chat can run a bot check no visitor sees, one of two:
 - **neon1-verify**, neon1's own check, on where `human_check` is set. It gives the window a challenge for each question, with a puzzle only when the sender looks automated.
 - **Cloudflare Turnstile**, used where neon1-verify is off and its keys are set.
 
-With Turnstile, the window gets a token when the chat opens, and a good one earns a one-hour pass for that network. Questions without it (a blocked script, Cloudflare down, a bot) are still answered, but only `per_day_unchecked` of them a day. To turn it on, in this order: ship the site's `chat.js` and a content policy that allows `https://challenges.cloudflare.com`; put the secret in SSM at `/neon1-chat/<env>/turnstile_secret`; apply with `turnstile_site_key`. Dev uses Cloudflare's test keys (site key `1x00000000000000000000BB`, secret `1x0000000000000000000000000000000AA`). A `live` eval sends no token, so it gets only the unchecked allowance.
+With Turnstile, the window gets a token when the chat opens, and a good one earns a one-hour pass for that network. Questions without it are still answered, but only `per_day_unchecked` of them a day. To turn it on, in this order: ship the site's `chat.js` and a content policy that allows `https://challenges.cloudflare.com`; put the secret in SSM at `/neon1-chat/<env>/turnstile_secret`; apply with `turnstile_site_key`. Dev uses Cloudflare's test keys (site key `1x00000000000000000000BB`, secret `1x0000000000000000000000000000000AA`). A `live` eval sends no token, so it gets only the unchecked allowance.
 
 ## Rotating the origin secret
 
