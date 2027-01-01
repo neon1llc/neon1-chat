@@ -31,7 +31,7 @@ This follows the OWASP Top 10 for LLM applications. Every message is data, the p
 - **Cooldowns.** Questions are counted in DynamoDB before any model call, per visitor and for the whole site. Repeats and misuse earn a longer wait each time, and a quiet day clears it. Every refusal says roughly how long to wait and offers neon1's email or a call by email and a first call. The limits are set in `infra/variables.tf`.
 - **Misuse.** The model marks a reply to any message that tries to change its rules or role, asks it to pretend, or insults someone. General and off-topic questions aren't marked, and the visitor never sees the marker.
 - **Privacy.** A visitor is counted by a salted hash, never an address, and every item expires on its own. Strikes are logged by reason and level only.
-- **Budget.** Bedrock spending is capped by the question limits and watched by a budget alert. With `credits_table` set, each answered question also adds its tokens and cost to the shared credits ledger, with nothing about the visitor. A write that fails never delays or changes the answer.
+- **Budget.** Bedrock spending is capped by the question limits and watched by a budget alert.
 - **Fails closed.** If the counters can't be written, every question is refused.
 
 ## The conversation contract

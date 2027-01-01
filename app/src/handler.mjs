@@ -4,17 +4,15 @@
 // site and 1NEON and needs no CORS. Message text is never logged, and neither is a raw
 // error message, since a provider's message can echo part of the question.
 
-import { randomUUID, timingSafeEqual } from "node:crypto";
+import { timingSafeEqual } from "node:crypto";
 import { ping, reportIn } from "./canary.mjs";
-import { MODEL_ID, reply } from "./chat.mjs";
+import { reply } from "./chat.mjs";
 import { loadCorpus, loadDirectives } from "./corpus.mjs";
 import { BOOKING, HUMAN } from "./prompt.mjs";
 import { CODES, LIMITS, check } from "./contract.mjs";
 import { humanConfig, issuePass, validPass, verifyToken } from "./human.mjs";
 import { readCorpus } from "./corpus.mjs";
 import { allow, misuse, repeated, unspend } from "./limits.mjs";
-import { recordUse } from "./meter.mjs";
-import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { release } from "./release.mjs";
 import { counted } from "./signs.mjs";
 import { ownTurns, sign } from "./turns.mjs";
@@ -47,8 +45,6 @@ const config = () => ({
   // Of the day's questions, how many may come without the bot check, and how many of those from one network
   perDayUnchecked: whole(process.env.PER_DAY_UNCHECKED, 10),
   perDayUncheckedEach: 10,
-  // Where each answered question's cost is metered, never billed; unset, nothing is written
-  creditsTable: process.env.CREDITS_TABLE || null,
 });
 
 // JSON responses that are never cached; `extra` adds headers such as retry-after
@@ -119,8 +115,6 @@ export function cooldownText({ retry, reason }) {
   // Volume limits count a whole network, so on shared Wi-Fi someone else may have used them up
   return withHuman(`Neo has had too many messages from your network and will rest ${wait}. On shared Wi-Fi, other people's messages count too.`);
 }
-
-let defaultLedger;
 
 class Timeout extends Error {
   name = "Timeout";
@@ -283,7 +277,7 @@ async function route(event, deps) {
 // Bedrock's refusals that come before any tokens are read or written: its limits, a model it can't reach, a call it won't accept
 const UNBILLED = new Set(["ThrottlingException", "ServiceQuotaExceededException", "ServiceUnavailableException", "ModelNotReadyException", "AccessDeniedException", "ResourceNotFoundException", "ValidationException"]);
 
-// The model call for a request that has passed every check, then what follows it: metering, a strike for a flagged
+// The model call for a request that has passed every check, then what follows it: a strike for a flagged
 // message, and a safe reply when the call fails
 async function answer(event, deps, { messages, settings, ip, deadline, verified, pass }) {
   // One model call; only sizes and timing go to the logs
@@ -291,22 +285,6 @@ async function answer(event, deps, { messages, settings, ip, deadline, verified,
   try {
     const out = await before(deadline, (signal) => reply(messages, { corpus, directives, client: deps.bedrock, signal }));
     console.log(JSON.stringify({ event: "chat", turns: messages.length, ms: Date.now() - started, stop: out.stopReason, flagged: out.flagged, attempts: out.attempts, usage: out.usage }));
-    // The model call is paid for whatever the reply turns out to be, so it is metered first. Best
-    // effort and under the same deadline: a ledger that hangs or fails never costs the visitor the answer
-    if (settings.creditsTable) {
-      try {
-        await before(deadline, (signal) =>
-          recordUse(deps.dynamo ?? (defaultLedger ??= new DynamoDBClient({ maxAttempts: 2 })), settings.creditsTable, {
-            id: event.requestContext?.requestId ?? randomUUID(),
-            model: MODEL_ID,
-            usage: out.usage,
-            signal,
-          }),
-        );
-      } catch (err) {
-        logError("meter_error", err);
-      }
-    }
     if (!out.text) throw Object.assign(new Error("empty reply"), { name: "EmptyReply" });
     // A flagged message still gets its calm answer; enough of them start a cooldown from the next one.
     // Counting it is best effort and runs under what is left of the request deadline, with the same

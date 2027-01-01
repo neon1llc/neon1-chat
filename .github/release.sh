@@ -62,7 +62,7 @@ offer() {
     echo "### Nothing has changed yet"
     echo
     if [ -n "$last" ]; then
-      echo "Commits since $last:"; echo; echo '````'; git log --no-merges --format='%h %s' "$last..HEAD" | head -100; echo '````'; echo
+      echo "Commits since $last:"; echo; echo '````'; git log -100 --no-merges --format='%h %s' "$last..HEAD"; echo '````'; echo
     fi
     echo "To ship exactly this, run the workflow again on main with this approval:"; echo; echo "\`$approval\`"
   } | summary
