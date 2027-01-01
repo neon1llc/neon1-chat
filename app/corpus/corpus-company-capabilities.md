@@ -12,13 +12,13 @@ neon1 is an independent engineering and technology consulting practice. Its [own
 
 ## What neon1 does
 
-- [Custom software](https://neon1.tech/knowledge/guides/use-case-custom-software/)
-- [Workflow automation](https://neon1.tech/knowledge/guides/use-case-workflows/)
-- [Cloud, DevOps, and AI](https://neon1.tech/knowledge/guides/use-case-cloud/)
-- [Modernization](https://neon1.tech/knowledge/guides/use-case-modernization/)
-- [Networks, connected devices, and IoT](https://neon1.tech/knowledge/guides/use-case-networks/)
-- Security [readiness](https://neon1.tech/knowledge/guides/use-case-security-readiness/) and [awareness](https://neon1.tech/knowledge/guides/use-case-security-readiness/#security-awareness)
-- [General tech support](https://neon1.tech/knowledge/guides/use-case-tech-support/)
+- Custom software
+- Workflow automation
+- Cloud, DevOps, and AI
+- Modernization
+- Networks, connected devices, and IoT
+- Security readiness and awareness
+- General tech support
 
 ## How engagements work
 
@@ -44,7 +44,7 @@ neon1 is an independent engineering and technology consulting practice. Its [own
 | **Legal name** | neon1 LLC, doing business as neon1 |
 | **Type** | Limited liability company |
 | **Formed** | July 24, 2025, in New York |
-| **New York DOS ID** | 7668765, active ([state registration](https://neon1.tech/knowledge/company/registration/)) |
+| **New York DOS ID** | 7668765, active (state registration) |
 | **Business address** | 418 Broadway, Ste R, Albany, NY 12207 |
 | **Service area** | Remote across the US, or on site by arrangement. Outside the US, ask |
 | **Credentials** | AWS Certified Cloud Practitioner (renewed November 2025), and a postgraduate program in AI and machine learning, University of Texas at Austin (completed 2026) |

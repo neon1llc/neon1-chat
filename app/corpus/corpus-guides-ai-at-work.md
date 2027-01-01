@@ -35,7 +35,7 @@ AI assistants save real time on drafting, summarizing, and research. They also i
 
 ## One-page rules
 
-Copy and adapt:
+Fill in the blanks for your business:
 
 > [!example]
 > 1. Use only the AI tools and accounts on our approved list: ____.

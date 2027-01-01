@@ -70,7 +70,7 @@ Choose it when:
 
 ### Ongoing care
 
-Updates, checks, and set response times within neon1's working hours, under a monthly [care plan](https://neon1.tech/knowledge/templates/care-plan/).
+Updates, checks, and set response times within neon1's working hours, under a monthly care plan.
 
 Choose it when:
 

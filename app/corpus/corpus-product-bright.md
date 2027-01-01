@@ -34,4 +34,4 @@ By appointment, in neon1's [working hours](https://neon1.tech/knowledge/engageme
 
 ## Next step
 
-To ask about tutoring, [book a first call](https://neon1.tech/knowledge/engagement/contact/). The [FAQs](https://neon1.tech/knowledge/faq/bright-help/) cover accounts, families, and sessions. [Why bright exists](https://neon1.tech/knowledge/products/bright-why/) says why the courses cost nothing and what an account is for.
+To ask about tutoring, [book a first call](https://neon1.tech/knowledge/engagement/contact/). The [FAQs](https://neon1.tech/knowledge/faq/bright-help/) cover accounts, families, and sessions. Why bright exists says why the courses cost nothing and what an account is for.

@@ -51,7 +51,7 @@ Bring one real example: the last time the problem happened, such as "on Tuesday 
 
 Rough numbers are plenty. It also helps to know which tools are involved, who administers each account, and who else should join.
 
-Work with health information starts with the [business associate agreement request](https://neon1.tech/knowledge/templates/baa-request/).
+Work with health information starts with the business associate agreement request.
 
 ### What you'll leave with
 

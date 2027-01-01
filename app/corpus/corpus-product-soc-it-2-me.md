@@ -13,4 +13,4 @@ Hands-on SOC 2 readiness training for small and growing companies.
 
 ## Next step
 
-For help applying it, see neon1's [security readiness](https://neon1.tech/knowledge/guides/use-case-security-readiness/) work, or [contact neon1](https://neon1.tech/knowledge/engagement/contact/).
+For help applying it, see neon1's security readiness work, or [contact neon1](https://neon1.tech/knowledge/engagement/contact/).

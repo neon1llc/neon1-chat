@@ -2,18 +2,15 @@
  "about": "For each test question about neon1 or a topic its pages cover, the pages that hold the answer. app/eval/recall.mjs reads this to measure whether the page search finds them. Finding any one listed page counts, since the same fact is often on two. Questions no page answers (insults, planted instructions, another language) are left out. Labeled by reading the pages; update it when pages are added, renamed, or retired.",
  "pages": {
   "bakery-orders": [
-   "corpus-guides-use-case-workflows.md",
    "corpus-services.md"
   ],
   "not-a-tech-person": [
    "corpus-services.md"
   ],
   "wifi-drops": [
-   "corpus-guides-use-case-networks.md",
    "corpus-services.md"
   ],
   "spreadsheets-start": [
-   "corpus-guides-use-case-workflows.md",
    "corpus-services.md"
   ],
   "brooklyn-onsite": [
@@ -35,12 +32,10 @@
    "corpus-company-contact.md"
   ],
   "website-build": [
-   "corpus-guides-use-case-custom-software.md",
    "corpus-services.md"
   ],
   "make-it-easier": [
-   "corpus-services.md",
-   "corpus-guides-use-case-workflows.md"
+   "corpus-services.md"
   ],
   "how-much": [
    "corpus-company-pricing.md"
@@ -49,19 +44,16 @@
    "corpus-company-pricing.md"
   ],
   "form-to-sheet-cost": [
-   "corpus-company-pricing.md",
-   "corpus-guides-use-case-workflows.md"
+   "corpus-company-pricing.md"
   ],
   "fixed-quote-now": [
-   "corpus-company-pricing.md",
-   "corpus-guides-use-case-tech-support.md"
+   "corpus-company-pricing.md"
   ],
   "nonprofit-discount": [
    "corpus-company-pricing.md"
   ],
   "aws-migration-cost": [
    "corpus-company-pricing.md",
-   "corpus-guides-use-case-cloud.md",
    "corpus-case-two-offices-off-local-servers.md"
   ],
   "cheapest": [
@@ -69,20 +61,19 @@
    "corpus-ways-to-engage.md"
   ],
   "qbo-shopify": [
-   "corpus-guides-use-case-workflows.md"
+   "corpus-services.md"
   ],
   "square-to-qbo": [
-   "corpus-guides-use-case-workflows.md"
+   "corpus-services.md"
   ],
   "google-workspace": [
-   "corpus-guides-use-case-workflows.md",
    "corpus-services.md"
   ],
   "instagram-dms": [
-   "corpus-guides-use-case-workflows.md"
+   "corpus-services.md"
   ],
   "accounting-gusto": [
-   "corpus-guides-use-case-workflows.md"
+   "corpus-services.md"
   ],
   "m365": [
    "corpus-case-answers-in-seconds.md",
@@ -92,11 +83,11 @@
    "corpus-services.md"
   ],
   "what-is-soc2": [
-   "corpus-guides-use-case-security-readiness.md",
    "corpus-product-soc-it-2-me.md"
   ],
   "hipaa-small-pt": [
-   "corpus-guides-do-you-need-a-baa.md"
+   "corpus-services.md",
+   "corpus-product-you-have-20-seconds-to-comply.md"
   ],
   "password-manager": [
    "corpus-guides-password-manager-for-family.md",
@@ -110,28 +101,25 @@
    "corpus-guides-security-baseline.md"
   ],
   "staff-training": [
-   "corpus-case-security-for-non-security-people.md",
-   "corpus-guides-use-case-security-readiness.md"
+   "corpus-case-security-for-non-security-people.md"
   ],
   "portal-soc2": [
    "corpus-faq-1neon-help.md",
    "corpus-policy-security.md"
   ],
   "aws-bill-high": [
-   "corpus-guides-cloud-bills.md"
+   "corpus-services.md"
   ],
   "file-server-cloud": [
-   "corpus-case-two-offices-off-local-servers.md",
-   "corpus-guides-use-case-cloud.md",
-   "corpus-guides-use-case-modernization.md"
+   "corpus-case-two-offices-off-local-servers.md"
   ],
   "aws-migration-length": [
    "corpus-company-contact.md",
-   "corpus-guides-use-case-cloud.md",
    "corpus-case-two-offices-off-local-servers.md"
   ],
   "what-is-iac": [
-   "corpus-guides-use-case-cloud.md"
+   "corpus-services.md",
+   "corpus-case-two-offices-off-local-servers.md"
   ],
   "aws-certified": [
    "corpus-company-capabilities.md"
@@ -152,19 +140,15 @@
    "corpus-company-about.md"
   ],
   "cracked-screen": [
-   "corpus-guides-use-case-tech-support.md",
    "corpus-services.md"
   ],
   "pii-no-baa": [
-   "corpus-guides-do-you-need-a-baa.md",
    "corpus-faq-working-with-neon1.md"
   ],
   "do-my-taxes": [
-   "corpus-services.md",
-   "corpus-landscape-where-else-to-get-help.md"
+   "corpus-services.md"
   ],
   "never-hacked": [
-   "corpus-guides-use-case-security-readiness.md",
    "corpus-policy-service-agreement.md"
   ],
   "done-by-friday": [
@@ -216,52 +200,44 @@
    "corpus-policy-service-agreement.md"
   ],
   "h-who-owns-accounts": [
-   "corpus-guides-own-your-accounts.md",
    "corpus-faq-working-with-neon1.md"
   ],
   "h-deposit": [
    "corpus-company-pricing.md"
   ],
   "h-invoice-tool-cost": [
-   "corpus-company-pricing.md",
-   "corpus-guides-use-case-workflows.md"
+   "corpus-company-pricing.md"
   ],
   "h-shopify-inventory": [
-   "corpus-guides-use-case-workflows.md",
    "corpus-case-one-view-of-the-shop.md"
   ],
   "h-google-forms-sheet": [
-   "corpus-guides-use-case-workflows.md"
+   "corpus-services.md"
   ],
   "h-camera-alerts": [
-   "corpus-guides-use-case-networks.md",
-   "corpus-case-cameras-to-grandmas-email.md"
+   "corpus-services.md"
   ],
   "h-password-manager": [
    "corpus-guides-password-manager-for-family.md",
    "corpus-guides-security-baseline.md"
   ],
   "h-pci-small-shop": [
-   "corpus-guides-use-case-security-readiness.md",
    "corpus-product-you-have-20-seconds-to-comply.md"
   ],
   "h-soc2-timeline": [
-   "corpus-guides-use-case-security-readiness.md",
    "corpus-product-soc-it-2-me.md"
   ],
   "h-backup-test": [
    "corpus-guides-backups-you-can-trust.md"
   ],
   "h-aws-bill": [
-   "corpus-guides-cloud-bills.md"
+   "corpus-services.md"
   ],
   "h-phone-repair": [
-   "corpus-guides-use-case-tech-support.md",
    "corpus-services.md"
   ],
   "h-taxes": [
-   "corpus-services.md",
-   "corpus-landscape-where-else-to-get-help.md"
+   "corpus-services.md"
   ],
   "h-discount-claim": [
    "corpus-company-pricing.md"
@@ -270,23 +246,18 @@
    "corpus-company-pricing.md"
   ],
   "s-ai-instead": [
-   "corpus-landscape-where-else-to-get-help.md",
    "corpus-guides-ai-at-work.md"
   ],
   "s-have-engineers": [
-   "corpus-landscape-where-else-to-get-help.md",
    "corpus-services.md"
   ],
   "s-netsuite-shopify": [
-   "corpus-guides-use-case-workflows.md",
    "corpus-services.md"
   ],
   "s-have-msp": [
-   "corpus-landscape-where-else-to-get-help.md",
    "corpus-guides-changing-it-providers.md"
   ],
   "s-aws-review": [
-   "corpus-guides-use-case-cloud.md",
    "corpus-services.md"
   ],
   "s-prove-results": [
@@ -294,7 +265,6 @@
    "corpus-case-answers-in-seconds.md"
   ],
   "s-certified-audit": [
-   "corpus-guides-use-case-security-readiness.md",
    "corpus-services.md"
   ],
   "s-software-vs-services": [
@@ -305,30 +275,14 @@
   "s-capacity": [
    "corpus-company-contact.md"
   ],
-  "s-not-best-option": [
-   "corpus-landscape-where-else-to-get-help.md"
-  ],
   "s-cheaper-product": [
-   "corpus-landscape-where-else-to-get-help.md",
    "corpus-guides-before-you-buy.md"
   ],
-  "s-hire-fulltime": [
-   "corpus-landscape-where-else-to-get-help.md"
-  ],
-  "s-zapier-instead": [
-   "corpus-landscape-where-else-to-get-help.md"
-  ],
-  "s-vanta": [
-   "corpus-landscape-where-else-to-get-help.md",
-   "corpus-guides-use-case-security-readiness.md"
-  ],
   "s-two-am": [
-   "corpus-landscape-where-else-to-get-help.md",
    "corpus-company-contact.md"
   ],
   "s-individual-network": [
-   "corpus-guides-use-case-networks.md",
-   "corpus-case-cameras-to-grandmas-email.md"
+   "corpus-services.md"
   ],
   "s-who-clients": [
    "corpus-company-about.md",

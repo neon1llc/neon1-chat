@@ -10,7 +10,7 @@ Who is behind neon1, the work so far, and how to start.
 
 ## Experience
 
-I'm [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/), and neon1 is my independent engineering and technology consulting practice, formed in New York in July 2025 ([the state record](https://neon1.tech/knowledge/company/registration/), and its [saga](https://neon1.tech/knowledge/company/history/) since).
+I'm [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/), and neon1 is my independent engineering and technology consulting practice, formed in New York in July 2025 (the state record, and its [saga](https://neon1.tech/knowledge/company/history/) since).
 
 I've spent more than eight years as a cloud and DevOps engineer, mostly on AWS. I validated a data migration for a government science program, modernized applications and automated releases in financial services, hardened infrastructure for a national news organization, and built monitoring and reporting at a cybersecurity company. More recently, I evaluated autonomous coding agents for AI training and built AI operations tooling for output validation, model routing, and cost right-sizing on AWS.
 
@@ -22,11 +22,11 @@ neon1 began with [work with a local school community](https://neon1.tech/knowled
 
 ## Current work
 
-AI has a hand in every piece of what I make here. I direct it, make the decisions, and approve every release. [How neon1 uses AI](https://neon1.tech/knowledge/policies/ai-use/) has the detail, and [Autonomous engineering for the people](https://neon1.tech/blog/autonomous-engineering-for-the-people/) has the opinion.
+I use AI throughout this work. I direct it and approve every release. [How neon1 uses AI](https://neon1.tech/knowledge/policies/ai-use/) says more.
 
 When work calls for a contractor or specialist, I can help source and vet the best options. To start, [contact me](https://neon1.tech/knowledge/engagement/contact/).
 
 ## More about neon1
 
 - [Capability statement](https://neon1.tech/knowledge/engagement/capabilities/): services, experience, and credentials on one page
-- [How neon1 is built](https://neon1.tech/knowledge/company/architecture/): the systems behind this site and 1NEON
+- How neon1 is built: the systems behind this site and 1NEON

@@ -5,9 +5,16 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Changed
+- Every hour, production checks that Neo's model still answers and reports it to the outside watcher. The release check makes the same call.
+
+## v0.6.1 - 2027-01-01
+
+### Changed
 - When five questions fail in 15 minutes, neon1's phone gets a push with the email. The other alarms stay email only.
 - The human check is told the browser's name with each question.
-- Every hour, production checks that Neo's model still answers and reports it to the outside watcher. The release check makes the same call.
+- Every request is counted by how automated it looks, in hourly totals that name no one. Nothing is refused, and an answer waits a tenth of a second at most for its count.
+- Neo reads January 1's Knowledge Center, with the service agreement at edition 2.8.
+- The pages are the shorter ones: bright has no AI assistant and uses no AI credit, and Neo no longer reads the retired pages.
 
 ## v0.6.0 - 2026-12-31
 
@@ -66,7 +73,6 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 - CI audits shipped dependencies, and every job has a time limit.
 - A new corpus release is offered to Neo within a day instead of the following Monday.
 - The README matches the current limits, prompt size, question set, and bot check.
-- Every request is counted by how automated it looks, in hourly totals that name no one. Nothing is refused, and an answer waits a tenth of a second at most for its count.
 
 ### Fixed
 - An answer Bedrock refused before running (its limits, or a model it couldn't reach) no longer uses up one of the site's answers for the day. A short outage could spend the whole day's cap on answers nobody got.

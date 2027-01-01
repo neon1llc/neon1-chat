@@ -27,7 +27,7 @@ Add a second rule for larger amounts: two people approve, and one of them makes 
 
 - Put a second sign-in step on every mailbox. Many of these attacks start with a stolen email password.
 - Check mailbox rules monthly. Attackers add rules that forward or hide replies.
-- Protect your domain so others can't send as you. See [Stop others sending email as you](https://neon1.tech/knowledge/guides/email-authentication/).
+- Protect your domain so others can't send as you. See Stop others sending email as you.
 - Ask your bank about payee confirmation, payment alerts, and dual approval.
 
 ## If money was sent
