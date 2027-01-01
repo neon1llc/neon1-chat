@@ -187,3 +187,38 @@ run "unknown_env" {
   variables { env = "staging" }
   expect_failures = [var.env]
 }
+
+# The hourly model check is off unless asked for, and the report address is set only when given
+run "canary_off" {
+  command = plan
+
+  assert {
+    condition     = length(aws_cloudwatch_event_rule.canary) == 0 && length(aws_cloudwatch_event_target.canary) == 0 && length(aws_lambda_permission.canary) == 0 && length(aws_lambda_function_event_invoke_config.canary) == 0
+    error_message = "no schedule unless canary is on"
+  }
+  assert {
+    condition     = !contains(keys(aws_lambda_function.chat.environment[0].variables), "JOB_REPORTS_URL")
+    error_message = "without an address the function is told none"
+  }
+}
+
+run "canary_on" {
+  command = plan
+  variables {
+    canary          = true
+    job_reports_url = "https://watcher.invalid/key"
+  }
+
+  assert {
+    condition     = aws_cloudwatch_event_rule.canary[0].schedule_expression == "rate(1 hour)" && jsondecode(aws_cloudwatch_event_target.canary[0].input) == { canary = true, report = true }
+    error_message = "hourly, and it reports"
+  }
+  assert {
+    condition     = aws_lambda_permission.canary[0].principal == "events.amazonaws.com" && aws_lambda_function_event_invoke_config.canary[0].maximum_retry_attempts == 0
+    error_message = "only the schedule invokes it, once"
+  }
+  assert {
+    condition     = nonsensitive(aws_lambda_function.chat.environment[0].variables["JOB_REPORTS_URL"]) == "https://watcher.invalid/key"
+    error_message = "the function is told where to report"
+  }
+}

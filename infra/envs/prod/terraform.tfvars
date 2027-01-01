@@ -21,3 +21,6 @@ concurrency       = 5
 
 # Needs neon1-aws-core v0.18.0's github stack, which lets the deploy role set up log delivery
 access_log = true
+
+# The hourly model check. Its rule needs neon1-aws-core's github stack to let the deploy role manage EventBridge rules
+canary = true

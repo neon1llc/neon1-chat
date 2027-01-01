@@ -203,6 +203,8 @@ jobs:
         env:
           PREBUILT: "1"
           CODE: ${{ steps.approved.outputs.code }}
+          # Where the hourly model check reports. It holds a key, and unset leaves reporting off
+          TF_VAR_job_reports_url: ${{ secrets.JOB_REPORTS_URL }}
         run: |
           if [ -n "$CODE" ]; then scripts/deploy-prod.sh --approve "$CODE"; else scripts/deploy-prod.sh --plan-only; fi
       - name: Offer the approval

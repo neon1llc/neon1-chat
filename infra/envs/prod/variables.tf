@@ -78,3 +78,16 @@ variable "access_log" {
   description = "Log each API request."
   type        = bool
 }
+
+variable "canary" {
+  description = "Call the model every hour and report it."
+  type        = bool
+}
+
+# Never in a values file: GitHub passes its JOB_REPORTS_URL secret; by hand, set TF_VAR_job_reports_url
+variable "job_reports_url" {
+  description = "Where the hourly model check reports. It holds a key. Empty turns reporting off."
+  type        = string
+  default     = ""
+  sensitive   = true
+}

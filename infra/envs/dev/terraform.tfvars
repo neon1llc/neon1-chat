@@ -21,3 +21,6 @@ concurrency       = 5
 
 # One line per API request, kept as long as the function log
 access_log = true
+
+# No hourly model check: it costs a little, and dev has no one to tell
+canary = false
