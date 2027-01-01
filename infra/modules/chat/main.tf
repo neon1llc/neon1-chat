@@ -127,7 +127,6 @@ resource "aws_lambda_function" "chat" {
       # Set only while rotating (README): the value CloudFront still sends until the site applies
       ORIGIN_SECRET_PREVIOUS = var.origin_secret_previous
       HASH_SALT              = random_password.hash_salt.result
-      CREDITS_TABLE          = var.credits_table
       TURNSTILE_SITE_KEY     = var.turnstile_site_key
       TURNSTILE_SECRET       = one(data.aws_ssm_parameter.turnstile[*].value)
       TURNSTILE_HOSTS        = var.turnstile_hosts

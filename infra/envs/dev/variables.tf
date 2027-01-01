@@ -36,11 +36,6 @@ variable "turnstile_site_key" {
   type        = string
 }
 
-variable "credits_table" {
-  description = "Credits ledger table to meter use into; empty turns metering off."
-  type        = string
-}
-
 variable "model" {
   description = "Bedrock model ID or US inference profile ID."
   type        = string
