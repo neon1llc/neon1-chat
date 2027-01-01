@@ -12,6 +12,7 @@ module "chat" {
   human_check            = var.human_check
   access_log             = var.access_log
   turnstile_site_key     = var.turnstile_site_key
+  credits_table          = var.credits_table
   model                  = var.model
   per_day                = var.per_day
   per_day_unchecked      = var.per_day_unchecked

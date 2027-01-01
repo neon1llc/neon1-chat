@@ -154,6 +154,20 @@ variable "origin_secret_previous" {
   sensitive   = true
 }
 
+# Neo's own spend, metered into the shared credits ledger: one zero-charge line per answered
+# question, never billed. Empty keeps it off. Create or name the table first (neon1-app-core's
+# credits ledger: pk/sk, index gsi1 on gsi1pk/gsi1sk), then set it here
+variable "credits_table" {
+  description = "Name of the credits ledger table Neo meters its use into; empty turns metering off."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = var.credits_table == "" || can(regex("^[A-Za-z0-9_.-]{3,255}$", var.credits_table))
+    error_message = "credits_table must be empty or a DynamoDB table name."
+  }
+}
+
 # The invisible bot check on Neo's chat (Cloudflare Turnstile). Set the public site key to turn it
 # on, after the secret is in SSM and the site allows Turnstile (README, "Bot check"). Empty keeps it off
 variable "turnstile_site_key" {

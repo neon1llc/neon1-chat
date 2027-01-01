@@ -7,9 +7,6 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ### Changed
 - Every hour, production checks that Neo's model still answers and reports it to the outside watcher. The release check makes the same call.
 
-### Removed
-- Neo can no longer write its cost to the AI credit ledger, which is gone. It was off in dev and production, so nothing visitors see changes.
-
 ## v0.6.1 - 2027-01-01
 
 ### Changed

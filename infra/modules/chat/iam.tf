@@ -57,6 +57,16 @@ data "aws_iam_policy_document" "chat" {
       resources = [statement.value]
     }
   }
+
+  # Append one metered line per answered question to the shared credits ledger: write-only, one table
+  dynamic "statement" {
+    for_each = var.credits_table == "" ? [] : [var.credits_table]
+    content {
+      sid       = "Ledger"
+      actions   = ["dynamodb:PutItem"]
+      resources = ["arn:aws:dynamodb:${local.region}:${local.account}:table/${statement.value}"]
+    }
+  }
 }
 
 # Attaches the policy above to the role

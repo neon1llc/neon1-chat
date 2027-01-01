@@ -9,6 +9,7 @@ permissions_boundary = "neon1-boundary-chat"
 alarms             = true
 human_check        = true
 turnstile_site_key = ""
+credits_table      = ""
 
 # The model and its spend limits
 model   = "qwen.qwen3-next-80b-a3b"
