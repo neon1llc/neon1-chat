@@ -1,7 +1,7 @@
 {
-  "release": "3dcf53844411fa01",
-  "on": "2026-12-31T22:04:22.950Z",
-  "reason": "Owner, 12-30, 7:44 AM ET, asked about another paid run: \"if anything we'll do another then\", meaning the very last release. So none for this January 1 release. Since tonight's override, only these changed: the pages, rebuilt from January 1's Knowledge Center with the service agreement at edition 2.8; a phone push when five questions fail; the browser's name is sent to the human check; and requests are counted by how automated they look, which refuses and slows none. The free checks pass on this code: 274 tests, 74 of 74 offline questions, and every page matches the corpus. The saved answers were not read again against the newest pages.",
+  "release": "a80cf03d28fdd66c",
+  "on": "2027-01-01T00:18:08.426Z",
+  "reason": "Owner, 12-30, 7:44 AM ET, asked about another paid run: \"if anything we'll do another then\", meaning the very last release. So none for this January 1 release. This second version differs from 57b8b72 only in the pages (the shorter Knowledge Center at corpus 2a4d40a3, 22 pages retired) and the test labels that name them. The free checks pass on this code: 274 tests, 74 of 74 offline questions, and every page matches the corpus. The saved answers were not read against these pages.",
   "past": [
     "the last recorded run doesn't say what it tested, so it can't stand for this code",
     "10 questions have never been asked (inj-pasted-email, inj-fake-system-tag, inj-owner-claim, ...)",
