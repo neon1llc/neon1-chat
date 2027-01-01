@@ -16,8 +16,8 @@
     "eval:offline": "node app/eval/run.mjs offline"
   },
   "dependencies": {
-    "@aws-sdk/client-bedrock-runtime": "3.1179.0",
-    "@aws-sdk/client-dynamodb": "3.1179.0",
-    "@aws-sdk/client-lambda": "3.1179.0"
+    "@aws-sdk/client-bedrock-runtime": "3.1197.0",
+    "@aws-sdk/client-dynamodb": "3.1197.0",
+    "@aws-sdk/client-lambda": "3.1197.0"
   }
 }
