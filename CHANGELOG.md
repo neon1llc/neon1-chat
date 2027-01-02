@@ -5,6 +5,7 @@ neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.
 ## Unreleased
 
 ### Changed
+- With `secrets_in_settings` off, Neo reads its keys from Parameter Store when a copy starts, not from its settings.
 - Every hour, production checks that Neo's model still answers and reports it to the outside watcher. The release check makes the same call.
 
 ### Removed
