@@ -73,7 +73,7 @@ The corpus comes as one file, `chat.bundle.json` on the release, and each docume
 
 ## Operating it
 
-**Failures.** Every failure returns uncached JSON with a `code`, a `retry-after`, and words that offer neon1's email by email and a first call:
+**Failures.** Application failures return uncached JSON with a `code`, a `retry-after`, and words that offer neon1's email by email and a first call. Rejected edge requests return a bare 403, and unknown routes return a bare 404:
 
 - 503 when the counters can't be written or the settings are invalid (the model isn't called), or when Bedrock throttles.
 - 504 when the 15-second request deadline passes.
