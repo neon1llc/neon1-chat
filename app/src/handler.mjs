@@ -15,6 +15,7 @@ import { allow, misuse, repeated, unspend } from "./limits.mjs";
 import { recordUse } from "./meter.mjs";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { release } from "./release.mjs";
+import { secretsFrom } from "./secrets.mjs";
 import { counted } from "./signs.mjs";
 import { ownTurns, sign } from "./turns.mjs";
 import { answerFields, lambdaVerifier } from "./verify.mjs";
@@ -23,6 +24,8 @@ const corpus = loadCorpus();
 const directives = loadDirectives();
 const identity = release(readCorpus().digest);
 const defaultVerifier = process.env.VERIFY_FUNCTION ? lambdaVerifier(process.env.VERIFY_FUNCTION) : undefined;
+
+const secrets = secretsFrom();
 
 // One deadline for the whole request (caps and model call), safely inside the function's
 // 20-second timeout, so a slow dependency ends in a clear answer instead of a gateway error
@@ -163,7 +166,11 @@ async function route(event, deps) {
   const path = event.rawPath ?? "";
   const deadline = Date.now() + (deps.deadlineMs ?? DEADLINE_MS);
 
-  if (!fromEdge(event.headers ?? {})) return json(403, { error: "forbidden" });
+  // A key that can't be read ends in the same words as any other failure (respond's catch)
+  const keys = deps.secrets ?? secrets;
+  const waiting = keys.ready();
+  if (waiting) await before(deadline, () => waiting);
+  if (!fromEdge(event.headers ?? {}) && !((await before(deadline, () => keys.again())) && fromEdge(event.headers ?? {}))) return json(403, { error: "forbidden" });
 
   // neon1-verify, where set, takes Turnstile's place
   const verifier = deps.verify ?? defaultVerifier;

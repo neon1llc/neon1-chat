@@ -145,6 +145,8 @@ CloudFront adds `x-origin-verify` to every request, read from `/neon1-chat/prod/
 2. Apply the site stack in neon1-aws-core, so CloudFront sends the new value.
 3. Apply this stack again without `TF_VAR_origin_secret_previous`, so only the new value passes.
 
+With `secrets_in_settings = false`, the function reads its keys from Parameter Store (`app/src/secrets.mjs`) and needs no `TF_VAR_origin_secret_previous`: it accepts the value before for a day after a change, so run step 1 without that variable and skip step 3.
+
 ## License
 
 neon1-chat is source-available. You can read, run and change it, and every release becomes fully open two years after it's published.

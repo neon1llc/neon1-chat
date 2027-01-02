@@ -19,5 +19,6 @@ module "chat" {
   budget_usd             = var.budget_usd
   concurrency            = var.concurrency
   origin_secret_previous = var.origin_secret_previous
+  secrets_in_settings    = var.secrets_in_settings
   package_path           = "${path.module}/.build/app.zip"
 }

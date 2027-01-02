@@ -2,6 +2,11 @@
 
 neon1-chat releases use `v0.MINOR.PATCH` until the first complete release, v1.0.0 (see neon1's [versioning standard](https://github.com/neon1llc/neon1-corpus/blob/main/corpus/standards/versioning.md)). Each release is tagged on the commit that shipped it, once it's live. A corpus refresh is a patch version.
 
+## Unreleased
+
+### Changed
+- With `secrets_in_settings` off, Neo reads its keys from Parameter Store when a copy starts, not from its settings.
+
 ## v0.6.1 - 2027-01-01
 
 ### Changed

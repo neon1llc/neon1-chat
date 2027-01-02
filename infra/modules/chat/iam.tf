@@ -48,6 +48,16 @@ data "aws_iam_policy_document" "chat" {
     resources = ["arn:aws:ssm:${local.region}:${local.account}:parameter${local.request_signs_param}"]
   }
 
+  # Its keys, where they aren't in its settings
+  dynamic "statement" {
+    for_each = var.secrets_in_settings ? [] : [1]
+    content {
+      sid       = "Keys"
+      actions   = ["ssm:GetParameter"]
+      resources = [for name in ["origin_secret", "hash_salt", "turnstile_secret"] : "arn:aws:ssm:${local.region}:${local.account}:parameter/neon1-chat/${var.env}/${name}"]
+    }
+  }
+
   # The human check (neon1-verify): this one function, nothing else
   dynamic "statement" {
     for_each = local.verify_function_arn == "" ? [] : [local.verify_function_arn]

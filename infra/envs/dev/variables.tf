@@ -78,3 +78,9 @@ variable "access_log" {
   description = "Log each API request."
   type        = bool
 }
+
+variable "secrets_in_settings" {
+  description = "Give the function its keys in its settings, as the version before secrets.mjs needs. Turn off once neon1-aws-core lets the function read them and no version that could be rolled back to needs them."
+  type        = bool
+  default     = true
+}

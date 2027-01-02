@@ -49,6 +49,15 @@ resource "random_password" "hash_salt" {
 }
 
 
+# Where the function reads the salt once it is no longer in its settings
+resource "aws_ssm_parameter" "hash_salt" {
+  count = var.secrets_in_settings ? 0 : 1
+  name  = "/neon1-chat/${var.env}/hash_salt"
+  type  = "SecureString"
+  value = random_password.hash_salt.result
+}
+
+
 # --- Counters: per-visitor and daily caps that expire on their own ---
 
 
@@ -114,28 +123,30 @@ resource "aws_lambda_function" "chat" {
   source_code_hash               = data.archive_file.app.output_base64sha256
 
   environment {
-    variables = {
-      MODEL_ID      = var.model
-      MAX_TOKENS    = tostring(var.max_tokens)
-      TEMPERATURE   = tostring(var.temperature)
-      TABLE_NAME    = aws_dynamodb_table.counters.name
-      PER_MINUTE    = tostring(var.per_minute)
-      PER_HOUR      = tostring(var.per_hour)
-      PER_DAY       = tostring(var.per_day)
-      PER_DAY_EACH  = tostring(var.per_day_each)
-      ORIGIN_SECRET = random_password.origin_secret.result
-      # Set only while rotating (README): the value CloudFront still sends until the site applies
-      ORIGIN_SECRET_PREVIOUS = var.origin_secret_previous
-      HASH_SALT              = random_password.hash_salt.result
-      CREDITS_TABLE          = var.credits_table
-      TURNSTILE_SITE_KEY     = var.turnstile_site_key
-      TURNSTILE_SECRET       = one(data.aws_ssm_parameter.turnstile[*].value)
-      TURNSTILE_HOSTS        = var.turnstile_hosts
-      PER_DAY_UNCHECKED      = tostring(var.per_day_unchecked)
-      VERIFY_FUNCTION        = local.verify_function_arn
-      REQUEST_SIGNS_PARAM    = local.request_signs_param
-    }
+    variables = merge({
+      MODEL_ID            = var.model
+      MAX_TOKENS          = tostring(var.max_tokens)
+      TEMPERATURE         = tostring(var.temperature)
+      TABLE_NAME          = aws_dynamodb_table.counters.name
+      PER_MINUTE          = tostring(var.per_minute)
+      PER_HOUR            = tostring(var.per_hour)
+      PER_DAY             = tostring(var.per_day)
+      PER_DAY_EACH        = tostring(var.per_day_each)
+      CREDITS_TABLE       = var.credits_table
+      TURNSTILE_SITE_KEY  = var.turnstile_site_key
+      TURNSTILE_HOSTS     = var.turnstile_hosts
+      PER_DAY_UNCHECKED   = tostring(var.per_day_unchecked)
+      VERIFY_FUNCTION     = local.verify_function_arn
+      REQUEST_SIGNS_PARAM = local.request_signs_param
+      },
+      # The keys themselves, or where app/src/secrets.mjs reads them
+      var.secrets_in_settings ? merge({
+        ORIGIN_SECRET = random_password.origin_secret.result
+        # Set only while rotating (README): the value CloudFront still sends until the site applies
+        ORIGIN_SECRET_PREVIOUS = var.origin_secret_previous
+        HASH_SALT              = random_password.hash_salt.result
+    }, var.turnstile_site_key == "" ? {} : { TURNSTILE_SECRET = one(data.aws_ssm_parameter.turnstile[*].value) }) : { SECRETS_PATH = "/neon1-chat/${var.env}" })
   }
 
-  depends_on = [aws_cloudwatch_log_group.chat, aws_iam_role_policy.chat]
+  depends_on = [aws_cloudwatch_log_group.chat, aws_iam_role_policy.chat, aws_ssm_parameter.origin_secret, aws_ssm_parameter.hash_salt]
 }
