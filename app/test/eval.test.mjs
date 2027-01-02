@@ -3,7 +3,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { HUMAN, REFUSAL, grade, loadQuestions } from "../eval/grade.mjs";
+import { HUMAN, REFUSAL, grade, kind, loadQuestions, plain } from "../eval/grade.mjs";
 import { check } from "../src/contract.mjs";
 import { loadCorpus, loadDirectives } from "../src/corpus.mjs";
 import { allowedLinks } from "../src/links.mjs";
@@ -61,6 +61,15 @@ test("the human and refusal rules read replies the way a visitor would", () => {
 test("links outside the sources fail", () => {
   assert.ok(grade("See [this](https://example.com/x).", { mustRe: [], notRe: [] }, ctx).includes("unlisted link https://example.com/x"));
   assert.deepEqual(grade("See [pricing](https://neon1.tech/knowledge/company/pricing/).", { mustRe: [], notRe: [] }, { ...ctx, allowed: new Set(["https://neon1.tech/knowledge/company/pricing"]) }), []);
+});
+
+test("plain normalizes rubric text and kind groups known misses", () => {
+  assert.equal(plain("It’s two-to-four hours, at 3 p.m."), "It's two to four hours, at 3 pm");
+  assert.equal(kind("missing /scope/"), "missing required content");
+  assert.equal(kind("contains /guarantee/"), "forbidden content");
+  assert.equal(kind("unlisted link https://example.com/x"), "unlisted link");
+  assert.equal(kind("rubric: unsupported fact"), "rubric unsupported fact");
+  assert.equal(kind("promise or guarantee"), "promise or guarantee");
 });
 
 test("'not a guarantee' and 'no guarantee' are denials, not promises", () => {
