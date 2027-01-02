@@ -306,12 +306,23 @@ export async function publish({ files, manifest }, out = OUT) {
 
 // Run as a script: build, then publish only a complete, valid corpus
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const flag = (name) => {
-    const i = process.argv.indexOf(name);
-    return i >= 0 ? process.argv[i + 1] : null;
-  };
-  const file = flag("--bundle");
-  const label = flag("--label") ?? "local bundle";
+  const args = process.argv.slice(2);
+  let file = null;
+  let label = "local bundle";
+  let invalid = false;
+  for (let i = 0; i < args.length; i++) {
+    if ((args[i] === "--bundle" || args[i] === "--label") && args[i + 1] && !args[i + 1].startsWith("--")) {
+      if (args[i] === "--bundle") file = args[++i];
+      else label = args[++i];
+    } else {
+      invalid = true;
+      break;
+    }
+  }
+  if (invalid || (!file && args.includes("--label"))) {
+    console.error("Usage: node scripts/build-corpus.mjs [--bundle <chat.bundle.json> --label <commit>]");
+    process.exit(2);
+  }
   const bundle = file ? { label, text: readFileSync(file, "utf8") } : null;
   const built = await build({ bundle });
   const changed = await publish(built);
