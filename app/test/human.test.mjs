@@ -8,7 +8,7 @@ const { handler } = await import("../src/handler.mjs");
 const { PASS_SECONDS, humanConfig, issuePass, validPass, verifyToken } = await import("../src/human.mjs");
 
 const keys = { secret: "real-secret", siteKey: "0xSITE", hosts: ["neon1.tech"] };
-const answers = (body) => async () => ({ json: async () => body });
+const answers = (body, ok = true) => async () => ({ ok, json: async () => body });
 
 test("off unless both keys are set", () => {
   assert.equal(humanConfig({ TURNSTILE_SECRET: "s" }), null);
@@ -32,6 +32,7 @@ test("a token counts only when Cloudflare accepts it for this site and this use"
   for (const out of [{ success: false }, { ...good, hostname: "evil.example" }, { ...good, action: "signup" }]) {
     assert.ok(!(await verifyToken("t", "ip", keys, { fetch: answers(out) })));
   }
+  assert.ok(!(await verifyToken("t", "ip", keys, { fetch: answers(good, false) })));
   assert.ok(!(await verifyToken("t", "ip", keys, { fetch: async () => { throw new Error("down"); } })));
   assert.ok(!(await verifyToken("", "ip", keys, { fetch: answers(good) })));
   assert.ok(!(await verifyToken("x".repeat(2049), "ip", keys, { fetch: answers(good) })));
@@ -50,7 +51,7 @@ const run = async (body, { full = "", success = true } = {}) => {
     },
   };
   const bedrock = { send: async () => ({ output: { message: { content: [{ text: "Hello." }] } }, stopReason: "end_turn" }) };
-  const fetch = async () => (asked++, { json: async () => ({ success }) });
+  const fetch = async () => (asked++, { ok: true, json: async () => ({ success }) });
   const res = await handler(
     { rawPath: "/chat/api/chat", requestContext: { http: { method: "POST" } }, headers: { "content-type": "application/json", "cloudfront-viewer-address": "198.51.100.7:1" }, body: JSON.stringify({ messages: [{ role: "user", content: "Hi" }], ...body }) },
     { dynamo, bedrock, fetch },
