@@ -23,7 +23,7 @@
 import { readFileSync } from "node:fs";
 import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { corpusDigest, readCorpus } from "../app/src/corpus.mjs";
 
 const OUT = new URL("../app/corpus/", import.meta.url);
@@ -272,8 +272,9 @@ export async function publish({ files, manifest }, out = OUT) {
     const current = readCorpus(out);
     const same = current.digest === manifest.digest && current.files.length === files.length;
     if (same) return false;
-  } catch {
+  } catch (err) {
     // No readable corpus yet: publish
+    if (err.code !== "ENOENT" || err.path !== fileURLToPath(new URL("manifest.json", out))) throw err;
   }
 
   const dir = new URL("..", out);

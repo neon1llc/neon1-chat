@@ -6,7 +6,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, writeFile, readFile, readdir } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from "node:fs/promises";
 import { readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -198,6 +198,15 @@ test("a rebuild with identical text writes nothing", async () => {
   const again = await build({ fetch: internet().fetch, log: quiet, now: new Date("2030-01-01T00:00:00Z") });
   assert.equal(await publish(again, out), false);
   assert.equal(await readFile(join(root, "corpus", "manifest.json"), "utf8"), before);
+});
+
+test("a missing listed corpus file fails instead of being replaced", async () => {
+  const { root, out, old } = await previous();
+  const missing = old.files[0].name;
+  await rm(join(root, "corpus", missing));
+  const next = await build({ fetch: internet().fetch, log: quiet });
+  await assert.rejects(publish(next, out), /ENOENT/);
+  await assert.rejects(readFile(join(root, "corpus", missing)), /ENOENT/);
 });
 
 // ---- What the prompt reads ----
