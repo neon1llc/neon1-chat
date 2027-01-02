@@ -82,15 +82,26 @@ export async function canary(name, { invoke = invokeCanary, wait = (ms) => new P
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const args = process.argv.slice(2);
+  let healthUrl;
+  try {
+    healthUrl = new URL(args[0]);
+  } catch {
+    healthUrl = null;
+  }
+  if (args.length < 1 || args.length > 2 || !["http:", "https:"].includes(healthUrl?.protocol) || !healthUrl.hostname) {
+    console.error("Usage: node scripts/verify-release.mjs https://host/path [function name]");
+    process.exit(2);
+  }
   const want = expected();
-  const problems = await verify(process.argv[2], want);
+  const problems = await verify(healthUrl.href, want);
   if (problems.length) {
     console.error(`release check failed:\n  ${problems.join("\n  ")}`);
     process.exit(1);
   }
   console.log(`serving ${want.commit} with corpus ${want.corpus}`);
-  if (process.argv[3]) {
-    const { problem, warning } = await canary(process.argv[3]);
+  if (args[1]) {
+    const { problem, warning } = await canary(args[1]);
     if (problem) {
       console.error(`release check failed:\n  ${problem}`);
       process.exit(1);
