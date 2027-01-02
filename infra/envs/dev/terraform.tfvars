@@ -23,3 +23,6 @@ access_log = true
 
 # No hourly model check: it costs a little, and dev has no one to tell
 canary = false
+
+# Neo reads its keys from Parameter Store (app/src/secrets.mjs)
+secrets_in_settings = false
