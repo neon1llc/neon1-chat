@@ -20,5 +20,6 @@ module "chat" {
   origin_secret_previous = var.origin_secret_previous
   canary                 = var.canary
   job_reports_url        = var.job_reports_url
+  secrets_in_settings    = var.secrets_in_settings
   package_path           = "${path.module}/.build/app.zip"
 }
