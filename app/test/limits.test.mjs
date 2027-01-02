@@ -183,3 +183,31 @@ test("one IPv6 /64 is one visitor, and IPv4 addresses stay whole", async () => {
   assert.equal((await ask(db, now, q("x"), "2001:db8:aa:bb::99")).blocked, "cooldown");
   assert.ok(![...db.items.keys()].some((k) => k.includes("2001") || k.includes("198.51")));
 });
+
+test("daily limits accept exactly the cap and reset at the UTC year boundary", async () => {
+  const db = table();
+  const settings = { table: "t", perMinute: 6, perHour: 60, perDay: 1, client: db };
+  const lastSecond = at("2026-12-31T23:59:59.999Z");
+  assert.equal(await allow(IP, { ...settings, now: lastSecond }), null);
+  const atLimit = await allow(IP, { ...settings, now: lastSecond });
+  assert.deepEqual([atLimit.blocked, atLimit.retry], ["daily", 1]);
+  assert.equal(await allow(IP, { ...settings, now: at("2027-01-01T00:00:00Z") }), null);
+  assert.equal(db.items.get("day#2026-12-31").n.N, "1");
+  assert.equal(db.items.get("day#2027-01-01").n.N, "1");
+});
+
+test("daily limits use the UTC day across a daylight saving jump", async () => {
+  const db = table();
+  const settings = { table: "t", perMinute: 6, perHour: 60, perDay: 1, client: db };
+  assert.equal(await allow(IP, { ...settings, now: at("2026-03-08T06:59:59Z") }), null);
+  const atLimit = await allow(IP, { ...settings, now: at("2026-03-08T07:00:00Z") });
+  assert.deepEqual([atLimit.blocked, atLimit.retry], ["daily", 17 * 3600]);
+});
+
+test("zero and negative caps block immediately, while a large cap accepts the request", async () => {
+  for (const perMinute of [0, -1]) {
+    const out = await allow(IP, { table: "t", perMinute, perHour: 60, perDay: 500, client: table(), now: at("2026-11-09T10:00:00Z") });
+    assert.deepEqual([out.blocked, out.reason], ["cooldown", "burst"]);
+  }
+  assert.equal(await allow(IP, { table: "t", perMinute: 1_000_000_000, perHour: 1_000_000_000, perDay: 1_000_000_000, client: table(), now: at("2026-11-09T10:00:00Z") }), null);
+});
