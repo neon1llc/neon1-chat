@@ -45,6 +45,7 @@ export async function verifyToken(token, ip, { secret, hosts }, { fetch = global
       body: new URLSearchParams({ secret, response: token, remoteip: ip }),
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     });
+    if (!res.ok) return false;
     const out = await res.json();
     if (out.success !== true) return false;
     return TEST_SECRET.test(secret) || (hosts.includes(out.hostname) && out.action === "neo");
